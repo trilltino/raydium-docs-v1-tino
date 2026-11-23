@@ -10,7 +10,7 @@ description: "TypeScript examples for swapping against and providing liquidity t
 </Info>
 
 <Info>
-  **New-pool creation is not shown here.** Raydium recommends [CPMM](/docs/en/products/cpmm/code-demos) for new constant-product pools. The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it, but it isn't the recommended path. The demos below cover the live-pool operations every integrator still needs: swap, deposit, withdraw.
+  **New-pool creation is not shown here.** Raydium recommends [CPMM](/docs/en/products/cpmm/code-demos) for new constant-product pools. The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it. The demos below cover the live-pool operations every integrator still needs: swap, deposit, withdraw.
 </Info>
 
 ## Setup
@@ -159,9 +159,7 @@ The example sets both minimum outputs to `0`, so it provides no slippage protect
 
 ## Compute-unit / priority fee tuning
 
-In a Triton mainnet sample collected on 2026-11-20, the program's own median consumption was 15,397 CU for 98 `SwapBaseInV2` calls and 16,091 CU for 34 v1 `SwapBaseIn` calls.
-
-Compute use still depends on the complete transaction. ATA creation, wSOL wrapping, and other instructions add to the AMM v4 swap itself. The priority fee is charged on the compute-unit limit you request, not on what the transaction uses, so an oversized limit costs money. Simulate the transaction you built, add headroom, and pass the resulting limit explicitly:
+In a 2026-11-20 mainnet sample, the program's own median consumption was 15,397 CU for 98 `SwapBaseInV2` calls and 16,091 CU for 34 v1 `SwapBaseIn` calls. ATA creation, wSOL wrapping and other instructions in the transaction add to that. The priority fee is charged on the compute-unit limit you request, so an oversized limit costs money. Simulate the transaction you built, add headroom, and pass the resulting limit explicitly:
 
 ```ts
 const { execute, transaction } = await raydium.liquidity.swap({
@@ -173,9 +171,9 @@ const { execute, transaction } = await raydium.liquidity.swap({
 });
 ```
 
-For legacy and `TxVersion.V0` transactions, omitting `computeBudgetConfig` makes `0.2.85-alpha` add no Compute Budget instruction. The transaction uses Solana's runtime default limit and pays no priority fee.
+If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.85-alpha` adds no Compute Budget instruction: the transaction uses Solana's runtime default limit and pays no priority fee.
 
-`TxVersion.V1` behaves differently. Its compute limit and priority fee live in the V1 transaction configuration, not in ordinary Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit. The resulting V1 transaction can therefore pay a priority fee even though it has no Compute Budget instruction. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).
+A `TxVersion.V1` transaction carries its compute limit and priority fee in the V1 transaction configuration instead of Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit, so the transaction can still pay a priority fee. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).
 
 ## Direct Rust CPI
 

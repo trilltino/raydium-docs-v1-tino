@@ -73,7 +73,7 @@ A complete table of who can change what is in [`security/admin-and-multisig`](/d
 
 ## 3. Trade-fee and creator-fee accounting
 
-CPMM and CLMM split their **trade fee** between LPs, the protocol, and the fund. CPMM can also charge an optional creator fee at a separate rate. Do not model that creator fee as a fourth slice of the trade fee:
+CPMM and CLMM split their **trade fee** between LPs, the protocol, and the fund. CPMM can also charge an optional creator fee at a separate rate, accounted for in its own bucket:
 
 ```
 CPMM / CLMM trade fee
@@ -90,7 +90,7 @@ CPMM creator fee (independent rate, when enabled)
 Mechanically:
 
 1. **The trade fee uses `trade_fee_rate`.** The LP share remains in the pool's accounting. CPMM takes its trade fee from swap input. CLMM also supports pool-level single-sided fee collection, so check the product's fee mode before assuming an input-only deduction.
-2. **CPMM's creator fee uses `creator_fee_rate` independently.** It never reduces the LP, protocol, or fund shares of the trade fee. `PoolState.creator_fee_on` determines whether the creator fee is deducted from input or output on each swap. CLMM does not have this CPMM-style creator-fee bucket.
+2. **CPMM's creator fee uses `creator_fee_rate`.** It accrues to the creator bucket, and `PoolState.creator_fee_on` determines whether it is deducted from input or output on each swap. This bucket is specific to CPMM.
 3. **Non-LP shares accrue in separate counters.** They remain in the vaults but are excluded from the reserves used by the curve until the corresponding collection instruction runs.
 4. **Collection settles the destinations.** Protocol and fund paths require the respective `AmmConfig` authority. CPMM creator collection either requires the recorded creator to sign or uses the permissionless path, which any payer can trigger but which fixes the creator destinations to that creator's canonical ATAs. Both creator paths apply the protocol's configured share of the creator bucket at collection time.
 
@@ -98,7 +98,7 @@ A few load-bearing observations:
 
 - **Trade-fee split percentages apply to the trade fee, not the full trade.** A 0.25% trade fee with a 12% protocol share gives the protocol `0.25% × 12% = 0.03%` of the trade, before considering any separate creator fee.
 - **CPMM creator fees are opt-in per pool and fixed at creation.** LaunchLab graduations can enable them through `InitializeWithPermission`. Since 2026-10-30, any creator can enable the path through `InitializeV2`; the SDK selects that instruction when `creatorFeeOn` is defined. A nonzero `creator_fee_rate` is still required for anything to accrue.
-- **AMM v4 uses deferred PnL settlement.** Its `pnl_numerator / pnl_denominator` fraction applies to growth calculated by `calc_take_pnl`, not directly to each swap fee. It has no fund or creator bucket.
+- **AMM v4 uses deferred PnL settlement.** Its `pnl_numerator / pnl_denominator` fraction applies to growth calculated by `calc_take_pnl`. It has no fund or creator bucket.
 - **Fund vs protocol** — both are protocol-treasury destinations, but they have different signers and different intended uses. `protocol` historically funds operations; `fund` is the longer-term treasury.
 
 Specific rates are in [`reference/fee-comparison`](/docs/en/reference/fee-comparison) and [`ray/protocol-fees`](/docs/en/ray/protocol-fees).

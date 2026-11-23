@@ -25,7 +25,7 @@ Common uses include committing project liquidity, transferring LP-fee rights wit
 | CLMM | Whole position NFT; full-range positions are recommended |
 | AMM v4 | Not supported |
 
-For CLMM, consider the permanence of the selected range. Once locked, you cannot rebalance. If price moves out of that range, the position stops accruing new fees and rewards until price returns. A full-range position avoids that range-exit risk, but does not remove market or smart-contract risk.
+For CLMM, consider the permanence of the selected range. Once locked, you cannot rebalance. If price moves out of that range, the position stops accruing new fees and rewards until price returns. A full-range position avoids that range-exit risk.
 
 ## How the lock works at the program level
 
@@ -36,7 +36,7 @@ For CLMM, consider the permanence of the selected range. Once locked, you cannot
    - CLMM uses `collect_clmm_fees_and_rewards`.
 4. The underlying LP amount or position never leaves escrow through a withdrawal path.
 
-The lock instructions are `lock_cp_liquidity` and `lock_clmm_position`. The official CPI interface accepts an explicit CPMM `lp_amount`, which is why a CPMM lock does not have to consume the full balance.
+The lock instructions are `lock_cp_liquidity` and `lock_clmm_position`. The official CPI interface accepts an explicit CPMM `lp_amount`, so a CPMM lock can take part of the balance.
 
 ```text
 CPMM wallet LP ── selected amount ──→ LP-Lock escrow
@@ -45,9 +45,9 @@ CLMM position NFT ── whole position ─→ LP-Lock escrow
                                       └─→ Fee Key NFT → current holder collects LP fees
 ```
 
-The Fee Key is a standard SPL NFT and can be transferred between wallets. Marketplace, collateral, and other contract support depend on those third parties; they are not guarantees made by LP-Lock. Whoever holds the Fee Key when the applicable collection instruction executes receives the locked position's LP fees.
+The Fee Key is a standard SPL NFT and can be transferred between wallets. Whoever holds the Fee Key when the applicable collection instruction executes receives the locked position's LP fees.
 
-A CPMM creator fee is a separate entitlement. It goes to `PoolState.pool_creator`, less the protocol share applied at collection. Locking an LP position or transferring its Fee Key does not transfer the `pool_creator` designation or its creator-fee stream. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees).
+A CPMM creator fee is a separate entitlement. It goes to `PoolState.pool_creator`, less the protocol share applied at collection, whoever holds the locked LP or its Fee Key. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees).
 
 ## UI walk-through
 
@@ -58,11 +58,11 @@ A CPMM creator fee is a separate entitlement. It goes to `PoolState.pool_creator
 5. Click **Confirm, lock the liquidity permanently** and approve the transaction.
 6. Confirm that the Fee Key NFT arrived in your wallet and that the Portfolio page shows the locked position.
 
-Claim through the Portfolio page. Integrators use `collect_cp_fees` for CPMM or `collect_clmm_fees_and_rewards` for CLMM rather than a generic `collectFees` instruction.
+Claim through the Portfolio page. Integrators use `collect_cp_fees` for CPMM or `collect_clmm_fees_and_rewards` for CLMM.
 
 ## Verifying a lock
 
-Verify the actual locked amount and the pool's LP supply or position record on-chain. An API or UI percentage can help locate a lock, but it does not establish the safety of the whole token.
+Verify the actual locked amount and the pool's LP supply or position record on-chain. An API or UI percentage can help locate a lock.
 
 A high locked share in one pool does not establish that the token is safe. Check:
 
@@ -80,7 +80,7 @@ Do not describe a token as protected from every liquidity withdrawal solely beca
 - **CLMM range risk is permanent until price returns.** A locked out-of-range position cannot be rebalanced into a new range.
 - **Fee Key ownership controls collection.** Transferring it transfers future LP-fee rights. Losing or burning it can make those rights inaccessible.
 - **Token-2022 deductions are separate.** A transfer-fee mint can reduce the net amount received during transfers and fee claims.
-- **CPMM permits partial locks.** You do not need to split a CPMM position merely to lock 50% of its LP balance. CLMM still locks the whole position NFT.
+- **CPMM permits partial locks.** You can lock part of a CPMM LP balance directly. CLMM locks the whole position NFT.
 
 ## LaunchLab uses Burn & Earn under the hood
 

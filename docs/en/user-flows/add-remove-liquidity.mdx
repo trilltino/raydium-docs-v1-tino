@@ -59,7 +59,7 @@ CLMM positions are NFTs. They have four common actions:
 4. Review whether the position is in range or out of range at the current tick.
 5. Confirm and approve.
 
-Your selected range determines the token ratio. If the current price is near the lower edge, the position may require mostly one token. If it is near the upper edge, it may require mostly the other token. At any given tick, the position is either in range or out of range; holding a particular token ratio does not create a partial range state.
+Your selected range determines the token ratio. If the current price is near the lower edge, the position may require mostly one token. If it is near the upper edge, it may require mostly the other token. At any given tick, the position is either in range or out of range.
 
 ## Increase, decrease, or close a CLMM position
 
@@ -110,7 +110,7 @@ Only in-range CLMM liquidity accrues new fees and rewards. Each swap accrues its
 
 If the UI offers **Collect all**, use it to collect fees and rewards together.
 
-The UI labels describe the action, not separate on-chain instruction names. CLMM pays fees and rewards through `DecreaseLiquidity` or `DecreaseLiquidityV2`. A collect-only call uses these arguments:
+Whatever the UI label, CLMM pays fees and rewards through `DecreaseLiquidity` or `DecreaseLiquidityV2`. A collect-only call uses these arguments:
 
 ```text
 liquidity    = 0
@@ -150,7 +150,7 @@ After harvesting or collecting:
 
 ### Slippage on deposit ratio
 
-The deposit ratio is computed at quote time. If the pool price moves before you sign, the transaction may fail. Re-quote and retry. Review the minimum amounts in the transaction rather than assuming the quote is guaranteed.
+The deposit ratio is computed at quote time. If the pool price moves before you sign, the transaction may fail. Re-quote and retry. Review the minimum amounts in the transaction before you sign.
 
 ### Token-2022 transfer fees on deposit
 

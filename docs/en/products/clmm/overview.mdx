@@ -15,7 +15,7 @@ The latest CLMM release ships three additions on top of the Uniswap-v3-style cor
 - **Single-sided fee (`CollectFeeOn`).** Pools can be configured to take swap fees from the input side (legacy behaviour, mode `0`), or always from `token_0` (`1`), or always from `token_1` (`2`). Useful when one side of the pair is the canonical accounting token (e.g., USDC). See [Fees → Single-sided fee](/docs/en/products/clmm/fees).
 - **Dynamic fee.** Pools can opt into a volatility-tracking fee surcharge that rises with rapid tick movement and decays over time. Calibrated by a per-tier `DynamicFeeConfig` and a per-pool `DynamicFeeInfo`. See [Fees → Dynamic fee](/docs/en/products/clmm/fees) and [Math → Dynamic fee derivation](/docs/en/products/clmm/math).
 
-A new instruction, `CreateCustomizablePool`, exposes all three knobs at pool-creation time. The classic `CreatePool` continues to work for default-fee pools without single-sided or dynamic fees. Limit orders remain available unless the pool status disables them.
+A new instruction, `CreateCustomizablePool`, exposes all three knobs at pool-creation time. The classic `CreatePool` continues to work for default-fee pools without single-sided or dynamic fees.
 
 A later release adds **permissioned multi-pools**: `CreatePermissionedPool` lets a whitelisted operator (one holding a `Permission` PDA) create more than one pool for the same pair and fee tier by folding a `seed_index` into the pool address, and hardens `OpenLimitOrder` to reject orders whose input or output token account is frozen. See the [2026-07-30 changelog entry](/docs/en/reference/changelog/2026-07-30-clmm-permissioned-pools).
 
@@ -36,7 +36,7 @@ The 2026-08 release adds a **conditional position-freeze path for selected KYC-r
 
 - **Not set-it-and-forget-it.** A range set while SOL is \$160 will earn nothing if SOL moves to \$80, unless you actively adjust. CLMM rewards active LPs; passive LPs should stay with CPMM.
 - **Not zero-cost to open.** A position pays rent for its NFT mint and `PersonalPositionState`, and for the tick arrays holding its two endpoints if they don't exist yet. That is at most two tick arrays, whatever the range's width.
-- **Not a CLOB.** All liquidity sits on the tick map; the on-chain limit orders fill at single ticks. Neither CLMM nor AMM v4 depends on OpenBook any more.
+- **Not a CLOB.** All liquidity sits on the tick map; the on-chain limit orders fill at single ticks.
 - **Not a superset of CPMM.** A CLMM position spanning `[tick_min, tick_max]` at maximum range behaves *similarly* to CPMM, but with different gas costs, a different fee accounting model, and no fungible LP token. If you want a simple fungible-LP pool, use CPMM.
 
 ## How CLMM differs from CPMM and AMM v4

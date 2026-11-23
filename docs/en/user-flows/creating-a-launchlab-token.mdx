@@ -19,7 +19,7 @@ LaunchLab offers two creation paths accessible from [raydium.io/launchpad/create
 | Vesting | None | Optional, within UI and on-chain limits |
 | Post-migration fees | Platform-defined CPMM creator fee and LP policy | Platform-defined CPMM creator fee and LP policy |
 
-These are current Raydium UI choices, not a claim that the program accepts arbitrary values or that every deployment uses the same defaults.
+These are current Raydium UI choices; other deployments can use different values within the program's limits.
 
 ## What creation costs
 
@@ -52,7 +52,7 @@ JustSendIt uses the selected deployment's defaults and requires fewer inputs.
 6. Review the summary and click **Create**.
 7. Approve the transaction in your wallet.
 
-Your token launches on the bonding curve in `Fund`. The public SOL configuration's default funding target was 85 SOL when checked on 2026-11-19. Reaching the configured target makes the launch ready for authorized migration; it does not itself complete CPMM pool creation.
+Your token launches on the bonding curve in `Fund`. The public SOL configuration's default funding target was 85 SOL when checked on 2026-11-19. Reaching the configured target makes the launch ready for authorized migration, which creates the CPMM pool.
 
 ## Advanced mode
 
@@ -63,7 +63,7 @@ Advanced exposes the launch parameters supported by the current UI, selected `Gl
 - A connected wallet with enough SOL for creation, account rent, and any initial buy.
 - The token metadata and launch parameters ready before you sign.
 
-Launch parameters such as supply, curve allocation, funding target, and vesting schedule are fixed by the launch transaction. This does not mean every related platform setting or later vesting-account allocation is frozen. Platform admins can update permitted platform fields, and beneficiary vesting records are created through separate instructions.
+Launch parameters such as supply, curve allocation, funding target, and vesting schedule are fixed by the launch transaction. Platform admins can still update permitted platform fields, and beneficiary vesting records are created through separate instructions.
 
 ### Configuration options
 
@@ -85,11 +85,11 @@ The SDK and program apply more than the visible UI range. They check the selecte
 
 - The public SOL configuration's default target was **85 SOL** and its minimum was **24 SOL** when checked on 2026-11-19.
 - These values belong to that live configuration. Other global configs, quote mints, or platform rules can impose different limits.
-- If the funding condition is not met, the launch remains in `Fund` rather than migrating automatically.
+- If the funding condition is not met, the launch remains in `Fund`.
 
 #### Current public SOL configuration
 
-The following values were read from `https://launch-mint-v1.raydium.io/main/configs` on 2026-11-19. They are deployment settings, not universal protocol constants.
+The following values were read from `https://launch-mint-v1.raydium.io/main/configs` on 2026-11-19. They are deployment settings and can change.
 
 | Setting | Current value |
 |---|---|
@@ -130,7 +130,7 @@ The buy that completes fundraising records the vesting `start_time` as its block
 
 When authorized migration creates the CPMM pool:
 
-1. The pool's initial LP tokens are minted to the migration recipient controlled by the launch flow, not left as LP tokens owned by the CPMM pool itself.
+1. The pool's initial LP tokens are minted to the migration recipient controlled by the launch flow.
 2. For migrations under the updated program, `platformScale + creatorScale` determines the locked share. Its Fee Key goes to the configured platform NFT wallet.
 3. `burnScale` determines the burned share.
 4. No new creator-owned Fee Key is minted merely because you created the token. Creator-owned Fee Keys from migrations completed before the 2026-08-17 upgrade remain historical positions.
@@ -158,7 +158,7 @@ If the launch does not meet its funding condition, it remains on the curve. Comm
 
 ### Migration
 
-A trade that meets the funding condition changes the launch from `Fund` to `Migrate`. The `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig` must then sign `MigrateToCpswap`. An arbitrary user cannot execute this step, and there is no permissionless caller bounty.
+A trade that meets the funding condition changes the launch from `Fund` to `Migrate`. The `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig` must then sign `MigrateToCpswap`.
 
 ```text
 Create → Fund → funding condition met → Migrate

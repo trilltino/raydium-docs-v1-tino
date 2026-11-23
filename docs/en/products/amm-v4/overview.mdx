@@ -22,7 +22,7 @@ At launch, standing up a pool alongside Serum's order book risked fragmenting li
 ## What AMM v4 gives you (that CPMM does not)
 
 - **Deep liquidity for legacy pairs.** Major pairs (SOL-USDC, mSOL-USDC, etc.) with large AMM v4 TVL remain the deepest venue for those trades.
-- **Lower sampled compute per swap.** In the 2026-11-20 mainnet sample, median program consumption was 15,397 CU for `SwapBaseInV2`, compared with 25,152 CU for CPMM `swap_base_input`.
+- **Lower compute per swap.** In a 2026-11-20 mainnet sample, median program consumption was 15,397 CU for `SwapBaseInV2` and 25,152 CU for CPMM `swap_base_input`.
 
 (Historically, AMM v4 also offered orderbook-side visibility via the OpenBook hybrid mechanism, but that path is no longer active. Any integrator that previously routed through the AMM's OpenBook orders should now route directly via the AMM swap entrypoints.)
 
@@ -30,7 +30,7 @@ At launch, standing up a pool alongside Serum's order book risked fragmenting li
 
 - **Token-2022.** Not supported. AMM v4 was written before Token-2022 existed; its account layouts presume classic SPL Token.
 - **Low account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` layouts still carry the OpenBook market accounts as positional placeholders (they are accepted but no longer validated or used). Use `SwapBaseInV2` / `SwapBaseOutV2` to drop them and shrink the transaction.
-- **Default new-pool flow.** CPMM, not AMM v4, is Raydium's recommended pool type for new constant-product pools. You can still create an AMM v4 pool: `raydium.liquidity` exports `createPoolV4` and `createMarketAndPoolV4`, and both send `Initialize2`. The legacy `Initialize` and `PreInitialize` entrypoints were removed and now revert.
+- **Default new-pool flow.** Raydium recommends CPMM for new constant-product pools. To create an AMM v4 pool, use `createPoolV4` or `createMarketAndPoolV4` from `raydium.liquidity`; both send `Initialize2`. The legacy `Initialize` and `PreInitialize` entrypoints were removed and now revert.
 
 ## How AMM v4 differs from CPMM
 
@@ -41,8 +41,8 @@ At launch, standing up a pool alongside Serum's order book risked fragmenting li
 | Token-2022 | No | Yes |
 | Accounts per swap | 8 (`SwapBaseInV2`, `SwapBaseOutV2`) | 13 (`SwapBaseInput`) |
 | Compute per swap (typical, mainnet, 20 Nov 2026) | ~15,400 CU with `SwapBaseInV2` (98 swaps); ~16,100 CU with v1 `SwapBaseIn` (34 swaps) | ~25,200 CU with `swap_base_input` (384 swaps) |
-| LP fee | ≈0.22% economic equivalent under the defaults; actual value follows PnL settlement | Varies by `AmmConfig` |
-| Protocol fee | ≈0.03% economic equivalent under the defaults; the configured fraction applies to calculated pool growth, and the admin can change it per pool with `SetParams` | Varies by `AmmConfig` |
+| LP fee | ≈0.22% economic equivalent under the defaults, realised at PnL settlement | Varies by `AmmConfig` |
+| Protocol fee | ≈0.03% economic equivalent under the defaults, booked from pool growth at PnL settlement; the admin can change it per pool with `SetParams` | Varies by `AmmConfig` |
 | Fund fee | None | Yes |
 | TWAP oracle | No native observation account | `observation` ring buffer |
 | Default for new pools | No (still accepted) | Yes |
@@ -59,7 +59,7 @@ An AMM v4 pool today is a constant-product `x · y = k` AMM. Both vaults are ent
 
 ## Why CPMM is the recommended default
 
-Neither program depends on OpenBook: AMM v4 dropped it in the 2026-07 upgrade. CPMM is the default for these reasons:
+CPMM is the default for these reasons:
 
 - CPMM supports Token-2022 mints.
 - Aggregators now integrate CPMM directly via Raydium SDK, so the order-book-visibility benefit is largely moot.

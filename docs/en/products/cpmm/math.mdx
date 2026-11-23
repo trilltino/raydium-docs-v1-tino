@@ -244,13 +244,13 @@ else:
 last_update_timestamp = now
 ```
 
-Deposits, withdrawals and fee collections don't touch the observation account.
+Only swaps update the observation account.
 
 Three properties:
 
 - **Cumulative price, not spot price.** A single observation is not a price. To get a TWAP from time `t0` to `t1`, read the observations closest to each end and compute `(cumulative(t1) − cumulative(t0)) / (t1 − t0) / 2^32`, subtracting modulo 2^128.
 - **Entries are at least 15 seconds apart.** Swaps within 15 seconds of the newest entry add to that entry instead of starting a new one. Its cumulative can therefore run up to 15 seconds ahead of its `block_timestamp`. For the newest entry, use `last_update_timestamp` as its time.
-- **Time before the first swap is not recorded.** The first update only sets the starting timestamp, so accumulation covers the time from the first swap onward.
+- **Accumulation starts at the first swap.** The first update only sets the starting timestamp.
 
 CLMM's oracle stores a cumulative tick instead, so its TWAP math is different; don't reuse it for CPMM.
 

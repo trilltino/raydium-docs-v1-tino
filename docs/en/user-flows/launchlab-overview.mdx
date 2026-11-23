@@ -7,7 +7,7 @@ description: "What LaunchLab is, who it is for, and how token launches move from
   LaunchLab is permissionless token-launch infrastructure. Anyone can create a token, choose a name or ticker, and configure permitted launch parameters. Always verify mint addresses and launch settings before buying or promoting a token. This page explains product mechanics only and is not financial, legal, or investment advice.
 </Warning>
 
-LaunchLab lets creators issue tokens and bootstrap initial liquidity through a bonding curve. Buyers trade against the curve during fundraising. Reaching the funding threshold makes the launch ready to migrate, but does not itself create the CPMM pool. The migration wallet configured on `GlobalConfig` must then execute `MigrateToCpswap` before normal CPMM trading begins.
+LaunchLab lets creators issue tokens and bootstrap initial liquidity through a bonding curve. Buyers trade against the curve during fundraising. Reaching the funding threshold makes the launch ready to migrate. The migration wallet configured on `GlobalConfig` then executes `MigrateToCpswap`, which creates the CPMM pool, and normal CPMM trading begins.
 
 ## Who uses LaunchLab
 
@@ -22,7 +22,7 @@ LaunchLab lets creators issue tokens and bootstrap initial liquidity through a b
 1. A creator configures token metadata and launch parameters. `GlobalConfig` supplies protocol and deployment limits; `PlatformConfig` supplies platform fees, launch rules, and migration settings.
 2. The launch opens in `Fund`. Buyers and sellers trade directly against the selected bonding curve.
 3. Price behavior depends on the curve. Constant-product and linear curves change price with trading; a fixed-price curve keeps its configured price constant.
-4. When the launch meets its funding condition, its status becomes `Migrate`. Curve trading is no longer available in this intermediate state.
+4. When the launch meets its funding condition, its status becomes `Migrate`. Curve trading pauses in this intermediate state.
 5. The authorized `migrate_to_cpswap_wallet` executes migration. LaunchLab creates the CPMM pool, handles LP according to the platform configuration, and moves the launch to `Trade`.
 6. In `Trade`, users trade the token through Raydium Swap and aggregators that have indexed the resulting pool.
 

@@ -32,7 +32,7 @@ description: "Complete CLMM instruction reference: pool lifecycle, position mana
 | Position | `ClosePosition` | Burn the NFT and close the `PersonalPositionState`. If the NFT account is frozen, first thaws it with the pool PDA supplied as a remaining account. |
 | Position | `CloseProtocolPosition` | Admin-only sweep for legacy `ProtocolPositionState` PDAs. The current program no longer creates or reads `ProtocolPositionState` — this instruction exists solely to reclaim rent on accounts created by older program versions. |
 | Swap | `Swap` / `SwapV2` | Constant-liquidity swap. Both variants apply dynamic fee, single-sided fee routing, and limit-order matching; the only difference is that `SwapV2` accepts Token-2022 mints (the V1 variant requires both vaults to be classic SPL Token). |
-| Swap | `SwapRouterBaseIn` | Exact-input multi-hop across several CLMM pools in one instruction. Raydium's AMM Routing program does not use it: in samples on 2026-11-22 it called `SwapV2` for 660 of 661 CLMM hops and `Swap` once. |
+| Swap | `SwapRouterBaseIn` | Exact-input multi-hop across several CLMM pools in one instruction. In mainnet samples on 2026-11-22, Raydium's AMM Routing program called `SwapV2` for 660 of 661 CLMM hops and `Swap` once. |
 | Limit order | `OpenLimitOrder` | Place a sell order at a tick. Unfilled tokens sit on the tick; the matching engine fills them as price crosses. |
 | Limit order | `IncreaseLimitOrder` | Add to an existing open order. |
 | Limit order | `DecreaseLimitOrder` | Reduce or cancel an open order; pays out the unfilled remainder plus any output already settled. |
@@ -97,7 +97,7 @@ open_time:      u64            // must be earlier than now, so it never delays s
 **Preconditions**
 
 - `token_mint_0 < token_mint_1` by byte order.
-- `open_time` is earlier than the current block time (`require_gt!(block_timestamp, open_time)`). Swaps check `block_timestamp > open_time`, so `open_time` can never hold trading back. CLMM's `AmmConfig` has no `disable_create_pool` switch; that is CPMM's.
+- `open_time` is earlier than the current block time (`require_gt!(block_timestamp, open_time)`). Swaps check `block_timestamp > open_time`, so `open_time` can never hold trading back.
 - Mints are not rejected by the Token-2022 extension allow-list.
 
 **Postconditions**
@@ -650,7 +650,7 @@ Modify an existing `DynamicFeeConfig`. Pools that already snapshotted the config
 
 ## `CollectProtocolFee` / `CollectFundFee`
 
-Sweep accrued protocol/fund fees from the pool's vaults to a recipient. Each side moves `min(amount_requested, accrued)` and lowers the `PoolState.protocol_fees_*` / `fund_fees_*` counter by that amount; pass `u64::MAX` to take everything. **This is not CPMM's layout** — CLMM has no `authority` account, and the recipient fields are named `recipient_token_account_{0,1}` rather than `recipient_token_{0,1}_account`.
+Sweep accrued protocol/fund fees from the pool's vaults to a recipient. Each side moves `min(amount_requested, accrued)` and lowers the `PoolState.protocol_fees_*` / `fund_fees_*` counter by that amount; pass `u64::MAX` to take everything. **The layout differs from CPMM's:** there is no `authority` account, and the recipient fields are named `recipient_token_account_{0,1}`.
 
 **Arguments** — `amount_0_requested: u64`, `amount_1_requested: u64`.
 
@@ -755,7 +755,7 @@ The wire encoding is the three fields back to back, so a hand-built instruction 
 - Less than 3 streams currently active on the pool.
 - The signer is the program admin, the pool's recorded `owner`, or an `operation_state` owner (else `NotApproved`).
 - Funder deposits `total_emission = ceil(emissions_per_second_x64 × (end_time − open_time) / 2^64)`, plus any Token-2022 transfer fee, into the vault as part of this instruction.
-- The reward mint passes the same Token-2022 extension allow-list as pool mints, or has a `SupportMintAssociated` record (else `NotSupportMint`). There is no separate reward-mint whitelist.
+- The reward mint passes the same Token-2022 extension allow-list as pool mints, or has a `SupportMintAssociated` record (else `NotSupportMint`).
 
 ## `SetRewardParams`
 

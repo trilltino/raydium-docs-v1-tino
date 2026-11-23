@@ -75,7 +75,7 @@ The SDK:
 - Computes `sqrt_price_x64 = floor(sqrt(initialPrice × 10^(dB−dA)) × 2^64)`.
 - Passes the `observation` and `tick_array_bitmap_extension` PDAs, which `CreatePool` creates.
 
-CLMM charges no pool-creation fee; unlike CPMM, its `AmmConfig` has no such field. The creator pays only rent for the new accounts.
+The creator pays only rent for the new accounts; CLMM charges no pool-creation fee.
 
 `getClmmConfigs()` returns the configs the API lists: 18 of the 21 on mainnet on 2026-11-22, without indexes 0, 2 and 20.
 
@@ -367,7 +367,7 @@ console.log("Customizable pool:", extInfo.address.id);   // base58 string
 `collectFeeOnMint` must be one of the pool's two mints. The SDK sorts the mints and maps your selection to the on-chain `Token0Only` or `Token1Only` mode. Omit it to use `FromInput`. The old `collectFeeOn` SDK parameter is deprecated and rejected; the on-chain `CollectFeeOn` enum still exists.
 
 <Warning>
-  There is no `enableDynamicFee`, `dynamicFeeConfigId`, or `startTime` parameter. **Supplying `dynamicFeeConfig` enables dynamic fees**. Omit it for a static-fee pool.
+  **Supplying `dynamicFeeConfig` enables dynamic fees.** Omit it for a static-fee pool. The builder has no `enableDynamicFee`, `dynamicFeeConfigId` or `startTime` parameter.
 </Warning>
 
 ### Create an additional seed-indexed pool
@@ -383,7 +383,7 @@ console.log("Seed-indexed pool:", extInfoV2.address.id);   // base58 string
 ```
 
 <Warning>
-  **V2 changes pool-address derivation, not just the fee parameter.** In SDK `0.2.85-alpha`, the V2 builder checks the first 100 nonzero seed indexes and selects the first available one. This is SDK behavior, not a permanent CLMM program rule. Do not use V2 when you intend to create the canonical pool.
+  **V2 derives a different pool address.** In SDK `0.2.85-alpha`, the V2 builder checks the first 100 nonzero seed indexes and selects the first available one; that limit is SDK behaviour, and the program accepts higher indexes. Use `createCustomizablePool` when you intend to create the canonical pool.
 
   The builder takes no seed-index parameter. In two cases it builds a transaction that fails, because a pool already exists at the index it picks ([SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235)):
 

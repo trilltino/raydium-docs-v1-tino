@@ -4,7 +4,7 @@ description: "Move liquidity from an AMM v4 pool to a CPMM pool through Raydium:
 ---
 
 <Info>
-  AMM v4 is fully operational and has no announced sunset. Migration is a choice, not a forced move. CPMM supports Token-2022 and configurable fee accounts. Neither current AMM v4 nor CPMM depends on OpenBook.
+  AMM v4 is fully operational and has no announced sunset, so migration is optional. CPMM supports Token-2022 and configurable fee accounts.
 </Info>
 
 ## Why migrate
@@ -17,7 +17,7 @@ description: "Move liquidity from an AMM v4 pool to a CPMM pool through Raydium:
 | Token-2022 support | No | Supported within program constraints |
 | Position representation | Fungible LP tokens | Fungible LP tokens |
 
-Compare the live source and destination configurations rather than assuming migration improves LP fees. Also account for changes in liquidity depth, price exposure, farm rewards, and coordination costs.
+Compare the live source and destination fee configurations before you migrate. Also account for changes in liquidity depth, price exposure, farm rewards, and coordination costs.
 
 ## Pre-migration checklist
 
@@ -40,7 +40,7 @@ For individual LPs:
 
 ## UI migration: individual LP
 
-Migration has two main **liquidity operations**: remove liquidity from AMM v4, then add liquidity to CPMM. They are not one atomic migration instruction and do not necessarily equal two transactions. Unstaking, destination-pool creation, ATA creation, and new-farm staking can add transactions.
+Migration has two main **liquidity operations**: remove liquidity from AMM v4, then add liquidity to CPMM. The two steps are not atomic. Unstaking, destination-pool creation, ATA creation, and new-farm staking can add transactions.
 
 ```text
 Optional: unstake AMM v4 LP and settle farm rewards
@@ -71,9 +71,9 @@ Optional: unstake AMM v4 LP and settle farm rewards
 4. Review the paired token amount and any leftover balance.
 5. Confirm and approve.
 
-Between withdrawal and deposit, pool prices can move. Different pool ratios can leave a meaningful amount of one token in your wallet; it is not necessarily rounding dust.
+Between withdrawal and deposit, pool prices can move. Different pool ratios can leave a meaningful amount of one token in your wallet.
 
-Withdrawing and re-depositing also changes your position's exposure to price divergence and fee accrual. Compare the value and token amounts at each step rather than treating the new LP balance as the same position. If you unstake or change farms, check when each reward stream stops and starts accruing.
+Withdrawing and re-depositing also changes your position's exposure to price divergence and fee accrual. Compare the value and token amounts at each step. If you unstake or change farms, check when each reward stream stops and starts accruing.
 
 ## UI migration: project treasury
 
@@ -137,7 +137,7 @@ The first CPMM deposit may need to create a new LP token account. Keep extra SOL
 
 ### A later transaction expires
 
-If withdrawal lands but deposit expires, your tokens remain in your wallet. Reopen the verified CPMM pool, refresh the quote, and retry. The migration is not atomic.
+If withdrawal lands but deposit expires, your tokens remain in your wallet. Reopen the verified CPMM pool, refresh the quote, and retry.
 
 ### Wrong CPMM pool
 

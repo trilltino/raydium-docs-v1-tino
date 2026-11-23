@@ -5,7 +5,7 @@ description: "The 0.25% trade fee, how its LP / protocol split is realised from 
 
 ## The one published tier
 
-AMM v4 stores fees directly on each pool's `AmmInfo.fees` struct. Its program-wide `AmmConfig` account holds the fee owners and the pool-creation fee, not trading fees, so there are no CPMM- or CLMM-style fee tiers. `Initialize2` takes no fee arguments, so every new pool starts with the published defaults below. The admin can change a pool's fees afterwards with `SetParams`.
+AMM v4 stores fees directly on each pool's `AmmInfo.fees` struct. Its program-wide `AmmConfig` account holds the fee owners and the pool-creation fee. `Initialize2` takes no fee arguments, so every new pool starts with the published defaults below. The admin can change a pool's fees afterwards with `SetParams`.
 
 | On-chain field | Default | Meaning |
 |----------------|---------|---------|
@@ -14,7 +14,7 @@ AMM v4 stores fees directly on each pool's `AmmInfo.fees` struct. Its program-wi
 | `pnl_numerator / pnl_denominator` | `12 / 100` | **Protocol's settlement fraction: 12% of the growth calculated by `calc_take_pnl`.** The commonly quoted `0.03%` of volume is an economic fee equivalent, not an exact per-swap deduction. |
 | `min_separate_numerator / min_separate_denominator` | `5 / 10_000` | Only validated (numerator below denominator) since the OpenBook removal. It formerly widened the order grid's bid/ask spread, together with `trade_fee`. |
 
-For the default settings, `pnl_numerator / pnl_denominator` is a fraction of the pool growth calculated at settlement, not of an individual swap fee or trade volume. LPs retain the remaining growth. There is no separate "LP share" numerator.
+`pnl_numerator / pnl_denominator` applies to the pool growth calculated at settlement. LPs keep the remaining growth, so there is no separate "LP share" numerator.
 
 Always read `AmmInfo.fees` before quoting because the admin can change these values.
 
@@ -22,7 +22,7 @@ There is **no fund-fee** and **no creator-fee** line: these are CPMM/CLMM invent
 
 ## How the split is realised
 
-A swap doesn't split the fee. It charges the gross fee off the input amount, and the whole input, fee included, enters the vault:
+A swap charges the gross fee off the input amount, and the whole input, fee included, enters the vault:
 
 ```
 gross_fee = ceil(amount_in * swap_fee_numerator / swap_fee_denominator)   // 0.25% of amount_in
@@ -39,7 +39,7 @@ The fee raises `k`. The split happens later, when `Deposit`, `Withdraw` or `With
   **Frozen.** The 2026-07 upgrade stopped updating `state_data.total_pnl_{coin,pc}`. They keep their last values. The protocol-fee mechanism is unaffected.
 </Note>
 
-Before the removal, `calc_take_pnl` also added the full growth amounts, before applying `pnl_numerator / pnl_denominator` (12% by default), to `total_pnl_pc` and `total_pnl_coin` each time it realised PnL. They were lifetime counters of realised `k` growth. Nothing else wrote them, so they never recorded OpenBook fills as a separate stream. Grid fills changed the reserves like any other trade, so any gain from them showed up in the same growth measure.
+Before the removal, `calc_take_pnl` also added the full growth amounts, before applying `pnl_numerator / pnl_denominator` (12% by default), to `total_pnl_pc` and `total_pnl_coin` each time it realised PnL. They were lifetime counters of realised `k` growth, and `calc_take_pnl` was their only writer. Grid fills changed the reserves like any other trade, so any gain from them appeared in the same growth measure.
 
 Today the only fee is the 0.25% swap fee.
 
@@ -55,7 +55,7 @@ When step 1 books new PnL, it takes those tokens out of the curve's reserves, so
 
 ## LP fee redemption
 
-There is no dedicated "collect LP fees" instruction. LP fees stay in the vaults and raise `k`; LPs collect them by burning LP tokens via `Withdraw`. Swap fees add to the reserves behind each LP token. Booking protocol PnL takes a smaller amount back out. With the default parameters, that amount is 12% of the growth. Neither value tells you an LP token's market value, which also moves with the prices of the two tokens.
+There is no dedicated "collect LP fees" instruction. LP fees stay in the vaults and raise the reserves behind each LP token; LPs collect them by burning LP tokens via `Withdraw`. Each PnL booking takes the protocol's share of that growth back out: 12% under the default parameters.
 
 ## Visualization: where 1,000 USDC of volume goes
 
@@ -87,8 +87,8 @@ Full matrix in [`reference/fee-comparison`](/docs/en/reference/fee-comparison).
 ## Integrator notes
 
 - **Quoting.** Fetch `AmmInfo` via the SDK or `api-v3.raydium.io/pools/info/ids`. Reserves are now vault-only, so you can quote against the vault balances directly — just remember to subtract `need_take_pnl_*` (accrued PnL is held in the vault but excluded from the curve).
-- **SDK quotation limitation.** In SDK V2 `0.2.85-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use the fixed `25 / 10_000` swap fee. The program reads each pool's `AmmInfo.fees`. If an admin has changed a pool's fee, calculate the quote from the on-chain fee values instead of using these helpers. This is separate from the exact-output rounding issue described in [Code demos](/docs/en/products/amm-v4/code-demos#pitfalls).
-- **Read fees from chain.** The admin can change any pool's fees with `SetParams`. A 2026-11-20 Triton mainnet sample found default values in all 3,559 AMM v4 pools returned among the five highest-TVL API pages. The lowest-TVL pool in the sample held about $7,830. Still read `AmmInfo.fees` rather than assuming that a pool uses the defaults.
+- **SDK quotation limitation.** In SDK V2 `0.2.85-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use a fixed `25 / 10_000` swap fee, while the program reads each pool's `AmmInfo.fees`. For a pool whose fee differs from the default, calculate the quote from the on-chain fee values. `computeAmountIn` also has a separate rounding issue; see [Code demos](/docs/en/products/amm-v4/code-demos#pitfalls).
+- **Read fees from chain.** The admin can change any pool's fees with `SetParams`, so read `AmmInfo.fees` for each pool. A 2026-11-20 mainnet sample found default values in all 3,559 AMM v4 pools returned among the five highest-TVL API pages; the smallest held about $7,830.
 - **No rewards.** AMM v4 does not support on-pool reward emissions. Ecosystem farms are the staking-layer equivalent: Farm v6 is current, and Farm v3 / v5 are wind-down only — see [`products/farm-staking`](/docs/en/products/farm-staking).
 
 ## Where to go next

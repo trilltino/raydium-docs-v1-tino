@@ -17,7 +17,7 @@ While your token trades on the bonding curve, the platform can charge a creator-
 
 - The fee accrues in the quote token, usually SOL.
 - `PlatformConfig.creator_fee_rate` sets the rate.
-- The creator-fee vault is keyed by **creator and quote mint**. The same creator can reuse that vault across launches sharing the quote mint; it is not one vault per token.
+- The creator-fee vault is keyed by **creator and quote mint**. The same creator reuses that vault across launches sharing the quote mint.
 - The creator claims an available balance through LaunchLab `ClaimCreatorFee`, including through the supported Portfolio flow.
 - Migration stops new bonding-curve accrual. An existing vault balance remains separate from CPMM fees.
 
@@ -46,7 +46,7 @@ platform locked LP = platformScale + creatorScale
 burned LP          = burnScale
 ```
 
-If the locked share is nonzero, one Fee Key NFT goes to the platform's configured lock-NFT wallet. This NFT controls LP-fee harvesting. It does not control CPMM creator-fee collection. Creator Fee Keys from migrations completed before the upgrade remain with their existing holders.
+If the locked share is nonzero, one Fee Key NFT goes to the platform's configured lock-NFT wallet. This NFT controls LP-fee harvesting; CPMM creator-fee collection stays with the pool's recorded creator. Creator Fee Keys from migrations completed before the upgrade remain with their existing holders.
 
 ## Claim paths
 
@@ -83,7 +83,7 @@ Locked LP
 - Check whether `platformCpCreator` replaces you as the CPMM creator-of-record.
 - Check the CPMM config's enablement, creator-fee rate, fee-on setting, and creator-fee share rate or override.
 - For migrations executed after the upgrade, do not treat `creatorScale` as a promised creator Fee Key allocation. For earlier migrations, verify the existing Fee Key record.
-- Keep referrals separate: `shareFeeRate` pays a trade referrer's quote-token ATA and does not accrue in the creator vault.
+- Keep referrals separate: `shareFeeRate` pays a trade referrer's quote-token ATA directly.
 
 ## Verification boundary
 

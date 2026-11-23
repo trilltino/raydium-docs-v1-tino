@@ -19,7 +19,7 @@ Two things to notice:
 
 The program computes this via `calc_total_without_take_pnl_no_orderbook` (the old orderbook-aware variant is gone).
 
-The swap handlers do not explicitly check `k' ≥ k`. The swap calculation prevents `k` from decreasing because it computes the output from the after-fee input, rounds the output down, and deposits the full input into the vault.
+The swap calculation keeps `k' ≥ k`: it computes the output from the after-fee input, rounds the output down, and deposits the full input into the vault. The swap handlers have no separate `k` check.
 
 ## Fee convention
 
@@ -44,19 +44,17 @@ Fees {
 Interpretation (published mainnet defaults):
 
 - **Total swap fee:** `swap_fee = amount_in × 25 / 10_000 = 0.25%` of the gross input.
-- **Protocol share:** under the default parameters, `pnl_numerator / pnl_denominator = 12 / 100`. This fraction is applied to the pool growth calculated by `calc_take_pnl`, rather than directly to individual swap fees. The commonly quoted `0.03%` protocol share is an economic fee equivalent, not an exact per-swap deduction. The whole fee stays in the reserves and raises `k` until PnL is next realised (see [Settlement step](#settlement-step-pnl)).
-- **LP share:** LPs retain the growth left after PnL settlement. Under the default parameters, `0.22%` of volume is the corresponding economic fee equivalent, not an exact per-swap allocation.
+- **Protocol share:** `pnl_numerator / pnl_denominator = 12 / 100` by default, applied to the pool growth that `calc_take_pnl` calculates. The whole fee stays in the reserves and raises `k` until PnL is next realised (see [Settlement step](#settlement-step-pnl)). The commonly quoted `0.03%` of volume is an economic fee equivalent, not a per-swap deduction.
+- **LP share:** LPs keep the growth left after PnL settlement, an economic equivalent of about `0.22%` of volume under the default parameters.
 - **No fund share.** AMM v4 does not have the CPMM/CLMM fund-fee split.
-
-Note that `pnl_numerator / pnl_denominator` is a fraction of the growth derived by `calc_take_pnl`, not of trade volume or an individual swap fee.
 
 `trade_fee_numerator / trade_fee_denominator` (also `25 / 10_000`) was historically used by the OpenBook integration when computing fee-inclusive prices for the AMM's limit-order grid. With the OpenBook code removed, this field is vestigial; the active swap fee is `swap_fee_*`.
 
-Deviations from these defaults are rare but do exist on a handful of legacy pools; always read the fees from `AmmInfo.fees` before quoting.
+The admin can change these values per pool with `SetParams`; always read the fees from `AmmInfo.fees` before quoting.
 
 ## Direct swap math (AMM path)
 
-A swap trades against the pool's reserves: each vault balance minus its `need_take_pnl_*`. There is no on-book part.
+A swap trades against the pool's reserves: each vault balance minus its `need_take_pnl_*`.
 
 **SwapBaseIn (exact input):**
 
@@ -97,7 +95,7 @@ Separately from user swaps, AMM v4 historically placed a **grid** of limit order
 - **`vol_max_cut_ratio`** — the share, out of `10_000`, cut from each level's maximum size.
 - **`min_size`**, **`coin_lot_size`**, **`pc_lot_size`** — OpenBook market constraints.
 
-`amount_wave` could be set with `SetParams`, but the grid never read it. `state_data.swap_acc_coin_fee` / `swap_acc_pc_fee` were lifetime fee counters, never reset, and not grid inputs.
+`amount_wave` could be set with `SetParams`, but the grid never read it. `state_data.swap_acc_coin_fee` / `swap_acc_pc_fee` were lifetime fee counters, never reset and not used by the grid.
 
 The program placed the levels at **additive Fibonacci steps** from the curve price, outside a fixed spread:
 
@@ -122,7 +120,7 @@ Integrators rarely needed to compute the grid, because the Raydium keeper mainta
 
 ## Settlement step (PnL)
 
-Swaps don't book the protocol fee. The whole fee stays in the reserves and raises `k`. The protocol's share is realised later by `calc_take_pnl`, which `Deposit`, `Withdraw` and `WithdrawPnl` call before doing anything else (`Withdraw` skips it while the pool is `WithdrawOnly`). It compares the reserves with the baseline stored in `TargetOrders` (`calc_pnl_x`, `calc_pnl_y`; see [accounts](/docs/en/products/amm-v4/accounts#targetorders)):
+The whole swap fee stays in the reserves and raises `k`. `calc_take_pnl` realises the protocol's share later; `Deposit`, `Withdraw` and `WithdrawPnl` call it before doing anything else (`Withdraw` skips it while the pool is `WithdrawOnly`). It compares the reserves with the baseline stored in `TargetOrders` (`calc_pnl_x`, `calc_pnl_y`; see [accounts](/docs/en/products/amm-v4/accounts#targetorders)):
 
 ```
 // x = pc reserve, y = coin reserve, both normalized to sys_decimal_value
@@ -135,7 +133,7 @@ pnl_coin = (y − y2) × pnl_numerator / pnl_denominator
 
 If both amounts are non-zero, they are added to `need_take_pnl_pc` / `need_take_pnl_coin` and so leave the curve's reserves. If either rounds to zero, nothing is booked. If `x · y` is below the baseline, the call fails with `CalcPnlError`. The instruction then rewrites the baseline to the reserves it leaves behind, so growth that rounded to nothing stays with LPs.
 
-`WithdrawPnl` runs this step first, then transfers the full `need_take_pnl_*` to the destination accounts and zeroes the counters. Because realisation takes tokens out of the reserves, **`k` shrinks** each time new PnL is booked. The reduction is set by `pnl_numerator / pnl_denominator`, which is 12% under the default parameters. Paying out PnL booked earlier doesn't change `k`. The price doesn't move: `x − x2` and `y − y2` are in the same ratio as the reserves. The later sweep doesn't move the curve either, because the reserves already exclude `need_take_pnl_*`.
+`WithdrawPnl` runs this step first, then transfers the full `need_take_pnl_*` to the destination accounts and zeroes the counters. Because realisation takes tokens out of the reserves, **`k` shrinks** each time new PnL is booked, by `pnl_numerator / pnl_denominator` of the growth (12% under the default parameters). The price doesn't move: `x − x2` and `y − y2` are in the same ratio as the reserves. The later sweep leaves `k` and the price unchanged, because the reserves already exclude `need_take_pnl_*`.
 
 ## Deposit and withdraw math
 
@@ -169,7 +167,7 @@ Pool state:
 
 - `coin_reserve = 1_000_000_000_000` (1,000,000 coin-side; 6 decimals)
 - `pc_reserve   = 2_000_000_000_000` (2,000,000 pc-side; 6 decimals)
-- Fees: default `swap_fee = 25/10_000` (0.25% of volume) and `pnl = 12/100`. The PnL ratio applies to the growth calculated at settlement. Its commonly quoted 0.03% of volume is only an economic fee equivalent.
+- Fees: default `swap_fee = 25/10_000` (0.25% of volume) and `pnl = 12/100`, applied to the growth calculated at settlement.
 
 User: `SwapBaseIn` exact-input `1_000_000_000` coin (1,000 coin).
 

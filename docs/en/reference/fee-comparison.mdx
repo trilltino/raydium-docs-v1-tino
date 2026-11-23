@@ -19,7 +19,7 @@ The nominal trade fee is a percentage of swap volume. Check each product's fee m
 | **LaunchLab (pre-graduation)** | 1% (default) | 1% | 50% to pool seed, 50% to LaunchLab treasury |
 | **LaunchLab (post-graduation CPMM)** | 0.25% | 0.25% | Inherits the CPMM trade-fee split; any creator fee is separate |
 
-CPMM can also charge an optional creator fee at `AmmConfig.creator_fee_rate`. This rate is independent of `trade_fee_rate`; it does not reduce the 84/12/4 trade-fee split. The default creator rate is zero. When enabled and nonzero, the fee accrues to the recorded `PoolState.pool_creator`, subject to the protocol's configured share at collection. Depending on `creator_fee_on`, it is deducted from input or output.
+CPMM can also charge an optional creator fee at `AmmConfig.creator_fee_rate`, accounted for separately from `trade_fee_rate` and its 84/12/4 split. On 2026-11-21 every mainnet tier had a non-zero creator rate, charged only by pools created with the creator fee enabled. The fee accrues to the recorded `PoolState.pool_creator`, subject to the protocol's configured share at collection. Depending on `creator_fee_on`, it is deducted from input or output.
 
 ### Fee denominator convention
 

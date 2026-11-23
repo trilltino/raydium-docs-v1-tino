@@ -11,7 +11,7 @@ description: "How third parties use PlatformConfig PDAs to brand LaunchLab launc
 
 LaunchLab is a shared launch primitive. The `PlatformConfig` system lets ecosystems, tooling providers, and communities offer branded launch experiences that use the same LaunchLab program and CPMM migration path.
 
-Examples include Raydium's own LaunchLab UI and third-party launch surfaces with their own platform configuration. A token's platform configuration affects its fees, permitted launch parameters, and LP handling; it does not guarantee that an aggregator or wallet will list or route the token.
+Examples include Raydium's own LaunchLab UI and third-party launch surfaces with their own platform configuration. A token's platform configuration affects its fees, permitted launch parameters, and LP handling.
 
 ## The PlatformConfig PDA
 
@@ -64,7 +64,7 @@ CPMM trading
 
 All newly initialized launches use CPMM. `cpConfigId` selects its `AmmConfig`. Existing state created with the legacy migration type can retain its legacy path.
 
-For migrations executed after the 2026-08-17 upgrade, `platformScale + creatorScale` becomes one platform-owned locked-LP position and `burnScale` is burned. Earlier migrations could create a separate creator Fee Key. Completed historical Fee Key records are not rewritten.
+For migrations executed after the 2026-08-17 upgrade, `platformScale + creatorScale` becomes one platform-owned locked-LP position and `burnScale` is burned. Earlier migrations could create a separate creator Fee Key. Completed Fee Key records keep their original holders.
 
 `platformCpCreator` determines the CPMM creator-fee beneficiary independently of the Fee Key. CPMM creator fees also require the relevant enablement, nonzero rate, and fee-side settings.
 
@@ -75,7 +75,7 @@ Platforms can apply two independent restrictions:
 - **Global-config allowlist:** with `restrictGlobalConfig` enabled, launch transactions need the matching `PlatformAllowConfig` for the selected `GlobalConfig`.
 - **Curve rules:** with `restrictCurveParam` enabled, the launch must satisfy the applicable `PlatformCurveRule`. Rule groups support alternative permitted launch shapes; `curveRuleManager` can manage them alongside the platform admin.
 
-These restrictions can narrow protocol and deployment limits. They do not replace `GlobalConfig` validation or make the platform admin an authorized migration wallet.
+These restrictions can only narrow the limits that `GlobalConfig` enforces. Migration still requires the `GlobalConfig` migration wallet.
 
 ## Token-2022 and vesting controls
 

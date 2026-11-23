@@ -104,7 +104,7 @@ The invariant check assumes the LP fee stays in the reserves. Different Raydium 
 
 ### CPMM convention
 
-Fees are `u64` rates on a `1_000_000` denominator. `protocol_fee_rate` and `fund_fee_rate` subdivide the **trade fee**. `creator_fee_rate` is independent: it applies to swap volume and never reduces the trade-fee shares.
+Fees are `u64` rates on a `1_000_000` denominator. `protocol_fee_rate` and `fund_fee_rate` subdivide the **trade fee**. `creator_fee_rate` is a separate rate on swap volume, accounted for in its own bucket.
 
 When both fees are taken from input, the program rounds their combined deduction once, then splits it by rate:
 
@@ -129,7 +129,7 @@ The gross swap fee uses `swap_fee_numerator / swap_fee_denominator`, normally `2
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-The program does **not** calculate `pnl_numerator / pnl_denominator × gross_fee` on each swap. The whole fee initially stays in the reserves and raises `k`. Later, `calc_take_pnl` measures growth against the `TargetOrders` baseline, derives token-side PnL amounts, and applies `pnl_numerator / pnl_denominator` to that growth. Under the defaults this fraction is `12 / 100`; the commonly quoted 0.03% of volume is an economic fee equivalent, not an exact per-swap deduction. Integer rounding changes the result, and the program books PnL only when both token-side amounts are nonzero.
+The whole fee stays in the reserves and raises `k`. Later, `calc_take_pnl` measures growth against the `TargetOrders` baseline, derives token-side PnL amounts, and applies `pnl_numerator / pnl_denominator` to that growth: `12 / 100` under the defaults. The commonly quoted 0.03% of volume is an economic fee equivalent, not a per-swap deduction. The program books PnL only when both token-side amounts are non-zero after integer rounding.
 
 Booked PnL accrues into `state_data.need_take_pnl_*` and is excluded from reserves. LPs retain the remaining growth. See [`products/amm-v4/math`](/docs/en/products/amm-v4/math#settlement-step-pnl).
 

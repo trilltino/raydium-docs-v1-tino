@@ -38,11 +38,11 @@ RAY buyback:     0.25% * 12% = 0.0300% of trade
 Treasury share:  0.25% * 4%  = 0.0100% of trade
 ```
 
-AMM v4 does not apply 12% directly to each swap fee. Its default `pnl_numerator / pnl_denominator = 12 / 100` applies to pool growth calculated by `calc_take_pnl`. The approximately 0.22% LP and 0.03% protocol figures are economic equivalents under the defaults, subject to settlement timing and integer rounding. See [`products/amm-v4/fees`](/docs/en/products/amm-v4/fees).
+AMM v4's default `pnl_numerator / pnl_denominator = 12 / 100` applies to pool growth calculated by `calc_take_pnl`. The approximately 0.22% LP and 0.03% protocol figures are economic equivalents under the defaults, subject to settlement timing and integer rounding. See [`products/amm-v4/fees`](/docs/en/products/amm-v4/fees).
 
 ## Separate CPMM creator fee
 
-CPMM's creator fee uses `AmmConfig.creator_fee_rate` independently of the trade fee. It does not reduce the 84/12/4 trade-fee split. The default creator rate is zero.
+CPMM's creator fee uses its own rate, `AmmConfig.creator_fee_rate`, and is accounted for separately from the 84/12/4 trade-fee split. The rate is set per fee tier; on 2026-11-21 every mainnet tier had a non-zero rate, charged only by pools created with the creator fee enabled.
 
 When the path is enabled and the rate is nonzero, fees accrue to `PoolState.pool_creator`. Normal collection requires that creator to sign. Permissionless collection can be triggered by another payer but cannot redirect the creator's share. At collection, the configured protocol share enters protocol accounting and the creator receives the remainder. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees).
 

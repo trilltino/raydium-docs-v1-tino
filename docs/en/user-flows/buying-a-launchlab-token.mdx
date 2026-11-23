@@ -11,7 +11,7 @@ description: "How to find, research, and buy a token on Raydium LaunchLab, inclu
 
 LaunchLab tokens trade against a program-managed bonding curve during fundraising. Price behavior depends on the selected curve: constant-product and linear curves change price as supply is bought or sold, while a fixed-price curve keeps its configured price constant.
 
-Reaching the funding threshold changes the launch to `Migrate`. The authorized migration wallet must then create the CPMM pool before the launch reaches `Trade`. Normal pool trading is not available merely because the threshold has been reached.
+Reaching the funding threshold changes the launch to `Migrate`. The authorized migration wallet must then create the CPMM pool before the launch reaches `Trade`.
 
 ## Before you buy
 
@@ -21,7 +21,7 @@ Reaching the funding threshold changes the launch to `Migrate`. The authorized m
 - Verify the quote mint so you know which asset you are spending and which asset any creator or referral fees use.
 - Check the launch state. Curve buys and sells apply in `Fund`; `Migrate` is an intermediate non-trading state; CPMM trading applies after `Trade`.
 - Review the curve type, funding target, amount sold, remaining curve supply, and current quote.
-- Current LaunchLab initialization revokes the base mint authority when it mints the full supply. Verify this on the actual mint rather than treating it as a check to perform only at graduation.
+- Current LaunchLab initialization revokes the base mint authority when it mints the full supply. Verify it on the mint itself.
 - For a Token-2022 launch, inspect its extensions, transfer-fee rate and cap, transfer-fee config authority, and withdraw-withheld authority.
 - Inspect creator and platform history if available. No single check establishes that a token is safe.
 
@@ -36,11 +36,11 @@ creator_fee  = creator rate × trade amount
 referral_fee = share fee rate × trade amount, when a referrer is supplied
 ```
 
-The rates use their configured denominators and integer arithmetic. The program rounds each component in base units, so a displayed decimal estimate can differ slightly from the transaction's exact balance changes. Read the quote and confirmation rather than assuming that a referral link changes only the token price.
+The rates use their configured denominators and integer arithmetic. The program rounds each component in base units, so a displayed decimal estimate can differ slightly from the transaction's exact balance changes. Read the quote and the confirmation for the exact amounts.
 
 ### Understand the curve mechanics
 
-Do not assume every buy raises price or every sell lowers it. That describes price-responsive curves, not fixed-price launches. For price-responsive curves, a large trade can move execution before your transaction lands. Use the quote and slippage bound to limit what you accept.
+On price-responsive curves, buys raise the price and sells lower it, so a large trade can move execution before your transaction lands. Fixed-price launches keep the curve price constant. Use the quote and slippage bound to limit what you accept.
 
 ## Step-by-step: buying via the UI
 
@@ -61,11 +61,11 @@ Do not assume every buy raises price or every sell lowers it. That describes pri
 
 Slippage tolerance bounds the difference between the quote and the execution you are willing to accept. A low tolerance can cause a transaction to fail when state changes before execution. A high tolerance permits a worse execution within that bound.
 
-The Raydium LaunchLab UI's default was **2.5%** when checked on 2026-11-19. This is a UI default, not a universally safe setting or a recommendation for every launch. Review the actual minimum-received or maximum-spent bound before signing.
+The Raydium LaunchLab UI's default was **2.5%** when checked on 2026-11-19. Review the actual minimum-received or maximum-spent bound before signing.
 
 ## After the funding threshold
 
-The last qualifying trade makes the launch eligible for migration. It does not make any trader an authorized migration caller and does not pay that caller a bounty.
+The last qualifying trade makes the launch eligible for migration by the authorized migration wallet.
 
 ```text
 Fund → funding condition met → Migrate

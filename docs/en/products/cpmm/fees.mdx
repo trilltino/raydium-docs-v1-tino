@@ -181,7 +181,7 @@ The creator fee is optional and per-pool. The **rate** lives on `AmmConfig.creat
 - **Cannot be re-enabled or re-routed after creation.** A pool initialized with `enable_creator_fee = false` will never charge a creator fee; one initialized with a particular `creator_fee_on` cannot switch sides.
 - **Enabling it does not set the rate.** A pool created with the fee enabled charges its tier's `creator_fee_rate`. On 2026-11-21 every mainnet tier had a non-zero rate, from `500` (0.05%) on tiers 0–7 to `21_053` on tier 23. A tier with rate `0` would accrue nothing for an enabled pool. Check the config before you create the pool.
 
-CPMM creator fees are separate from Raydium's "Burn & Earn" Fee Key. Burn & Earn locks an LP position under the [LP Lock](/docs/en/reference/program-addresses) program and routes that position's LP fees to the Fee Key holder. The CPMM creator-fee stream still belongs to `PoolState.pool_creator`, less the protocol share at collection; neither locking the LP nor transferring the Fee Key transfers that designation.
+Burn & Earn locks an LP position under the [LP Lock](/docs/en/reference/program-addresses) program and routes that position's LP fees to the Fee Key holder. The CPMM creator fee stays with `PoolState.pool_creator`, less the protocol share at collection, whoever holds the locked LP or the Fee Key.
 
 
 ## Protocol share of the creator fee

@@ -34,7 +34,7 @@ const raydium = await Raydium.load({
 });
 ```
 
-The `Raydium` instance is the SDK's facade — every demo below uses it. `Raydium.load` is async because it loads the token list by default; pass `disableLoadToken: true` to skip that fetch. The availability feature-check is already skipped unless you pass `disableFeatureCheck: false`. The SDK doesn't prefetch fee configs; `raydium.api.getCpmmConfigs()` calls the API each time you use it. Builders fetch the owner's token accounts on demand and reuse the result for up to three minutes. After you create or fund a token account, call `raydium.account.fetchWalletTokenAccounts({ forceUpdate: true })` so the next builder sees it.
+The `Raydium` instance is the SDK's facade — every demo below uses it. `Raydium.load` is async because it loads the token list by default; pass `disableLoadToken: true` to skip that fetch. The availability feature-check is already skipped unless you pass `disableFeatureCheck: false`. `raydium.api.getCpmmConfigs()` calls the API each time you use it. Builders fetch the owner's token accounts on demand and reuse the result for up to three minutes. After you create or fund a token account, call `raydium.account.fetchWalletTokenAccounts({ forceUpdate: true })` so the next builder sees it.
 
 ## Create a CPMM pool
 
@@ -94,7 +94,7 @@ What the SDK and the program take care of:
 For a Token-2022 mint with an extension outside the CPMM allow-list, pass `addSupportMintExt: true`. The SDK then appends the mint's `SupportMintAssociated` PDA when one exists; without it, pool creation fails with `NotSupportMint`. See [Accounts](/docs/en/products/cpmm/accounts#vaults-and-token-2022).
 
 <Note>
-  **Defining `creatorFeeOn` makes `createPool` build `InitializeV2`.** Omit it to build the original `Initialize` instruction with creator fees disabled. `FeeOn.OnlyTokenA`, `OnlyTokenB`, and `BothToken` select the fee token or tokens; they do not set the rate or recipient. The SDK preserves your A/B selection when it sorts the mints.
+  **Defining `creatorFeeOn` makes `createPool` build `InitializeV2`.** Omit it to build the original `Initialize` instruction with creator fees disabled. `FeeOn.OnlyTokenA`, `OnlyTokenB`, and `BothToken` select the fee token or tokens. The rate comes from the fee tier, and the recipient is the recorded creator. The SDK preserves your A/B selection when it sorts the mints.
 </Note>
 
 The wallet configured as the SDK owner signs as creator and is stored in `PoolState.pool_creator`. It also pays the pool's rent, the create-pool fee, and the initial liquidity. A separate transaction `feePayer` does not change the recorded creator or redirect creator fees. Normal collection requires the recorded creator; permissionless collection can be triggered by another payer but sends the creator's share only to that creator's canonical ATAs.

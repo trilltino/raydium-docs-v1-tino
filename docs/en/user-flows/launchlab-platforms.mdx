@@ -14,7 +14,7 @@ LaunchLab supports third-party launch environments through **PlatformConfig PDAs
 | Configuration | Why it matters |
 |---|---|
 | `creatorFeeRate` | Sets the bonding-curve creator-fee component. It is separate from CPMM creator fees. |
-| `feeRate` and `platformClaimFeeWallet` | Sets the platform trade-fee component and the wallet authorized to claim it. Pre-migration platform fees accrue to a claim vault; they are not simply sent to that wallet on each trade. |
+| `feeRate` and `platformClaimFeeWallet` | Sets the platform trade-fee component and the wallet authorized to claim it. Pre-migration platform fees accrue to a claim vault, which that wallet claims from. |
 | `name`, `web`, `img` | Stores the platform's on-chain branding strings. There are no `description` or `logo` fields in the SDK layout. |
 | `cpConfigId` | Selects the CPMM `AmmConfig` used for migration. |
 | `platformCpCreator` | Optionally replaces the launch creator as the post-migration CPMM creator-of-record. |
@@ -25,7 +25,7 @@ LaunchLab supports third-party launch environments through **PlatformConfig PDAs
 | `restrictGlobalConfig` | Can require an allow record for the selected `GlobalConfig`. |
 | `restrictCurveParam`, `curveRuleManager` | Enables `PlatformCurveRule` checks and delegates rule management without transferring platform-admin ownership. |
 
-PlatformConfig does not give the platform arbitrary curve math or permission to migrate launches itself. `GlobalConfig` still supplies protocol limits and the authorized migration wallet.
+`GlobalConfig` supplies the protocol limits and the authorized migration wallet; `PlatformConfig` works within those limits.
 
 ## Three different post-launch rights
 
@@ -72,7 +72,7 @@ When buying a LaunchLab token, the platform can affect the fee path and post-mig
 
 ## Read the configuration
 
-The SDK exports a `PlatformConfig` layout. For a working `PlatformConfig.decode` example and string-decoding helper, see [PlatformConfig read path](/docs/en/products/launchlab/platform-config#read-path). Use those actual decoded field names rather than inventing descriptive aliases in transaction or integration code.
+The SDK exports a `PlatformConfig` layout. For a working `PlatformConfig.decode` example and string-decoding helper, see [PlatformConfig read path](/docs/en/products/launchlab/platform-config#read-path). Use the decoded field names in transaction and integration code.
 
 ## Pointers
 

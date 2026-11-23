@@ -52,7 +52,7 @@ A position endpoint `t = 2040` at `tick_spacing = 60` lives in the tick array wi
 
 ### When an array is created
 
-A tick array is lazy: the **first** position or limit order that needs it initializes the array, paying the rent. Swaps do not initialize tick arrays — they skip over uninitialized arrays using the bitmap. There is no separate init-tick-array instruction: `OpenPosition*` and `OpenLimitOrder` call `TickArrayState::get_or_create_tick_array` internally and allocate a missing array at the payer's expense. You simply pass the tick-array PDA, even when it is still uninitialized and system-owned. `IncreaseLiquidity*` cannot create one; its arrays already exist because the position's opening created them.
+A tick array is lazy: the **first** position or limit order that needs it initializes the array, paying the rent. `OpenPosition*` and `OpenLimitOrder` call `TickArrayState::get_or_create_tick_array` internally and allocate a missing array at the payer's expense, so you pass the tick-array PDA even when it is still uninitialized and system-owned. Swaps skip uninitialized arrays using the bitmap, and `IncreaseLiquidity*` uses the arrays that opening the position created.
 
 ### Tick arrays are not closed
 
@@ -153,7 +153,7 @@ An out-of-range position:
 
 - Holds 100% of *one* token. If `tick_current < tick_lower` — price **below** the range — the position is entirely **token0**; if `tick_current >= tick_upper` — price **above** the range — it is entirely **token1**. Price is quoted `token1/token0`, so a position walked through by a rising price ends up holding the quote asset.
 - Does **not** earn swap fees.
-- Does **not** earn rewards either. Reward growth uses the same inside/outside accumulators as fees, so only in-range liquidity accrues it; there is no setting that pays out-of-range positions. See [`products/clmm/fees`](/docs/en/products/clmm/fees).
+- Does **not** earn rewards either. Reward growth uses the same inside/outside accumulators as fees, so only in-range liquidity accrues it. See [`products/clmm/fees`](/docs/en/products/clmm/fees).
 
 LPs managing CLMM positions spend most of their attention keeping positions in range as price moves.
 

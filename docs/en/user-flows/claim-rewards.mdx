@@ -24,7 +24,7 @@ Farm reward → farm ledger → Withdraw(0) on Farm v3, v5 or v6
 
 ## Farm harvest
 
-Farm rewards accrue while your eligible LP tokens are staked in an active farm. Harvesting transfers pending rewards to your wallet. It does not withdraw your stake.
+Farm rewards accrue while your eligible LP tokens are staked in an active farm. Harvesting transfers pending rewards to your wallet and leaves your stake in the farm.
 
 ### UI walkthrough
 
@@ -64,7 +64,7 @@ If the UI offers **Collect all**, use it to collect fees and rewards together.
 
 ### On-chain collection mechanism
 
-The UI's **Collect fees** and **Collect rewards** labels do not name separate program instructions. CLMM pays both through `DecreaseLiquidity` or `DecreaseLiquidityV2`. To collect without reducing liquidity, use:
+The UI's **Collect fees** and **Collect rewards** actions both use `DecreaseLiquidity` or `DecreaseLiquidityV2`. To collect without reducing liquidity, use:
 
 ```text
 liquidity    = 0
@@ -98,7 +98,7 @@ If a reward mint charges transfer fees, your net received amount can be lower th
 
 ### A harvest or collection fails
 
-Check the specific path rather than only refreshing the page:
+Check the specific path:
 
 - Confirm the farm is v6 or legacy v3/v5 and use the matching claim instruction.
 - Confirm all required recipient ATAs and reward remaining accounts are present.

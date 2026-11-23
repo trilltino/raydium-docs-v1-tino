@@ -33,7 +33,7 @@ creator  ──▶ │ InitializeV2 or        │  ▸ mints full supply and fix
              └────────────────────────┘
 ```
 
-Reaching the threshold and migrating are separate events. `MigrateToCpswap` requires the `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig`. An arbitrary trader cannot call it, and there is no permissionless migration bounty. Existing legacy state can use `MigrateToAmm` with its own configured wallet; newly initialized launches are CPMM-only.
+Reaching the threshold and migrating are separate events. `MigrateToCpswap` requires the `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig`. Existing legacy state can use `MigrateToAmm` with its own configured wallet; newly initialized launches are CPMM-only.
 
 ## Core accounts
 
@@ -58,7 +58,7 @@ See [`products/launchlab/bonding-curve`](/docs/en/products/launchlab/bonding-cur
 
 ## Funding and migration
 
-A launch becomes ready to migrate when its configured funding condition is met. The last qualifying trade changes the state to `Migrate`; it does not create the CPMM pool itself.
+A launch becomes ready to migrate when its configured funding condition is met. The last qualifying trade changes the state to `Migrate`; the CPMM pool is created at migration.
 
 The authorized migration transaction then:
 
@@ -69,7 +69,7 @@ The authorized migration transaction then:
 5. Mints initial LP to the migration recipient and applies the platform's lock and burn distribution.
 6. Moves the launch to `Trade`.
 
-The base mint authority was already revoked at initialization. Migration does not revoke it again. Token-2022 transfer-fee authority handovers are separate and depend on `PlatformConfig`.
+The base mint authority was already revoked at initialization. Token-2022 transfer-fee authority handovers are separate and depend on `PlatformConfig`.
 
 ## Fees
 
@@ -89,13 +89,13 @@ LaunchLab uses the platform's stored scales to produce two effective destination
 - **Platform lock:** for migrations under the updated program, `platformScale + creatorScale` is locked through LP-Lock. One Fee Key goes to `platformLockNftWallet` when this share is nonzero.
 - **Burn:** `burnScale` is burned permanently and has no Fee Key holder.
 
-Before the 2026-08-17 upgrade, `creatorScale` could produce a separate creator Fee Key. The upgrade changes future migration execution only; it does not modify completed historical locks. This LP-fee right is separate from CPMM creator fees.
+Before the 2026-08-17 upgrade, `creatorScale` could produce a separate creator Fee Key. The upgrade applies to later migrations; completed locks keep their original Fee Keys. This LP-fee right is separate from CPMM creator fees.
 
 ## Important invariants
 
 - **Base supply is fixed from creation.** Initialization mints the full supply and revokes `MintTokens` in the same instruction.
 - **New launches are CPMM-only.** Existing legacy state can retain its legacy migration path.
-- **Migration is authorized and one-way.** Reaching the threshold does not let any trader migrate, and a completed launch does not return to the curve.
+- **Migration is authorized and one-way.** Only the configured migration wallet can run it, and a migrated launch stays in its CPMM pool.
 - **Vesting starts at fundraising completion.** The later migration transaction does not restart the vesting clock.
 - **Fee rights are separate.** Creator vaults, CPMM creator fees, referrals, and Fee Key LP fees have different beneficiaries and claim paths.
 

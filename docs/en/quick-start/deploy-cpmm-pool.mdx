@@ -137,7 +137,7 @@ This example omits `creatorFeeOn`, so the SDK builds `Initialize` and the pool's
   `raydium.cpmm.computeSwapAmount` misquotes swaps against the new pool whichever choice you make. Without `creatorFeeOn`, as in this example, it still charges the tier's creator fee, which the program does not. With `OnlyTokenA` or `OnlyTokenB`, it charges the fee on the wrong side in one swap direction. When the fee is on the input, it can also take one input unit more fee than the program. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from) for the side each mode charges.
 </Warning>
 
-`creatorFeeOn` selects the token, not the rate. The pool uses `AmmConfig.creator_fee_rate`, and a zero rate accrues nothing even when the path is enabled. Read the current config before creation. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees) for input/output behavior and collection.
+`creatorFeeOn` selects the token. The rate comes from `AmmConfig.creator_fee_rate`, and a zero rate accrues nothing even when the path is enabled. Read the current config before creation. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees) for input/output behavior and collection.
 
 ## Common errors
 
