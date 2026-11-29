@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 من البداية إلى النهاي
 </Info>
 
 <Info>
-  **لافتة الإصدار.** توثق هذه الصفحة `@raydium-io/raydium-sdk-v2@0.2.85-alpha`، الإصدار المثبت في كل عينة كود على هذا الموقع. SDK في مرحلة ما قبل 1.0 وسطح النوع تطور عبر الإصدارات — ثبّت إصدارك.
+  **لافتة الإصدار.** توثق هذه الصفحة `@raydium-io/raydium-sdk-v2@0.2.87-alpha`، الإصدار المثبت في كل عينة كود على هذا الموقع. SDK في مرحلة ما قبل 1.0 وسطح النوع تطور عبر الإصدارات — ثبّت إصدارك.
 
-  رُفع الإصدار المثبّت من `0.2.64-alpha` في 2026-11-20. يثبّت مستودع [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) الإصدار `0.2.85-alpha` في الـ commit الذي تستخدمه أمثلة إنشاء المجمعات المحدَّثة. **نُفِّذت** الأمثلة آخر مرة مقابل `0.2.42-alpha` (2026-04). وأُعيد فحص توقيعات المنشئات العامة مقابل الحزمة المنشورة `0.2.85-alpha` في 2026-11-20. اعتبر أي اختلاف خطأً في التوثيق و[افتح issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  رُفع الإصدار المثبّت من `0.2.85-alpha` في 2026-11-26. يثبّت مستودع [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) الإصدار `0.2.85-alpha` في الـ commit الذي تستخدمه أمثلة إنشاء المجمعات المحدَّثة. **نُفِّذت** الأمثلة آخر مرة مقابل `0.2.42-alpha` (2026-04). وأُعيد فحص توقيعات المنشئات العامة مقابل الحزمة المنشورة `0.2.87-alpha` في 2026-11-26. اعتبر أي اختلاف خطأً في التوثيق و[افتح issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
 </Info>
 
 ## التثبيت
@@ -151,7 +151,7 @@ const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in
   inputAmount: new BN(...),
-  swapResult: ...,           // required: from CurveCalculator.swapBaseInput/Output
+  swapResult: ...,           // required: from computeSwapAmount(...).swapResult or CurveCalculator
   slippage: 0.005,
   txVersion: TxVersion.V0,
   computeBudgetConfig: {

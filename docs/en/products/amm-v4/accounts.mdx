@@ -53,7 +53,7 @@ pub struct AmmInfo {
     pub max_price_multiplier: u64,
     pub sys_decimal_value: u64,
 
-    pub fees: Fees,            // trade/protocol/fund fee rates
+    pub fees: Fees,            // swap fee and PnL settlement rates
     pub state_data: StateData,
 
     // Pool-owned accounts:
@@ -103,7 +103,7 @@ pub struct StateData {
 ```
 
 <Note>
-  The struct **layout is unchanged** (byte-compatible) so existing deserializers keep working, but after the OpenBook removal the fields marked `DEPRECATED` above are **no longer written** — the `swap_*` volume counters are frozen at their last value. For volume analytics, use trade logs rather than these fields. Only `need_take_pnl_*` and `pool_open_time` are actively maintained.
+  The struct **layout is unchanged**, so existing deserializers keep working. The program maintains `need_take_pnl_*` and `pool_open_time`; the fields marked `DEPRECATED` hold their last values. For volume analytics, use the swap logs.
 </Note>
 
 Integrator-facing fields:
@@ -114,9 +114,9 @@ Integrator-facing fields:
 - **`target_orders`** — live. That account holds the protocol-fee baseline, which every `Deposit`, `Withdraw` and `WithdrawPnl` reads and rewrites. See [`TargetOrders`](#targetorders).
 - **`fees.swap_fee_numerator / swap_fee_denominator`** — the combined trade fee. Default `25 / 10_000 = 0.25%`.
 - **`status`** — a single enumerated `u64` state gating operations, **not** a bitmask. Admin-settable via `SetParams` with `param = 0` (`Status`). See [Status](#status) below.
-- **`lp_amount`** — the pool's internal LP total. It is **not** equal to `lp_mint.supply`: it is exactly one whole LP token (`10^coin_decimals` base units) higher, because that amount is counted at init but never minted. All pro-rata math uses `lp_amount`, so use it too.
+- **`lp_amount`** — the pool's internal LP total, exactly one whole LP token (`10^coin_decimals` base units) above `lp_mint.supply`, because that amount is counted at init but never minted. All pro-rata math uses `lp_amount`, so use it too.
 - **`amm_owner`** — written at creation from the program's hardcoded admin key, not from the creator.
-- **`state_data.need_take_pnl_*`** — protocol fee owed but not yet swept. Only `calc_take_pnl` adds to it, and that runs inside `Deposit`, `Withdraw` and `WithdrawPnl`, not swaps. Between those calls it lags the fees swaps have earned. `WithdrawPnl` pays it out and resets it to zero.
+- **`state_data.need_take_pnl_*`** — protocol fee owed but not yet swept. `calc_take_pnl` adds to it inside `Deposit`, `Withdraw` and `WithdrawPnl`, so between those calls it lags the fees swaps have earned. `WithdrawPnl` pays it out and resets it to zero.
 
 ## `TargetOrders`
 
@@ -152,7 +152,7 @@ pub struct AmmConfig {
   **Removed.** The OpenBook / Serum dependency has been deleted from the program (2026-07 upgrade). The accounts described in this section are no longer validated or used. They remain as reference fields on `AmmInfo` and as positional placeholders on the legacy v1 instruction layouts. Use the **V2 swap entrypoints** ([`SwapBaseInV2` / `SwapBaseOutV2`](/docs/en/products/amm-v4/instructions)) which skip these accounts entirely.
 </Note>
 
-When you call a legacy **v1** `SwapBaseIn` / `SwapBaseOut`, `Deposit`, or `Withdraw` instruction, the account **count** must still match the old layout (the market accounts occupy their historical positions), but their **contents are no longer checked** — no CPI is issued against them. New code should use the V2 swap variants, which do not take these accounts at all.
+When you call a legacy **v1** `SwapBaseIn` / `SwapBaseOut`, `Deposit`, or `Withdraw` instruction, the account **count** must still match the old layout, with the market accounts in their historical positions; the program ignores their contents. New code should use the V2 swap variants, which omit them.
 
 Pass the keys recorded for the pool, which `raydium.liquidity.getAmmPoolKeys(poolId)` returns. The program reads these slots into unused `_`-prefixed variables, so there is nothing to decode.
 
@@ -176,15 +176,15 @@ There is no second, pool-scoped authority: this one PDA covers everything the pr
 
 ## Vaults
 
-The pool's SPL Token vaults are standard token accounts whose `owner` is `amm_authority`. Not ATAs — their addresses are PDAs derived at `Initialize2` from `[AMM_V4_PROGRAM_ID, market, "coin_vault_associated_seed"]` and `[AMM_V4_PROGRAM_ID, market, "pc_vault_associated_seed"]`. The mint is not a seed, and neither is `amm_id`. Addresses are stored on `AmmInfo`; derivation is a one-time curiosity.
+The pool's SPL Token vaults are standard token accounts whose `owner` is `amm_authority`. Their addresses are PDAs derived at `Initialize2` from `[AMM_V4_PROGRAM_ID, market, "coin_vault_associated_seed"]` and `[AMM_V4_PROGRAM_ID, market, "pc_vault_associated_seed"]`, and are stored on `AmmInfo`.
 
-Token-2022 is **not** supported. The program hardcodes SPL Token's program ID for all vault moves. Attempting to bind an AMM v4 pool to a Token-2022 mint fails at `Initialize2` with `InvalidSplTokenProgram`.
+AMM v4 supports classic SPL Token only. The program hardcodes SPL Token's program ID for all vault moves, so `Initialize2` with a Token-2022 mint fails with `InvalidSplTokenProgram`.
 
 ## LP mint
 
 A classic SPL Token mint whose authority is `amm_authority`. Total supply tracks LP ownership of the pool; burning LP returns tokens from both vaults pro-rata.
 
-There **is** an in-state mirror: `AmmInfo.lp_amount`. It is not equal to the mint's supply — it sits exactly one whole LP token (`10^coin_decimals` base units) higher, because that amount is counted at init but never minted. Every pro-rata computation in the program divides by `lp_amount`, so use that field rather than the mint's on-chain supply.
+`AmmInfo.lp_amount` mirrors it in state, exactly one whole LP token (`10^coin_decimals` base units) higher, because that amount is counted at init but never minted. Every pro-rata computation in the program divides by `lp_amount`, so use that field rather than the mint's on-chain supply.
 
 ## Status
 
@@ -203,15 +203,15 @@ There **is** an in-state mirror: `AmmInfo.lp_amount`. It is not equal to the min
 
 `Initialize2` writes `7` when `open_time` is in the future and `6` otherwise; a pool at `7` flips itself to `6` on the first swap at or after `state_data.pool_open_time`. A value outside `0..=7` makes `AmmStatus::from_u64` panic.
 
-The Raydium multisig sets the state via `SetParams` with `param = 0` (`Status`); only values `1`–`7` are accepted. (`AdminCancelOrders` has been removed.)
+The Raydium multisig sets the state via `SetParams` with `param = 0` (`Status`); only values `1`–`7` are accepted.
 
 ## Observation / oracle
 
-**AMM v4 has no dedicated observation account**, and since the OpenBook removal there is no order-book state to derive one from either. If you need a Raydium TWAP with program support, use CPMM or CLMM — both maintain an `ObservationState` ring buffer. Otherwise, index the swap logs off-chain.
+AMM v4 keeps no observation account. For a TWAP with program support, use CPMM or CLMM, which maintain an `ObservationState` ring buffer. For AMM v4, index the swap logs off-chain.
 
 ## Deriving a pool's accounts from scratch
 
-AMM v4's pool accounts are plain PDAs keyed on the pool's `market` key — not seeded keypairs, and not per-pair PDAs. Every one of them uses the same three-seed shape `[AMM_V4_PROGRAM_ID, market, <label>]` under `AMM_V4_PROGRAM_ID`:
+AMM v4's pool accounts are plain PDAs keyed on the pool's `market` key. Every one of them uses the same three-seed shape `[AMM_V4_PROGRAM_ID, market, <label>]` under `AMM_V4_PROGRAM_ID`:
 
 | Account | `<label>` |
 |---------|-----------|
@@ -234,7 +234,7 @@ const [ammId] = PublicKey.findProgramAddressSync(
 
 The `market` key is the only variable seed, so one key maps to exactly one AMM v4 pool. The SDK computes these for you with its `getAssociatedPoolKeys` helper (`src/raydium/liquidity/utils.ts` in `raydium-sdk-v2`).
 
-In practice, integrators read the pool's full account set from `GET https://api-v3.raydium.io/pools/info/ids?ids=<POOL_ID>` or from the SDK. Hand-deriving is rarely needed.
+Read the pool's full account set from `GET https://api-v3.raydium.io/pools/info/ids?ids=<POOL_ID>` or from the SDK.
 
 ## Lifecycle quick reference
 

@@ -15,7 +15,7 @@ It is still the highest-liquidity product on Raydium for many legacy pairs but i
 
 **Program ID:** see [reference/program-addresses](/docs/en/reference/program-addresses).
 
-**Token-2022:** not supported. AMM v4 pools only accept classic SPL tokens.
+**Token-2022:** AMM v4 pools accept classic SPL tokens only.
 
 ## Chapter contents
 
@@ -27,13 +27,13 @@ It is still the highest-liquidity product on Raydium for many legacy pairs but i
     AmmInfo, TargetOrders, OpenOrders, LP mint, token vaults, market vault signer. Seeds, field layouts, invariants.
   </Card>
   <Card title="Math" icon="function" href="/docs/en/products/amm-v4/math">
-    `x · y = k` invariant, price calculation. The reserve formula is now vault-only; the OpenBook limit-order grid math is retained as historical context.
+    `x · y = k` invariant, swap, deposit and withdraw formulas, and protocol PnL settlement.
   </Card>
   <Card title="Instructions" icon="terminal" href="/docs/en/products/amm-v4/instructions">
     Initialize2, Deposit, Withdraw, SwapBaseIn / V2, SwapBaseOut / V2, SetParams, WithdrawPnl, CreateConfigAccount, UpdateConfigAccount, WithdrawExcessLamports.
   </Card>
   <Card title="Fees" icon="percent" href="/docs/en/products/amm-v4/fees">
-    LP fee, protocol fee, trade fee split. Historical PnL handling for orderbook fills (retired).
+    The 0.25% swap fee, how the protocol share is booked at settlement, and how it is collected.
   </Card>
   <Card title="Code demos" icon="code" href="/docs/en/products/amm-v4/code-demos">
     TypeScript (raydium-sdk-v2) examples for swap, deposit, and withdraw, plus Rust CPI sketches for SwapBaseIn and SwapBaseInV2.

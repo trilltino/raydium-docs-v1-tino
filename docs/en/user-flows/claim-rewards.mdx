@@ -42,7 +42,7 @@ Farm deposits and withdrawals can settle pending rewards as part of the same act
 
 ## CLMM collect fees
 
-Only in-range CLMM liquidity accrues new fees. Each swap accrues its fee in the token entering the pool, so both pool mints can accrue over multiple trade directions. Fees remain pending on the position and do not auto-compound.
+Only in-range CLMM liquidity accrues new fees. `FromInput` pools charge the token entering the pool, so both mints can accrue fees over multiple trade directions. `Token0Only` and `Token1Only` pools always charge their configured token, including from swap output in one direction. Read the pool's `fee_on` setting rather than inferring the fee token from direction. Fees remain pending on the position and do not auto-compound.
 
 1. Open your CLMM position from [raydium.io/portfolio](https://raydium.io/portfolio).
 2. Click **Collect fees**.

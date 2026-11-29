@@ -10,7 +10,7 @@ description: "Exemplos TypeScript end-to-end para cada operação CPMM — criar
 </Info>
 
 <Info>
-  **Aviso de versão.** Todas as demos em TypeScript usam `@raydium-io/raydium-sdk-v2@0.2.85-alpha` na Solana mainnet-beta. Elas foram executadas pela última vez com `0.2.42-alpha` (2026-04); suas assinaturas de chamada foram reverificadas com o pacote publicado `0.2.85-alpha` em 2026-11-20. O esqueleto de CPI em Rust usa `raydium-cp-swap` em `master`, Anchor `1.0.2`. Os IDs de programa vêm das constantes de [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses).
+  **Aviso de versão.** Todas as demos em TypeScript usam `@raydium-io/raydium-sdk-v2@0.2.87-alpha` na Solana mainnet-beta. Elas foram executadas pela última vez com `0.2.42-alpha` (2026-04); suas assinaturas de chamada foram reverificadas com o pacote publicado `0.2.87-alpha` em 2026-11-26. O esqueleto de CPI em Rust usa `raydium-cp-swap` em `master`, Anchor `1.0.2`. Os IDs de programa vêm das constantes de [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses).
 </Info>
 
 ## Pré-requisitos
@@ -118,36 +118,34 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 Fonte: [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
 ```ts
-import { CurveCalculator, FeeOn } from "@raydium-io/raydium-sdk-v2";
+const POOL_ID = "<POOL_ID>";   // base58 string
 
-const POOL_ID = "<POOL_ID>";   // string base58
+// 1. Load current pool state directly from an RPC (not from the API).
+const { poolInfo, poolKeys, computePoolInfo } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
 
-// 1. Carregue o estado atual do pool diretamente de um RPC (não da API).
-const { poolInfo, poolKeys, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
+const inputMint  = poolInfo.mintA.address;                // swap A → B (SOL → USDC)
+const outputMint = poolInfo.mintB.address;
+const amountIn   = new BN(100_000_000);                   // 0.1 SOL
+const slippage   = 0.005;                                 // 0.5%
 
-const inputMint  = poolInfo.mintA.address;                // swap A → B
-const amountIn   = new BN(100_000_000);                   // 0,1 SOL
-const slippage   = 0.005;                                 // 0,5%
-
-// 2. Cotação local. CurveCalculator espelha a matemática on-chain, incluindo
-//    taxas de transferência Token-2022 em ambos os lados. Todos os oito argumentos são obrigatórios.
 const baseIn = inputMint === poolInfo.mintA.address;
-const swapResult = CurveCalculator.swapBaseInput(
-  amountIn,
-  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
-  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
-  rpcData.configInfo!.tradeFeeRate,
-  rpcData.configInfo!.creatorFeeRate,
-  rpcData.configInfo!.protocolFeeRate,
-  rpcData.configInfo!.fundFeeRate,
-  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
-);
-// Os campos swapResult são inputAmount / outputAmount / tradeFee / protocolFee /
-// fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount.
-// Não há destinationAmountSwapped ou sourceAmountSwapped.
 
-// 3. Construa e envie. Passar `slippage` aqui é o que aplica o limite —
-//    nenhuma aritmética manual de saída mínima é necessária.
+// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+//    creator-fee enablement, fee side, and combined input-fee rounding.
+const { swapResult } = raydium.cpmm.computeSwapAmount({
+  pool: computePoolInfo,
+  amountIn,
+  outputMint,
+  slippage,
+});
+// swapResult fields are inputAmount / outputAmount / tradeFee / protocolFee /
+// fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount.
+// There is no destinationAmountSwapped or sourceAmountSwapped.
+
+// 3. Build and send. Passing `slippage` here is what applies the bound:
+//    minimum_amount_out = swapResult.outputAmount * (1 − slippage).
+//    For a transfer-fee output mint, lower swapResult.outputAmount by that fee first,
+//    because the program checks the minimum against what the user receives.
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
@@ -159,7 +157,7 @@ const { execute } = await raydium.cpmm.swap({
 });
 
 const { txId } = await execute({ sendAndConfirm: true });
-console.log("Tx de swap:", txId);
+console.log("Swap tx:", txId);
 ```
 
 Nota: o SDK **sempre** busca novamente o estado do pool de um RPC dentro de `getPoolInfoFromRpc`. Não faça cotações de `api-v3.raydium.io` para uma transação que você está prestes a assinar — uma cotação que está um bloco desatualizada pode escorregar para `ExceededSlippage` no momento do land.
@@ -169,28 +167,28 @@ Nota: o SDK **sempre** busca novamente o estado do pool de um RPC dentro de `get
 Fonte: [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
 ```ts
-const amountOutWanted = new BN(15_000_000);        // 15 USDC
+const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
-const baseIn = false; // false → mintB é o lado de entrada
-const swapResult = CurveCalculator.swapBaseOutput(
-  amountOutWanted,
-  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
-  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
-  rpcData.configInfo!.tradeFeeRate,
-  rpcData.configInfo!.creatorFeeRate,
-  rpcData.configInfo!.protocolFeeRate,
-  rpcData.configInfo!.fundFeeRate,
-  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
-);
-// swapResult.inputAmount é a entrada necessária; não há sourceAmountSwapped.
+const baseIn = true; // true → mintA (SOL) is the input, mintB (USDC) the output
+const { swapResult } = raydium.cpmm.computeSwapAmount({
+  pool: computePoolInfo,
+  amountIn: amountOutWanted,
+  outputMint: poolInfo.mintB.address,
+  slippage,
+  swapBaseIn: false,
+});
+// swapResult.inputAmount is the required input; there is no sourceAmountSwapped.
+// The SDK sends max_amount_in = inputAmount * (1 + slippage). For a transfer-fee
+// mint on either side, raise inputAmount by the fees first: the program adds the
+// output fee to amount_out and checks max_amount_in against the input including its fee.
 
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
-  inputAmount: new BN(0),   // não utilizado quando fixedOut — o valor vem de swapResult
+  inputAmount: new BN(0),   // unused when fixedOut — the amount comes from swapResult
   fixedOut:    true,
-  swapResult,               // obrigatório, e carrega o valor de saída alvo
+  swapResult,               // required, and it carries the target output amount
   baseIn,
   slippage,
   txVersion:   TxVersion.V0,
@@ -253,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Fonte: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-A coleta de protocolo e fundo permanece controlada por autoridade. As taxas do criador têm dois caminhos: o `CollectCreatorFee` assinado pelo criador e o `CollectCreatorFeePermissionless` aditivo, que qualquer pagador pode invocar, mas que só pode transferir para as ATAs canônicas do criador. A versão `0.2.85-alpha` fornece construtores em nível de módulo para ambos os caminhos do criador:
+A coleta de protocolo e fundo permanece controlada por autoridade. As taxas do criador têm dois caminhos: o `CollectCreatorFee` assinado pelo criador e o `CollectCreatorFeePermissionless` aditivo, que qualquer pagador pode invocar, mas que só pode transferir para as ATAs canônicas do criador. A versão `0.2.87-alpha` fornece construtores em nível de módulo para ambos os caminhos do criador:
 
 ```ts
 // assinado pelo criador
@@ -275,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **As duas instruções do criador mudaram suas listas de contas na atualização do programa de 2026-09-19.** Cada uma agora recebe uma PDA `creator_fee_share` em `["creator_fee_share", creator, ammConfig]`, e a versão sem permissão também recebe `amm_config`. Ambas as contas são **adicionadas depois de `system_program`** em vez de inseridas, então as contas existentes mantêm suas posições. Os builders de `0.2.85-alpha` adicionam as duas contas. `0.2.64-alpha` gera a lista curta, e o programa rejeita essa transação por falta de contas. Atualize a IDL se você gera clientes a partir dela.
+  **As duas instruções do criador mudaram suas listas de contas na atualização do programa de 2026-09-19.** Cada uma agora recebe uma PDA `creator_fee_share` em `["creator_fee_share", creator, ammConfig]`, e a versão sem permissão também recebe `amm_config`. Ambas as contas são **adicionadas depois de `system_program`** em vez de inseridas, então as contas existentes mantêm suas posições. Os builders de `0.2.87-alpha` adicionam as duas contas. `0.2.64-alpha` gera a lista curta, e o programa rejeita essa transação por falta de contas. Atualize a IDL se você gera clientes a partir dela.
 
   Passar o PDA é obrigatório mesmo quando nunca foi criado — derive-o e passe-o; o programa volta para `AmmConfig.creator_fee_share_rate` quando a conta está vazia.
 </Warning>

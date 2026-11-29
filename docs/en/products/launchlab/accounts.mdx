@@ -74,7 +74,7 @@ pub struct VestingSchedule {
     pub total_locked_amount:    u64,
     pub cliff_period:           u64,
     pub unlock_period:          u64,
-    pub start_time:             u64,           // set by the buy that completes fundraising
+    pub start_time:             u64,           // read the stored value; its writer is not source-verified
     pub allocated_share_amount: u64,           // running sum across VestingRecords
 }
 ```
@@ -83,7 +83,7 @@ pub struct VestingSchedule {
 
 ```
 0 = Fund            — accepting buys / sells; below total_quote_fund_raising
-1 = Migrate         — threshold reached; vesting clock started; awaiting MigrateToAmm / MigrateToCpswap
+1 = Migrate         — threshold reached; read stored vesting start_time; awaiting MigrateToAmm / MigrateToCpswap
 2 = Trade           — migration done; post-graduation AMM trading; vesting claims allowed after start_time
 ```
 
@@ -235,7 +235,7 @@ Read it only when the owning `PlatformConfig.restrict_curve_param` is `1` — at
 |-------|--------|-------------|--------------|----------------------|
 | `Initialize` | Fund | 0 | 0 | — |
 | `BuyExactIn` / `BuyExactOut` | Fund | `+base_out` | `+quote_in_after_fee` | — |
-| Buy that completes fundraising | Fund → Migrate | `+base_out` | `+quote_in_after_fee` | — (sets `vesting_schedule.start_time`) |
+| Buy that completes fundraising | Fund → Migrate | `+base_out` | `+quote_in_after_fee` | — (sampled `start_time` equals buy block time + cliff; writer not source-verified) |
 | `SellExactIn` / `SellExactOut` | Fund | `−base_in` | `−quote_out_before_fee` | — |
 | `MigrateToCpswap` (or legacy `MigrateToAmm`) | Migrate → Trade | (frozen) | (frozen) | created; CPMM LP is split into platform-owned locked LP and burned LP |
 | `ClaimCreatorFee` / `ClaimPlatformFee*` | any | — | — | drains a fee vault |

@@ -77,6 +77,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ar/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ar/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -119,6 +124,11 @@
     {
       "source": "/docs/i18n/de/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/de/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
       "permanent": false
     },
     {
@@ -167,6 +177,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/es/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/es/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -209,6 +224,11 @@
     {
       "source": "/docs/i18n/fr/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/fr/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
       "permanent": false
     },
     {
@@ -257,6 +277,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/id/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/id/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -299,6 +324,11 @@
     {
       "source": "/docs/i18n/ja/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/ja/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
       "permanent": false
     },
     {
@@ -347,6 +377,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ko/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ko/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -389,6 +424,11 @@
     {
       "source": "/docs/i18n/pt/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/pt/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
       "permanent": false
     },
     {
@@ -437,6 +477,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ru/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ru/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -479,6 +524,11 @@
     {
       "source": "/docs/i18n/tr/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/tr/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
       "permanent": false
     },
     {
@@ -527,6 +577,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/vi/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/vi/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -572,6 +627,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/zh-Hant/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/zh-Hant/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -614,6 +674,11 @@
     {
       "source": "/docs/i18n/zh/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/zh/resources/devrel-edits/math-and-fee-corrections",
+      "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
       "permanent": false
     },
     {
@@ -1155,7 +1220,8 @@
                   "docs/en/resources/devrel-edits/amm-v4-docs-updates",
                   "docs/en/resources/devrel-edits/cpmm-docs-updates",
                   "docs/en/resources/devrel-edits/clmm-docs-updates",
-                  "docs/en/resources/devrel-edits/user-flow-docs-updates"
+                  "docs/en/resources/devrel-edits/user-flow-docs-updates",
+                  "docs/en/resources/devrel-edits/math-and-fee-corrections"
                 ]
               },
               {

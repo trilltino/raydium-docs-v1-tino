@@ -1,0 +1,100 @@
+---
+title: "Math and fee corrections"
+description: "Every math and fee correction on the AMM v4, CPMM and CLMM product pages, one line each: what the docs said, what they say now, and why it matters to integrators."
+---
+
+<Warning>
+  **Pending engineering validation.** These corrections follow the public program source, the SDK and tests run against both. Raydium's smart-contract engineers validate them before they are final.
+</Warning>
+
+- 2026-11-28 · **Math and fee review:** lists the 37 math and fee corrections on the AMM v4, CPMM and CLMM product pages, from the [AMM v4](/docs/en/resources/devrel-edits/amm-v4-docs-updates), [CPMM](/docs/en/resources/devrel-edits/cpmm-docs-updates) and [CLMM](/docs/en/resources/devrel-edits/clmm-docs-updates) records, one line each. Every correction was rechecked against the programs' own code. No upstream PR has been opened.
+
+**Scope.** This page covers only the AMM v4, CPMM and CLMM product pages. The user-flow and LaunchLab corrections are recorded on the [user-flow record](/docs/en/resources/devrel-edits/user-flow-docs-updates). Two CPMM corrections on reference pages are recorded on the [CPMM record](/docs/en/resources/devrel-edits/cpmm-docs-updates), not here: the creator-fee default on the FAQ and Protocol fees pages, and the priority-fee arithmetic on Fee comparison.
+
+**In short.** The old docs had real math errors that integrators would act on. For example, AMM v4 took its protocol fee per swap and CPMM's swap formula rounded the output up. CLMM's worked example used a liquidity 2⁶⁴ times too large. All 37 corrections match the program code.
+
+**Why the docs were wrong.** All 37 are documentation errors:
+
+| Cause | Fixes |
+|---|---|
+| The docs described a simplified or borrowed model (real-number formulas, Uniswap or CPMM conventions) instead of the program's integer code | 25: all fixes not listed below |
+| The docs missed later program changes | 4: CPMM-002, CPMM-012, CPMM-014, CLMM-003 |
+| The docs described SDK behaviour that differs from the program | 3: AMMV4-011, CPMM-007, CPMM-008 |
+| The figures came from configuration that changed, or were never sourced | 4: AMMV4-002, AMMV4-010, CLMM-001, CLMM-005 |
+| Duplicate of another fix | 1: CPMM-006 |
+
+**What the Checked column means.** Each fix's last column says how it was verified, strongest first:
+
+| Checked | What was done | Fixes |
+|---|---|---|
+| **Tested** | Run through the program's own Rust code in its test suite, which gives the numbers the docs now state. Where the SDK has the same function, its output was also compared with the program's on thousands of random cases. | 26 |
+| **Source** | Read in the program's source code, but not run as a test, because the instruction needs real on-chain accounts. | 8 |
+| **Partial** | Part checked as above. The rest rests on Raydium's public API, such as which config index holds which fee tier, or on SDK code that was read but not run. | 3 |
+
+None of these is a review by Raydium's smart-contract engineers.
+
+**How it was checked.**
+
+- **Code checked:** `raydium-amm` at [`9c54069`](https://github.com/raydium-io/raydium-amm/tree/9c54069c6bd86d52cd6622705b98c274ee33ba4a), `raydium-cp-swap` at [`3d69122`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c), `raydium-clmm` at [`6d7a0f8`](https://github.com/raydium-io/raydium-clmm/tree/6d7a0f82d2f293c553c69aaf943377367c6c4cc6) and SDK `0.2.87-alpha` at [`44d856a`](https://github.com/raydium-io/raydium-sdk-V2/tree/44d856ae7cfd2a25fa3b62724a564502978d7589). Each was the upstream `HEAD` on 2026-11-28.
+- **Results:** CPMM 34 tests passed and CLMM 209 passed, 0 failed. AMM v4 passed all 10 new tests. The upstream AMM v4 test `test_calc_take_pnl` fails at the pinned commit on its own sample data, independent of these docs. The tests, raw logs and full report are in `public/tino-changes/evidence/devrel-maths-native-2026-11-28/`. No transaction was signed or submitted.
+
+## AMM v4
+
+| Fix | Was | Now | Why it matters | Checked |
+|---|---|---|---|---|
+| <span id="math-ammv4-001" />[AMMV4-001](/docs/en/products/amm-v4/math#settlement-step-pnl) | The 0.03% protocol share accrues on each swap, and `TakePnl` does not move the curve. | Swaps book nothing. Settlement later takes 12% of each reserve's growth since the last baseline, which lowers `k`. That is 12% of the growth in `√k`, and slightly more of `k`. | A model that deducts 0.03% per swap drifts from the on-chain reserves between settlements. | Tested |
+| <span id="math-ammv4-002" />[AMMV4-002](/docs/en/products/amm-v4/math#fee-convention) | Each swap splits 0.25% into 0.22% LP and 0.03% protocol, and a few legacy pools use other fees. | 0.22% and 0.03% are first-order equivalents of the 12% settlement, not per-swap splits. No evidence showed non-default pools, but `SetParams` can change any pool. | Quote from the pool's own `AmmInfo.fees`, and treat 0.22% LP revenue as an approximation. | Tested |
+| <span id="math-ammv4-003" />[AMMV4-003](/docs/en/products/amm-v4/fees#how-the-split-is-realised) | Each swap adds its PnL portion to `need_take_pnl_coin` or `need_take_pnl_pc`, depending on the input side. | Settlement books both counters together, from reserve growth. | Per-swap fee attribution never reconciles with `need_take_pnl_*`. | Tested |
+| <span id="math-ammv4-004" />[AMMV4-004](/docs/en/products/amm-v4/math#worked-example) | The worked swap's 0.03% (300,000 coin) goes to the protocol. | The swap books nothing; settlement later books 299,401 pc and 150,000 coin. | Gives exact integers to test a settlement port against. | Tested |
+| <span id="math-ammv4-005" />[AMMV4-005](/docs/en/products/amm-v4/fees#lp-fee-redemption) | The value of an LP token grows monotonically. | Reserves per LP token fall at each settlement, by the protocol's share. | A monitor that alerts on any drop in reserves per LP token fires at every settlement. | Tested |
+| <span id="math-ammv4-006" />[AMMV4-006](/docs/en/products/amm-v4/fees#collection) | `WithdrawPnl` does not move the curve, and `total_pnl_*` were OpenBook fill profits. | `WithdrawPnl` settles first, which lowers `k`; only the transfer after it leaves the curve unchanged. `total_pnl_*` recorded total growth. | Reserves cached before a `WithdrawPnl` are stale after it. | Source |
+| <span id="math-ammv4-007" />[AMMV4-007](/docs/en/products/amm-v4/math#deposit-and-withdraw-math) | No deposit or withdraw formulas. | The paired deposit side rounds up. Minted LP and withdrawn amounts round down. All of them use the reserves after settlement. | A `max_pc_amount` sized from a rounded-down estimate fails with `ExceededSlippage`. | Tested |
+| <span id="math-ammv4-008" />[AMMV4-008](/docs/en/products/amm-v4/math#direct-swap-math-amm-path) | Every swap checks `k' ≥ k`, and the exact-output intermediate is `amount_in_after_fee`. | No swap checks `k`; `k' ≥ k` follows from the rounding. Exact output rounds both divisions up, and its first result is the input before the fee. | An exact-output quote that rounds down sets `max_amount_in` too low. | Tested |
+| <span id="math-ammv4-009" />[AMMV4-009](/docs/en/products/amm-v4/math#order-book-interaction-historical) | Order-book grid levels stepped by a constant ratio, `1.0001^k`. | The removed grid used Fibonacci steps (0, 1, 2, 3, 5, 8…). The current program rejects `MonitorStep`. | Historical only: the order book plays no part in current quotes. | Tested |
+| <span id="math-ammv4-010" />[AMMV4-010](/docs/en/products/amm-v4/fees#comparison-table) | Compare AMM v4 with CLMM `index=2`. | Compare with the CLMM 0.25% tier, not a config index. At a 12% / 4% split it gives LPs 0.21% of volume. | Config indexes are not ordered by fee, so select the tier by its rate, not its index. | Partial |
+| <span id="math-ammv4-011" />[AMMV4-011](/docs/en/products/amm-v4/fees#integrator-notes) | Quote against the vault balances directly. | SDK `computeAmountIn` uses a fixed 0.25% fee and rounds down; the program rounds up. In 2,000 random cases the SDK quoted below the program, by up to 2 units. | A zero-margin `maxAmountIn` taken from the SDK fails with `ExceededSlippage`. | Tested |
+
+## CPMM
+
+| Fix | Was | Now | Why it matters | Checked |
+|---|---|---|---|---|
+| <span id="math-cpmm-001" />[CPMM-001](/docs/en/products/cpmm/fees#rates-and-units) | The trade fee applies to the input or the output side, and the creator rate defaults to 0. | The trade fee is always on the input. The creator rate has no default; it is set on each `AmmConfig`. | A quoter that moves the trade fee to the output, or assumes a zero creator rate, misprices swaps. | Tested |
+| <span id="math-cpmm-002" />[CPMM-002](/docs/en/products/cpmm/fees#protocol-share-of-the-creator-fee) | Nothing about a pool with no `CreatorFeeShare` account. | Without that account, the config's `creator_fee_share_rate` applies, not 0. The protocol's share rounds down, so dust stays with the creator. | Creator-revenue estimates that assume a zero share overstate payouts. | Tested |
+| <span id="math-cpmm-003" />[CPMM-003](/docs/en/products/cpmm/instructions#collectprotocolfee) | Collecting protocol fees sets the counters to 0. | Collection moves `min(requested, accrued)` and lowers the counter by that amount. | An indexer that zeroes the counter after a partial collection under-reports the fees still accrued. | Source |
+| <span id="math-cpmm-004" />[CPMM-004](/docs/en/products/cpmm/math#swapbaseinput-input-exact) | `out = y − floor(x·y / (x + Δx))`. | `out = floor(Δx·y / (x + Δx))`. The old form pays 1 unit too many whenever the division is inexact. | A quote from the old form promises 1 unit more than the program pays. | Tested |
+| <span id="math-cpmm-005" />[CPMM-005](/docs/en/products/cpmm/math#the-invariant) | `k` grows monotonically, and the swap check counts the LP fee. | The check is `(x + Δx_net)(y − Δy) ≥ x·y`, on vaults net of booked fees. The LP fee joins `x` after the swap. | Quoting from raw vault balances overstates the reserves. | Tested |
+| <span id="math-cpmm-006" />[CPMM-006](/docs/en/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from) | This section was already right; a bullet elsewhere put the trade fee on the output. | Trade, protocol and fund fees are always on the input. Only the creator fee can be on the output. | Same fix as CPMM-001. | Tested |
+| <span id="math-cpmm-007" />[CPMM-007](/docs/en/products/cpmm/code-demos#swap-base-input) | SDK quotes can differ from the program by one unit, because the SDK rounds the two fees separately. | The difference is one input unit of fee, which can be worth many output units. SDK `0.2.87-alpha` rounds once, like the program: no mismatches in 6,000 cases. | Older SDKs under-quote pools that take the creator fee on the input. | Tested |
+| <span id="math-cpmm-008" />[CPMM-008](/docs/en/products/cpmm/code-demos#swap-base-input) | `CurveCalculator.swap` is the same math the program runs. | Called directly, it ignores the creator-fee side and `enableCreatorFee`. `computeSwapAmount` in `0.2.87-alpha` applies both. | Direct calls misquote pools with the creator fee disabled or on one token only. | Tested |
+| <span id="math-cpmm-009" />[CPMM-009](/docs/en/products/cpmm/math#swapbaseoutput-output-exact) | The SDK quoter accounts for Token-2022 transfer fees. | SDK swap quotes apply no transfer fee. On exact output, the program adds the transfer fee, then the creator gross-up, then inverts the curve. | On transfer-fee mints SDK quotes overstate what arrives, so lower `minimum_amount_out`. | Tested |
+| <span id="math-cpmm-010" />[CPMM-010](/docs/en/products/cpmm/instructions#initialize) | `lp_mint.supply == lp_supply − 100` for the life of the pool. | Burns made directly through the token program widen the gap, and `lp_supply` never sees them. The 100 units are a permanent lock. | Pro-rata maths must divide by `lp_supply`, not by the mint supply. | Tested |
+| <span id="math-cpmm-011" />[CPMM-011](/docs/en/products/cpmm/math#precision-and-overflow) | Division rounds toward zero, except for the exact-output input. | A deposit amount rounds up only when its rounded-down value is above 0. Withdrawals round down. | A one-LP deposit into a skewed pool fails with `ZeroTradingTokens`. | Partial |
+| <span id="math-cpmm-012" />[CPMM-012](/docs/en/products/cpmm/math#observation-update-rule) | Observations are rate-limited, and back-to-back swaps may share one. | Each swap records the price from before it. Within 15 s of the newest entry, that entry accumulates in place; otherwise the next slot is written. Cumulatives wrap modulo 2¹²⁸. | A TWAP must use the pre-swap price and wrapping subtraction. | Tested |
+| <span id="math-cpmm-014" />[CPMM-014](/docs/en/products/cpmm/instructions#createammconfig) | The only bound is `protocol + fund ≤ 1_000_000`. | `trade + creator < 1_000_000` also applies. Both are enforced with `assert!`. | The strict bound keeps the exact-output gross-up finite. A violation aborts with no named error. | Source |
+
+## CLMM
+
+| Fix | Was | Now | Why it matters | Checked |
+|---|---|---|---|---|
+| <span id="math-clmm-001" />[CLMM-001](/docs/en/products/clmm/fees#fee-tiers) | Index 0 is 0.01%, 1 is 0.05%, 2 is 0.25% and 3 is 1%. | Indexes are not ordered by fee, so select a tier by its rate and spacing. One tick spacing `s` is a price step of `1.0001^s − 1`. | A hard-coded index table selects the wrong tier. | Partial |
+| <span id="math-clmm-002" />[CLMM-002](/docs/en/products/clmm/math#fees-on-each-step) | Every step's fee is `ceil(input × rate)`, and the example uses `L = 1_000_000 × 2^64`. | The fee rule differs by exact input or output and by fee side. On a partial exact-input step, the fee is whatever input remains. The example works only with `L = 1_000_000`. | One fee rule for every step mis-sizes partial steps and fee-on-output pools. | Tested |
+| <span id="math-clmm-003" />[CLMM-003](/docs/en/products/clmm/fees#per-swap-fee-split) | Fees accrue in whichever token is the input. | `Token0Only` and `Token1Only` pools always accrue in that token. With no active liquidity, the LP share goes to the protocol. SDK `0.2.87-alpha` `SwapState.splitFee` drops that remainder instead. | Inferring the fee token from the swap direction misbooks one-sided pools. The SDK's simulated fee breakdown also under-reports protocol fees at zero liquidity; swap amounts are unaffected. | Tested |
+| <span id="math-clmm-004" />[CLMM-004](/docs/en/products/clmm/math#interaction-with-the-lp-curve) | Cross the tick first, then fill the limit orders; the order portion is fee-free. | Orders at the tick fill first and pay the swap fee. The tick is crossed only once they are used up. | A quoter that crosses first or skips the fee overstates output. | Tested |
+| <span id="math-clmm-005" />[CLMM-005](/docs/en/products/clmm/fees#choosing-parameters) | "Pilot pool" ranges such as `dynamic_fee_control` 1,000–50,000, with `reduction_factor` 1–10,000. | No live config matched those ranges. Valid values are `reduction_factor` 1–9,999, `dynamic_fee_control` 1–99,999 and `decay_period > filter_period > 0`. | Values at the old upper bounds fail validation. | Tested |
+| <span id="math-clmm-006" />[CLMM-006](/docs/en/products/clmm/math#matching-step) | `filled = total × (1 − tick_ratio / order_ratio)`. | The remaining amount rounds down, and one unit is held back when the division is inexact. Full settlement pays that unit. | The real-number formula pays one unit too much on most partial fills. | Tested |
+| <span id="math-clmm-007" />[CLMM-007](/docs/en/products/clmm/math#dynamic-fee-derivation) | Decay is `vol_acc × reduction_factor / 10,000`, as a real number. | Decay rounds down. The surcharge rounds up and is capped at 10%. The reference updates once per swap. SDK `0.2.87-alpha` can throw when `vol_acc × tick_spacing > 94_906_265` instead of returning the capped rate. | Rounding the wrong way under-quotes the dynamic fee; the SDK defect can stop a high-volatility quote entirely. | Tested |
+| <span id="math-clmm-008" />[CLMM-008](/docs/en/products/clmm/math#rewards) | Out-of-range positions still accrue rewards. | Out-of-range positions earn neither fees nor rewards. With no liquidity in range, emissions go to no one. | Reward estimates for out-of-range positions are overstated. | Source |
+| <span id="math-clmm-009" />[CLMM-009](/docs/en/products/clmm/ticks-and-positions#tick-arrays) | The first position touching any tick in an array pays its rent. | A position creates at most the two arrays that hold its endpoints, so its width does not change the rent. | Rent estimates for wide positions should count two arrays. | Source |
+| <span id="math-clmm-010" />[CLMM-010](/docs/en/products/clmm/accounts#tickarraybitmapextension) | Full-range positions need the bitmap extension. | The default bitmap covers the full price range when the tick spacing is 15 or more. Every pool has the extension anyway. | Always pass the extension account, whatever the range. | Tested |
+| <span id="math-clmm-011" />[CLMM-011](/docs/en/products/clmm/fees#admin-collection) | Collection sweeps the protocol fees. | Collection moves `min(requested, accrued)` and lowers the counter by that amount. | Same as CPMM-003. | Source |
+| <span id="math-clmm-012" />[CLMM-012](/docs/en/products/clmm/math#numerical-robustness) | A swap past either price bound reverts with `SqrtPriceLimitOverflow`. | A swap that reaches its price limit stops and fills partly. That error means only that the limit is on the wrong side or out of range. | Check slippage against the amount actually swapped. | Source |
+| <span id="math-clmm-013" />[CLMM-013](/docs/en/products/clmm/code-demos#create-a-clmm-pool) | The creator pays a pool-creation fee set by `AmmConfig`. | CLMM has no creation fee; the creator pays only rent. | No fee account or fee budget is needed. | Source |
+
+## SDK issues found while testing
+
+The original corrections did not record these SDK defects. The 2026-11-28 follow-up added warnings to the CLMM Math, Fees, and Code demos pages and updated `CLMM-003` and `CLMM-007` above.
+
+| SDK `0.2.87-alpha` function | What it does | What the program does | Why it matters |
+|---|---|---|---|
+| CLMM `SwapState.computeDynamicFeeRate` | Throws once `volatility_accumulator × tick_spacing` exceeds 94,906,265. | Returns the capped rate. | Quotes on dynamic-fee pools fail at high volatility. |
+| CLMM `SwapState.splitFee` | With no liquidity in range, drops the LP share. | Adds the LP share to protocol fees. | Simulated fee breakdowns under-report protocol fees; swap amounts are unaffected. |

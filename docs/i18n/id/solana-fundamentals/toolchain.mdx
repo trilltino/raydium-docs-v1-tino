@@ -132,7 +132,7 @@ Versi yang diketahui bekerja bersama per September 2026:
 | `@solana/web3.js` | `^1.95` | API 1.x. `2.x` / `3.x` adalah permukaan API yang berbeda dan tidak kompatibel; SDK Raydium menargetkan 1.x. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15 adalah yang mengekspos `createUnwrapLamportsInstruction` — lihat [reclaimable rent](/docs/i18n/id/solana-fundamentals/rent-and-reclaimable-rent). |
 | `@anchor-lang/core` | `^1.0` (saat ini resolve ke `1.2.0`) | Klien TypeScript Anchor 1.x. Repo Raydium sendiri pin tepat `1.0.2`; untuk penggunaan sisi klien 1.x apa pun berfungsi, tetapi pin `1.0.2` jika Anda ingin mencocokkan test suite mereka. |
-| `@raydium-io/raydium-sdk-v2` | `0.2.64-alpha` | Pin yang digunakan setiap demo kode dalam dokumentasi ini. |
+| `@raydium-io/raydium-sdk-v2` | `0.2.87-alpha` | Pin yang digunakan setiap demo kode dalam dokumentasi ini. |
 
 <Note>
   **`@coral-xyz/anchor` beku; paket sekarang `@anchor-lang/core`.** `@coral-xyz/anchor` berhenti di `0.32.1` ketika Anchor keluar dari Coral. Anchor 1.x menerbitkan sebagai `@anchor-lang/core`, dan repository program Raydium sendiri beralih test suite mereka ke dalamnya pada upgrade 2026-09-09 (CLMM pada 2026-09-30). Import yang sebenarnya Anda gunakan tidak berubah — `import { Program, BN, AnchorProvider } from "@anchor-lang/core"` — jadi migrasi adalah rename paket plus update lockfile.
@@ -330,7 +330,7 @@ Minimal `package.json`:
   "type": "module",
   "scripts": { "swap": "tsx src/swap.ts" },
   "dependencies": {
-    "@raydium-io/raydium-sdk-v2": "0.2.64-alpha",
+    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
     "@solana/web3.js": "^1.95",
     "@solana/spl-token": "^0.4.15"
   },

@@ -10,7 +10,7 @@ description: "Raydium의 farm v6 프로그램에 대해 팜 생성, LP 스테이
 </Info>
 
 <Info>
-  **버전 정보.** 모든 예제는 Solana mainnet-beta에서 `@raydium-io/raydium-sdk-v2@0.2.64-alpha`를 대상으로 하며, **2026-09-09 검증됨** — 아래의 모든 빌더 이름, 파라미터 이름, 파라미터 타입은 해당 릴리스의 `src/raydium/farm/`과 [`raydium-sdk-V2-demo/src/farm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/farm)에 대해 확인되었습니다. SDK는 팜의 프로그램 소유자에 따라 내부적으로 v3 / v5 / v6을 디스패치하며, 아래 예제는 v6 팜을 가정합니다. 세 개의 프로그램 ID는 [`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses)를 참조하세요.
+  **버전 정보.** 모든 예제는 Solana mainnet-beta에서 `@raydium-io/raydium-sdk-v2@0.2.87-alpha`를 대상으로 하며, **2026-11-26 검증됨** — 아래의 모든 빌더 이름, 파라미터 이름, 파라미터 타입은 해당 릴리스의 `src/raydium/farm/`과 [`raydium-sdk-V2-demo/src/farm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/farm)에 대해 확인되었습니다. SDK는 팜의 프로그램 소유자에 따라 내부적으로 v3 / v5 / v6을 디스패치하며, 아래 예제는 v6 팜을 가정합니다. 세 개의 프로그램 ID는 [`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses)를 참조하세요.
 
   팜 모듈의 메서드 이름은 예상과 다릅니다: **`getFarmById`가 없고** **`setRewards`도 없습니다**. 페칭은 `raydium.api.fetchFarmInfoById`를 통해 이루어지며, 보상 편집 빌더는 `addNewRewardToken` / `addNewRewardsToken`과 `restartReward` / `restartRewards`입니다.
 </Info>

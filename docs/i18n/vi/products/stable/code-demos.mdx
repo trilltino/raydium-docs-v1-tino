@@ -12,10 +12,10 @@ description: "Cách xác định pool Stable AMM từ API, swap qua nó bằng m
 <Info>
   **Banner phiên bản.**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.64-alpha`
+  - SDK: `@raydium-io/raydium-sdk-v2@0.2.87-alpha`
   - Cluster: Solana `mainnet-beta`
   - ID chương trình Stable AMM: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` (xem [`reference/program-addresses`](/docs/i18n/vi/reference/program-addresses))
-  - Xác minh lần cuối: **2026-09-09** với SDK `0.2.64-alpha` source và các demo amm/trade `raydium-sdk-V2-demo`
+  - Xác minh lần cuối: **2026-11-26** với SDK `0.2.87-alpha` source và các demo amm/trade `raydium-sdk-V2-demo`
 
   Module `liquidity` của SDK xử lý pool Stable AMM một cách tự nhiên. Pool Stable xuất hiện dưới dạng **`version: 5`** (hoặc `pooltype: "StablePool"`) trên `ApiV3PoolInfoStandardItem`; các trợ giúp `addLiquidity` / `removeLiquidity` / swap giống nhau cho chúng như cho pool constant-product AMM v4 (`version: 4`) — SDK phát hiện biến thể và phát ra các instruction chính xác một cách tự động. Toán học stable-curve ngoài chuỗi nằm trong `src/raydium/liquidity/stable.ts`.
 </Info>

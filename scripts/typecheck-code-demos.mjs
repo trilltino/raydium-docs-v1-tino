@@ -9,7 +9,7 @@
 // Anchor client `program` on the CLMM page, which has no SDK type and is declared `any`.
 //
 // Setup, once, in an empty directory outside the repo:
-//   npm install @raydium-io/raydium-sdk-v2@0.2.85-alpha typescript@5.6.3 @types/node@20.17.6 @types/bn.js@5.1.6
+//   npm install @raydium-io/raydium-sdk-v2@0.2.87-alpha typescript@5.6.3 @types/node@20.17.6 @types/bn.js@5.1.6
 // Run from the repo root:
 //   node scripts/typecheck-code-demos.mjs --deps <that directory>
 //
@@ -53,6 +53,7 @@ const CPMM = {
   extInfo: `declare const extInfo: Awaited<ReturnType<${R}["cpmm"]["createPool"]>>["extInfo"];`,
   poolInfo: `declare const poolInfo: Awaited<ReturnType<${R}["cpmm"]["getPoolInfoFromRpc"]>>["poolInfo"];`,
   poolKeys: `declare const poolKeys: Awaited<ReturnType<${R}["cpmm"]["getPoolInfoFromRpc"]>>["poolKeys"];`,
+  computePoolInfo: `declare const computePoolInfo: Awaited<ReturnType<${R}["cpmm"]["getPoolInfoFromRpc"]>>["computePoolInfo"];`,
   rpcData: `declare const rpcData: Awaited<ReturnType<${R}["cpmm"]["getPoolInfoFromRpc"]>>["rpcData"];`,
   poolStatePda: `declare const poolStatePda: ${PK};`,
 };

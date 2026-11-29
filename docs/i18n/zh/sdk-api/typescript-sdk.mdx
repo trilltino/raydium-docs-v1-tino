@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 端到端指南 — 安装、四个模�
 </Info>
 
 <Info>
-  **版本说明。** 本页文档对应 `@raydium-io/raydium-sdk-v2@0.2.85-alpha`，这是本站所有代码示例所使用的版本。SDK 尚未发布 1.0，类型接口在各版本间有所变化 — 请锁定你使用的版本。
+  **版本说明。** 本页文档对应 `@raydium-io/raydium-sdk-v2@0.2.87-alpha`，这是本站所有代码示例所使用的版本。SDK 尚未发布 1.0，类型接口在各版本间有所变化 — 请锁定你使用的版本。
 
-  该版本固定已于 2026-11-20 从 `0.2.64-alpha` 升级。[`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) 仓库在更新池创建示例所用的提交中安装的是 `0.2.85-alpha`。这些示例最后一次**执行**是在 `0.2.42-alpha`（2026-04）上。其公开构建器签名已于 2026-11-20 针对已发布的 `0.2.85-alpha` 包重新检查。如有不一致，请视为文档错误并[提交 issue](https://github.com/raydium-io/raydium-docs-v1/issues/new)。
+  该版本固定已于 2026-11-26 从 `0.2.85-alpha` 升级。[`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) 仓库在更新池创建示例所用的提交中安装的是 `0.2.85-alpha`。这些示例最后一次**执行**是在 `0.2.42-alpha`（2026-04）上。其公开构建器签名已于 2026-11-26 针对已发布的 `0.2.87-alpha` 包重新检查。如有不一致，请视为文档错误并[提交 issue](https://github.com/raydium-io/raydium-docs-v1/issues/new)。
 </Info>
 
 ## 安装
@@ -148,7 +148,7 @@ const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in
   inputAmount: new BN(...),
-  swapResult: ...,           // required: from CurveCalculator.swapBaseInput/Output
+  swapResult: ...,           // required: from computeSwapAmount(...).swapResult or CurveCalculator
   slippage: 0.005,
   txVersion: TxVersion.V0,
   computeBudgetConfig: {

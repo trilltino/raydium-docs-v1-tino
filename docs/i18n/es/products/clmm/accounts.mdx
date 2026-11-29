@@ -33,7 +33,7 @@ El estado en vivo del pool, que se lee en cada swap y en cada cambio de posició
 pub struct PoolState {
     pub bump:           [u8; 1],
     pub amm_config:     Pubkey,            // vinculación al nivel de comisiones
-    pub owner:          Pubkey,            // administrador (multisig)
+    pub owner:          Pubkey,            // pool creator (any address under CreateCustomizablePoolV2)
     pub token_mint_0:   Pubkey,
     pub token_mint_1:   Pubkey,
     pub token_vault_0:  Pubkey,

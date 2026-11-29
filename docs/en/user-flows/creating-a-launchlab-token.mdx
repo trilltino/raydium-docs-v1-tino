@@ -113,7 +113,7 @@ Vesting locks part of the token supply and releases it linearly to designated wa
 | Cliff period | Wait time after fundraising completes before tokens start unlocking. |
 | Unlock period | Duration of linear unlock after the cliff. |
 
-The buy that completes fundraising records the vesting `start_time` as its block time plus the cliff period. The later `MigrateToCpswap` transaction does not change it. Claims still require the launch to have migrated (the `Trade` state).
+Read `vesting_schedule.start_time` from the pool. In sampled mainnet launches it equals the block time of the buy that completed fundraising plus the cliff period, and `MigrateToCpswap` leaves it unchanged. Claims still require the launch to have migrated (the `Trade` state).
 
 <Warning>
   Supply, total locked amount, cliff, and unlock period are fixed at launch. A later platform-config update does not rewrite an existing launch's schedule.

@@ -15,8 +15,8 @@ CPMM — **C**onstant **P**roduct **M**arket **M**aker, officially the "Standard
   **Creator fee open to every pool creator (2026-10-30).** The new `InitializeV2` lets any creator enable the creator fee and choose its side at creation, without a permission grant. `Initialize` is unchanged. See [Instructions](/docs/en/products/cpmm/instructions#initializev2).
 </Info>
 
-- **Token-2022 with a vetted extension allow-list.** CPMM does **not** accept arbitrary Token-2022 mints. The program enforces a whitelist of safe extensions at pool creation: `TransferFeeConfig`, `MetadataPointer`, `TokenMetadata`, `InterestBearingConfig`, and `ScaledUiAmount`. Any other extension on the mint makes pool creation fail with `NotSupportMint`, unless an admin has registered the mint through its `SupportMintAssociated` PDA and the creator passes that PDA in the creation instruction's remaining accounts. That registry is the only bypass since the 2026-09 upgrade removed the hardcoded mint whitelist. Transfer fees in particular affect swap math and are applied on the correct side of the trade — see [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees).
-- **Predictable fees.** Each pool references an `AmmConfig` selected at creation. The config carries a trade-fee rate (split between LPs, protocol, and fund) and a separate, independent creator-fee rate. The creator fee is its own bucket — never a slice of the trade fee. Pools opt into charging it at creation, through `InitializeV2` or the permissioned `InitializeWithPermission`. The protocol can retain a share **of the creator bucket**, set per fee tier or per creator and applied when the creator fee is collected, which leaves swap pricing untouched. On 2026-11-21, fee tiers 0–20 defaulted to a 5% protocol share and tiers 21–24 defaulted to none; per-creator overrides can replace those defaults. Defaults and the full split math are in [`products/cpmm/fees`](/docs/en/products/cpmm/fees).
+- **Token-2022 with a vetted extension allow-list.** CPMM accepts Token-2022 mints whose extensions are all on its allow-list, enforced at pool creation: `TransferFeeConfig`, `MetadataPointer`, `TokenMetadata`, `InterestBearingConfig`, and `ScaledUiAmount`. Any other extension on the mint makes pool creation fail with `NotSupportMint`, unless an admin has registered the mint through its `SupportMintAssociated` PDA and the creator passes that PDA in the creation instruction's remaining accounts. That registry is the only bypass since the 2026-09 upgrade removed the hardcoded mint whitelist. Transfer fees in particular affect swap math and are applied on the correct side of the trade — see [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees).
+- **Predictable fees.** Each pool references an `AmmConfig` selected at creation. The config carries a trade-fee rate (split between LPs, protocol, and fund) and a separate, independent creator-fee rate. The creator fee is its own bucket — never a slice of the trade fee. Pools opt into charging it at creation, through `InitializeV2` or the permissioned `InitializeWithPermission`. The protocol can retain a share **of the creator bucket**, set per fee tier or per creator and applied when the creator fee is collected, which leaves swap pricing untouched. Each tier sets a default share, and per-creator overrides can replace it. Defaults and the full split math are in [`products/cpmm/fees`](/docs/en/products/cpmm/fees).
 - **On-chain TWAP via an observation ring buffer.** Every swap updates an `observation` account. External contracts can read a cumulative-price observation to compute a TWAP without a custom oracle. Entries are at least 15 seconds apart; see [Math](/docs/en/products/cpmm/math#observation-update-rule).
 - **Flat account layout.** A pool is fully described by six addresses (authority, pool state, LP mint, two vaults, observation). No per-market OpenBook account, no event queue, no request queue. Per-swap account and compute figures are in the table below.
 - **Burn-and-earn compatible.** LP tokens can be locked under the [LP Lock](/docs/en/reference/program-addresses) program. The holder of the resulting Fee Key can keep claiming the locked position's LP fees but can't withdraw the liquidity. Used for "permanent" liquidity launches. The CPMM creator fee stays with `pool_creator`, less any protocol share applied at collection.
@@ -24,7 +24,7 @@ CPMM — **C**onstant **P**roduct **M**arket **M**aker, officially the "Standard
 ## What CPMM is not
 
 - **Not concentrated.** Liquidity is spread evenly across the whole price range, like Uniswap v2. If you need capital-efficient market making — i.e., concentrating liquidity near the current price — use [CLMM](/docs/en/products/clmm).
-- **Not hybrid.** CPMM pools never placed resting orders on an order book; [AMM v4](/docs/en/products/amm-v4) did until its July 2026 upgrade. Multi-hop trades reach CPMM pools through Raydium's [AMM Routing](/docs/en/reference/program-addresses) program and third-party aggregators, not through a CLOB.
+- **Pure AMM.** CPMM pools trade only against their vaults. Multi-hop trades reach CPMM pools through Raydium's [AMM Routing](/docs/en/reference/program-addresses) program and third-party aggregators.
 - **Not launchable for arbitrary curves.** The curve is hard-coded to constant product. If you want a bonding curve for a token launch, use [LaunchLab](/docs/en/products/launchlab). Its authorized migration moves a completed launch into a CPMM pool.
 
 ## How CPMM differs from AMM v4
@@ -32,7 +32,7 @@ CPMM — **C**onstant **P**roduct **M**arket **M**aker, officially the "Standard
 | Dimension | AMM v4 | CPMM |
 |-----------|--------|------|
 | Curve | Constant product | Constant product |
-| OpenBook dependency | Inert (originally placed orders on an OpenBook market; integration deactivated) | No |
+| OpenBook dependency | Removed in the 2026-07 upgrade | No |
 | Token-2022 support | No (SPL Token only) | **Yes** (including transfer fees) |
 | Accounts per swap | 8 (`SwapBaseInV2`, `SwapBaseOutV2`) | 13 (`SwapBaseInput`, `SwapBaseOutput`) |
 | Typical compute per swap | ≈15,400 CU (`SwapBaseInV2`, 98 swaps) | ≈25,200 CU (`SwapBaseInput`, 384 swaps) |
@@ -54,7 +54,7 @@ Every user-facing operation collapses to a well-defined state transition:
 - **Withdraw:** burn LP from user, transfer token0 and token1 out in the pool's current ratio, no change to price.
 - **Swap:** transfer one token in, transfer the other out; the ratio moves along the `x · y = k` curve (minus fees); the observation account accumulates the price that held before the swap.
 
-Fee collection is a separate transaction; it does not happen on every swap. Protocol and fund collection require their respective owner key or the program admin. Creator fees can be collected either by the creator-signed path or by a permissionless caller through a destination-constrained path; either way the protocol's configured share of the accrued creator fee is moved into the pool's protocol bucket rather than paid out. The math is spelled out in [`products/cpmm/math`](/docs/en/products/cpmm/math) and the instruction set in [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions).
+Fee collection is a separate transaction. Protocol and fund collection require their respective owner key or the program admin. Creator fees can be collected either by the creator-signed path or by a permissionless caller through a destination-constrained path; either way the protocol's configured share of the accrued creator fee is moved into the pool's protocol bucket rather than paid out. The math is spelled out in [`products/cpmm/math`](/docs/en/products/cpmm/math) and the instruction set in [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions).
 
 ## When to choose CPMM
 
@@ -74,14 +74,12 @@ Prefer [AMM v4](/docs/en/products/amm-v4) when:
 
 - You are migrating existing AMM v4 tooling and are not creating a new pool.
 
-(Note: AMM v4's OpenBook hybrid mode is no longer active — that's not a reason to choose AMM v4 anymore.)
-
 ## Where to go next
 
 - [Accounts](/docs/en/products/cpmm/accounts) — the six PDAs of a CPMM pool and how to derive them.
 - [Math](/docs/en/products/cpmm/math) — `SwapBaseInput` vs `SwapBaseOutput`, Token-2022 transfer-fee handling, observation updates.
 - [Instructions](/docs/en/products/cpmm/instructions) — the complete instruction surface with account lists.
-- [Fees](/docs/en/products/cpmm/fees) — the four-way fee split and how to collect.
+- [Fees](/docs/en/products/cpmm/fees) — the trade-fee split, the creator fee, and collection.
 - [Code demos](/docs/en/products/cpmm/code-demos) — runnable TypeScript snippets for create / swap / deposit / withdraw.
 
 Sources:

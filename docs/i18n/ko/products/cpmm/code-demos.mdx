@@ -10,7 +10,7 @@ description: "모든 CPMM 작업을 위한 엔드-투-엔드 TypeScript 예제 �
 </Info>
 
 <Info>
-  **버전 안내.** 모든 TypeScript 데모는 Solana mainnet-beta의 `@raydium-io/raydium-sdk-v2@0.2.85-alpha`를 대상으로 합니다. 마지막 실행은 `0.2.42-alpha`(2026-04)에서 이루어졌고, 호출 시그니처는 2026-11-20에 게시된 `0.2.85-alpha` 패키지 기준으로 다시 확인했습니다. Rust CPI 스켈레톤은 `master`의 `raydium-cp-swap`, Anchor `1.0.2`를 대상으로 합니다. 프로그램 ID는 [`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses)의 상수에서 가져옵니다.
+  **버전 안내.** 모든 TypeScript 데모는 Solana mainnet-beta의 `@raydium-io/raydium-sdk-v2@0.2.87-alpha`를 대상으로 합니다. 마지막 실행은 `0.2.42-alpha`(2026-04)에서 이루어졌고, 호출 시그니처는 2026-11-26에 게시된 `0.2.87-alpha` 패키지 기준으로 다시 확인했습니다. Rust CPI 스켈레톤은 `master`의 `raydium-cp-swap`, Anchor `1.0.2`를 대상으로 합니다. 프로그램 ID는 [`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses)의 상수에서 가져옵니다.
 </Info>
 
 ## 사전 요구사항
@@ -118,36 +118,34 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 소스: [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
 ```ts
-import { CurveCalculator, FeeOn } from "@raydium-io/raydium-sdk-v2";
+const POOL_ID = "<POOL_ID>";   // base58 string
 
-const POOL_ID = "<POOL_ID>";   // base58 문자열
+// 1. Load current pool state directly from an RPC (not from the API).
+const { poolInfo, poolKeys, computePoolInfo } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
 
-// 1. RPC에서 직접 현재 풀 상태를 로드합니다 (API에서 아님).
-const { poolInfo, poolKeys, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
-
-const inputMint  = poolInfo.mintA.address;                // A → B 스왑
+const inputMint  = poolInfo.mintA.address;                // swap A → B (SOL → USDC)
+const outputMint = poolInfo.mintB.address;
 const amountIn   = new BN(100_000_000);                   // 0.1 SOL
 const slippage   = 0.005;                                 // 0.5%
 
-// 2. 로컬에서 견적을 받습니다. CurveCalculator는 온체인 수학을 반영하며,
-//    양쪽의 Token-2022 전송 수수료를 포함합니다. 8개 인수 모두 필수입니다.
 const baseIn = inputMint === poolInfo.mintA.address;
-const swapResult = CurveCalculator.swapBaseInput(
-  amountIn,
-  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
-  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
-  rpcData.configInfo!.tradeFeeRate,
-  rpcData.configInfo!.creatorFeeRate,
-  rpcData.configInfo!.protocolFeeRate,
-  rpcData.configInfo!.fundFeeRate,
-  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
-);
-// swapResult 필드는 inputAmount / outputAmount / tradeFee / protocolFee /
-// fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount입니다.
-// destinationAmountSwapped나 sourceAmountSwapped는 없습니다.
 
-// 3. 구성하고 전송합니다. 여기서 `slippage`를 전달하는 것이 바운드를 적용합니다 —
-//    수동 최소 출력 산술이 필요하지 않습니다.
+// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+//    creator-fee enablement, fee side, and combined input-fee rounding.
+const { swapResult } = raydium.cpmm.computeSwapAmount({
+  pool: computePoolInfo,
+  amountIn,
+  outputMint,
+  slippage,
+});
+// swapResult fields are inputAmount / outputAmount / tradeFee / protocolFee /
+// fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount.
+// There is no destinationAmountSwapped or sourceAmountSwapped.
+
+// 3. Build and send. Passing `slippage` here is what applies the bound:
+//    minimum_amount_out = swapResult.outputAmount * (1 − slippage).
+//    For a transfer-fee output mint, lower swapResult.outputAmount by that fee first,
+//    because the program checks the minimum against what the user receives.
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
@@ -169,28 +167,28 @@ console.log("Swap tx:", txId);
 소스: [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
 ```ts
-const amountOutWanted = new BN(15_000_000);        // 15 USDC
+const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
-const baseIn = false; // false → mintB가 입력 측입니다
-const swapResult = CurveCalculator.swapBaseOutput(
-  amountOutWanted,
-  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
-  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
-  rpcData.configInfo!.tradeFeeRate,
-  rpcData.configInfo!.creatorFeeRate,
-  rpcData.configInfo!.protocolFeeRate,
-  rpcData.configInfo!.fundFeeRate,
-  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
-);
-// swapResult.inputAmount는 필요한 입력입니다. sourceAmountSwapped는 없습니다.
+const baseIn = true; // true → mintA (SOL) is the input, mintB (USDC) the output
+const { swapResult } = raydium.cpmm.computeSwapAmount({
+  pool: computePoolInfo,
+  amountIn: amountOutWanted,
+  outputMint: poolInfo.mintB.address,
+  slippage,
+  swapBaseIn: false,
+});
+// swapResult.inputAmount is the required input; there is no sourceAmountSwapped.
+// The SDK sends max_amount_in = inputAmount * (1 + slippage). For a transfer-fee
+// mint on either side, raise inputAmount by the fees first: the program adds the
+// output fee to amount_out and checks max_amount_in against the input including its fee.
 
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
-  inputAmount: new BN(0),   // fixedOut일 때 미사용 — 금액은 swapResult에서 옵니다
+  inputAmount: new BN(0),   // unused when fixedOut — the amount comes from swapResult
   fixedOut:    true,
-  swapResult,               // 필수이며, 목표 출력 금액을 전달합니다
+  swapResult,               // required, and it carries the target output amount
   baseIn,
   slippage,
   txVersion:   TxVersion.V0,
@@ -253,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 출처: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-프로토콜 및 펀드 수집은 권한 제어됩니다. 크리에이터 수수료는 두 가지 경로가 있습니다: 크리에이터가 서명하는 `CollectCreatorFee`와 누구나 호출할 수 있지만 크리에이터의 정규 ATA로만 전송할 수 있는 `CollectCreatorFeePermissionless`입니다. `0.2.85-alpha`는 두 크리에이터 경로 모두에 대한 모듈 수준 빌더를 제공합니다:
+프로토콜 및 펀드 수집은 권한 제어됩니다. 크리에이터 수수료는 두 가지 경로가 있습니다: 크리에이터가 서명하는 `CollectCreatorFee`와 누구나 호출할 수 있지만 크리에이터의 정규 ATA로만 전송할 수 있는 `CollectCreatorFeePermissionless`입니다. `0.2.87-alpha`는 두 크리에이터 경로 모두에 대한 모듈 수준 빌더를 제공합니다:
 
 ```ts
 // 크리에이터 서명
@@ -275,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **두 크리에이터 명령 모두 2026-09-19 프로그램 업그레이드에서 계정 목록이 변경되었습니다.** 각 명령은 이제 `["creator_fee_share", creator, ammConfig]`에 있는 `creator_fee_share` PDA를 받으며, 무권한 버전은 `amm_config`도 추가로 받습니다. 두 계정 모두 중간에 삽입되지 않고 **`system_program` 뒤에 추가**되므로 기존 계정의 위치는 유지됩니다. `0.2.85-alpha` 빌더는 두 계정을 모두 추가합니다. `0.2.64-alpha`는 더 짧은 목록을 생성하며, 프로그램은 계정 누락으로 해당 트랜잭션을 거부합니다. IDL에서 클라이언트를 생성한다면 IDL을 새로 고치세요.
+  **두 크리에이터 명령 모두 2026-09-19 프로그램 업그레이드에서 계정 목록이 변경되었습니다.** 각 명령은 이제 `["creator_fee_share", creator, ammConfig]`에 있는 `creator_fee_share` PDA를 받으며, 무권한 버전은 `amm_config`도 추가로 받습니다. 두 계정 모두 중간에 삽입되지 않고 **`system_program` 뒤에 추가**되므로 기존 계정의 위치는 유지됩니다. `0.2.87-alpha` 빌더는 두 계정을 모두 추가합니다. `0.2.64-alpha`는 더 짧은 목록을 생성하며, 프로그램은 계정 누락으로 해당 트랜잭션을 거부합니다. IDL에서 클라이언트를 생성한다면 IDL을 새로 고치세요.
 
   PDA를 전달하는 것은 생성된 적이 없는 경우에도 필수입니다 — PDA를 파생하고 전달하세요; 프로그램은 계정이 비어 있을 때 `AmmConfig.creator_fee_share_rate`로 폴백합니다.
 </Warning>

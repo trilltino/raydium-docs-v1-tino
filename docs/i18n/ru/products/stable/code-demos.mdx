@@ -12,10 +12,10 @@ description: "Как определить пул Stable AMM через API, вы
 <Info>
   **Баннер версии.**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.64-alpha`
+  - SDK: `@raydium-io/raydium-sdk-v2@0.2.87-alpha`
   - Кластер: Solana `mainnet-beta`
   - ID программы Stable AMM: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` (см. [`reference/program-addresses`](/docs/i18n/ru/reference/program-addresses))
-  - Последняя проверка: **2026-09-09** против исходного кода SDK `0.2.64-alpha` и демонстраций amm/trade в `raydium-sdk-V2-demo`
+  - Последняя проверка: **2026-11-26** против исходного кода SDK `0.2.87-alpha` и демонстраций amm/trade в `raydium-sdk-V2-demo`
 
   Модуль `liquidity` SDK нативно поддерживает пулы Stable AMM. Стабильные пулы отображаются как **`version: 5`** (или `pooltype: "StablePool"`) на `ApiV3PoolInfoStandardItem`; те же вспомогательные функции `addLiquidity` / `removeLiquidity` / swap работают для них, как и для пулов AMM v4 (`version: 4`) с постоянным произведением — SDK автоматически определяет вариант и генерирует правильные инструкции. Математика стабильной кривой находится в `src/raydium/liquidity/stable.ts`.
 </Info>

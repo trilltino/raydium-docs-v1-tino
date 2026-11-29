@@ -135,7 +135,7 @@ Tx:       https://solscan.io/tx/5dQ...
 4. **İlk fiyat** tohum oranı tarafından belirlenir: ondalık ayarlamadan sonra `price = AMOUNT_B / AMOUNT_A`. Bunu dikkatle seçin — botlar havuz açıldıktan saniyeler içinde herhangi bir yanlış fiyatlandırmayı arbitraj yapacaktır.
 5. **`startTime: new BN(0)`** ticareti hemen açar. Halka açılmadan önce likiditeyi hazırlamak için gelecekteki bir Unix zaman damgası ayarlayın.
 
-Bu örnek `creatorFeeOn` değerini atlar; bu yüzden SDK `Initialize` oluşturur ve havuzun yaratıcı ücreti yolu devre dışıdır. SDK `0.2.85-alpha` ile etkinleştirmek için `FeeOn` içe aktarın ve `creatorFeeOn: FeeOn.OnlyTokenA`, `OnlyTokenB` veya `BothToken` ekleyin. SDK bu durumda `InitializeV2` oluşturur. Yapılandırdığınız owner yaratıcı olarak imzalar ve `PoolState.pool_creator` olur; işlem ücretlerini başka bir hesaptan ödemek yaratıcı ücretlerini başka yere yönlendirmez.
+Bu örnek `creatorFeeOn` değerini atlar; bu yüzden SDK `Initialize` oluşturur ve havuzun yaratıcı ücreti yolu devre dışıdır. SDK `0.2.87-alpha` ile etkinleştirmek için `FeeOn` içe aktarın ve `creatorFeeOn: FeeOn.OnlyTokenA`, `OnlyTokenB` veya `BothToken` ekleyin. SDK bu durumda `InitializeV2` oluşturur. Yapılandırdığınız owner yaratıcı olarak imzalar ve `PoolState.pool_creator` olur; işlem ücretlerini başka bir hesaptan ödemek yaratıcı ücretlerini başka yere yönlendirmez.
 
 `creatorFeeOn` oranı değil, token'ı seçer. Havuz `AmmConfig.creator_fee_rate` kullanır ve yol etkin olsa bile sıfır oran hiçbir şey biriktirmez. Oluşturmadan önce güncel yapılandırmayı okuyun. Girdi/çıktı davranışı ve tahsilat için [`products/cpmm/fees`](/docs/i18n/tr/products/cpmm/fees) sayfasına bakın.
 

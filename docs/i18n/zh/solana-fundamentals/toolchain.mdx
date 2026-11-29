@@ -130,7 +130,7 @@ npm install \
 | `@solana/web3.js` | `^1.95` | 1.x API。`2.x` / `3.x` 是不同的、不兼容的 API 表面；Raydium SDK 针对 1.x。 |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15 是暴露 `createUnwrapLamportsInstruction` 的版本——参见[可回收租金](/docs/i18n/zh/solana-fundamentals/rent-and-reclaimable-rent)。 |
 | `@anchor-lang/core` | `^1.0`（当前解析为 `1.2.0`） | Anchor 1.x TypeScript 客户端。Raydium 自己的仓库精确锁定 `1.0.2`；对于客户端使用，任何 1.x 都可以，但如果你想匹配他们的测试套件，请锁定 `1.0.2`。 |
-| `@raydium-io/raydium-sdk-v2` | `0.2.64-alpha` | 本文档中每个代码演示使用的锁定版本。 |
+| `@raydium-io/raydium-sdk-v2` | `0.2.87-alpha` | 本文档中每个代码演示使用的锁定版本。 |
 
 <Note>
   **`@coral-xyz/anchor` 已冻结；包现在是 `@anchor-lang/core`。** `@coral-xyz/anchor` 在 Anchor 从 Coral 迁出时停留在 `0.32.1`。Anchor 1.x 发布为 `@anchor-lang/core`，Raydium 自己的程序仓库在 2026-09-09 升级时切换了它们的测试套件（CLMM 在 2026-09-30）。你实际使用的导入没有变化——`import { Program, BN, AnchorProvider } from "@anchor-lang/core"`——所以迁移就是包重命名加锁文件更新。
@@ -328,7 +328,7 @@ my-raydium-app/
   "type": "module",
   "scripts": { "swap": "tsx src/swap.ts" },
   "dependencies": {
-    "@raydium-io/raydium-sdk-v2": "0.2.64-alpha",
+    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
     "@solana/web3.js": "^1.95",
     "@solana/spl-token": "^0.4.15"
   },

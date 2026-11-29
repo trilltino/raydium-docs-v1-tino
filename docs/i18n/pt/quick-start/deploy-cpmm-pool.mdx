@@ -135,7 +135,7 @@ Tx:       https://solscan.io/tx/5dQ...
 4. O **preço inicial** é definido pela razão de fornecimento: `price = AMOUNT_B / AMOUNT_A` após ajuste decimal. Escolha isto com cuidado — bots farão arbitragem de qualquer desvio de preço segundos após a abertura do pool.
 5. **`startTime: new BN(0)`** abre a negociação imediatamente. Para preparar liquidez antes de abrir ao público, defina um timestamp Unix futuro.
 
-Este exemplo omite `creatorFeeOn`, então o SDK constrói `Initialize` e o caminho da taxa do criador do pool fica desativado. Para ativá-lo com o SDK `0.2.85-alpha`, importe `FeeOn` e adicione `creatorFeeOn: FeeOn.OnlyTokenA`, `OnlyTokenB` ou `BothToken`. O SDK passa então a construir `InitializeV2`. O owner configurado assina como criador e se torna `PoolState.pool_creator`; pagar as taxas de transação com outra conta não redireciona as taxas do criador.
+Este exemplo omite `creatorFeeOn`, então o SDK constrói `Initialize` e o caminho da taxa do criador do pool fica desativado. Para ativá-lo com o SDK `0.2.87-alpha`, importe `FeeOn` e adicione `creatorFeeOn: FeeOn.OnlyTokenA`, `OnlyTokenB` ou `BothToken`. O SDK passa então a construir `InitializeV2`. O owner configurado assina como criador e se torna `PoolState.pool_creator`; pagar as taxas de transação com outra conta não redireciona as taxas do criador.
 
 `creatorFeeOn` seleciona o token, não a alíquota. O pool usa `AmmConfig.creator_fee_rate`, e uma alíquota zero não acumula nada mesmo com o caminho ativado. Leia a configuração atual antes da criação. Veja [`products/cpmm/fees`](/docs/i18n/pt/products/cpmm/fees) para o comportamento de entrada/saída e a coleta.
 

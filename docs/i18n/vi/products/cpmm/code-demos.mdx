@@ -10,7 +10,7 @@ description: "Các ví dụ TypeScript từ đầu đến cuối cho mọi hoạ
 </Info>
 
 <Info>
-  **Biểu ngữ phiên bản.** Tất cả các bản demo TypeScript nhắm tới `@raydium-io/raydium-sdk-v2@0.2.85-alpha` trên Solana mainnet-beta. Lần chạy gần nhất là trên `0.2.42-alpha` (2026-04); chữ ký lời gọi đã được kiểm tra lại với gói `0.2.85-alpha` đã phát hành vào 2026-11-20. Khung Rust CPI nhắm tới `raydium-cp-swap` trên `master`, Anchor `1.0.2`. ID chương trình được lấy qua các hằng số từ [`reference/program-addresses`](/docs/i18n/vi/reference/program-addresses).
+  **Biểu ngữ phiên bản.** Tất cả các bản demo TypeScript nhắm tới `@raydium-io/raydium-sdk-v2@0.2.87-alpha` trên Solana mainnet-beta. Lần chạy gần nhất là trên `0.2.42-alpha` (2026-04); chữ ký lời gọi đã được kiểm tra lại với gói `0.2.87-alpha` đã phát hành vào 2026-11-26. Khung Rust CPI nhắm tới `raydium-cp-swap` trên `master`, Anchor `1.0.2`. ID chương trình được lấy qua các hằng số từ [`reference/program-addresses`](/docs/i18n/vi/reference/program-addresses).
 </Info>
 
 ## Điều kiện tiên quyết
@@ -118,36 +118,34 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 Nguồn: [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
 ```ts
-import { CurveCalculator, FeeOn } from "@raydium-io/raydium-sdk-v2";
+const POOL_ID = "<POOL_ID>";   // base58 string
 
-const POOL_ID = "<POOL_ID>";   // chuỗi base58
+// 1. Load current pool state directly from an RPC (not from the API).
+const { poolInfo, poolKeys, computePoolInfo } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
 
-// 1. Tải trạng thái pool hiện tại trực tiếp từ RPC (không từ API).
-const { poolInfo, poolKeys, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
+const inputMint  = poolInfo.mintA.address;                // swap A → B (SOL → USDC)
+const outputMint = poolInfo.mintB.address;
+const amountIn   = new BN(100_000_000);                   // 0.1 SOL
+const slippage   = 0.005;                                 // 0.5%
 
-const inputMint  = poolInfo.mintA.address;                // swap A → B
-const amountIn   = new BN(100_000_000);                   // 0,1 SOL
-const slippage   = 0.005;                                 // 0,5%
-
-// 2. Báo giá cục bộ. CurveCalculator phản ánh toán học trên chuỗi, bao gồm
-//    phí chuyển Token-2022 ở cả hai bên. Tất cả tám đối số đều bắt buộc.
 const baseIn = inputMint === poolInfo.mintA.address;
-const swapResult = CurveCalculator.swapBaseInput(
-  amountIn,
-  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
-  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
-  rpcData.configInfo!.tradeFeeRate,
-  rpcData.configInfo!.creatorFeeRate,
-  rpcData.configInfo!.protocolFeeRate,
-  rpcData.configInfo!.fundFeeRate,
-  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
-);
-// Các trường swapResult là inputAmount / outputAmount / tradeFee / protocolFee /
-// fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount.
-// Không có destinationAmountSwapped hoặc sourceAmountSwapped.
 
-// 3. Xây dựng và gửi. Truyền `slippage` ở đây là cách áp dụng giới hạn —
-//    không cần số học minimum-out thủ công.
+// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+//    creator-fee enablement, fee side, and combined input-fee rounding.
+const { swapResult } = raydium.cpmm.computeSwapAmount({
+  pool: computePoolInfo,
+  amountIn,
+  outputMint,
+  slippage,
+});
+// swapResult fields are inputAmount / outputAmount / tradeFee / protocolFee /
+// fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount.
+// There is no destinationAmountSwapped or sourceAmountSwapped.
+
+// 3. Build and send. Passing `slippage` here is what applies the bound:
+//    minimum_amount_out = swapResult.outputAmount * (1 − slippage).
+//    For a transfer-fee output mint, lower swapResult.outputAmount by that fee first,
+//    because the program checks the minimum against what the user receives.
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
@@ -169,28 +167,28 @@ Lưu ý: SDK **luôn** tìm nạp lại trạng thái pool từ RPC bên trong `
 Nguồn: [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
 ```ts
-const amountOutWanted = new BN(15_000_000);        // 15 USDC
+const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
-const baseIn = false; // false → mintB là bên đầu vào
-const swapResult = CurveCalculator.swapBaseOutput(
-  amountOutWanted,
-  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
-  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
-  rpcData.configInfo!.tradeFeeRate,
-  rpcData.configInfo!.creatorFeeRate,
-  rpcData.configInfo!.protocolFeeRate,
-  rpcData.configInfo!.fundFeeRate,
-  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
-);
-// swapResult.inputAmount là đầu vào cần thiết; không có sourceAmountSwapped.
+const baseIn = true; // true → mintA (SOL) is the input, mintB (USDC) the output
+const { swapResult } = raydium.cpmm.computeSwapAmount({
+  pool: computePoolInfo,
+  amountIn: amountOutWanted,
+  outputMint: poolInfo.mintB.address,
+  slippage,
+  swapBaseIn: false,
+});
+// swapResult.inputAmount is the required input; there is no sourceAmountSwapped.
+// The SDK sends max_amount_in = inputAmount * (1 + slippage). For a transfer-fee
+// mint on either side, raise inputAmount by the fees first: the program adds the
+// output fee to amount_out and checks max_amount_in against the input including its fee.
 
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
-  inputAmount: new BN(0),   // không sử dụng khi fixedOut — số tiền đến từ swapResult
+  inputAmount: new BN(0),   // unused when fixedOut — the amount comes from swapResult
   fixedOut:    true,
-  swapResult,               // bắt buộc, và nó mang theo số tiền đầu ra mục tiêu
+  swapResult,               // required, and it carries the target output amount
   baseIn,
   slippage,
   txVersion:   TxVersion.V0,
@@ -253,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Nguồn: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-Thu thập protocol và fund vẫn được kiểm soát bởi quyền hạn. Phí creator có hai cách: `CollectCreatorFee` được ký bởi creator, và `CollectCreatorFeePermissionless` có thể được gọi bởi bất kỳ người trả phí nào nhưng chỉ có thể chuyển đến các ATA chính thức của creator. Phiên bản `0.2.85-alpha` cung cấp các builder ở cấp module cho cả hai cách của creator:
+Thu thập protocol và fund vẫn được kiểm soát bởi quyền hạn. Phí creator có hai cách: `CollectCreatorFee` được ký bởi creator, và `CollectCreatorFeePermissionless` có thể được gọi bởi bất kỳ người trả phí nào nhưng chỉ có thể chuyển đến các ATA chính thức của creator. Phiên bản `0.2.87-alpha` cung cấp các builder ở cấp module cho cả hai cách của creator:
 
 ```ts
 // creator-signed
@@ -275,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **Cả hai lệnh của người tạo pool đã thay đổi danh sách tài khoản trong bản nâng cấp chương trình ngày 2026-09-19.** Mỗi lệnh giờ nhận một PDA `creator_fee_share` tại `["creator_fee_share", creator, ammConfig]`, và phiên bản không cần quyền còn nhận thêm `amm_config`. Cả hai tài khoản đều được **nối sau `system_program`** thay vì chèn vào giữa, nên các tài khoản sẵn có giữ nguyên vị trí. Các builder của `0.2.85-alpha` nối thêm cả hai tài khoản. `0.2.64-alpha` tạo ra danh sách ngắn hơn và chương trình từ chối giao dịch đó vì thiếu tài khoản. Hãy làm mới IDL nếu bạn sinh client từ nó.
+  **Cả hai lệnh của người tạo pool đã thay đổi danh sách tài khoản trong bản nâng cấp chương trình ngày 2026-09-19.** Mỗi lệnh giờ nhận một PDA `creator_fee_share` tại `["creator_fee_share", creator, ammConfig]`, và phiên bản không cần quyền còn nhận thêm `amm_config`. Cả hai tài khoản đều được **nối sau `system_program`** thay vì chèn vào giữa, nên các tài khoản sẵn có giữ nguyên vị trí. Các builder của `0.2.87-alpha` nối thêm cả hai tài khoản. `0.2.64-alpha` tạo ra danh sách ngắn hơn và chương trình từ chối giao dịch đó vì thiếu tài khoản. Hãy làm mới IDL nếu bạn sinh client từ nó.
 
   Truyền PDA là bắt buộc ngay cả khi nó chưa bao giờ được tạo — hãy dẫn xuất nó và truyền nó; chương trình sẽ quay lại `AmmConfig.creator_fee_share_rate` khi tài khoản trống.
 </Warning>

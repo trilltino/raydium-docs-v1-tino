@@ -1,16 +1,16 @@
 ---
 title: "AMM v4 code demos"
-description: "TypeScript examples for swapping against and providing liquidity to an existing AMM v4 pool. New pool creation is out of scope — use CPMM instead."
+description: "TypeScript examples for swapping against and providing liquidity to an existing AMM v4 pool. For new pools, see CPMM."
 ---
 
 <Info>
-  **Version banner.** All demos target `@raydium-io/raydium-sdk-v2@0.2.85-alpha` on Solana mainnet-beta. Builder names, parameter names, and parameter types were re-checked against the published package and [`raydium-sdk-V2-demo/src/amm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/amm) on **2026-11-20**. The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses).
+  **Version banner.** All demos target `@raydium-io/raydium-sdk-v2@0.2.87-alpha` on Solana mainnet-beta. Builder names, parameter names, and parameter types were re-checked against the published package and [`raydium-sdk-V2-demo/src/amm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/amm) on **2026-11-26**. The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses).
 
   Two traps that bite most first integrations: `computeAmountOut`'s `slippage` is a plain **number** (`0.005` = 0.5%), not a `Percent`; and `liquidity.swap` **requires** `inputMint` as a base58 string.
 </Info>
 
 <Info>
-  **New-pool creation is not shown here.** Raydium recommends [CPMM](/docs/en/products/cpmm/code-demos) for new constant-product pools. The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it. The demos below cover the live-pool operations every integrator still needs: swap, deposit, withdraw.
+  **For new pools, use [CPMM](/docs/en/products/cpmm/code-demos).** The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it. The demos below cover swap, deposit and withdraw on existing pools.
 </Info>
 
 ## Setup
@@ -76,7 +76,7 @@ const { txId } = await execute({ sendAndConfirm: true });
 console.log("Swap tx:", txId);
 ```
 
-The SDK routes AMM v4 swaps through the V2 entrypoints, which do not carry the OpenBook accounts. (After the 2026-07 upgrade, the market accounts are no longer validated even on the legacy v1 path.)
+The SDK builds the 8-account V2 swap instructions.
 
 ## Swap (base-out)
 
@@ -136,7 +136,7 @@ const { execute } = await raydium.liquidity.addLiquidity({
 await execute({ sendAndConfirm: true });
 ```
 
-`fixedSide: "a"` tells the SDK you supplied the exact `amountInA` and that `amountInB` should be at most `maxAnotherAmount`. The pro-rata math runs off the vault balances minus accrued PnL — there is no longer any on-book component to settle first.
+`fixedSide: "a"` tells the SDK you supplied the exact `amountInA` and that `amountInB` should be at most `maxAnotherAmount`. The pro-rata math uses the vault balances minus accrued PnL.
 
 ## Remove liquidity
 
@@ -171,7 +171,7 @@ const { execute, transaction } = await raydium.liquidity.swap({
 });
 ```
 
-If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.85-alpha` adds no Compute Budget instruction: the transaction uses Solana's runtime default limit and pays no priority fee.
+If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.87-alpha` adds no Compute Budget instruction: the transaction uses Solana's runtime default limit and pays no priority fee.
 
 A `TxVersion.V1` transaction carries its compute limit and priority fee in the V1 transaction configuration instead of Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit, so the transaction can still pay a priority fee. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).
 
@@ -266,13 +266,13 @@ pub fn proxy_swap(
 }
 ```
 
-AMM v4 does not ship an Anchor crate for CPI. The sketch above uses a manually-constructed `Instruction`.
+The sketch builds the `Instruction` by hand. The program crate's plain-Rust builders are listed at the end of this section.
 
 <Note>
-  The CPI sketch above uses the **legacy v1 `SwapBaseIn` layout** (tag 9, 18 accounts, including the optional `amm_target_orders`) for reading/reproducing existing transactions. Since the 2026-07 upgrade the market accounts are accepted but ignored. **For new code, prefer `SwapBaseInV2` / `SwapBaseOutV2`** (tags 16 / 17), which drop the market accounts (and `amm_open_orders`) entirely — pass only 8 accounts: `token_program`, `amm`, `amm_authority`, the two pool vaults, the two user token accounts, and `user_owner`.
+  The sketch above uses the **legacy v1 `SwapBaseIn` layout** (tag 9, 18 accounts with `amm_target_orders`); the program ignores the market accounts. **For new code, use `SwapBaseInV2` / `SwapBaseOutV2`** (tags 16 / 17), which take 8 accounts: `token_program`, `amm`, `amm_authority`, the two pool vaults, the two user token accounts and `user_owner`.
 </Note>
 
-The V2 call needs only those 8 accounts:
+The V2 call:
 
 ```rust
 use anchor_lang::prelude::*;
@@ -335,10 +335,10 @@ The program crate also exports plain-Rust builders that return an `Instruction`:
 
 ## Pitfalls
 
-- **Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account (or 18-account) list — a mismatched *count* reverts with `WrongAccountsNumber`. The market accounts' *contents* are no longer validated, but you must still occupy their slots. Prefer the V2 entrypoints to avoid this.
-- **Reading raw vault balances.** Reserves are now vault-only; subtract accrued PnL (`need_take_pnl_*`). The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.
-- **Calling removed instructions.** `MonitorStep`, `MigrateToOpenBook`, `WithdrawSrm`, `SimulateInfo`, `AdminCancelOrders`, and legacy `Initialize` / `PreInitialize` now revert. Use `Initialize2` for pool creation; there is no crank to call.
-- **Token-2022 mints.** Not supported. An AMM v4 pool cannot be created against a Token-2022 mint; any Token-2022 pair should be on CPMM or CLMM.
+- **Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account (or 18-account) list — a mismatched *count* reverts with `WrongAccountsNumber`. Fill every slot, including the market accounts, whose contents the program ignores. The V2 entrypoints avoid this.
+- **Quote from reserves, not raw balances.** Subtract accrued PnL (`need_take_pnl_*`) from the vault balances. The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.
+- **Calling removed instructions.** `MonitorStep`, `MigrateToOpenBook`, `WithdrawSrm`, `SimulateInfo`, `AdminCancelOrders`, and legacy `Initialize` / `PreInitialize` now revert. Use `Initialize2` for pool creation.
+- **Token-2022 mints.** AMM v4 supports classic SPL tokens only; put Token-2022 pairs on CPMM or CLMM.
 - **Failures that land on-chain.** `execute` defaults to `skipPreflight = true`, so a transaction that would fail is still sent, lands, and pays its fee. Pass `skipPreflight: false` while developing.
 - **Pools that haven't opened.** A pool at status `7` (`WaitingTrade`) rejects swaps with `InvalidStatus` until `pool_open_time`. Check `poolKeys.openTime` before quoting a new pool.
 - **Off-by-one on exact-output quotes.** `computeAmountIn` rounds both of its divisions down, while the program rounds them up. With zero slippage, its `maxAmountIn` can fall a unit or two short of what the program requires, and the swap fails with `ExceededSlippage`. Always allow some slippage on `fixedSide: "out"`.

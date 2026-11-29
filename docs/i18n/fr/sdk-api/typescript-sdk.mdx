@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 de bout en bout — installation, les q
 </Info>
 
 <Info>
-  **Banneau de version.** Cette page documente `@raydium-io/raydium-sdk-v2@0.2.85-alpha`, la version épinglée que chaque démo de code sur ce site utilise. Le SDK est pré-1.0 et la surface des types a évolué entre les versions — épinglez votre version.
+  **Banneau de version.** Cette page documente `@raydium-io/raydium-sdk-v2@0.2.87-alpha`, la version épinglée que chaque démo de code sur ce site utilise. Le SDK est pré-1.0 et la surface des types a évolué entre les versions — épinglez votre version.
 
-  La version épinglée a été avancée depuis `0.2.64-alpha` le 2026-11-20. Le dépôt [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) installe `0.2.85-alpha` au commit utilisé par les exemples de création de pool mis à jour. Les démos ont été **exécutées** pour la dernière fois avec `0.2.42-alpha` (2026-04). Leurs signatures publiques de builders ont été revérifiées le 2026-11-20 par rapport au paquet publié `0.2.85-alpha`. Considérez toute incohérence comme un bug de documentation et [ouvrez une issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  La version épinglée a été avancée depuis `0.2.85-alpha` le 2026-11-26. Le dépôt [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) installe `0.2.85-alpha` au commit utilisé par les exemples de création de pool mis à jour. Les démos ont été **exécutées** pour la dernière fois avec `0.2.42-alpha` (2026-04). Leurs signatures publiques de builders ont été revérifiées le 2026-11-26 par rapport au paquet publié `0.2.87-alpha`. Considérez toute incohérence comme un bug de documentation et [ouvrez une issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
 </Info>
 
 ## Installation
@@ -149,7 +149,7 @@ const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in
   inputAmount: new BN(...),
-  swapResult: ...,           // required: from CurveCalculator.swapBaseInput/Output
+  swapResult: ...,           // required: from computeSwapAmount(...).swapResult or CurveCalculator
   slippage: 0.005,
   txVersion: TxVersion.V0,
   computeBudgetConfig: {

@@ -132,7 +132,7 @@ Versiones conocidas por funcionar juntas a partir de septiembre de 2026:
 | `@solana/web3.js` | `^1.95` | La API 1.x. `2.x` / `3.x` son una superficie de API diferente e incompatible; el SDK de Raydium apunta a 1.x. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15 es lo que expone `createUnwrapLamportsInstruction` — ver [renta reclamable](/docs/i18n/es/solana-fundamentals/rent-and-reclaimable-rent). |
 | `@anchor-lang/core` | `^1.0` (actualmente se resuelve a `1.2.0`) | El cliente TypeScript de Anchor 1.x. Los propios repositorios de Raydium fijan exactamente `1.0.2`; para uso del lado del cliente cualquier 1.x funciona, pero fija `1.0.2` si quieres coincidir con sus suites de prueba. |
-| `@raydium-io/raydium-sdk-v2` | `0.2.64-alpha` | El pin que usa cada demostración de código en estos documentos. |
+| `@raydium-io/raydium-sdk-v2` | `0.2.87-alpha` | El pin que usa cada demostración de código en estos documentos. |
 
 <Note>
   **`@coral-xyz/anchor` está congelado; el paquete ahora es `@anchor-lang/core`.** `@coral-xyz/anchor` se detuvo en `0.32.1` cuando Anchor se movió fuera de Coral. Anchor 1.x se publica como `@anchor-lang/core`, y los propios repositorios de programas de Raydium cambiaron sus suites de prueba a él en las actualizaciones 2026-09-09 (CLMM en 2026-09-30). Las importaciones que realmente usas no cambian — `import { Program, BN, AnchorProvider } from "@anchor-lang/core"` — así que migrar es un cambio de nombre de paquete más una actualización de lockfile.
@@ -330,7 +330,7 @@ my-raydium-app/
   "type": "module",
   "scripts": { "swap": "tsx src/swap.ts" },
   "dependencies": {
-    "@raydium-io/raydium-sdk-v2": "0.2.64-alpha",
+    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
     "@solana/web3.js": "^1.95",
     "@solana/spl-token": "^0.4.15"
   },

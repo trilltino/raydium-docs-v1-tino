@@ -12,10 +12,10 @@ description: "Comment identifier un pool Stable AMM via l'API, effectuer un swap
 <Info>
   **Banneau de version.**
 
-  - SDK : `@raydium-io/raydium-sdk-v2@0.2.64-alpha`
+  - SDK : `@raydium-io/raydium-sdk-v2@0.2.87-alpha`
   - Cluster : Solana `mainnet-beta`
   - ID du programme Stable AMM : `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` (voir [`reference/program-addresses`](/docs/i18n/fr/reference/program-addresses))
-  - Dernière vérification : **2026-09-09** contre la source du SDK `0.2.64-alpha` et les démos amm/trade de `raydium-sdk-V2-demo`
+  - Dernière vérification : **2026-11-26** contre la source du SDK `0.2.87-alpha` et les démos amm/trade de `raydium-sdk-V2-demo`
 
   Le module `liquidity` du SDK gère nativement les pools Stable AMM. Les pools stables apparaissent comme **`version: 5`** (ou `pooltype: "StablePool"`) sur `ApiV3PoolInfoStandardItem` ; les mêmes assistants `addLiquidity` / `removeLiquidity` / swap fonctionnent pour eux que pour les pools à produit constant AMM v4 (`version: 4`) — le SDK détecte la variante et émet automatiquement les bonnes instructions. Les mathématiques de courbe stable hors chaîne se trouvent dans `src/raydium/liquidity/stable.ts`.
 </Info>

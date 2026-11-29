@@ -12,10 +12,10 @@ description: "API から Stable AMM プールを識別する方法、Liquidity �
 <Info>
   **バージョン情報**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.64-alpha`
+  - SDK: `@raydium-io/raydium-sdk-v2@0.2.87-alpha`
   - クラスタ: Solana `mainnet-beta`
   - Stable AMM プログラム ID: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h`（[`reference/program-addresses`](/docs/i18n/ja/reference/program-addresses) を参照）
-  - 最終確認: **2026-09-09** SDK `0.2.64-alpha` ソースおよび `raydium-sdk-V2-demo` amm/trade デモに対して
+  - 最終確認: **2026-11-26** SDK `0.2.87-alpha` ソースおよび `raydium-sdk-V2-demo` amm/trade デモに対して
 
   SDK の `liquidity` モジュールは Stable AMM プールをネイティブに処理します。Stable プールは `ApiV3PoolInfoStandardItem` 上で **`version: 5`**（または `pooltype: "StablePool"`）として表示されます。AMM v4（`version: 4`）定数積プールと同じ `addLiquidity` / `removeLiquidity` / スワップヘルパーが機能します。SDK は変種を検出し、正しい命令を自動的に発行します。オフチェーン安定曲線の数学は `src/raydium/liquidity/stable.ts` に実装されています。
 </Info>

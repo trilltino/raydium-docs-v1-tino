@@ -132,7 +132,7 @@ npm install \
 | `@solana/web3.js` | `^1.95` | 1.x API입니다. `2.x` / `3.x`는 다른 호환되지 않는 API 표면입니다. Raydium SDK는 1.x를 대상으로 합니다. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15는 `createUnwrapLamportsInstruction`을 노출하는 버전입니다 — [회수 가능한 렌트](/docs/i18n/ko/solana-fundamentals/rent-and-reclaimable-rent)를 참조하세요. |
 | `@anchor-lang/core` | `^1.0` (현재 `1.2.0`으로 해석됨) | Anchor 1.x TypeScript 클라이언트입니다. Raydium의 자체 저장소는 정확히 `1.0.2`를 고정합니다. 클라이언트 측 사용의 경우 모든 1.x가 작동하지만, 테스트 스위트와 일치시키려면 `1.0.2`를 고정하세요. |
-| `@raydium-io/raydium-sdk-v2` | `0.2.64-alpha` | 이 문서의 모든 코드 데모가 사용하는 버전입니다. |
+| `@raydium-io/raydium-sdk-v2` | `0.2.87-alpha` | 이 문서의 모든 코드 데모가 사용하는 버전입니다. |
 
 <Note>
   **`@coral-xyz/anchor`는 동결되었습니다. 패키지는 이제 `@anchor-lang/core`입니다.** `@coral-xyz/anchor`는 Anchor가 Coral을 떠날 때 `0.32.1`에서 중단되었습니다. Anchor 1.x는 `@anchor-lang/core`로 발행되며, Raydium의 자체 프로그램 저장소는 2026-09-09 업그레이드에서 테스트 스위트를 전환했습니다 (CLMM은 2026-09-30). 실제로 사용하는 임포트는 변경되지 않습니다 — `import { Program, BN, AnchorProvider } from "@anchor-lang/core"` — 따라서 마이그레이션은 패키지 이름 변경과 lockfile 업데이트입니다.
@@ -330,7 +330,7 @@ my-raydium-app/
   "type": "module",
   "scripts": { "swap": "tsx src/swap.ts" },
   "dependencies": {
-    "@raydium-io/raydium-sdk-v2": "0.2.64-alpha",
+    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
     "@solana/web3.js": "^1.95",
     "@solana/spl-token": "^0.4.15"
   },

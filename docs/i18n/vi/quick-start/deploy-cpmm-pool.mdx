@@ -135,7 +135,7 @@ Tx:       https://solscan.io/tx/5dQ...
 4. **Giá ban đầu** được đặt bởi tỷ lệ khởi tạo: `price = AMOUNT_B / AMOUNT_A` sau điều chỉnh số thập phân. Hãy chọn cẩn thận — bot sẽ arbitrage bất kỳ sai giá nào trong vòng vài giây sau khi pool mở.
 5. **`startTime: new BN(0)`** mở giao dịch ngay lập tức. Để chuẩn bị thanh khoản trước khi mở cho công chúng, đặt một timestamp Unix trong tương lai.
 
-Ví dụ này bỏ qua `creatorFeeOn`, nên SDK dựng `Initialize` và đường phí người tạo pool của pool bị tắt. Để bật nó với SDK `0.2.85-alpha`, hãy import `FeeOn` và thêm `creatorFeeOn: FeeOn.OnlyTokenA`, `OnlyTokenB` hoặc `BothToken`. Khi đó SDK dựng `InitializeV2`. Owner bạn cấu hình sẽ ký với tư cách người tạo pool và trở thành `PoolState.pool_creator`; việc trả phí giao dịch từ tài khoản khác không chuyển hướng phí người tạo pool.
+Ví dụ này bỏ qua `creatorFeeOn`, nên SDK dựng `Initialize` và đường phí người tạo pool của pool bị tắt. Để bật nó với SDK `0.2.87-alpha`, hãy import `FeeOn` và thêm `creatorFeeOn: FeeOn.OnlyTokenA`, `OnlyTokenB` hoặc `BothToken`. Khi đó SDK dựng `InitializeV2`. Owner bạn cấu hình sẽ ký với tư cách người tạo pool và trở thành `PoolState.pool_creator`; việc trả phí giao dịch từ tài khoản khác không chuyển hướng phí người tạo pool.
 
 `creatorFeeOn` chọn token, không chọn mức phí. Pool dùng `AmmConfig.creator_fee_rate`, và mức phí bằng 0 sẽ không tích lũy gì dù đường phí đã được bật. Hãy đọc cấu hình hiện tại trước khi tạo. Xem [`products/cpmm/fees`](/docs/i18n/vi/products/cpmm/fees) để biết hành vi đầu vào/đầu ra và cách thu phí.
 

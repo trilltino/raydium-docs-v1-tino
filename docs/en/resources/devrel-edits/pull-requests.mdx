@@ -21,16 +21,19 @@ Pick a record to see what changed. Each one lists the pages it changed, quotes t
 
 <CardGroup cols={2}>
   <Card title="AMM v4" icon="arrows-rotate" href="/docs/en/resources/devrel-edits/amm-v4-docs-updates">
-    **20 Nov 2026, edited 23 Nov** · Corrects all seven AMM v4 pages after the OpenBook removal and the Solana 3.0 rebuild: fees, accounts, SDK calls and compute.
+    **20 Nov 2026, edited 23 and 27 Nov** · Corrects all seven AMM v4 pages after the OpenBook removal and the Solana 3.0 rebuild: fees, accounts, SDK calls and compute.
   </Card>
   <Card title="CPMM" icon="arrows-left-right" href="/docs/en/resources/devrel-edits/cpmm-docs-updates">
-    **21–22 Nov 2026, edited 23 Nov** · Corrects all seven CPMM pages and 16 pages that repeated them: creator fees, compute figures and tested code examples.
+    **21–22 Nov 2026, edited 23 and 27 Nov** · Corrects all seven CPMM pages and 16 pages that repeated them: creator fees, compute figures and type-checked code examples.
   </Card>
   <Card title="CLMM" icon="chart-line" href="/docs/en/resources/devrel-edits/clmm-docs-updates">
-    **22 Nov 2026, edited 23 Nov** · Corrects seven of the eight CLMM pages: fee tiers, which token pays the fee, limit orders and tick arrays.
+    **22 Nov 2026, edited 23 and 27 Nov** · Corrects seven of the eight CLMM pages: fee tiers, which token pays the fee, limit orders and tick arrays.
   </Card>
   <Card title="User flows" icon="list-check" href="/docs/en/resources/devrel-edits/user-flow-docs-updates">
-    **21–22 Nov 2026, edited 23 Nov** · Corrects the 11 liquidity-provider and LaunchLab user-flow pages, including migration, vesting and farm claims.
+    **21–22 Nov 2026, edited 23 and 27 Nov** · Corrects the 11 liquidity-provider and LaunchLab user-flow pages, including migration, vesting and farm claims.
+  </Card>
+  <Card title="Math and fee corrections" icon="calculator" href="/docs/en/resources/devrel-edits/math-and-fee-corrections">
+    **27 Nov 2026, rebuilt 28 Nov** · Every math and fee correction on the AMM v4, CPMM and CLMM product pages, one line each: what the docs said, what they say now, and why it matters. For smart-contract-engineer review.
   </Card>
   <Card title="Transfer hooks" icon="link" href="/docs/en/resources/devrel-edits/transfer-hooks">
     **28 Oct and 22 Nov 2026** · Adds the Transfer hooks page to Solana fundamentals, then explains how a hook built with the kit is structured.
@@ -54,3 +57,4 @@ Upstream pull requests opened from this checkout, with their status and what eac
 - **11.03.26** · **[PR #32](https://github.com/raydium-io/raydium-docs-v1/pull/32), [brand kit design source files](/docs/en/resources/brand-kit):** Opened 3 November and still open. Replaces the brand kit's table of SVG files, which are not in the repository, with the PNG files that are. Adds the Illustrator and EPS source files with a download section. The change remains in this checkout.
 - **11.19.26** · **[PR #35](https://github.com/raydium-io/raydium-docs-v1/pull/35), [architecture diagram suggestion](/docs/en/protocol-overview/architecture):** Opened 19 November and still open. Suggests a more readable architecture diagram with an example layout and leaves the page itself unchanged. This checkout uses the example layout in place of the Mermaid diagram.
 - **11.19.26** · **[PR #34](https://github.com/raydium-io/raydium-docs-v1/pull/34), [Owner API farm rewards](/docs/en/api-reference/owner-api-v1/overview):** Opened 19 November and still open. Corrects the Owner API stake endpoint documentation, removes the claimable-rewards claims and replaces the wallet guide's staking example. It replaces closed PR #18 and changes English pages only. This checkout does not carry it yet.
+- **11.26.26** · **[PR #41](https://github.com/raydium-io/raydium-docs-v1/pull/41), [CPMM creator fees and CLMM customizable pools](/docs/en/resources/devrel-edits/sdk-edits/create-pool):** Opened 26 November as a draft and still open. Documents the CPMM creator-fee option and the CLMM `createCustomizablePoolV2` builder for SDK `0.2.87-alpha`, quotes CPMM swaps with `computeSwapAmount`, and moves the canonical SDK pin from `0.2.64-alpha` to `0.2.87-alpha`. The change is in this checkout.

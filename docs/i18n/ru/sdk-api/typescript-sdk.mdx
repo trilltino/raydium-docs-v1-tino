@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 полный цикл — устано�
 </Info>
 
 <Info>
-  **Баннер версии.** На этой странице документируется `@raydium-io/raydium-sdk-v2@0.2.85-alpha`, версия, которую используют все примеры кода на этом сайте. SDK находится в статусе pre-1.0, и поверхность типов менялась между релизами — зафиксируйте вашу версию.
+  **Баннер версии.** На этой странице документируется `@raydium-io/raydium-sdk-v2@0.2.87-alpha`, версия, которую используют все примеры кода на этом сайте. SDK находится в статусе pre-1.0, и поверхность типов менялась между релизами — зафиксируйте вашу версию.
 
-  Закреплённая версия обновлена с `0.2.64-alpha` 2026-11-20. Репозиторий [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) устанавливает `0.2.85-alpha` в коммите, который используют обновлённые примеры создания пулов. В последний раз демо **запускались** на `0.2.42-alpha` (2026-04). Сигнатуры публичных билдеров повторно проверены по опубликованному пакету `0.2.85-alpha` 2026-11-20. Любое расхождение считайте ошибкой документации и [создайте issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  Закреплённая версия обновлена с `0.2.85-alpha` 2026-11-26. Репозиторий [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) устанавливает `0.2.85-alpha` в коммите, который используют обновлённые примеры создания пулов. В последний раз демо **запускались** на `0.2.42-alpha` (2026-04). Сигнатуры публичных билдеров повторно проверены по опубликованному пакету `0.2.87-alpha` 2026-11-26. Любое расхождение считайте ошибкой документации и [создайте issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
 </Info>
 
 ## Установка
@@ -149,7 +149,7 @@ const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in
   inputAmount: new BN(...),
-  swapResult: ...,           // required: from CurveCalculator.swapBaseInput/Output
+  swapResult: ...,           // required: from computeSwapAmount(...).swapResult or CurveCalculator
   slippage: 0.005,
   txVersion: TxVersion.V0,
   computeBudgetConfig: {

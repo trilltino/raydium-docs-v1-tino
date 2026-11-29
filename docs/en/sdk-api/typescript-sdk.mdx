@@ -4,9 +4,9 @@ description: "@raydium-io/raydium-sdk-v2 end-to-end — installation, the four m
 ---
 
 <Info>
-  **Version banner.** This page documents `@raydium-io/raydium-sdk-v2@0.2.85-alpha`, the pin every code demo in this site carries. The SDK is pre-1.0 and the type surface has evolved across releases — pin your version.
+  **Version banner.** This page documents `@raydium-io/raydium-sdk-v2@0.2.87-alpha`, the pin every code demo in this site carries. The SDK is pre-1.0 and the type surface has evolved across releases — pin your version.
 
-  The pin was advanced from `0.2.64-alpha` on 2026-11-20. The [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) repository installs `0.2.85-alpha` at the commit used by the updated pool-creation examples. The demos were last **executed** against `0.2.42-alpha` (2026-04). Their public builder signatures were re-checked against the published `0.2.85-alpha` package on 2026-11-20. Treat any mismatch as a documentation bug and [open an issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  The pin was advanced from `0.2.85-alpha` on 2026-11-26. The [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) repository installs `0.2.85-alpha` at the commit used by the updated pool-creation examples. The demos were last **executed** against `0.2.42-alpha` (2026-04). Their public builder signatures were re-checked against the published `0.2.87-alpha` package on 2026-11-26. Treat any mismatch as a documentation bug and [open an issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
 </Info>
 
 ## Install
@@ -143,7 +143,7 @@ const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in
   inputAmount: new BN(...),
-  swapResult: ...,           // required: from CurveCalculator.swapBaseInput/Output
+  swapResult: ...,           // required: from computeSwapAmount(...).swapResult or CurveCalculator
   slippage: 0.005,
   txVersion: TxVersion.V0,
   computeBudgetConfig: {

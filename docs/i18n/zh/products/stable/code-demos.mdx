@@ -12,10 +12,10 @@ description: "如何从 API 识别 Stable AMM 池、通过流动性模块进行�
 <Info>
   **版本信息**
 
-  - SDK：`@raydium-io/raydium-sdk-v2@0.2.64-alpha`
+  - SDK：`@raydium-io/raydium-sdk-v2@0.2.87-alpha`
   - 集群：Solana `mainnet-beta`
   - Stable AMM 程序 ID：`5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h`（参见 [`reference/program-addresses`](/docs/i18n/zh/reference/program-addresses)）
-  - 最后验证：**2026-09-09**，针对 SDK `0.2.64-alpha` 源代码和 `raydium-sdk-V2-demo` amm/trade 示例
+  - 最后验证：**2026-11-26**，针对 SDK `0.2.87-alpha` 源代码和 `raydium-sdk-V2-demo` amm/trade 示例
 
   SDK 的 `liquidity` 模块原生支持 Stable AMM 池。Stable 池在 `ApiV3PoolInfoStandardItem` 上显示为 **`version: 5`**（或 `pooltype: "StablePool"`）；相同的 `addLiquidity` / `removeLiquidity` / swap 辅助函数对它们和 AMM v4（`version: 4`）常数乘积池都适用——SDK 会自动检测变体并发出正确的指令。链下稳定曲线数学位于 `src/raydium/liquidity/stable.ts`。
 </Info>
