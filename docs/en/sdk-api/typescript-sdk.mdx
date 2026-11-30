@@ -62,7 +62,7 @@ raydium.account    // Wallet token accounts, ATA lookup and creation
 raydium.api        // The REST client (fetchPoolById, getCpmmConfigs, fetchLaunchConfigs, ...)
 ```
 
-`raydium.cpmm.createPool` takes an optional `creatorFeeOn` parameter in SDK `0.2.87-alpha`. With it, the SDK builds `InitializeV2` and the new pool charges a creator fee; without it, the SDK builds `Initialize`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
+`raydium.cpmm.createPool` takes an optional `creatorFeeOn` parameter in SDK `0.2.87-alpha`. Add it to charge a creator fee; the SDK then builds `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
 
 ## Transaction builders
 
@@ -107,7 +107,7 @@ Almost every builder internally fetches on-chain state: pool info (for quotes), 
 
 The CLMM facade exposes dynamic-fee, single-sided-fee, and limit-order features:
 
-- **`raydium.clmm.createCustomizablePool`** — creates the canonical customizable pool and accepts `collectFeeOnMint` and `dynamicFeeConfig`. The fee-collection mint must be one of the pool's mints; omit it to collect from the swap input. The old `collectFeeOn` parameter is deprecated and rejected.
+- **`raydium.clmm.createCustomizablePool`** — creates the canonical customizable pool and accepts `collectFeeOnMint` and `dynamicFeeConfig`. The fee-collection mint must be one of the pool's mints. By default, the pool collects fees from the swap input. The old `collectFeeOn` parameter is deprecated and rejected.
 - **`raydium.clmm.createCustomizablePoolV2`** — creates an additional pool at a nonzero-`seed_index` PDA. The SDK checks the first 100 seed indexes and selects the first available one. If all 100 are taken, it falls back to index 1, and `forerunCreate` always uses index 1. Both fail when index 1 already holds a pool ([SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235)). It accepts the same `collectFeeOnMint` and `dynamicFeeConfig` parameters. Use the canonical method instead if you need the original pool PDA.
 - **Dynamic fees** — supplying `dynamicFeeConfig` enables them. Classic `createPool` continues to work for default-fee pools.
 - **`raydium.clmm.openLimitOrder`** — open a single-tick limit order. Takes `poolInfo`, `baseIn` (direction), `orderTick`, `amount`, and optionally `tickArrayBitmap`, `noneIndex`, `ownerInfo`. Use the exported `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` helper to quantize the tick.

@@ -8,7 +8,7 @@ description: "CPMM adds InitializeV2, a permissionless pool-creation instruction
 </Info>
 
 <Note>
-  **SDK update, 2026-11-30.** `@raydium-io/raydium-sdk-v2@0.2.87-alpha` supports `InitializeV2` through `raydium.cpmm.createPool`. Pass the optional `creatorFeeOn` parameter to select `InitializeV2`; omit it to keep using `Initialize` with creator fees disabled.
+  **SDK update, 2026-11-30.** `@raydium-io/raydium-sdk-v2@0.2.87-alpha` supports `InitializeV2` through `raydium.cpmm.createPool`. To charge a creator fee, pass the optional `creatorFeeOn` parameter; the SDK then builds `InitializeV2`.
 </Note>
 
 Every CPMM pool has an `enable_creator_fee` flag and a `creator_fee_on` side, both fixed at creation. Until now, a creator could only set them through `InitializeWithPermission`, which needs an admin-issued `Permission` PDA. The public `Initialize` always stored the fee as disabled. In practice, only LaunchLab graduations and other gated flows could create a pool that charges a creator fee.
@@ -80,7 +80,7 @@ The three handlers now share one `initialize_pool` routine. The refactor does no
 ## Migration notes
 
 - **Pool creators.** Switch from `Initialize` to `InitializeV2` only if you want the creator fee on. Pass `Some(side)` and drop the `rent` account. `Initialize` keeps working.
-- **SDK users.** In `@raydium-io/raydium-sdk-v2@0.2.87-alpha`, pass `creatorFeeOn: FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken` to `raydium.cpmm.createPool` to build `InitializeV2`. Omit it to build `Initialize`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
+- **SDK users.** In `@raydium-io/raydium-sdk-v2@0.2.87-alpha`, pass `creatorFeeOn: FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken` to `raydium.cpmm.createPool` to build `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
 - **Indexers and routers.** Expect more pools with `enable_creator_fee = true`, created by ordinary wallets rather than LaunchLab. Quote from each pool's own `enable_creator_fee` and `creator_fee_on`, never from the creation path or the tier alone. Decode the new instruction if you track pool creation from instructions. Tracking from `PoolState` accounts needs no change.
 - **UIs.** Show whether a pool charges a creator fee and at what rate, since two pools on the same tier can now differ.
 - **LaunchLab and other permissioned flows.** No change. `InitializeWithPermission` is still the path when the payer and the recorded creator must differ.

@@ -362,7 +362,7 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint` must be one of the pool's two mints. The SDK sorts the mints and maps your selection to the on-chain `Token0Only` or `Token1Only` mode. Omit it to use `FromInput`. The old `collectFeeOn` SDK parameter is deprecated and rejected; the on-chain `CollectFeeOn` enum still exists.
+`collectFeeOnMint` must be one of the pool's two mints. The SDK sorts the mints and maps your selection to the on-chain `Token0Only` or `Token1Only` mode. By default, the pool collects fees from the swap input (`FromInput`). The old `collectFeeOn` SDK parameter is deprecated and rejected; the on-chain `CollectFeeOn` enum still exists.
 
 <Warning>
   **Supplying `dynamicFeeConfig` enables dynamic fees.** Omit it for a static-fee pool.

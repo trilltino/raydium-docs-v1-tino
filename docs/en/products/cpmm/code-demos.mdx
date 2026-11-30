@@ -43,7 +43,7 @@ Source: [`src/cpmm/createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk
 ```ts
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
-import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC, FeeOn }
+import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC }
   from "@raydium-io/raydium-sdk-v2";
 // (If you need every pool PDA at once, the exported helper is `getCreatePoolKeys`.
 //  There is no `getCpmmPdas`.)
@@ -69,7 +69,6 @@ const { execute, extInfo } = await raydium.cpmm.createPool({
   mintBAmount:     new BN(   160_000_000),  // 160 USDC (at 160/SOL)
   startTime:       new BN(0),               // open immediately
   feeConfig,
-  creatorFeeOn:    FeeOn.OnlyTokenA,        // optional; selects InitializeV2
   associatedOnly:  false,
   ownerInfo:       { useSOLBalance: true },
   txVersion:       TxVersion.V0,
@@ -88,10 +87,20 @@ A few things the SDK quietly takes care of:
 - Choosing the right token program (SPL Token vs Token-2022) per side.
 
 <Note>
-  **`createPool` builds `InitializeV2` when you pass `creatorFeeOn`.** This needs SDK `0.2.87-alpha`. Omit the parameter to build `Initialize`, which creates the pool with creator fees disabled.
+  **To charge a creator fee, add `creatorFeeOn` to `createPool`.** With SDK `0.2.87-alpha`, the SDK then builds `InitializeV2`.
 </Note>
 
-`FeeOn.OnlyTokenA` and `FeeOn.OnlyTokenB` charge the creator fee in `mintA` or `mintB` only. `FeeOn.BothToken` charges it in the input token of each swap. The pool charges its fee tier's `AmmConfig.creator_fee_rate`. See [`InitializeV2`](/docs/en/products/cpmm/instructions#initializev2) for the instruction details.
+```diff
+-import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC }
++import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC, FeeOn }
+   from "@raydium-io/raydium-sdk-v2";
+ ...
+   feeConfig,
++  creatorFeeOn:    FeeOn.OnlyTokenA,
+   associatedOnly:  false,
+```
+
+`FeeOn.OnlyTokenA` and `FeeOn.OnlyTokenB` charge the creator fee in `mintA` or `mintB` only. `FeeOn.BothToken` charges it in the input token of each swap. The rate comes from the fee tier (`AmmConfig`). See [`InitializeV2`](/docs/en/products/cpmm/instructions#initializev2) for the instruction details.
 
 After confirmation you can fetch the live pool state with:
 

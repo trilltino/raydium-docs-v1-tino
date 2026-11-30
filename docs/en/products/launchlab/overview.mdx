@@ -48,11 +48,7 @@ See [`products/launchlab/accounts`](/docs/en/products/launchlab/accounts) for la
 
 ## Pricing model
 
-LaunchLab supports constant-product, fixed-price, and linear-price curve configurations. Price behavior is curve-specific:
-
-- Constant-product and linear curves change price as base supply is bought or sold.
-- A fixed-price curve retains its configured price during curve trading.
-- All trades still need exact quote, fee, and slippage accounting.
+Launches use a constant-product bonding curve: buys raise the price and sells lower it. Every trade carries its quote, fees and slippage bound.
 
 See [`products/launchlab/bonding-curve`](/docs/en/products/launchlab/bonding-curve) for the formulas.
 

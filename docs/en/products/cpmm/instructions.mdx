@@ -171,7 +171,7 @@ The first 19 accounts are identical to [`Initialize`](#initialize), in the same 
 `remaining_accounts` work the same way as on `Initialize`: append the `SupportMintAssociated` PDA for any Token-2022 mint that needs the registry bypass.
 
 <Note>
-  **SDK `0.2.87-alpha` builds this instruction.** `raydium.cpmm.createPool` selects `InitializeV2` when you pass `creatorFeeOn` (`FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken`), and `Initialize` when you omit it. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
+  **SDK `0.2.87-alpha` builds this instruction.** To charge a creator fee, pass `creatorFeeOn` (`FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken`) to `raydium.cpmm.createPool`; the SDK then builds `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
 
   If you construct instructions directly, you can adapt an existing `Initialize` builder: change the discriminator, append the `creator_fee_on` bytes, and drop `rent`. If you leave `rent` in, Anchor passes it through as a `remaining_accounts` entry, and the support-mint scan skips it because it is not a CPMM-owned account. Drop it anyway to save the account slot.
 </Note>

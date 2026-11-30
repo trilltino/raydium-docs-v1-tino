@@ -21,7 +21,7 @@ LaunchLab lets creators issue tokens and bootstrap initial liquidity through a b
 
 1. A creator configures token metadata and launch parameters. `GlobalConfig` supplies protocol and deployment limits; `PlatformConfig` supplies platform fees, launch rules, and migration settings.
 2. The launch opens on its bonding curve. Buyers and sellers trade directly against it.
-3. Price behavior depends on the curve. Constant-product and linear curves change price with trading; a fixed-price curve keeps its configured price constant.
+3. Buys raise the curve price and sells lower it.
 4. When the launch meets its funding condition, curve trading closes.
 5. The authorized migration wallet creates the CPMM pool and handles the LP according to the platform configuration.
 6. Users then trade the token through Raydium Swap and aggregators that have indexed the pool.

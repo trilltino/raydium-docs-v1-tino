@@ -1,6 +1,6 @@
 ---
 title: "Buying a LaunchLab token"
-description: "How to find, research, and buy a token on Raydium LaunchLab, including curve types, fees, slippage, launch states, and migration risks."
+description: "How to find, research, and buy a token on Raydium LaunchLab, including the bonding curve, fees, slippage, launch states, and migration risks."
 ---
 
 <Warning>
@@ -9,7 +9,7 @@ description: "How to find, research, and buy a token on Raydium LaunchLab, inclu
 
 ## What LaunchLab tokens are
 
-LaunchLab tokens trade against a program-managed bonding curve during fundraising. Price behavior depends on the selected curve: constant-product and linear curves change price as supply is bought or sold, while a fixed-price curve keeps its configured price constant.
+LaunchLab tokens trade against a constant-product bonding curve during fundraising: buys raise the price and sells lower it.
 
 When the launch reaches its funding threshold, curve trading closes and Raydium's migration wallet creates a CPMM pool, where the token then trades.
 
@@ -31,7 +31,7 @@ A curve trade can include protocol, platform, creator and referral fees. The quo
 
 ### Understand the curve mechanics
 
-On price-responsive curves, buys raise the price and sells lower it, so a large trade can move execution before your transaction lands. Fixed-price launches keep the curve price constant. Use the quote and slippage bound to limit what you accept.
+Buys raise the price and sells lower it, so a large trade can move execution before your transaction lands. Use the quote and slippage bound to limit what you accept.
 
 ## Step-by-step: buying via the UI
 
@@ -70,7 +70,7 @@ When the funding threshold is reached, curve trading closes and the authorized m
 | Liquidity-control risk | Check the actual lock and burn records. Current migrations assign the combined locked-LP Fee Key to the configured platform wallet; creator-owned Fee Keys belong to historical migrations under the earlier model. |
 | Migration delay | A launch that reaches its threshold waits for the authorized wallet to run migration. |
 | No graduation | If the launch never meets its funding condition, it remains on the curve. Selling back to the curve can return less quote than you paid. |
-| Price and execution risk | Prices and available liquidity can change before your transaction executes. Fixed-price curves remove curve-price movement; token and program risks remain. |
+| Price and execution risk | Prices and available liquidity can change before your transaction executes. |
 | Token authority risk | Check Token-2022 transfer-fee authorities, other extensions, holder concentration and project control, as well as mint revocation. |
 | Fake tokens | Scammers create look-alike tokens. Verify the mint address independently. |
 | Smart-contract risk | No on-chain program is risk-free. Only use funds you are prepared to put at risk. |
