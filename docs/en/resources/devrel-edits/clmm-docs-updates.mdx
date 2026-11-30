@@ -7,7 +7,7 @@ description: "PR #47: CLMM accounts, tick-array and bitmap requirements, instruc
 |---|---|
 | **Pull request** | [#47](https://github.com/raydium-io/raydium-docs-v1/pull/47) |
 | **Draft title** | `docs(clmm): update accounts, instructions and SDK guidance` |
-| **Changed files** | 37: 11 English, 13 locale `accounts.mdx`, 13 locale `api-v3.yaml` (38 on the remote head `6a1706e6`) |
+| **Changed files** | 38: 12 English, 13 locale `accounts.mdx`, 13 locale `api-v3.yaml` (also 38 on the remote head `6a1706e6`, a different set that includes the math page) |
 | **Review status** | Ready for review — not pushed |
 | **Engineering-review dependencies** | CLMM-002, 003 (fee-growth part), 004, 006, 007, 008 and the SDK `splitFee` / `computeDynamicFeeRate` discrepancies, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#clmm-mathematics) |
 
@@ -16,7 +16,7 @@ description: "PR #47: CLMM accounts, tick-array and bitmap requirements, instruc
 ## Pages changed
 
 - [CLMM accounts](/docs/en/products/clmm/accounts), [instructions](/docs/en/products/clmm/instructions), [fees](/docs/en/products/clmm/fees), [code demos](/docs/en/products/clmm/code-demos), [overview](/docs/en/products/clmm/overview), [ticks and positions](/docs/en/products/clmm/ticks-and-positions)
-- [TypeScript SDK](/docs/en/sdk-api/typescript-sdk), [API v3 spec](/docs/en/api-reference/openapi/api-v3.yaml) and its 13 locale copies, [Error codes](/docs/en/reference/error-codes), [Farm overview](/docs/en/products/farm-staking/overview), [CLMM math algorithm](/docs/en/algorithms/clmm-math)
+- [TypeScript SDK](/docs/en/sdk-api/typescript-sdk), [API v3 spec](/docs/en/api-reference/openapi/api-v3.yaml) and its 13 locale copies, [API v3 overview](/docs/en/api-reference/api-v3/overview), [Error codes](/docs/en/reference/error-codes), [Farm overview](/docs/en/products/farm-staking/overview), [CLMM math algorithm](/docs/en/algorithms/clmm-math)
 - 13 locale `products/clmm/accounts.mdx` pages: the `PoolState.owner` comment only
 
 ## Before and after
@@ -66,17 +66,16 @@ docs(clmm): update accounts, instructions and SDK guidance
 
 ## Problem addressed
 
-The CLMM pages named collection instructions that don't exist, said swaps and increase-liquidity create tick arrays, gave an outdated fee-tier table, and used SDK parameters the current SDK rejects.
+The CLMM pages named fee- and reward-collection instructions the program doesn't have, said swaps and liquidity increases create tick arrays, gave an outdated fee-tier table, and used SDK parameters the current SDK doesn't take.
 
 ## Changes made
 
-- `products/clmm/accounts.mdx`, `products/clmm/ticks-and-positions.mdx`: `PoolState.owner` as the pool creator, the bitmap extension created with every pool, tick-array creation and rent, position-NFT authority, limit-order fields and the account lifecycle.
-- `products/clmm/instructions.mdx`: `open_time`, remaining-account rules, collection through `DecreaseLiquidity`, limit-order instructions, reward signers, dynamic-fee config bounds and requested-amount protocol and fund collection.
-- `products/clmm/fees.mdx`: tier selection, single-sided fee tokens, dynamic-fee parameter bounds, reward and collection instructions and signers.
-- `products/clmm/code-demos.mdx`, `sdk-api/typescript-sdk.mdx`: SDK `0.2.87-alpha` builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint`, and `createCustomizablePoolV2` with its seed-index behaviour.
+- `products/clmm/accounts.mdx`, `products/clmm/ticks-and-positions.mdx`: `PoolState.owner` as the pool creator, the bitmap extension every pool creates, when tick arrays are created and who pays, position-NFT authority, limit-order fields and the account lifecycle.
+- `products/clmm/instructions.mdx`: `open_time`, remaining-account rules, fee and reward collection through `DecreaseLiquidity`, the limit-order instructions, reward signers, dynamic-fee config bounds, and requested-amount protocol and fund collection.
+- `products/clmm/fees.mdx`: tier selection, single-sided fee tokens, dynamic-fee parameter bounds, and reward and collection signers.
+- `products/clmm/code-demos.mdx`, `sdk-api/typescript-sdk.mdx`: SDK `0.2.87-alpha` builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint` and `dynamicFeeConfig`, and `createCustomizablePoolV2` with its seed-index behaviour.
+- `api-reference/openapi/api-v3.yaml`, `api-reference/api-v3/overview.mdx`: the dynamic-fee config endpoint names the SDK's `dynamicFeeConfig` parameter in place of `enableDynamicFee`.
 - `products/clmm/overview.mdx`, `algorithms/clmm-math.mdx`, `products/farm-staking/overview.mdx`, `reference/error-codes.mdx`: the same collection and tick-array corrections where those pages repeat them.
-- `api-reference/openapi/api-v3.yaml` and its 13 locale copies: `dynamicFeeConfig` replaces the nonexistent `enableDynamicFee`.
-- 13 locale `products/clmm/accounts.mdx` pages: the `PoolState.owner` comment.
 
 ## Result
 
@@ -84,8 +83,9 @@ Integrators get account lists, instruction behaviour and SDK calls that match th
 
 ## Verification
 
-- Program source: `raydium-clmm` at `6d7a0f8`. SDK: published `0.2.87-alpha` package source.
-- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation. Swap-step, limit-order settlement, dynamic-fee, fee-growth and reward-growth calculations keep their current wording in this PR.
-- Locale changes mirror the retained English changes only.
-- Examples were not executed on a cluster.
+- Program: `raydium-clmm` at `6d7a0f8`. SDK: the published `0.2.87-alpha` package source. The TypeScript blocks on Code demos were type-checked against `0.2.87-alpha` on 26 November 2026.
+- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. Swap-step, limit-order settlement, dynamic-fee, fee-growth and reward-growth calculations keep their current wording in this PR.
+- Examples were not run on a cluster.
+
+These changes should be made across all languages. The `api-v3.yaml` description and the `PoolState.owner` comment in `products/clmm/accounts.mdx` are already updated in all 13 locales.
 ```

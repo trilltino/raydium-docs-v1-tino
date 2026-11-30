@@ -56,6 +56,7 @@ description: "PR #48: liquidity-provider and LaunchLab user flows: pool selectio
 - An evidence path that exists only in this checkout.
 - A table that placed `enable_creator_fee` on `AmmConfig`; it is a `PoolState` field, so the upstream sentence was restored.
 - Redundant creator-fee exclusions.
+- References to a curve type or a selected curve: launches use the constant-product curve.
 
 ## Verification
 
@@ -69,14 +70,14 @@ docs: update liquidity-provider and LaunchLab user flows
 
 ## Problem addressed
 
-The liquidity-provider and LaunchLab guides mixed current behaviour with retired models: AMM v4 orderbook operations, CLMM and farm claim instructions that don't exist, an automatic LaunchLab graduation step, a creator Fee Key from every migration and an outdated referral rate.
+The liquidity-provider and LaunchLab guides mixed current behaviour with retired models: AMM v4 order-book operations, separate CLMM and farm claim instructions, an automatic LaunchLab graduation step, a creator Fee Key from every migration, and an outdated referral rate.
 
 ## Changes made
 
-- LaunchLab product pages (`index`, `overview`, `accounts`, `instructions`, `platforms`, `vesting`): no separate graduate instruction; the authorized migration wallet creates the CPMM pool; the constant-product bonding curve; CPMM-only new launches; when the vesting clock starts; platform fee, Fee Key and creator-of-record settings.
-- LaunchLab user flows (`launchlab-overview`, `buying-a-launchlab-token`, `creating-a-launchlab-token`, `how-creator-fees-work`, `earn-referral-fees-launchlab`, `launchlab-platforms`, `launch-token-launchlab`, `referrals-and-blinks`): creation modes and current UI limits, launch status, fee components, the 1% UI referral rate, Fee Key ownership after the 2026-08-17 upgrade, and vesting records.
-- Liquidity flows (`add-remove-liquidity`, `claim-rewards`, `burn-and-earn`, `choosing-a-pool-type`, `migrate-amm-v4-to-cpmm`, `index`): collection and harvest behaviour, partial CPMM locks, current AMM v4 behaviour and pool selection.
-- Farm and shared pages (`products/farm-staking/instructions`, `products/farm-staking/overview`, `reference/glossary`, `introduction/what-is-raydium`, `integration-guides/cpi-integration`, `sdk-api/rust-cpi`, `index`): farm claims with `Withdraw(0)` on every version and its Farm v6 account order, and the LaunchLab migration model.
+- LaunchLab product pages (`index`, `overview`, `accounts`, `instructions`, `platforms`, `vesting`): the constant-product bonding curve; curve trading closes at the funding threshold and the authorized migration wallet creates the CPMM pool; new launches migrate to CPMM; the vesting clock starts when fundraising completes; platform fee, Fee Key and creator-of-record settings.
+- LaunchLab user flows (`launchlab-overview`, `buying-a-launchlab-token`, `creating-a-launchlab-token`, `how-creator-fees-work`, `earn-referral-fees-launchlab`, `launchlab-platforms`, `launch-token-launchlab`, `referrals-and-blinks`, `user-flows/index`): JustSendIt and Advanced modes with current UI limits, launch status, fee components, the 1% UI referral rate, Fee Key ownership after the 2026-08-17 upgrade, and vesting records.
+- Liquidity flows (`add-remove-liquidity`, `claim-rewards`, `burn-and-earn`, `choosing-a-pool-type`, `migrate-amm-v4-to-cpmm`): harvest and collection from the UI, partial CPMM locks, current AMM v4 behaviour and pool selection.
+- Farm and shared pages (`products/farm-staking/instructions`, `products/farm-staking/overview`, `integration-guides/cpi-integration`, `sdk-api/rust-cpi`, `index.mdx`, `reference/glossary`, `introduction/what-is-raydium`): farm claims with a zero-amount `Withdraw` on every version, the Farm v6 claim accounts, and the LaunchLab migration model.
 
 ## Result
 
@@ -84,7 +85,9 @@ Users get guides that match what Raydium does today, and integrators find the ma
 
 ## Verification
 
-- LaunchLab implementation source is not public. The changes follow the published IDL and SDK, configuration reads, and sampled mainnet farm-claim and vesting transactions.
-- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation, including the fee-APR methodology and fee-formula examples.
-- Unreleased functionality is not documented as current behaviour.
+- LaunchLab, LP-Lock and Farm implementation source is not public. The changes follow the published IDL and SDK, the official LP-Lock CPI interface, configuration reads, the production UI, and sampled mainnet farm-claim and vesting transactions.
+- Mathematical findings from the review, including the fee-APR example and the fee-formula examples, are recorded separately for Raydium's smart-contract engineers.
+- The pages describe released functionality.
+
+These changes should be made across all languages.
 ```

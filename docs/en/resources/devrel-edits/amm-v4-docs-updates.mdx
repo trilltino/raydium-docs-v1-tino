@@ -74,15 +74,15 @@ docs(amm-v4): update current program and instruction guidance
 
 ## Problem addressed
 
-The AMM v4 chapter described the retired OpenBook hybrid as the current design, gave incomplete account lists and arguments, and named instructions and SDK behaviour that no longer match the program.
+The AMM v4 chapter described parts of the retired OpenBook hybrid as current, and its account lists, arguments, signers, errors and status values didn't match the program. Integrators who build, parse or sign AMM v4 instructions need the current layouts.
 
 ## Changes made
 
-- `products/amm-v4/accounts.mdx`: adds the program-wide `AmmConfig` and the `amm_authority` PDA; describes the live `TargetOrders` baseline; corrects vault derivation, the `status` example, the legacy market fields and the account lifecycle.
-- `products/amm-v4/instructions.mdx`: account layouts, arguments, signers, checks and errors for `Initialize2`, `Deposit`, `Withdraw`, the v1 and V2 swaps, `WithdrawPnl`, `SetParams`, `CreateConfigAccount` and `UpdateConfigAccount`.
-- `products/amm-v4/code-demos.mdx`: SDK `0.2.87-alpha` builder behaviour, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders.
-- `products/amm-v4/fees.mdx`: the program-wide config, `SetParams` fee changes, `WithdrawPnl` signers and destinations, and the SDK's fixed-fee quoting.
-- `products/amm-v4/overview.mdx`, `products/amm-v4/index.mdx`, `index.mdx`, `user-flows/swap.mdx`, `solana-fundamentals/spl-token-and-token-2022.mdx`: describe AMM v4 as the current constant-product pool.
+- `products/amm-v4/accounts.mdx`: adds the program-wide `AmmConfig` and the `amm_authority` PDA, describes the `TargetOrders` protocol-fee baseline, and corrects vault derivation, the `status` values, the legacy market fields and the account lifecycle.
+- `products/amm-v4/instructions.mdx`: accounts, arguments, signers, checks and errors for `Initialize2`, `Deposit`, `Withdraw`, the v1 and V2 swaps, `WithdrawPnl`, `SetParams`, `CreateConfigAccount`, `UpdateConfigAccount` and `WithdrawExcessLamports`.
+- `products/amm-v4/code-demos.mdx`: SDK `0.2.87-alpha` builders, the keyed `poolKeys` object, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders.
+- `products/amm-v4/fees.mdx`: per-pool fees and `SetParams`, `WithdrawPnl` signers and destinations, and the SDK's fixed-fee quote.
+- `products/amm-v4/overview.mdx`, `products/amm-v4/index.mdx`, `index.mdx`, `user-flows/swap.mdx`, `solana-fundamentals/spl-token-and-token-2022.mdx`: AMM v4 as the current constant-product pool, reached through the v1 and V2 swap entrypoints, for classic SPL tokens.
 
 ## Result
 
@@ -90,7 +90,9 @@ Integrators can build, parse and sign current AMM v4 instructions from the docs,
 
 ## Verification
 
-- Program source: `raydium-amm` at `9c54069`. SDK: published `0.2.87-alpha` package source and `raydium-sdk-V2-demo`.
-- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation. The swap, deposit, withdrawal and PnL-settlement formulas, the worked examples and the compute figures keep their current wording in this PR.
-- Examples were not executed on a cluster.
+- Program: `raydium-amm` at `9c54069`. SDK: the published `0.2.87-alpha` package source and `raydium-sdk-V2-demo`.
+- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. The swap, deposit, withdrawal and PnL-settlement formulas, the worked examples and the compute figures keep their current wording in this PR.
+- Examples were checked against the program and SDK source and were not run on a cluster.
+
+These changes should be made across all languages.
 ```

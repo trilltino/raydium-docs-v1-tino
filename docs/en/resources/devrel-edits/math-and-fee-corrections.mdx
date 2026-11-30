@@ -15,7 +15,7 @@ description: "Mathematical discrepancies found in the AMM v4, CPMM and CLMM docu
 | **Pull request** | [#49](https://github.com/raydium-io/raydium-docs-v1/pull/49) (draft) |
 | **Draft title** | `docs: AMM mathematics discrepancies for engineering review` |
 | **Changed files** | 4, down from a cumulative 95 |
-| **Review status** | Ready for review — not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. | Stendhal hasn't reviewed the maths; it awaits Raydium's smart-contract engineers.
+| **Review status** | Ready for review — not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. Stendhal hasn't reviewed the maths; it awaits Raydium's smart-contract engineers. |
 | **Recommendation** | Keep #49 as a narrow draft. It shows engineers the proposed math pages in context, while the rest of the findings stay on this page until engineering decides. |
 
 The draft changes only the four pages that are mathematical throughout:
@@ -127,25 +127,26 @@ docs: AMM mathematics discrepancies for engineering review
 
 ## Problem addressed
 
-The AMM v4, CPMM and CLMM math pages state formulas, rounding rules and worked examples that differ from the programs' integer code. Raydium's smart-contract engineers should decide the final mathematical wording, so these corrections are kept out of the product pull requests.
+The AMM v4, CPMM and CLMM math pages state formulas, rounding rules and worked examples that differ from the programs' integer code. Raydium's smart-contract engineers decide the final mathematical wording, so these corrections sit apart from the product pull requests.
 
 ## Changes made
 
-Proposed corrections, for review only:
+This draft now carries only the four math pages. Proposed corrections, for engineering review:
 
-- `algorithms/constant-product.mdx`: the CPMM combined-fee rounding and creator-fee side, and AMM v4's deferred PnL settlement.
+- `algorithms/constant-product.mdx`: CPMM combined-fee rounding and the creator-fee side, and AMM v4's deferred PnL settlement.
 - `products/amm-v4/math.mdx`: swap, exact-output, deposit and withdrawal formulas with their rounding; the settlement step and its effect on `k`; a corrected worked example.
 - `products/cpmm/math.mdx`: the exact-input output formula, the invariant on fee-excluded vaults, rounding, exact-output transfer-fee ordering and the observation update rule.
 - `products/clmm/math.mdx`: step fees by branch and fee side, limit-order matching and hold-back, dynamic-fee rounding and reference update, and reward accrual out of range.
 
+The related findings on fee, instruction and code-demo pages, the SDK arithmetic discrepancies and the compute measurements are listed in the review notes with their evidence.
+
 ## Result
 
-Engineers can review each proposed formula against the program in one place, without the product documentation changes.
+Engineers can review each proposed formula against the program in one place, separately from the product documentation changes.
 
 ## Verification
 
-- Program source: `raydium-amm` `9c54069`, `raydium-cp-swap` `3d69122`, `raydium-clmm` `6d7a0f8`; SDK `0.2.87-alpha` (`44d856a`).
-- Earlier native test runs: CPMM 34 and CLMM 209 tests passed; AMM v4 passed 10 new tests. They were not rerun for this PR.
-- Findings that sit on fee, instruction and code-demo pages, SDK arithmetic discrepancies and compute measurements are listed in the review notes with their evidence.
-- None of these corrections has been approved by engineering. Do not merge until they are.
+- Program source: `raydium-amm` `9c54069`, `raydium-cp-swap` `3d69122`, `raydium-clmm` `6d7a0f8`. SDK: `0.2.87-alpha` (`44d856a`).
+- Earlier native test runs: 34 CPMM and 209 CLMM tests passed, and AMM v4 passed 10 new tests. They were not rerun for this narrowed draft.
+- Merge after Raydium's smart-contract engineers approve each formula.
 ```

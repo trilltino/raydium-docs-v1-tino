@@ -79,16 +79,16 @@ docs(cpmm): update accounts, instructions and integration guidance
 
 ## Problem addressed
 
-The CPMM pages misdescribed account fields, instruction arguments and signers, the supported-mint registry, live fee settings and the SDK collection builders.
+The CPMM pages misdescribed account fields, instruction arguments and signers, the supported-mint registry, live fee settings and the SDK's creator-fee collection builders.
 
 ## Changes made
 
-- `products/cpmm/accounts.mdx`: pool-state addressing, `pool_creator`, the `creator_fee_on` modes, `AmmConfig` fields, the `Permission` seed, the `SupportMintAssociated` remaining-account rule and the account lifecycle.
-- `products/cpmm/instructions.mdx`: arguments, accounts, signers and errors for each instruction; `InitializeWithPermission` and the registry instructions; requested-amount collection; `UpdateAmmConfig` accounts.
-- `products/cpmm/fees.mdx`: collection signers and amounts, the creator-fee-share fallback, live tier values, and reading rates from the `AmmConfig` and `CreatorFeeShare` accounts.
-- `products/cpmm/code-demos.mdx`: SDK `0.2.87-alpha` deposit, withdrawal and creator-fee collection, including permissionless collection.
-- `products/cpmm/overview.mdx`, `products/cpmm/index.mdx`: the Token-2022 allow-list, collection permissions and account counts.
-- `reference/error-codes.mdx`, `reference/program-addresses.mdx`, `reference/changelog/2026-09-19-cpmm-creator-fee-protocol-share.mdx`: error causes, the creator-fee-share authority and live `AmmConfig` values, and a dated note on current share rates.
+- `products/cpmm/accounts.mdx`: pool-state addressing (canonical PDA or signer keypair), `pool_creator`, the `status` bits, the creator-fee fields, `AmmConfig` fields, the `Permission` seed, the `SupportMintAssociated` rule and the account lifecycle.
+- `products/cpmm/instructions.mdx`: accounts, arguments, signers and errors for each instruction, including `InitializeWithPermission`, the permission and support-mint registry instructions, requested-amount protocol and fund collection, and the `UpdateAmmConfig` accounts.
+- `products/cpmm/fees.mdx`: who collects each fee and where it goes, the creator-fee share and its fallback, an example tier, and reading rates from the `AmmConfig` and `CreatorFeeShare` accounts.
+- `products/cpmm/code-demos.mdx`: SDK `0.2.87-alpha` deposit, withdrawal and creator-fee collection, including the permissionless path.
+- `products/cpmm/overview.mdx`, `products/cpmm/index.mdx`: the Token-2022 extension allow-list, collection permissions and account counts.
+- `reference/error-codes.mdx`, `reference/program-addresses.mdx`, `reference/changelog/2026-09-19-cpmm-creator-fee-protocol-share.mdx`: error causes, the creator-fee-share authority, the live `AmmConfig` index `0` values, and a dated note on current share rates.
 - `ray/protocol-fees.mdx`, `getting-started/faq.mdx`, `quick-start/swap-from-cli.mdx`: the creator fee as a fee category, what the Fee Key collects, and the slippage error name.
 
 ## Result
@@ -97,8 +97,10 @@ Integrators get the accounts, signers, arguments and fee settings they need to b
 
 ## Verification
 
-- Program source: `raydium-cp-swap` at `3d69122`. SDK: published `0.2.87-alpha` package source. Mainnet `AmmConfig` values read on 21 November 2026.
-- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation. Swap-output, combined-fee rounding, invariant, reserve, LP-supply and quote corrections, and compute comparisons, are not in this PR.
-- Pool creation with `creatorFeeOn` is documented in #41. The Stable AMM pages are unchanged.
-- Examples were not executed on a cluster.
+- Program: `raydium-cp-swap` at `3d69122`. SDK: the published `0.2.87-alpha` package source. Mainnet `AmmConfig` values read on 21 November 2026.
+- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. Swap output, fee rounding, the invariant, reserves, LP supply, quotes and compute comparisons keep their current wording in this PR.
+- Pool creation with `creatorFeeOn` is documented in #41.
+- Examples were checked against the program and SDK source and were not run on a cluster.
+
+These changes should be made across all languages.
 ```
