@@ -9,6 +9,18 @@ description: "Every correction to the CLMM chapter, grouped by why it was needed
 
 The mathematical and fee-distribution corrections are summarised below and listed one line each, as Was and Now with why it matters, on [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections). A 2026-11-27 recheck there completed the step-fee branches and corrected the Math page's worked-example liquidity and decay rounding.
 
+## Final PR scope
+
+- **PR:** [#47](https://github.com/raydium-io/raydium-docs-v1/pull/47)
+- **Title preview:** `docs: correct CLMM accounts, instructions, math and SDK guidance`
+- **Description preview:** Corrects CLMM accounts, instructions, fee tiers, fee-side behavior, integer math, SDK examples, dynamic-fee API guidance, errors, and matching localized mirrors.
+- **Changed files:** 38 originally; 38 after finalisation.
+- **Retained:** All existing CLMM product, API, SDK, error-code, farm-collection, and directly corresponding localization changes.
+- **Reassigned from PR #49:** Final CLMM math and fee refinements now live in `accounts.mdx`, `code-demos.mdx`, `fees.mdx`, `instructions.mdx`, `math.mdx`, and `ticks-and-positions.mdx`.
+- **Reverted:** None. No new translations were added.
+- **Remote branch:** `docs/clmm-docs-updates`, pushed at `6a1706e6`.
+- **Verification:** The final diff name list, stat, and whitespace check were reviewed against `upstream/main`. Prior source, mainnet, type-check, and numerical results below were not rerun during finalisation.
+
 ## Pages edited
 
 - [Overview](/docs/en/products/clmm/overview): corrects the opening cost, the limit-order and OpenBook statements, and when fees are paid.

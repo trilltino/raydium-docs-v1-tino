@@ -7,7 +7,21 @@ description: "Every math and fee correction on the AMM v4, CPMM and CLMM product
   **Pending engineering validation.** These corrections follow the public program source, the SDK and tests run against both. Raydium's smart-contract engineers validate them before they are final.
 </Warning>
 
-- 2026-11-28 · **Math and fee review:** lists the 37 math and fee corrections on the AMM v4, CPMM and CLMM product pages, from the [AMM v4](/docs/en/resources/devrel-edits/amm-v4-docs-updates), [CPMM](/docs/en/resources/devrel-edits/cpmm-docs-updates) and [CLMM](/docs/en/resources/devrel-edits/clmm-docs-updates) records, one line each. Every correction was rechecked against the programs' own code. [Upstream draft PR #49](https://github.com/raydium-io/raydium-docs-v1/pull/49) is stacked on PRs #45–#48 and will be rebased onto `main` after they merge.
+- 2026-11-28 - **Math and fee review:** lists the 37 corrections now assigned to the [AMM v4](/docs/en/resources/devrel-edits/amm-v4-docs-updates), [CPMM](/docs/en/resources/devrel-edits/cpmm-docs-updates), and [CLMM](/docs/en/resources/devrel-edits/clmm-docs-updates) PRs. [Draft PR #49](https://github.com/raydium-io/raydium-docs-v1/pull/49) still has its original 95-file cumulative remote diff, but no independent correction remains after reassignment. Closing it is recommended, subject to approval.
+
+## Final PR scope
+
+- **PR:** [#49](https://github.com/raydium-io/raydium-docs-v1/pull/49)
+- **Current title:** `docs: correct AMM v4, CPMM and CLMM math and fee formulas`
+- **Original changed files:** 95.
+- **Independent final changed files:** 0.
+- **Reassigned:** 3 AMM v4 files to PR #45, 5 CPMM files to PR #46, and 6 CLMM files to PR #47.
+- **Removed from the proposed scope:** Every inherited change from PRs #45 through #48.
+- **Recommendation:** Close PR #49 after approval. No replacement title or description is needed because manufacturing a separate diff would duplicate the product PRs.
+- **Remote status:** Left unchanged as an open 95-file draft at `c9257fd8`; it was not pushed, force-pushed, or closed.
+- **Verification:** The two-commit graph and complete final-commit diff were compared with the destination product branches. All 14 file versions at the parent matched their destination branches exactly. The prior technical results below were not rerun during finalisation.
+
+This internal page remains the cross-product Was/Now catalog. It is not part of any upstream PR.
 
 **Scope.** This page covers only the AMM v4, CPMM and CLMM product pages. The user-flow and LaunchLab corrections are recorded on the [user-flow record](/docs/en/resources/devrel-edits/user-flow-docs-updates). Two CPMM corrections on reference pages are recorded on the [CPMM record](/docs/en/resources/devrel-edits/cpmm-docs-updates), not here: the creator-fee default on the FAQ and Protocol fees pages, and the priority-fee arithmetic on Fee comparison.
 

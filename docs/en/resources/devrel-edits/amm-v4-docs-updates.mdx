@@ -9,6 +9,18 @@ description: "Every correction to the AMM v4 chapter, grouped by why it was need
 
 The mathematical and fee-distribution corrections are summarised below and listed one line each, as Was and Now with why it matters, on [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections). A 2026-11-27 recheck there found that "`k` shrinks by 12% of the growth" holds for `√k`, not for `k`, and corrected the Math page.
 
+## Final PR scope
+
+- **PR:** [#45](https://github.com/raydium-io/raydium-docs-v1/pull/45)
+- **Title preview:** `docs: align the AMM v4 chapter with the constant-product program`
+- **Description preview:** Updates the seven AMM v4 pages and directly related guidance for the current constant-product program, retired OpenBook behavior, accounts, instructions, SDK use, fees, and integer math.
+- **Changed files:** 11 originally; 11 after finalisation.
+- **Retained:** The seven AMM v4 product pages and four directly related supporting pages.
+- **Reassigned from PR #49:** Final math and fee refinements now live in `fees.mdx`, `instructions.mdx`, and `math.mdx`.
+- **Reverted:** None.
+- **Remote branch:** `docs/amm-v4-docs-updates`, pushed at `9213dce4`.
+- **Verification:** The final diff name list, stat, and whitespace check were reviewed against `upstream/main`. Prior source, measurement, and numerical checks below were not rerun during finalisation.
+
 ## Pages edited
 
 - [AMM v4 chapter](/docs/en/products/amm-v4): updates the chapter summary and navigation to describe the current constant-product program instead of the retired OpenBook hybrid.
