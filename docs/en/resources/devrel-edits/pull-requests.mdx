@@ -50,7 +50,7 @@ Pick a record to see what changed. Each one lists the pages it changed, quotes t
 
 ## Pull requests
 
-Upstream pull requests opened from this checkout, with their status and what each one changes.
+Upstream pull requests opened from this checkout, with their status and what each one changes. Statuses were last checked on 30 November 2026.
 
 ### Open
 
@@ -58,3 +58,16 @@ Upstream pull requests opened from this checkout, with their status and what eac
 - **11.19.26** · **[PR #35](https://github.com/raydium-io/raydium-docs-v1/pull/35), [architecture diagram suggestion](/docs/en/protocol-overview/architecture):** Opened 19 November and still open. Suggests a more readable architecture diagram with an example layout and leaves the page itself unchanged. This checkout uses the example layout in place of the Mermaid diagram.
 - **11.19.26** · **[PR #34](https://github.com/raydium-io/raydium-docs-v1/pull/34), [Owner API farm rewards](/docs/en/api-reference/owner-api-v1/overview):** Opened 19 November and still open. Corrects the Owner API stake endpoint documentation, removes the claimable-rewards claims and replaces the wallet guide's staking example. It replaces closed PR #18 and changes English pages only. This checkout does not carry it yet.
 - **11.26.26** · **[PR #41](https://github.com/raydium-io/raydium-docs-v1/pull/41), [CPMM creator fees and CLMM customizable pools](/docs/en/resources/devrel-edits/sdk-edits/create-pool):** Opened 26 November as a draft and still open. Documents the CPMM creator-fee option and the CLMM `createCustomizablePoolV2` builder for SDK `0.2.87-alpha`, quotes CPMM swaps with `computeSwapAmount`, and moves the canonical SDK pin from `0.2.64-alpha` to `0.2.87-alpha`. The change is in this checkout.
+- **11.29.26** · **[PR #45](https://github.com/raydium-io/raydium-docs-v1/pull/45), [AMM v4 docs updates](/docs/en/resources/devrel-edits/amm-v4-docs-updates):** Opened 29 November, ready for review and still open. Aligns the AMM v4 chapter with the current constant-product program. The changes are in this checkout.
+- **11.29.26** · **[PR #46](https://github.com/raydium-io/raydium-docs-v1/pull/46), [CPMM docs updates](/docs/en/resources/devrel-edits/cpmm-docs-updates):** Opened 29 November, ready for review and still open. Corrects CPMM fees, instructions, accounts and SDK guidance. The changes are in this checkout.
+- **11.29.26** · **[PR #47](https://github.com/raydium-io/raydium-docs-v1/pull/47), [CLMM docs updates](/docs/en/resources/devrel-edits/clmm-docs-updates):** Opened 29 November, ready for review and still open. Corrects CLMM accounts, instructions, math and SDK guidance. The changes are in this checkout.
+- **11.29.26** · **[PR #48](https://github.com/raydium-io/raydium-docs-v1/pull/48), [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates):** Opened 29 November, ready for review and still open. Corrects the liquidity-provider and LaunchLab user flows. The changes are in this checkout.
+- **11.29.26** · **[PR #49](https://github.com/raydium-io/raydium-docs-v1/pull/49), [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections):** Opened 29 November as a draft and still open. Stacked on PRs #45–#48, with the math-only changes in its final commit. It will be rebased onto `main` after those four merge. The changes are in this checkout.
+
+### Closed
+
+Closed from this checkout without being merged.
+
+- **10.05.26** · **[PR #14](https://github.com/raydium-io/raydium-docs-v1/pull/14), [architecture diagram readability](/docs/en/protocol-overview/architecture):** Opened 5 October and closed on 12 October. Suggested a layered architecture diagram with fewer crossing connectors and a legend for the different kinds of flow. [Issue #19](https://github.com/raydium-io/raydium-docs-v1/issues/19) and [PR #35](https://github.com/raydium-io/raydium-docs-v1/pull/35) carry the request forward.
+- **10.05.26** · **[PR #15](https://github.com/raydium-io/raydium-docs-v1/pull/15), [shared infrastructure details](/docs/en/protocol-overview/shared-infrastructure):** Opened 5 October and closed on 12 October. Corrected the shared-infrastructure page where it mixed up CPMM, CLMM, AMM v4 and off-chain API behavior: vault authorities, config accounts, fees, observations and the API and SDK. It also removed a CLMM pool-creation precondition on `disable_create_pool`, a field CLMM's config doesn't have. The CLMM correction removed that precondition in this checkout too. The shared-infrastructure page here still has its original wording.
+- **10.14.26** · **[PR #18](https://github.com/raydium-io/raydium-docs-v1/pull/18), [Owner API farm rewards](/docs/en/api-reference/owner-api-v1/overview):** Opened 14 October and closed on 20 October. Corrected the Owner API stake endpoint and the wallet guide's staking example in English and all 13 locales. [PR #34](https://github.com/raydium-io/raydium-docs-v1/pull/34) replaces it and changes English pages only.

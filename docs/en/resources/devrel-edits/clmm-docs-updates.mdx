@@ -3,7 +3,7 @@ title: "CLMM docs updates"
 description: "Every correction to the CLMM chapter, grouped by why it was needed, with the old and new wording and links to the changed section and to the source behind it."
 ---
 
-- 2026-11-22 · **[CLMM chapter](/docs/en/products/clmm):** Corrects seven of the eight CLMM pages against the program source, the published SDK and mainnet. No upstream PR has been opened. The changes are in this checkout.
+- 2026-11-22 · **[CLMM chapter](/docs/en/products/clmm):** Corrects seven of the eight CLMM pages against the program source, the published SDK and mainnet. [Upstream PR #47](https://github.com/raydium-io/raydium-docs-v1/pull/47) is open. The changes are in this checkout.
 
 **In short.** The CLMM pages described the program's overall structure largely accurately, but several behavior claims and some account-table details did not match the source. The fee-tier table had indexes 0–2 wrong. The math and fees pages said fees always come off the input, but nearly half the busiest pools take them from one fixed token. They said limit-order fills are fee-free and happen after the tick is crossed; both are wrong. Several pages said swaps and increase-liquidity create tick arrays, that a decrease closes a filled limit order, and that out-of-range positions can earn rewards. The code demos had one example that does not type-check against the SDK.
 
