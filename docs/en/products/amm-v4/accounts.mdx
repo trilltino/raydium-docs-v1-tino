@@ -14,10 +14,10 @@ Each pool's `AmmInfo` stores the `market` key supplied at creation. Since the Op
 | Category | Account | Owner | Role |
 |----------|---------|-------|------|
 | Program | `AmmConfig` | AMM v4 program | Program-wide config: `pnl_owner` and `create_pool_fee`. One per program. See [`AmmConfig`](#ammconfig). |
-| Program | `amm_authority` | — (never allocated by AMM v4) | PDA `["amm authority"]` that the program signs with for every pool. It is an address only; no account data is stored there. |
+| Program | `amm_authority` | — (address only) | PDA `["amm authority"]` that the program signs with for every pool. |
 | Pool | `AmmInfo` | AMM v4 program | Pool state: fees accrued, status, references to vaults (and, as legacy fields, the market). |
 | Pool | `amm_target_orders` | AMM v4 program | Holds `calc_pnl_x` / `calc_pnl_y`, the baseline the protocol fee is measured from. `Deposit`, `Withdraw` and `WithdrawPnl` read and rewrite it. Its order-grid fields are legacy. See [`TargetOrders`](#targetorders). |
-| Pool | `pool_coin_token_account` | SPL Token | Pool's coin-side vault: a PDA token account owned by `amm_authority`, not an ATA. See [Vaults](#vaults). |
+| Pool | `pool_coin_token_account` | SPL Token | Pool's coin-side vault: a PDA token account owned by `amm_authority`. See [Vaults](#vaults). |
 | Pool | `pool_pc_token_account` | SPL Token | Pool's pc-side vault, derived the same way. |
 | Pool | `lp_mint` | SPL Token | Fungible LP mint. |
 | Legacy | `amm_open_orders` | OpenBook | Legacy `OpenOrders` reference. Never created or read by the current program, which writes `AmmInfo.open_orders = Pubkey::default()` on every new pool; only pools created before the OpenBook removal carry a real value. Still passed positionally on v1 layouts. |
@@ -28,7 +28,7 @@ Each pool's `AmmInfo` stores the `market` key supplied at creation. Since the Op
 | Legacy | `market_coin_vault`, `market_pc_vault` | SPL Token | Market-level vaults. Ignored. |
 | Legacy | `market_vault_signer` | OpenBook | Market-level PDA. Ignored. |
 
-The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium publishes no AMM v4 IDL; [`raydium-idl`](https://github.com/raydium-io/raydium-idl) covers CLMM, CPMM and LaunchLab only.
+The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs in [`raydium-idl`](https://github.com/raydium-io/raydium-idl) cover CLMM, CPMM and LaunchLab.
 
 ## `AmmInfo`
 
@@ -79,10 +79,10 @@ pub struct Fees {
     pub min_separate_denominator: u64,     // 10_000
     pub trade_fee_numerator:      u64,     // 25  → legacy (was OpenBook order pricing)
     pub trade_fee_denominator:    u64,     // 10_000
-    pub pnl_numerator:            u64,     // default 12; settlement fraction numerator
-    pub pnl_denominator:          u64,     // default 100; 12% of calculated pool growth
-    pub swap_fee_numerator:       u64,     // default 25; 0.25% gross swap fee
-    pub swap_fee_denominator:     u64,     // default 10_000
+    pub pnl_numerator:            u64,     // 12  → protocol's share OF the swap fee
+    pub pnl_denominator:          u64,     // 100 → so 12/100 = 12% of fee, = 0.03% of volume
+    pub swap_fee_numerator:       u64,     // 25  → 0.25% gross swap fee
+    pub swap_fee_denominator:     u64,     // 10_000
 }
 
 pub struct StateData {
@@ -110,25 +110,19 @@ Integrator-facing fields:
 
 - **`coin_vault`**, **`pc_vault`** — the pool's SPL Token vaults. `coin` is `token_0` by Serum/OpenBook convention (base), `pc` is `token_1` (quote).
 - **`coin_decimals`**, **`pc_decimals`** — matching the mints.
-- **`open_orders`**, **`market`** — legacy reference fields. Still present on `AmmInfo` and still passed positionally on the v1 instruction layouts, but the program no longer reads or validates them. The V2 swap entrypoints omit them.
+- **`open_orders`**, **`market`** — legacy reference fields, kept on `AmmInfo` and passed positionally on the v1 instruction layouts. The program ignores their contents, and the V2 swap entrypoints omit them.
 - **`target_orders`** — live. That account holds the protocol-fee baseline, which every `Deposit`, `Withdraw` and `WithdrawPnl` reads and rewrites. See [`TargetOrders`](#targetorders).
 - **`fees.swap_fee_numerator / swap_fee_denominator`** — the combined trade fee. Default `25 / 10_000 = 0.25%`.
 - **`status`** — a single enumerated `u64` state gating operations, **not** a bitmask. Admin-settable via `SetParams` with `param = 0` (`Status`). See [Status](#status) below.
 - **`lp_amount`** — the pool's internal LP total, exactly one whole LP token (`10^coin_decimals` base units) above `lp_mint.supply`, because that amount is counted at init but never minted. All pro-rata math uses `lp_amount`, so use it too.
 - **`amm_owner`** — written at creation from the program's hardcoded admin key, not from the creator.
-- **`state_data.need_take_pnl_*`** — protocol fee owed but not yet swept. `calc_take_pnl` adds to it inside `Deposit`, `Withdraw` and `WithdrawPnl`, so between those calls it lags the fees swaps have earned. `WithdrawPnl` pays it out and resets it to zero.
+- **`state_data.need_take_pnl_*`** — protocol fee owed. `WithdrawPnl` pays it out and resets it to zero.
 
 ## `TargetOrders`
 
-Each pool has one `TargetOrders` account (`amm_target_orders`), owned by the program and created at `Initialize2`. Most of it is the old order grid (`buy_orders`, `sell_orders`, `target_x` / `target_y`, `plan_*`, `placed_*`), which the program no longer writes.
+Each pool has one `TargetOrders` account (`amm_target_orders`), owned by the program and created at `Initialize2`. Most of it is the old order grid (`buy_orders`, `sell_orders`, `target_x` / `target_y`, `plan_*`, `placed_*`), which keeps its last values.
 
-Two fields are live: `calc_pnl_x` and `calc_pnl_y`. They hold the pool's pc and coin reserves, in normalized units, at the last protocol-fee settlement:
-
-- `Initialize2` sets them to the opening reserves.
-- `Deposit`, `Withdraw` and `WithdrawPnl` first call `calc_take_pnl` (`Withdraw` skips it while the pool is `WithdrawOnly`). It compares the current `x · y` with `calc_pnl_x · calc_pnl_y` and credits the protocol's `pnl_numerator / pnl_denominator` share of the growth to `need_take_pnl_*`, unless either side rounds to zero.
-- Each of those instructions then rewrites the baseline to the reserves it leaves behind.
-
-The protocol fee therefore accrues lazily: swaps grow `x · y`, and the next deposit, withdrawal or `WithdrawPnl` books the protocol's share.
+Two fields are live: `calc_pnl_x` and `calc_pnl_y`. They hold the pool's pc and coin reserves, in normalized units, at the last protocol-fee settlement. `Initialize2` sets them to the opening reserves. `Deposit`, `Withdraw` and `WithdrawPnl` settle the protocol fee against them through `calc_take_pnl`, then rewrite them to the reserves they leave behind.
 
 ## `AmmConfig`
 

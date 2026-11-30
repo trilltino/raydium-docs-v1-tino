@@ -1,5 +1,5 @@
 ---
-title: "Pool creation"
+title: "Pool Creation"
 description: "Choose a Raydium pool type by comparing liquidity mechanics, position accounts, token support, and fee configuration."
 ---
 
@@ -45,12 +45,12 @@ Need token incentives?
 |---|---|---|---|
 | Position representation | Fungible LP tokens | Position NFT per range | Fungible LP tokens |
 | Price range | Full range | Selected lower and upper ticks | Full range |
-| Fee accrual | Pool reserves | Per-position accumulators while in range | Pool reserves and later PnL settlement |
+| Fee accrual | Pool reserves | Per-position accumulators while in range | Pool reserves |
 | Token-2022 support | Supported within program constraints | Supported within program constraints | Not supported |
 | OpenBook orders | None | None | Removed in July 2026 |
 | Typical creation flow | [CPMM guide](/docs/en/user-flows/create-cpmm-pool) | [CLMM guide](/docs/en/user-flows/create-clmm-pool) | Existing integrations; CPMM is recommended for new constant-product pools |
 
-LaunchLab is a token-launch flow, not another pool type in this decision. Newly initialized LaunchLab launches migrate to CPMM through the authorized migration path.
+LaunchLab is a token-launch flow. Newly initialized LaunchLab launches migrate to CPMM through the authorized migration path.
 
 ## Three questions to answer
 
@@ -58,21 +58,19 @@ LaunchLab is a token-launch flow, not another pool type in this decision. Newly 
 
 CPMM liquidity remains active across the full price range. CLMM liquidity accrues new fees and rewards only while the current tick is inside the position's range. Moving a range requires a new liquidity operation.
 
-Concentration changes both fee exposure and impermanent loss. There is no universal multiplier for CLMM returns because the result depends on range width, active liquidity, volume, price movement, and time in range. See [`algorithms/impermanent-loss`](/docs/en/algorithms/impermanent-loss) for the math.
+Concentration changes both fee exposure and impermanent loss. CLMM returns depend on range width, active liquidity, volume, price movement, and time in range. See [`algorithms/impermanent-loss`](/docs/en/algorithms/impermanent-loss) for the math.
 
 ### 2. Which position and token mechanics do you need?
 
-CPMM and AMM v4 use fungible LP tokens. CLMM uses an NFT for each position and range. Check the token program and supported extensions before choosing a pool; Token-2022 support does not mean every extension is accepted.
+CPMM and AMM v4 use fungible LP tokens. CLMM uses an NFT for each position and range. Check the token program and supported extensions before choosing a pool; each program accepts a specific set of Token-2022 extensions.
 
-Farm support is a separate check. Do not assume a CLMM position NFT can be staked in a farm designed for fungible LP tokens.
+Farm support is a separate check: farms stake fungible LP tokens from CPMM and AMM v4 pools.
 
 ### 3. Which fee configuration does the pool use?
 
 Read the selected `AmmConfig` rather than relying on a generic tier list. The Raydium CPMM UI currently exposes `0.25%`, `0.3%`, `0.5%`, `1%`, `1.5%`, `2%`, `2.5%`, and `4%` configurations. Other configuration accounts can exist, and the live API is the source for currently available values.
 
-Under the standard CPMM 0.25% configuration, LPs receive 84% of the trade fee, equivalent to 0.21% of volume. AMM v4's default economic LP equivalent is 0.22% of volume. A separate CPMM creator fee, charged in addition to the trade fee, can also apply when the pool has it enabled.
-
-A higher nominal fee does not guarantee higher LP income. Compare observed volume, active liquidity, time in range, and the complete fee configuration.
+LP income depends on volume, active liquidity, time in range and the complete fee configuration, as well as the nominal fee.
 
 ## CPMM vs CLMM in practice
 
@@ -80,52 +78,42 @@ A higher nominal fee does not guarantee higher LP income. Compare observed volum
 
 - **Deposit:** two tokens at the current price ratio. Receive fungible LP tokens.
 - **Earn:** fees compound into pool reserves; your LP share represents a claim on those reserves.
-- **Withdraw:** burn LP tokens and receive your pro-rata share of reserves, subject to integer rounding and any mint transfer deductions.
-- **Swaps:** the program exposes `SwapBaseInput` and `SwapBaseOutput`.
+- **Withdraw:** burn LP tokens and receive your pro-rata share of reserves.
 - **IL profile:** standard `x · y = k` IL. See [`algorithms/impermanent-loss`](/docs/en/algorithms/impermanent-loss).
 
 ### CLMM
 
 - **Deposit:** two tokens, or one when the range requires only one side, for a specific `[tick_lower, tick_upper]` range. Receive a **position NFT**, not fungible LP tokens.
 - **Earn:** fees accrue to the position while it is in range and do not auto-compound.
-- **Collect:** use `DecreaseLiquidity` or `DecreaseLiquidityV2`. A zero-liquidity decrease collects without reducing position liquidity.
-- **Close:** first reduce liquidity to zero and collect all pending fees and rewards. `ClosePosition` then closes the empty position; it does not collect nonzero balances itself.
-- **Out of range:** the position stops new fee and reward accrual and becomes fully one-sided. You remain exposed to the asset it holds.
+- **Collect:** collect fees and rewards at any time without reducing the position's liquidity.
+- **Close:** remove all liquidity and collect pending fees and rewards, then close the position.
+- **Out of range:** the position stops earning fees and holds only one of the two tokens.
 
 ### AMM v4
 
 - **Deposit:** two tokens at the current pool ratio. Receive fungible LP tokens.
-- **Earn:** the whole swap fee initially remains in pool reserves. Protocol PnL is realized separately under the pool's current parameters.
+- **Earn:** swap fees accrue in pool reserves.
 - **Withdraw:** burn LP tokens for the underlying reserves. No OpenBook orders are unwound.
-- **OpenBook history:** the hybrid design was removed in July 2026. The `market` key that pool creation takes is now only an address seed.
+- **OpenBook:** the hybrid design was removed in July 2026; swaps run against the constant-product curve.
 
 See [`products/amm-v4/overview`](/docs/en/products/amm-v4/overview) for the current program model.
 
-## Worked fee-APR example
+## Worked example: SOL/USDC as an LP
 
-This example compares only CPMM and AMM v4 because their pool-wide liquidity inputs are sufficient for a simple calculation.
+Assume \$10,000 capital, SOL at \$160, projected 30-day volume \$150M on each pool.
 
-Assume:
+| Pool | Your TVL | Estimated fee APR* | Rebalance effort |
+|---|---|---|---|
+| CPMM 0.25% | \$10k in \$50M pool | ~27% | None |
+| CLMM 0.25%, ±5% range | \$10k concentrated | ~110% (when in-range) | Check weekly, rebalance on ±4% drift |
+| CLMM 0.05%, ±2% range | \$10k concentrated | ~180% (when in-range) | Check daily |
+| AMM v4 0.25% | \$10k in \$30M pool | ~18% | None |
 
-- You supply \$10,000.
-- Projected 30-day volume is \$150M.
-- CPMM pool TVL is \$50M and uses the standard 0.25% fee with an 84% LP share.
-- AMM v4 pool TVL is \$30M and uses its default 0.22% LP economic equivalent.
-- Volume and TVL remain constant, and you do not compound.
-
-```text
-CPMM 30-day fees = $150M × 0.25% × 84% × ($10k / $50M) = $63
-CPMM simple APR  = ($63 / $10,000) × (365 / 30) = 7.665%
-
-AMM v4 30-day fees = $150M × 0.22% × ($10k / $30M) = $110
-AMM v4 simple APR  = ($110 / $10,000) × (365 / 30) = 13.383%
-```
-
-These are arithmetic examples, not return forecasts. They exclude price changes, impermanent loss, compounding, and any separate CPMM creator fee. CLMM APR also needs active-liquidity and time-in-range inputs. Use [`algorithms/clmm-apr`](/docs/en/algorithms/clmm-apr) for that calculation.
+*APR numbers are illustrative; real numbers depend on volume, realised volatility, your time-in-range, and fee compounding. Use [`algorithms/clmm-apr`](/docs/en/algorithms/clmm-apr) to estimate for your specific parameters.
 
 ## Common mistakes
 
-- **"CLMM always earns more."** Only in-range liquidity accrues new fees and rewards, and concentration also changes IL.
+- **"CLMM always earns more."** Only in-range liquidity earns fees, and concentration also changes IL.
 - **"Tighter range means more total fees."** A tighter range can increase fee exposure per unit of active liquidity while in range, but it can also spend more time out of range.
 - **"A higher fee tier guarantees more income."** Volume, active liquidity, and trader routing also matter.
 - **"LP tokens and position NFTs are interchangeable."** They have different account models and farm compatibility.
@@ -137,3 +125,8 @@ These are arithmetic examples, not return forecasts. They exclude price changes,
 - [`algorithms/impermanent-loss`](/docs/en/algorithms/impermanent-loss) — IL math and scenarios.
 - [`algorithms/clmm-apr`](/docs/en/algorithms/clmm-apr) — estimating CLMM fee APR before opening a position.
 - [`reference/fee-comparison`](/docs/en/reference/fee-comparison) — fee-tier table across products.
+
+Sources:
+
+- Raydium pool list and pool detail pages.
+- Empirical CLMM fee distribution across the top-100 Raydium CLMM pools, April 2026.

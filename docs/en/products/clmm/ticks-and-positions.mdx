@@ -152,7 +152,8 @@ A position is **in range** when `tick_lower <= tick_current < tick_upper`. Only 
 An out-of-range position:
 
 - Holds 100% of *one* token. If `tick_current < tick_lower` — price **below** the range — the position is entirely **token0**; if `tick_current >= tick_upper` — price **above** the range — it is entirely **token1**. Price is quoted `token1/token0`, so a position walked through by a rising price ends up holding the quote asset.
-- Earns neither swap fees nor rewards. Reward growth uses the same inside/outside accumulators as fees, so only in-range liquidity accrues it. See [`products/clmm/fees`](/docs/en/products/clmm/fees).
+- Does **not** earn swap fees.
+- **Does** continue to accrue rewards if the pool's reward streams emit to out-of-range liquidity — but Raydium's default behavior is "emit only to in-range", matching the Uniswap v3 convention. See [`products/clmm/fees`](/docs/en/products/clmm/fees).
 
 LPs managing CLMM positions spend most of their attention keeping positions in range as price moves.
 

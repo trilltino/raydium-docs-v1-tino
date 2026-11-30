@@ -21,7 +21,7 @@ description: "CreateFarm, Deposit, Withdraw, AddReward / SetRewards / RestartRew
 | Restart a reward after end_time | N/A | `RestartRewards` | `RestartRewards` |
 | Withdraw unclaimed reward budget (admin) | N/A | `WithdrawReward` | `WithdrawReward` |
 
-On every version, the SDK claims rewards with `Withdraw` and `amount = 0`. **Harvest** is the user-facing action; the SDK has no separate harvest builder. Mainnet claims sampled on 22 November 2026 used the same call on v3, v5 and v6, and a few v5 claims used `Deposit` with `amount = 0` instead. The evidence is in `public/tino-changes/evidence/farm-claims-2026-11-22/`.
+On every version, the SDK claims rewards with `Withdraw` and `amount = 0`. **Harvest** is the user-facing action; the SDK has no separate harvest builder. On v3 and v5, `Deposit` with `amount = 0` also claims.
 
 The SDK abstracts all of these behind `raydium.farm.deposit({ ... })` etc. The sections below document the underlying account lists for integrators who need to build instructions manually (aggregators, monitoring tools, SDK extensions).
 

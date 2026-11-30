@@ -1,117 +1,102 @@
 ---
 title: "CPMM InitializeV2 pool creation"
 sidebarTitle: "CPMM pool creation — 30 Nov 2026"
-description: "The narrowed documentation update for CPMM InitializeV2 pool creation through the SDK creatorFeeOn parameter."
+description: "PR #41: how the SDK's createPool builds InitializeV2 when creatorFeeOn is set, on the CPMM pool-creation pages, the SDK reference and the CPMM UI guide."
 ---
 
-**In short.** This update is limited to the CPMM pool-creation instruction gap. It documents how `raydium.cpmm.createPool` in `@raydium-io/raydium-sdk-v2@0.2.87-alpha` selects `InitializeV2` when you provide `creatorFeeOn`. It removes the outdated manual-IDL workaround and leaves all unrelated CPMM, CLMM, fee, routing, API, Token-2022, LaunchLab, farm, AMM v4, and translation changes out of the final PR. The final PR changes four files, with 32 additions and 5 deletions.
+| | |
+|---|---|
+| **Pull request** | [#41](https://github.com/raydium-io/raydium-docs-v1/pull/41) (draft) |
+| **Draft title** | `docs(cpmm): document InitializeV2 pool creation` |
+| **Changed files** | 6 (originally 35) |
+| **Review status** | Ready for review — not pushed. The refinements and the two gap pages are local, on top of remote head `22ba9d68`. |
+| **Engineering-review dependencies** | None |
 
-## Retained documentation changes
+**In short.** `@raydium-io/raydium-sdk-v2@0.2.87-alpha` builds `InitializeV2` from `raydium.cpmm.createPool` when you pass `creatorFeeOn`, and `Initialize` when you omit it. The pool-creation pages, the SDK reference and the CPMM UI guide now say so, and SDK users are pointed to `createPool` instead of the IDL.
 
-### CPMM code demos
+## Pages changed
 
-**Page:** [Create a CPMM pool](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool)
+- [CPMM code demos → Create a CPMM pool](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool)
+- [CPMM instructions → InitializeV2](/docs/en/products/cpmm/instructions#initializev2)
+- [Deploy a CPMM pool](/docs/en/quick-start/deploy-cpmm-pool)
+- [2026-10-30 CPMM InitializeV2 changelog](/docs/en/reference/changelog/2026-10-30-cpmm-initialize-v2)
+- [TypeScript SDK → The module facades](/docs/en/sdk-api/typescript-sdk#the-module-facades)
+- [Create a CPMM pool (UI guide) → Creator fee](/docs/en/user-flows/create-cpmm-pool#creator-fee)
 
-- **Was:** The example did not import `FeeOn` or pass `creatorFeeOn`, so it always built `Initialize` with creator fees disabled. The note said SDK users had to encode `InitializeV2` from the refreshed IDL.
-- **Now:** The example imports `FeeOn`, passes `creatorFeeOn: FeeOn.OnlyTokenA`, and states that SDK `0.2.87-alpha` builds `InitializeV2` when the parameter is present. It documents all three SDK values and explains that the rate comes from `AmmConfig.creator_fee_rate`.
-- **Why:** The SDK now exposes the pool-creation path directly. Readers should not be sent to manual IDL encoding when `raydium.cpmm.createPool` supports the instruction.
+## Before and after
 
-```diff
--import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC }
-+import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC, FeeOn }
-   from "@raydium-io/raydium-sdk-v2";
- ...
-   feeConfig,
-+  creatorFeeOn:    FeeOn.OnlyTokenA,
-   associatedOnly:  false,
-```
+### Create a CPMM pool
+
+- **Was:** The example built `Initialize`. A note told SDK users to encode `InitializeV2` from the refreshed IDL until an SDK release shipped a builder.
+- **Now:** The example imports `FeeOn` and passes the optional `creatorFeeOn: FeeOn.OnlyTokenA`. The note says that `createPool` builds `InitializeV2` with the parameter and `Initialize` without it. `FeeOn.OnlyTokenA` / `OnlyTokenB` charge the creator fee in `mintA` or `mintB`; `FeeOn.BothToken` charges it in each swap's input token; the rate is the tier's `AmmConfig.creator_fee_rate`.
+- **Why:** The SDK ships the builder, so SDK users no longer need the IDL.
+
+### InitializeV2 instruction
+
+- **Was:** The note only explained how to adapt an `Initialize` builder.
+- **Now:** The note starts with the SDK path, then keeps the builder-adaptation guidance for custom clients.
+- **Why:** SDK users and custom-client authors need different routes to the same instruction.
 
 ### Deploy a CPMM pool
 
-**Page:** [Deploy a CPMM pool](/docs/en/quick-start/deploy-cpmm-pool)
+- **Was:** Nothing said that the script builds `Initialize` with the creator fee off, or how to opt in.
+- **Now:** The script is unchanged. A short section shows the `FeeOn` import and the `creatorFeeOn` line, names SDK `0.2.87-alpha`, and links to the instruction reference.
+- **Why:** The quick start keeps its default and shows the smallest change that enables the creator fee.
 
-- **Was:** The script omitted `creatorFeeOn` and did not explain that this selects `Initialize` with creator fees disabled. It did not show how to opt in to `InitializeV2`.
-- **Now:** The script remains unchanged. A new explanation shows the optional `FeeOn` import and `creatorFeeOn` parameter, identifies SDK `0.2.87-alpha`, and links to the `InitializeV2` instruction reference.
-- **Why:** The quick start should preserve its default behavior while showing the smallest change required to enable creator fees.
+### Changelog entry
 
-```diff
- import {
-   Raydium,
-   TxVersion,
-   CREATE_CPMM_POOL_PROGRAM,
-   CREATE_CPMM_POOL_FEE_ACC,
-+  FeeOn,
- } from "@raydium-io/raydium-sdk-v2";
- ...
-   feeConfig,
-+  creatorFeeOn:    FeeOn.OnlyTokenA,
-   associatedOnly:  false,
+- **Was:** "Refresh your IDL" in the TL;DR, and "encode it from the refreshed IDL" for SDK users.
+- **Now:** A dated 30 November note records SDK support. The TL;DR and migration notes point SDK users to `createPool` and keep the IDL refresh for generated and custom clients.
+- **Why:** The release record stays intact; only its migration advice changes.
+
+### TypeScript SDK reference
+
+- **Was:** The CPMM facade listed `createPool` with no mention of `creatorFeeOn`.
+- **Now:** One sentence after the facade list: `createPool` takes the optional `creatorFeeOn`, builds `InitializeV2` with it and `Initialize` without it, with a link to the code demo.
+- **Why:** The SDK reference is where integrators look for builder parameters.
+
+### Create a CPMM pool (UI guide)
+
+- **Was:** The guide didn't mention the creator fee.
+- **Now:** A short "Creator fee" section: a pool can charge a creator fee at the tier's rate, it is fixed at creation, and SDK users enable it with `creatorFeeOn`.
+- **Why:** Pool creators learn about the option before the choice becomes permanent.
+
+## Reverted from the original PR
+
+PR #41 first changed 35 files. Everything outside the four pool-creation pages was restored to upstream `main`, including CLMM customizable pools, CPMM quoting and fee accounting, Burn & Earn, API specs, the repository-wide SDK pin bump, and the fee-payer note, which awaits engineering review.
+
+## Verification
+
+- SDK: published `0.2.87-alpha` package source and the demo's [`createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/createCpmmPool.ts). `createPool` builds `InitializeV2` only when `creatorFeeOn` is defined, and swaps `OnlyTokenA` / `OnlyTokenB` when it sorts the mints.
+- Program: `raydium-cp-swap` at `3d69122` (`initialize_v2`).
+- `git diff --check` against `upstream/main` is clean. No tests were rerun for this refinement.
+
+## Draft PR description
+
+```markdown
+docs(cpmm): document InitializeV2 pool creation
+
+## Problem addressed
+
+The CPMM pool-creation pages told SDK users to encode `InitializeV2` from the IDL because no SDK builder existed. `@raydium-io/raydium-sdk-v2@0.2.87-alpha` now builds it from `raydium.cpmm.createPool` when `creatorFeeOn` is set.
+
+## Changes made
+
+- `products/cpmm/code-demos.mdx`: the create-pool example imports `FeeOn` and passes the optional `creatorFeeOn: FeeOn.OnlyTokenA`. The note explains that passing `creatorFeeOn` builds `InitializeV2`, omitting it builds `Initialize` with creator fees disabled, what each `FeeOn` value charges, and that `AmmConfig.creator_fee_rate` sets the rate.
+- `products/cpmm/instructions.mdx`: the `InitializeV2` note adds the SDK path and keeps the guidance for adapting an `Initialize` builder in custom clients.
+- `quick-start/deploy-cpmm-pool.mdx`: the script is unchanged. A short section shows the `FeeOn` import and `creatorFeeOn` parameter that opt in, names the SDK version and links to the instruction reference.
+- `reference/changelog/2026-10-30-cpmm-initialize-v2.mdx`: a dated note records SDK support, and the TL;DR and migration notes point SDK users to `createPool`.
+- `sdk-api/typescript-sdk.mdx`: notes that `raydium.cpmm.createPool` takes the optional `creatorFeeOn` parameter and which instruction it builds.
+- `user-flows/create-cpmm-pool.mdx`: adds a short creator-fee section that points to the SDK path.
+
+## Result
+
+SDK users can create a CPMM pool with the creator fee enabled through `createPool`. Custom-client authors keep the low-level construction details.
+
+## Verification
+
+- SDK: published `0.2.87-alpha` package source and the `raydium-sdk-V2-demo` `createCpmmPool.ts` example. `createPool` builds `InitializeV2` only when `creatorFeeOn` is defined, and keeps `OnlyTokenA` / `OnlyTokenB` on the mint you name when it sorts the mints.
+- Program: `raydium-cp-swap` at `3d69122`.
+- Changes are limited to pool creation. Creator-fee collection, quoting, fee accounting and the separate fee-payer question are not part of this PR.
+- Examples were not executed on a cluster.
 ```
-
-### CPMM InitializeV2 changelog
-
-**Page:** [2026-10-30 CPMM InitializeV2 changelog](/docs/en/reference/changelog/2026-10-30-cpmm-initialize-v2)
-
-- **Was:** The integration guidance said to refresh the IDL and told SDK users to encode `InitializeV2` manually until an SDK release shipped a builder.
-- **Now:** A dated 30 November note records support in SDK `0.2.87-alpha`. The migration guidance tells SDK users to pass `creatorFeeOn` to `raydium.cpmm.createPool` and reserves IDL refresh guidance for generated or custom clients.
-- **Why:** The historical program-upgrade record remains intact, but its migration advice must reflect the current SDK path.
-
-```diff
--- **SDK users.** `raydium.cpmm.createPool` in `0.2.64-alpha` builds `Initialize`.
--  Until a release ships an `InitializeV2` builder, encode it from the refreshed IDL.
-+- **SDK users.** In `0.2.87-alpha`, pass the optional `creatorFeeOn`
-+  parameter to `raydium.cpmm.createPool`. Providing it selects
-+  `InitializeV2`; omitting it selects `Initialize`.
-```
-
-### CPMM instructions
-
-**Page:** [InitializeV2 instruction](/docs/en/products/cpmm/instructions#initializev2)
-
-- **Was:** The note described only how to adapt an `Initialize` builder by changing the discriminator, appending `creator_fee_on`, and dropping `rent`.
-- **Now:** The note first documents the SDK `0.2.87-alpha` path, then preserves the direct instruction-building guidance for developers who do not use the TypeScript SDK. The instruction specification, accounts, arguments, and postconditions remain unchanged.
-- **Why:** SDK users need the supported high-level API, while custom and generated clients still need the technically valid low-level construction details.
-
-Across all four pages, `FeeOn.OnlyTokenA` and `FeeOn.OnlyTokenB` select the token in which creator fees are collected. `FeeOn.BothToken` collects creator fees from the input token in either swap direction.
-
-## SDK behavior documented
-
-```ts
-import { FeeOn } from "@raydium-io/raydium-sdk-v2";
-
-const { execute, extInfo } = await raydium.cpmm.createPool({
-  // Existing pool-creation parameters remain unchanged.
-  creatorFeeOn: FeeOn.OnlyTokenA,
-});
-```
-
-- Providing `creatorFeeOn` makes `createPool` build `InitializeV2`.
-- Omitting `creatorFeeOn` makes `createPool` build `Initialize` and leaves creator fees disabled.
-- `FeeOn.OnlyTokenA` and `FeeOn.OnlyTokenB` select the token in which creator fees are collected.
-- `FeeOn.BothToken` collects creator fees from the input token in either swap direction.
-- `creatorFeeOn` does not set the rate. The selected fee tier's `AmmConfig.creator_fee_rate` determines it.
-
-## Scope correction for PR #41
-
-PR #41 changed 35 files. The final PR keeps only the CPMM pool-creation documentation update. It restores every unrelated file to the latest `upstream/main` baseline.
-
-The replacement excludes:
-
-- CLMM customizable-pool documentation;
-- CPMM swaps, quotes, fee collection, fee distribution, and accounting;
-- Burn & Earn, LaunchLab, AMM v4, farms, staking, routing, and aggregator documentation;
-- API and OpenAPI specifications;
-- Token-2022 documentation;
-- repository-wide SDK version changes;
-- `AGENTS.md`, translations, and unrelated wording or formatting changes.
-
-## PR #41 preview
-
-- **Branch:** `docs/cpmm-creator-fee-and-clmm-customizable-pools`
-- **Title:** `docs(cpmm): document InitializeV2 pool creation`
-- **Description preview:** Updates the four CPMM pool-creation pages to document the `creatorFeeOn` SDK path while preserving direct instruction-building guidance.
-- **Changed files:** 4 (original scope-correction input: 35).
-- **Remote status:** Open draft, pushed at `22ba9d68`.
-- **Verification:** `git diff --name-only`, `git diff --stat`, and `git diff --check` were reviewed against `upstream/main`. No tests were rerun during finalisation.
-
-The upstream PR does not include this internal DevRel Edits page.

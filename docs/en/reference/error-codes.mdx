@@ -53,7 +53,7 @@ Program ID: see [reference/program-addresses](/docs/en/reference/program-address
 | 6011 | `MathOverflow` | Math overflow | An intermediate swap / deposit / fee calculation overflowed. | "Amount is too large for this pool." |
 | 6012 | `InsufficientVault` | Insufficient vault | A vault holds less than the protocol, fund and creator fees booked against it, so the program cannot compute the pool's tradable reserves. | "This pool can't be traded right now." |
 | 6013 | `InvalidFeeModel` | Invalid fee model | A swap read a pool whose stored `creator_fee_on` is not `0`, `1` or `2`. Pool creation stores only valid values, so this should not occur. | N/A — internal. |
-| 6014 | `NoFeeCollect` | Fee is zero | `CollectCreatorFee` or `CollectCreatorFeePermissionless` found both creator-fee counters at zero. `CollectProtocolFee` and `CollectFundFee` never return it; they transfer whatever has accrued, even nothing. | "Nothing to collect." Treat it as a benign race and stop. |
+| 6014 | `NoFeeCollect` | Fee is zero | `CollectCreatorFee` or `CollectCreatorFeePermissionless` found both creator-fee counters at zero. `CollectProtocolFee` and `CollectFundFee` transfer whatever has accrued, including zero. | "Nothing to collect." Treat it as a benign race and stop. |
 | 6015 | `LamportsCalculateError` | Lamports calculate error | `CollectExcessLamports` swept a wrapped-SOL account and the `SyncNative` → `UnwrapLamports` round-trip did not leave the wrapped token balance exactly where it started. Appended by the 2026-09 upgrade; codes `6000`–`6014` are unchanged. | N/A — admin-only path. |
 
 Regeneration source: [github.com/raydium-io/raydium-cp-swap — error.rs](https://github.com/raydium-io/raydium-cp-swap/blob/master/programs/cp-swap/src/error.rs).

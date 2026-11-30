@@ -75,7 +75,7 @@ The SDK:
 - Computes `sqrt_price_x64 = floor(sqrt(initialPrice × 10^(dB−dA)) × 2^64)`.
 - Passes the `observation` and `tick_array_bitmap_extension` PDAs, which `CreatePool` creates.
 
-The creator pays only rent for the new accounts; CLMM charges no pool-creation fee.
+The creator pays only rent for the new accounts.
 
 `getClmmConfigs()` returns the configs the API lists. Read the `AmmConfig` accounts for the complete set.
 
@@ -224,9 +224,9 @@ To close the position entirely after zeroing liquidity and fees, pass `ownerInfo
 
 For a direct Anchor client, keep the declared accounts unchanged and append the pool:
 
-This example targets Solana `mainnet-beta` and was checked against CLMM source `6d7a0f82` on 2026-11-22. See [program addresses](/docs/en/reference/program-addresses).
-
 ```ts
+// CLMM program: see reference/program-addresses; source ecb1577;
+// Solana mainnet-beta; last verified 2026-08-13.
 await program.methods
   .closePosition()
   .accounts({
@@ -324,10 +324,6 @@ await execute({ sendAndConfirm: true });
 
 The simulation walks the tick map off-chain with the same logic as the on-chain program, including the pool's fee side, the dynamic fee and limit-order fills. It returns the amount out (`amountCalculated`) plus the exact account list the swap will touch (`accounts`).
 
-<Warning>
-  SDK `0.2.87-alpha` has two relevant limitations. Its dynamic-fee calculation can throw when `volatility_accumulator × tick_spacing > 94_906_265` instead of returning the program's capped rate. Its zero-liquidity fee split also omits the LP remainder from the simulated protocol fee; swap amounts are unaffected by that second defect. See [Math](/docs/en/products/clmm/math#dynamic-fee-derivation) and [Fees](/docs/en/products/clmm/fees#per-swap-fee-split).
-</Warning>
-
 Always pass the `remainingAccounts` the simulation returns: too few and the swap reverts mid-walk with `NotEnoughTickArrayAccount`; stale ones just waste compute.
 
 <Note>
@@ -369,7 +365,7 @@ console.log("Customizable pool:", extInfo.address.id);   // base58 string
 `collectFeeOnMint` must be one of the pool's two mints. The SDK sorts the mints and maps your selection to the on-chain `Token0Only` or `Token1Only` mode. Omit it to use `FromInput`. The old `collectFeeOn` SDK parameter is deprecated and rejected; the on-chain `CollectFeeOn` enum still exists.
 
 <Warning>
-  **Supplying `dynamicFeeConfig` enables dynamic fees.** Omit it for a static-fee pool. The builder has no `enableDynamicFee`, `dynamicFeeConfigId` or `startTime` parameter.
+  **Supplying `dynamicFeeConfig` enables dynamic fees.** Omit it for a static-fee pool.
 </Warning>
 
 ### Create an additional seed-indexed pool

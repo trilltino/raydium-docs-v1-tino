@@ -11,7 +11,7 @@ description: "How to find, research, and buy a token on Raydium LaunchLab, inclu
 
 LaunchLab tokens trade against a program-managed bonding curve during fundraising. Price behavior depends on the selected curve: constant-product and linear curves change price as supply is bought or sold, while a fixed-price curve keeps its configured price constant.
 
-Reaching the funding threshold changes the launch to `Migrate`. The authorized migration wallet must then create the CPMM pool before the launch reaches `Trade`.
+When the launch reaches its funding threshold, curve trading closes and Raydium's migration wallet creates a CPMM pool, where the token then trades.
 
 ## Before you buy
 
@@ -19,7 +19,7 @@ Reaching the funding threshold changes the launch to `Migrate`. The authorized m
 
 - Verify the token's mint address against a source you trust. Scammers can create tokens with identical names and logos.
 - Verify the quote mint so you know which asset you are spending and which asset any creator or referral fees use.
-- Check the launch state. Curve buys and sells apply in `Fund`; `Migrate` is an intermediate non-trading state; CPMM trading applies after `Trade`.
+- Check the launch status: trading on the curve, waiting for migration, or trading in its CPMM pool.
 - Review the curve type, funding target, amount sold, remaining curve supply, and current quote.
 - Current LaunchLab initialization revokes the base mint authority when it mints the full supply. Verify it on the mint itself.
 - For a Token-2022 launch, inspect its extensions, transfer-fee rate and cap, transfer-fee config authority, and withdraw-withheld authority.
@@ -27,16 +27,7 @@ Reaching the funding threshold changes the launch to `Migrate`. The authorized m
 
 ### Understand the fees
 
-A curve trade can include separate protocol, platform, creator, and referral components:
-
-```text
-protocol_fee = protocol rate × trade amount
-platform_fee = platform rate × trade amount
-creator_fee  = creator rate × trade amount
-referral_fee = share fee rate × trade amount, when a referrer is supplied
-```
-
-The rates use their configured denominators and integer arithmetic. The program rounds each component in base units, so a displayed decimal estimate can differ slightly from the transaction's exact balance changes. Read the quote and the confirmation for the exact amounts.
+A curve trade can include protocol, platform, creator and referral fees. The quote shows each component; check the confirmation for the exact amounts.
 
 ### Understand the curve mechanics
 
@@ -54,42 +45,33 @@ On price-responsive curves, buys raise the price and sells lower it, so a large 
 8. After the transaction confirms, verify the token balance and actual balance changes.
 
 <Tip>
-  You can sell back to the curve while the launch remains in `Fund`. A launch in `Migrate` is waiting for authorized migration, not ordinary curve trading. After the launch reaches `Trade`, use the standard Swap interface for its CPMM pool.
+  You can sell back to the curve until the launch reaches its funding threshold. After migration, use the standard Swap interface for its CPMM pool.
 </Tip>
 
 ## Slippage
 
 Slippage tolerance bounds the difference between the quote and the execution you are willing to accept. A low tolerance can cause a transaction to fail when state changes before execution. A high tolerance permits a worse execution within that bound.
 
-The Raydium LaunchLab UI's default was **2.5%** when checked on 2026-11-19. Review the actual minimum-received or maximum-spent bound before signing.
+The Raydium LaunchLab UI defaults to **2.5%**. Review the actual minimum-received or maximum-spent bound before signing.
 
 ## After the funding threshold
 
-The last qualifying trade makes the launch eligible for migration by the authorized migration wallet.
-
-```text
-Fund → funding condition met → Migrate
-                                │ authorized MigrateToCpswap
-                                ▼
-                     CPMM pool created → Trade
-```
-
-After migration:
+When the funding threshold is reached, curve trading closes and the authorized migration wallet creates the token's CPMM pool. After migration:
 
 - Curve trading stays closed.
 - Your tokens remain in your wallet untouched.
 - Verify the resulting CPMM pool address and mints before trading through another interface.
-- Raydium Swap and aggregators can use the pool after they index it. No fixed indexing or display time is guaranteed.
+- Raydium Swap and aggregators show the pool once they have indexed it.
 
 ## Risks
 
 | Risk | Description |
 |---|---|
 | Liquidity-control risk | Check the actual lock and burn records. Current migrations assign the combined locked-LP Fee Key to the configured platform wallet; creator-owned Fee Keys belong to historical migrations under the earlier model. |
-| Migration delay | A launch can meet its threshold and remain in `Migrate` until the authorized wallet executes migration. |
-| No graduation | If the launch never meets its funding condition, it remains on the curve. Selling while still in `Fund` can return less quote than you paid. |
-| Price and execution risk | Prices and available liquidity can change before your transaction executes. Fixed-price curves remove curve-price movement, not the other token and program risks. |
-| Token authority risk | Mint revocation alone does not cover Token-2022 transfer-fee authorities, other extensions, holder concentration, or project control. |
+| Migration delay | A launch that reaches its threshold waits for the authorized wallet to run migration. |
+| No graduation | If the launch never meets its funding condition, it remains on the curve. Selling back to the curve can return less quote than you paid. |
+| Price and execution risk | Prices and available liquidity can change before your transaction executes. Fixed-price curves remove curve-price movement; token and program risks remain. |
+| Token authority risk | Check Token-2022 transfer-fee authorities, other extensions, holder concentration and project control, as well as mint revocation. |
 | Fake tokens | Scammers create look-alike tokens. Verify the mint address independently. |
 | Smart-contract risk | No on-chain program is risk-free. Only use funds you are prepared to put at risk. |
 

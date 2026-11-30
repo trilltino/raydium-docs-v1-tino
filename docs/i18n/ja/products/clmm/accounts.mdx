@@ -33,7 +33,8 @@ description: "CLMM プールが操作するすべてのアカウント：PoolSta
 
 プールのライブ状態。すべてのスワップとすべてのポジション変更時に読み取られます。
 
-```rust programs/amm/src/states/pool.rs
+```rust
+// programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],
     pub amm_config:     Pubkey,            // fee tier binding
@@ -294,7 +295,8 @@ CLMM のオブザベーションバッファは、累積価格ではなく**累�
 
 ### `DynamicFeeConfig`
 
-```rust programs/amm/src/states/pool_fee.rs
+```rust
+// programs/amm/src/states/pool_fee.rs
 pub struct DynamicFeeConfig {
     pub index:                       u16,    // identifier; PDA seed component
     pub filter_period:               u16,    // seconds — within this window the volatility reference is held
@@ -340,7 +342,8 @@ pub struct DynamicFeeInfo {
 
 オープンリミットオーダーごとに 1 つのアカウント。
 
-```rust programs/amm/src/states/limit_order.rs
+```rust
+// programs/amm/src/states/limit_order.rs
 pub struct LimitOrderState {
     pub pool_id:            Pubkey,
     pub owner:              Pubkey,

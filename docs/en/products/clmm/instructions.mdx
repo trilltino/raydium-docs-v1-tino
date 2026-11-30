@@ -191,7 +191,7 @@ seed_index:          u16                          // must be non-zero; folded in
 - All other post-state matches `CreateCustomizablePool` (fee mode, optional dynamic fee).
 
 <Warning>
-  Because `pool_creator` is unchecked, any payer can write any address into `pool_state.owner`. That address can call `InitializeReward` on the pool. Label and rank V2 pools by liquidity, not by `owner`.
+  Because `pool_creator` is unchecked, any payer can write any address into `pool_state.owner`. That address can call `InitializeReward` on the pool. Label and rank V2 pools by liquidity.
 </Warning>
 
 ## `OpenPositionV2` / `OpenPositionWithToken22Nft`
@@ -446,7 +446,7 @@ Callers pass a ranked list of tick arrays covering the expected swap walk; the p
 **What `SwapV2` does internally that callers should know about** (post-2025 release):
 
 1. **Dynamic fee surcharge** — if `pool.dynamic_fee_info` is non-zero, the program updates the volatility accumulator using the tick distance traversed since the last swap (with the filter/decay rules from [`products/clmm/fees`](/docs/en/products/clmm/fees)) and adds a `dynamic_fee_component` on top of `AmmConfig.trade_fee_rate`. Total fee is capped at 10% (`MAX_FEE_RATE_NUMERATOR / 1_000_000`).
-2. **Limit-order matching** — when the price walk reaches a tick that holds open limit orders, the program fills them at that tick (FIFO by `order_phase`) before crossing it, charging the swapper the pool's fee on that portion too, then continues along the LP curve. Filled amounts update `tick.unfilled_ratio_x64` and `tick.part_filled_orders_remaining` for later settlement; orders themselves remain unspent until their owner calls `SettleLimitOrder`.
+2. **Limit-order matching** — when the price walk crosses a tick that holds open limit orders, the program first fills available limit-order liquidity at that tick (FIFO by `order_phase`), then proceeds along the LP liquidity curve. Filled amounts update `tick.unfilled_ratio_x64` and `tick.part_filled_orders_remaining` for later settlement; orders themselves remain unspent until their owner calls `SettleLimitOrder`.
 3. **Single-sided fee routing** — when `pool.fee_on = Token0Only` or `Token1Only`, the swap step still computes the same input-output trade; the fee is then routed to the configured side. For directions where the configured fee side is the output, the fee is deducted from the swap output (the user receives `out − fee`); for directions where it is the input, behavior matches `FromInput`. See `is_fee_on_input(zero_for_one)` and `is_fee_on_token0(zero_for_one)` on `PoolState`.
 
 `Swap` (V1) implements the same dynamic fee, single-sided fee routing and limit-order matching as `SwapV2`, for pools whose vaults are both classic SPL Token. Swap Token-2022 pools with `SwapV2`; the aggregator and SDK use V2 for every CLMM leg.
@@ -753,7 +753,7 @@ The wire encoding is the three fields back to back, so a hand-built instruction 
 
 - Less than 3 streams currently active on the pool.
 - The signer is the program admin, the pool's recorded `owner`, or an `operation_state` owner (else `NotApproved`).
-- Funder deposits `total_emission = ceil(emissions_per_second_x64 × (end_time − open_time) / 2^64)`, plus any Token-2022 transfer fee, into the vault as part of this instruction.
+- Funder deposits `total_emission = emissions_per_second × (end_time − open_time)` worth of reward token into the vault as part of this instruction.
 - The reward mint passes the same Token-2022 extension allow-list as pool mints, or has a `SupportMintAssociated` record (else `NotSupportMint`).
 
 ## `SetRewardParams`
@@ -779,11 +779,11 @@ were never allocated to any position.
 | Instruction | `pool.liquidity` | `pool.fee_growth_global` | `pool.reward_growth_global` | `personal_position.liquidity` | Tick array |
 |-------------|------------------|---------------------------|------------------------------|--------------------------------|------------|
 | `CreatePool` | 0 | 0 | — | — | — |
-| `OpenPosition` | + if in range | — | + (settled to now) | new | add liquidity_gross/net |
+| `OpenPosition` | + if in range | — | — | new | add liquidity_gross/net |
 | `IncreaseLiquidity` | + if in range | settle owed | settle owed | + | adjust |
 | `DecreaseLiquidity` | − if in range | settle owed | settle owed | − | adjust |
 | `ClosePosition` | — | — | — | destroyed | — |
-| `SwapV2` | ± on crossings | + | + (settled to now) | — | cross & flip outside; match limit-order cohorts |
+| `SwapV2` | ± on crossings | + | — | — | cross & flip outside; match limit-order cohorts |
 | `OpenLimitOrder` | — | — | — | — | `orders_amount += amount` on the target tick |
 | `IncreaseLimitOrder` | — | — | — | — | `orders_amount += amount` |
 | `DecreaseLimitOrder` | — | — | — | — | `orders_amount -=`, may close cohort |

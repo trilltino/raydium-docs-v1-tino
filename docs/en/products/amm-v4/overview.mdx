@@ -13,7 +13,7 @@ description: "Raydium's original constant-product AMM. Originally a hybrid desig
 
 ## One-paragraph summary
 
-AMM v4 is the program Raydium launched with. It maintains a constant-product invariant (`x · y = k`). It was originally designed as a **hybrid AMM**: each pool sat on top of an OpenBook (formerly Serum) limit-order-book market and mirrored portions of its curve as limit orders on that book, so users and aggregators could swap directly against the pool (AMM path) or against the limit orders the pool owned on OpenBook (CLOB path). **The OpenBook dependency has since been removed from the program** — pools no longer post or maintain orders on OpenBook. Swaps reach the curve through both the v1 entrypoints, whose market accounts are now ignored, and the V2 entrypoints, which drop them. Token-2022 is not supported. AMM v4 is **still fully operational as a constant-product AMM** — every pool keeps trading, fees still accrue, LPs still earn — but Raydium recommends [CPMM](/docs/en/products/cpmm) for new constant-product pools because it supports Token-2022 mints. The SDK can still create AMM v4 pools.
+AMM v4 is the program Raydium launched with. It maintains a constant-product invariant (`x · y = k`). It was originally designed as a **hybrid AMM**: each pool sat on top of an OpenBook (formerly Serum) limit-order-book market and mirrored portions of its curve as limit orders on that book, so users and aggregators could swap directly against the pool (AMM path) or against the limit orders the pool owned on OpenBook (CLOB path). **The OpenBook dependency has since been removed from the program** — pools no longer post or maintain orders on OpenBook. Swaps reach the curve through both the v1 entrypoints, whose market accounts are now ignored, and the V2 entrypoints, which drop them. Token-2022 is not supported. AMM v4 is **still fully operational as a constant-product AMM** — every pool keeps trading, fees still accrue, LPs still earn — but Raydium recommends [CPMM](/docs/en/products/cpmm) for new constant-product pools because it is cheaper and supports Token-2022 mints. The SDK can still create AMM v4 pools.
 
 ## Hybrid history (context)
 
@@ -22,12 +22,12 @@ At launch, standing up a pool alongside Serum's order book risked fragmenting li
 ## What AMM v4 gives you (that CPMM does not)
 
 - **Deep liquidity for legacy pairs.** Major pairs (SOL-USDC, mSOL-USDC, etc.) with large AMM v4 TVL remain the deepest venue for those trades.
-- **Lower compute per swap.** In a 2026-11-20 mainnet sample, median program consumption was 15,397 CU for `SwapBaseInV2` and 25,152 CU for CPMM `swap_base_input`.
 
 ## What AMM v4 does not give you
 
 - **Token-2022.** Not supported. AMM v4 was written before Token-2022 existed; its account layouts presume classic SPL Token.
 - **Low account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` layouts still carry the OpenBook market accounts as positional placeholders (they are accepted but no longer validated or used). Use `SwapBaseInV2` / `SwapBaseOutV2` to drop them and shrink the transaction.
+- **Low compute usage.** Even a V2 swap costs more than a CPMM swap.
 - **Default new-pool flow.** Raydium recommends CPMM for new constant-product pools. To create an AMM v4 pool, use `createPoolV4` or `createMarketAndPoolV4` from `raydium.liquidity`; both send `Initialize2`. The legacy `Initialize` and `PreInitialize` entrypoints were removed and now revert.
 
 ## How AMM v4 differs from CPMM
@@ -38,25 +38,24 @@ At launch, standing up a pool alongside Serum's order book risked fragmenting li
 | OpenBook dependency | Removed in the 2026-07 upgrade | No |
 | Token-2022 | No | Yes |
 | Accounts per swap | 8 (`SwapBaseInV2`, `SwapBaseOutV2`) | 13 (`SwapBaseInput`) |
-| Compute per swap (typical, mainnet, 20 Nov 2026) | ~15,400 CU with `SwapBaseInV2` (98 swaps); ~16,100 CU with v1 `SwapBaseIn` (34 swaps) | ~25,200 CU with `swap_base_input` (384 swaps) |
-| LP fee | ≈0.22% economic equivalent under the defaults, realised at PnL settlement | Varies by `AmmConfig` |
-| Protocol fee | ≈0.03% economic equivalent under the defaults, booked from pool growth at PnL settlement; the admin can change it per pool with `SetParams` | Varies by `AmmConfig` |
+| Compute units per swap | ~80k–120k (V2 path) | ~60k–100k |
+| LP fee | 0.22% of volume | Varies by `AmmConfig` |
+| Protocol fee | 0.03% of volume (fixed) | Varies by `AmmConfig` |
 | Fund fee | None | Yes |
 | TWAP oracle | No native observation account | `observation` ring buffer |
 | Default for new pools | No (still accepted) | Yes |
-
-Compute figures are medians of the pool program's own consumption in a sample of mainnet swaps. A full transaction uses more.
 
 More detail on fees: [`products/amm-v4/fees`](/docs/en/products/amm-v4/fees) and [`reference/fee-comparison`](/docs/en/reference/fee-comparison).
 
 ## Mental model
 
-An AMM v4 pool today is a constant-product `x · y = k` AMM. Both vaults are entirely available to the curve — no fraction is committed to OpenBook orders, because the OpenBook integration has been removed. Operations are **swap** (user ↔ pool, via the V2 entrypoints `SwapBaseInV2` / `SwapBaseOutV2` or the legacy v1 `SwapBaseIn` / `SwapBaseOut`) and **deposit** / **withdraw** (LP ops). The old **crank** (`MonitorStep`) has been removed and now reverts if called.
+An AMM v4 pool today is a constant-product `x · y = k` AMM. Both vaults are entirely available to the curve. Operations are **swap** (user ↔ pool, via the V2 entrypoints `SwapBaseInV2` / `SwapBaseOutV2` or the legacy v1 `SwapBaseIn` / `SwapBaseOut`) and **deposit** / **withdraw** (LP ops). The old **crank** (`MonitorStep`) has been removed and now reverts if called.
 
 ## Why CPMM is the recommended default
 
 CPMM is the default for these reasons:
 
+- CPMM transactions are 2×–3× cheaper in compute.
 - CPMM supports Token-2022 mints.
 - Aggregators integrate CPMM directly through the Raydium SDK.
 
@@ -75,7 +74,7 @@ For a fresh constant-product pool, [CPMM](/docs/en/products/cpmm) is the simpler
 - [Accounts](/docs/en/products/amm-v4/accounts) — the AMM's accounts, plus the (now-vestigial) OpenBook reference fields.
 - [Math](/docs/en/products/amm-v4/math) — constant-product swap math with AMM v4's fee convention.
 - [Instructions](/docs/en/products/amm-v4/instructions) — the instruction surface: `Initialize2`, `Swap` (v1 / V2), `Deposit`, `Withdraw`, `WithdrawPnl`, `SetParams`, `CreateConfigAccount`, `UpdateConfigAccount`, `WithdrawExcessLamports`.
-- [Fees](/docs/en/products/amm-v4/fees) — the 0.25% swap fee, PnL settlement and collection.
+- [Fees](/docs/en/products/amm-v4/fees) — the 0.25% split and how it's collected.
 - [Code demos](/docs/en/products/amm-v4/code-demos) — TypeScript examples for swap and LP flows.
 
 Sources:

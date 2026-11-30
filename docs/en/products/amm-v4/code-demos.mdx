@@ -43,7 +43,7 @@ console.log("Version:", poolInfo.version);       // 4 for AMM v4
 console.log("Market:", poolKeys.marketId);       // already a base58 string
 ```
 
-`poolKeys` is a keyed object (`AmmV4Keys`) that the instruction builders read by field name: `id`, `authority`, `openOrders`, `targetOrders`, `vault.A` / `vault.B`, `mintLp`, and the legacy `market*` fields that the current program accepts positionally but no longer reads. The builders put those keys in the order the program expects.
+`poolKeys` is a keyed object (`AmmV4Keys`) that the instruction builders read by field name: `id`, `authority`, `openOrders`, `targetOrders`, `vault.A` / `vault.B`, `mintLp`, and the legacy `market*` fields, which the program accepts positionally and ignores. The builders put those keys in the order the program expects.
 
 ## Swap (base-in)
 
@@ -159,13 +159,13 @@ The example sets both minimum outputs to `0`, so it provides no slippage protect
 
 ## Compute-unit / priority fee tuning
 
-In a 2026-11-20 mainnet sample, the program's own median consumption was 15,397 CU for 98 `SwapBaseInV2` calls and 16,091 CU for 34 v1 `SwapBaseIn` calls. ATA creation, wSOL wrapping and other instructions in the transaction add to that. The priority fee is charged on the compute-unit limit you request, so an oversized limit costs money. Simulate the transaction you built, add headroom, and pass the resulting limit explicitly:
+The priority fee is charged on the compute-unit limit you request, so an oversized limit costs money. ATA creation, wSOL wrapping and other instructions in the transaction add to the swap's own usage. Simulate the transaction you built, add headroom, and pass the resulting limit explicitly:
 
 ```ts
 const { execute, transaction } = await raydium.liquidity.swap({
   /* ...params... */
   computeBudgetConfig: {
-    units: 100_000,              // headroom over the swap plus ATA setup; size it from a simulation
+    units: 400_000,              // size it from a simulation of your transaction
     microLamports: 50_000,       // priority fee per CU
   },
 });
@@ -336,12 +336,11 @@ The program crate also exports plain-Rust builders that return an `Instruction`:
 ## Pitfalls
 
 - **Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account (or 18-account) list — a mismatched *count* reverts with `WrongAccountsNumber`. Fill every slot, including the market accounts, whose contents the program ignores. The V2 entrypoints avoid this.
-- **Quote from reserves, not raw balances.** Subtract accrued PnL (`need_take_pnl_*`) from the vault balances. The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.
+- **Quote from reserves.** Subtract accrued PnL (`need_take_pnl_*`) from the vault balances. The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.
 - **Calling removed instructions.** `MonitorStep`, `MigrateToOpenBook`, `WithdrawSrm`, `SimulateInfo`, `AdminCancelOrders`, and legacy `Initialize` / `PreInitialize` now revert. Use `Initialize2` for pool creation.
 - **Token-2022 mints.** AMM v4 supports classic SPL tokens only; put Token-2022 pairs on CPMM or CLMM.
 - **Failures that land on-chain.** `execute` defaults to `skipPreflight = true`, so a transaction that would fail is still sent, lands, and pays its fee. Pass `skipPreflight: false` while developing.
-- **Pools that haven't opened.** A pool at status `7` (`WaitingTrade`) rejects swaps with `InvalidStatus` until `pool_open_time`. Check `poolKeys.openTime` before quoting a new pool.
-- **Off-by-one on exact-output quotes.** `computeAmountIn` rounds both of its divisions down, while the program rounds them up. With zero slippage, its `maxAmountIn` can fall a unit or two short of what the program requires, and the swap fails with `ExceededSlippage`. Always allow some slippage on `fixedSide: "out"`.
+- **Pools waiting to open.** A pool at status `7` (`WaitingTrade`) rejects swaps with `InvalidStatus` until `pool_open_time`. Check `poolKeys.openTime` before quoting a new pool.
 
 ## Where to go next
 

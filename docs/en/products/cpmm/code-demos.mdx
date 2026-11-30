@@ -13,7 +13,7 @@ description: "End-to-end TypeScript examples for the user-facing CPMM operations
 npm install @raydium-io/raydium-sdk-v2 @solana/web3.js @solana/spl-token bn.js decimal.js
 ```
 
-Every demo on this page follows a file in [`raydium-sdk-V2-demo/src/cpmm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/cpmm); the GitHub link sits next to each section. Bootstrap follows the demo repo's `config.ts.template` ([source](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/config.ts.template)):
+Every demo on this page mirrors a file in [`raydium-sdk-V2-demo/src/cpmm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/cpmm); the GitHub link sits next to each section. Bootstrap follows the demo repo's `config.ts.template` ([source](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/config.ts.template)):
 
 ```ts
 import { Connection, Keypair, clusterApiUrl } from "@solana/web3.js";
@@ -43,16 +43,13 @@ Source: [`src/cpmm/createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk
 ```ts
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
-import {
-  CREATE_CPMM_POOL_PROGRAM,
-  CREATE_CPMM_POOL_FEE_ACC,
-  FeeOn,
-} from "@raydium-io/raydium-sdk-v2";
+import { CREATE_CPMM_POOL_PROGRAM, CREATE_CPMM_POOL_FEE_ACC, FeeOn }
+  from "@raydium-io/raydium-sdk-v2";
 // (If you need every pool PDA at once, the exported helper is `getCreatePoolKeys`.
 //  There is no `getCpmmPdas`.)
 
-const mintA = new PublicKey("So11111111111111111111111111111111111111112"); // wSOL; see reference/program-addresses
-const mintB = new PublicKey("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"); // USDC; see reference/program-addresses
+const mintA = new PublicKey("So11111111111111111111111111111111111111112"); // wSOL
+const mintB = new PublicKey("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"); // USDC
 
 // 1. Pick a fee config. index=0 is the 0.25% tier.
 const feeConfigs = await raydium.api.getCpmmConfigs();
@@ -72,7 +69,7 @@ const { execute, extInfo } = await raydium.cpmm.createPool({
   mintBAmount:     new BN(   160_000_000),  // 160 USDC (at 160/SOL)
   startTime:       new BN(0),               // open immediately
   feeConfig,
-  creatorFeeOn:    FeeOn.OnlyTokenA,
+  creatorFeeOn:    FeeOn.OnlyTokenA,        // optional; selects InitializeV2
   associatedOnly:  false,
   ownerInfo:       { useSOLBalance: true },
   txVersion:       TxVersion.V0,
@@ -83,33 +80,24 @@ console.log("Pool created at", extInfo.address.poolId.toBase58());
 console.log("Tx:", txId);
 ```
 
-What the SDK and the program take care of:
+A few things the SDK quietly takes care of:
 
-- The SDK sorts the mints into token0/token1 order before deriving the PDA, and swaps `mintAAmount` / `mintBAmount` to match.
-- The SDK passes `poolFeeAccount` as the create-pool fee receiver. The program then charges the tier's `create_pool_fee`, in lamports, to the creator.
-- With `ownerInfo.useSOLBalance: true` and a wSOL side, the SDK wraps the SOL into a temporary token account. For any other mint, you must already hold a token account with the amount, or `createPool` throws before it builds anything.
-- The program creates the creator's LP token ATA.
-- The SDK uses each mint's `programId` from the token info you pass to choose SPL Token or Token-2022 per side.
-
-For a Token-2022 mint with an extension outside the CPMM allow-list, pass `addSupportMintExt: true`. The SDK then appends the mint's `SupportMintAssociated` PDA when one exists; without it, pool creation fails with `NotSupportMint`. See [Accounts](/docs/en/products/cpmm/accounts#vaults-and-token-2022).
+- Sorting the mints into token0/token1 order before deriving the PDA.
+- Paying the one-time `create_pool_fee` to `poolFeeAccount`.
+- Creating the caller's associated token accounts if missing.
+- Choosing the right token program (SPL Token vs Token-2022) per side.
 
 <Note>
-  **Defining `creatorFeeOn` makes `createPool` build `InitializeV2`.** Omit it to build the original `Initialize` instruction with creator fees disabled. `FeeOn.OnlyTokenA`, `OnlyTokenB`, and `BothToken` select the fee token or tokens. The rate comes from the fee tier, and the recipient is the recorded creator. The SDK preserves your A/B selection when it sorts the mints.
+  **`createPool` builds `InitializeV2` when you pass `creatorFeeOn`.** This needs SDK `0.2.87-alpha`. Omit the parameter to build `Initialize`, which creates the pool with creator fees disabled.
 </Note>
 
-The wallet configured as the SDK owner signs as creator and is stored in `PoolState.pool_creator`. It also pays the pool's rent, the create-pool fee, and the initial liquidity. A separate transaction `feePayer` does not change the recorded creator or redirect creator fees. Normal collection requires the recorded creator; permissionless collection can be triggered by another payer but sends the creator's share only to that creator's canonical ATAs.
-
-<Warning>
-  **Keep the SDK owner as the transaction fee payer for this example.** In `0.2.87-alpha`, the CPMM create builders mark the creator account as read-only, while the program requires that account to be writable. The example works when the owner is also the fee payer because Solana promotes the fee payer to writable. With a separate `feePayer`, pool creation fails unless another instruction in the transaction marks the owner writable.
-</Warning>
-
-The rate comes from `AmmConfig.creator_fee_rate`. If it is zero, enabling the creator-fee path accrues nothing. At collection, the program moves the configured protocol share into the protocol bucket and pays the remainder to the creator. That share is the tier's `creator_fee_share_rate`, unless a per-creator `CreatorFeeShare` override applies. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees) and [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions#initializev2).
+`FeeOn.OnlyTokenA` and `FeeOn.OnlyTokenB` charge the creator fee in `mintA` or `mintB` only. `FeeOn.BothToken` charges it in the input token of each swap. The pool charges its fee tier's `AmmConfig.creator_fee_rate`. See [`InitializeV2`](/docs/en/products/cpmm/instructions#initializev2) for the instruction details.
 
 After confirmation you can fetch the live pool state with:
 
 ```ts
 // getPoolInfoFromRpc takes a positional base58 string, not a PublicKey and not an object.
-const { poolKeys, poolInfo, computePoolInfo } = await raydium.cpmm.getPoolInfoFromRpc(
+const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
   extInfo.address.poolId.toBase58(),
 );
 ```
@@ -119,33 +107,36 @@ const { poolKeys, poolInfo, computePoolInfo } = await raydium.cpmm.getPoolInfoFr
 Source: [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
 ```ts
+import { CurveCalculator, FeeOn } from "@raydium-io/raydium-sdk-v2";
+
 const POOL_ID = "<POOL_ID>";   // base58 string
 
 // 1. Load current pool state directly from an RPC (not from the API).
-const { poolInfo, poolKeys, computePoolInfo } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
+const { poolInfo, poolKeys, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
 
-const inputMint  = poolInfo.mintA.address;                // swap A → B (SOL → USDC)
-const outputMint = poolInfo.mintB.address;
+const inputMint  = poolInfo.mintA.address;                // swap A → B
 const amountIn   = new BN(100_000_000);                   // 0.1 SOL
 const slippage   = 0.005;                                 // 0.5%
 
+// 2. Quote locally. CurveCalculator mirrors on-chain math, including
+//    Token-2022 transfer fees on either side. All eight arguments are required.
 const baseIn = inputMint === poolInfo.mintA.address;
-
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
-//    creator-fee enablement, fee side, and combined input-fee rounding.
-const { swapResult } = raydium.cpmm.computeSwapAmount({
-  pool: computePoolInfo,
+const swapResult = CurveCalculator.swapBaseInput(
   amountIn,
-  outputMint,
-  slippage,
-});
+  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
+  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
+  rpcData.configInfo!.tradeFeeRate,
+  rpcData.configInfo!.creatorFeeRate,
+  rpcData.configInfo!.protocolFeeRate,
+  rpcData.configInfo!.fundFeeRate,
+  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
+);
 // swapResult fields are inputAmount / outputAmount / tradeFee / protocolFee /
 // fundFee / creatorFee / newInputVaultAmount / newOutputVaultAmount.
+// There is no destinationAmountSwapped or sourceAmountSwapped.
 
-// 3. Build and send. Passing `slippage` here is what applies the bound:
-//    minimum_amount_out = swapResult.outputAmount * (1 − slippage).
-//    For a transfer-fee output mint, lower swapResult.outputAmount by that fee first,
-//    because the program checks the minimum against what the user receives.
+// 3. Build and send. Passing `slippage` here is what applies the bound —
+//    no manual minimum-out arithmetic is needed.
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   poolKeys,
@@ -160,28 +151,28 @@ const { txId } = await execute({ sendAndConfirm: true });
 console.log("Swap tx:", txId);
 ```
 
-`getPoolInfoFromRpc` always reads the pool from an RPC. Quote from it for any transaction you are about to sign; API values can be a block stale and fail with `ExceededSlippage`.
+Note: the SDK **always** re-fetches the pool state from an RPC inside `getPoolInfoFromRpc`. Do not quote off `api-v3.raydium.io` for a transaction you are about to sign — a quote that is one block stale can slip into `ExceededSlippage` at land time.
 
 ## Swap (base-output)
 
 Source: [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
 ```ts
-const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
+const amountOutWanted = new BN(15_000_000);        // 15 USDC
 const slippage        = 0.005;
 
-const baseIn = true; // true → mintA (SOL) is the input, mintB (USDC) the output
-const { swapResult } = raydium.cpmm.computeSwapAmount({
-  pool: computePoolInfo,
-  amountIn: amountOutWanted,
-  outputMint: poolInfo.mintB.address,
-  slippage,
-  swapBaseIn: false,
-});
-// swapResult.inputAmount is the required input.
-// The SDK sends max_amount_in = inputAmount * (1 + slippage). For a transfer-fee
-// mint on either side, raise inputAmount by the fees first: the program adds the
-// output fee to amount_out and checks max_amount_in against the input including its fee.
+const baseIn = false; // false → mintB is the input side
+const swapResult = CurveCalculator.swapBaseOutput(
+  amountOutWanted,
+  baseIn ? rpcData.baseReserve : rpcData.quoteReserve,
+  baseIn ? rpcData.quoteReserve : rpcData.baseReserve,
+  rpcData.configInfo!.tradeFeeRate,
+  rpcData.configInfo!.creatorFeeRate,
+  rpcData.configInfo!.protocolFeeRate,
+  rpcData.configInfo!.fundFeeRate,
+  rpcData.feeOn === FeeOn.BothToken || rpcData.feeOn === FeeOn.OnlyTokenB,
+);
+// swapResult.inputAmount is the required input; there is no sourceAmountSwapped.
 
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
@@ -298,7 +289,7 @@ import {
 import { PublicKey, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
 
 const { poolKeys, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(POOL_ID);
-const creator = rpcData.poolCreator; // PoolState.pool_creator, not your wallet
+const creator = rpcData.poolCreator; // PoolState.pool_creator, the fee recipient
 const [mintA, mintB] = [rpcData.mintA, rpcData.mintB];
 const [programA, programB] = [rpcData.mintProgramA, rpcData.mintProgramB];
 
@@ -457,9 +448,8 @@ A short checklist before opening a support ticket:
 
 - **Sorted mints.** If your derived `poolState` PDA does not match the on-chain pool, the mints are unsorted, or the pool was created at a keypair address.
 - **Fresh reserves.** Fetch reserves from an RPC before calling `CurveCalculator.swapBaseInput` or `swapBaseOutput`; `api-v3.raydium.io` values lag the chain.
-- **Creator-fee side and rate.** In `0.2.87-alpha`, `computeSwapAmount` selects the creator-fee side from the swap direction and uses a zero rate when `enableCreatorFee` is false. Direct `CurveCalculator` calls bypass that selection, so pass the per-direction side and enabled rate explicitly.
 - **Wrong token program.** A Token-2022 mint's vault is owned by the Token-2022 program. Use the pool's `token_0_program` / `token_1_program` fields.
-- **Slippage under-denominated for transfer-fee mints.** If either side of the pool is a Token-2022 transfer-fee mint, set `minimum_amount_out` in what the user receives: subtract the transfer fee from the `CurveCalculator` output yourself.
+- **Slippage under-denominated for transfer-fee mints.** If either side of the pool is a Token-2022 transfer-fee mint, your `minimum_amount_out` must be denominated in what the user actually receives, not in what the vault sends.
 - **`NotApproved` on a swap.** Check `PoolState.status` — the admin may have paused swaps on that pool — and `open_time`, because swaps fail with the same error before the pool opens. See [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions) for the status bitmask.
 - **Preflight is off by default.** `execute` sends with `skipPreflight = true` by default, so a transaction that would fail is still sent and fails on-chain. Simulate first, or pass `skipPreflight: false`.
 

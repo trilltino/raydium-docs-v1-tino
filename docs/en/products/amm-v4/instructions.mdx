@@ -59,7 +59,7 @@ init_coin_amount: u64
 | 12 | `pool_target_orders_account` | W |   | PDA `[programId, market, "target_associated_seed"]`. |
 | 13 | `amm_config` |   |   | Program-level config PDA `["amm_config_account_seed"]`; `InvalidConfigAccount` on mismatch. |
 | 14 | `create_fee_destination` | W |   | Must equal `config_feature::create_pool_fee_address`; `InvalidFee` otherwise. |
-| 15 | `market` |   |   | The variable seed for every PDA above, stored as a reference field. Not validated. |
+| 15 | `market` |   |   | The variable seed for every PDA above, stored as a reference field. Any key works. |
 | 16 | `user_wallet` | W | S | Creator. Pays rent, the create-pool fee, and the initial deposit. |
 | 17 | `user_token_coin` | W |   | |
 | 18 | `user_token_pc` | W |   | |
@@ -120,7 +120,7 @@ other_amount_min: u64    // optional; the minimum for the non-base side
   Any other count reverts with `WrongAccountsNumber`.
 </Warning>
 
-**Math** — the program first realises PnL (`calc_take_pnl`). It then takes the base side's `max_*` amount as given, computes the other side from the reserves (rounding up), and mints `floor(base_amount × lp_amount / base_reserve)` LP. Full formula in [`products/amm-v4/math`](/docs/en/products/amm-v4/math#deposit-and-withdraw-math).
+**Math** — standard pro-rata. Using the pool's reserves (vault balances minus accrued PnL), the SDK computes the coin/pc pair that yields the given LP amount and checks it against `max_*`. Reverts with `ExceededSlippage` if either side exceeds the cap.
 
 **Checks and errors**
 
@@ -169,8 +169,6 @@ min_pc_amount:   u64    // optional
 </Warning>
 
 The pro-rata math uses the vault balances directly.
-
-**Math** — the program realises PnL first, except when the pool is `WithdrawOnly` (`3`), where it skips that step. It then pays `floor(amount × reserve / lp_amount)` of each side. See [`products/amm-v4/math`](/docs/en/products/amm-v4/math#deposit-and-withdraw-math).
 
 **Checks and errors**
 
@@ -314,14 +312,14 @@ Admin sweep of accrued protocol fees.
 
 **Effect**
 
-- Realises PnL first: adds the protocol's share of the `k` growth since the last baseline to `need_take_pnl_*`, unless either side rounds to zero.
+- Realises PnL first (`calc_take_pnl`).
 - Transfers `need_take_pnl_coin` from `pool_coin_token_account` to `pnl_coin_token_account`.
 - Same for pc.
 - Zeros `need_take_pnl_coin` and `need_take_pnl_pc`, and resets the `TargetOrders` baseline.
 - If either counter exceeds its vault balance, the instruction returns `TakePnlError`.
 - Runs in any status except `Uninitialized` (`InvalidStatus`).
 
-When the realisation step books new PnL, it takes those tokens out of the curve's reserves, so `k` shrinks. Paying out PnL booked earlier leaves `k` unchanged, because the curve already excludes it.
+No change to reserves since accrued PnL was already excluded from the invariant.
 
 ## `SetParams`
 
@@ -431,7 +429,7 @@ The program dispatches on the source account's `owner`:
 ## Where to go next
 
 - [`products/amm-v4/code-demos`](/docs/en/products/amm-v4/code-demos) — TypeScript examples for swap and LP flows.
-- [`products/amm-v4/fees`](/docs/en/products/amm-v4/fees) — the swap fee, PnL settlement and `WithdrawPnl`.
+- [`products/amm-v4/fees`](/docs/en/products/amm-v4/fees) — `WithdrawPnl` details and the fee split.
 - [`reference/error-codes`](/docs/en/reference/error-codes) — forward-reference table (AMM v4 errors are listed on that page).
 
 Sources:

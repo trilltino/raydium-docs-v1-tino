@@ -88,11 +88,11 @@ Given input amount `amount_in`:
 
 Symmetric: given desired `amount_out`, solve for the required `amount_in`.
 
-Both paths read effective reserves directly from the pool vaults. The pool has held no OpenBook open orders for years, so there is nothing to settle first — the vault balances are the whole story. (The [2026-06-22 upgrade](/reference/changelog) removed the leftover market code.)
+Both paths read effective reserves directly from the pool vaults. The pool has held no OpenBook open orders for years, so there is nothing to settle first — the vault balances are the whole story. (The [2026-06-22 upgrade](/docs/en/reference/changelog) removed the leftover market code.)
 
 ## Fee application
 
-Same arithmetic as AMM v4 — see [`products/amm-v4/math`](/products/amm-v4/math) for the full derivation — but with the Stable pools' own numbers.
+Same arithmetic as AMM v4 — see [`products/amm-v4/math`](/docs/en/products/amm-v4/math) for the full derivation — but with the Stable pools' own numbers.
 
 ```
 gross_fee = amount_in * (swap_fee_numerator / swap_fee_denominator)    // 2/10_000 = 0.02%
@@ -129,10 +129,10 @@ For deep dives into the interpolation logic, see `raydium-stable/program/src/sta
 
 ## Where to go next
 
-- [Accounts](/products/stable/accounts) — `ModelDataInfo` and `DataElement` field reference.
-- [Instructions](/products/stable/instructions) — the callable set (swap, deposit, withdraw, `WithdrawPnl`) and the removed instructions.
-- [Fees](/products/stable/fees) — fee application and `WithdrawPnl`.
-- [`products/amm-v4/math`](/products/amm-v4/math) — for the OpenBook fee-inclusive order pricing logic.
+- [Accounts](/docs/en/products/stable/accounts) — `ModelDataInfo` and `DataElement` field reference.
+- [Instructions](/docs/en/products/stable/instructions) — the callable set (swap, deposit, withdraw, `WithdrawPnl`) and the removed instructions.
+- [Fees](/docs/en/products/stable/fees) — fee application and `WithdrawPnl`.
+- [`products/amm-v4/math`](/docs/en/products/amm-v4/math) — for the OpenBook fee-inclusive order pricing logic.
 
 Sources:
 

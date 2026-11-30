@@ -1,276 +1,96 @@
 ---
 title: "AMM v4 docs updates"
-description: "Every correction to the AMM v4 chapter, grouped by why it was needed, with the old and new wording and links to the changed section and to the source behind it."
+description: "PR #45: the AMM v4 chapter brought in line with the current constant-product program: accounts, instructions, signers and SDK builders. Mathematical findings are on the engineering-review page."
 ---
 
-- 2026-11-20 · **[AMM v4 chapter](/docs/en/products/amm-v4):** Corrects all seven AMM v4 pages. [Upstream PR #45](https://github.com/raydium-io/raydium-docs-v1/pull/45) is open. The changes are in this checkout.
+| | |
+|---|---|
+| **Pull request** | [#45](https://github.com/raydium-io/raydium-docs-v1/pull/45) |
+| **Draft title** | `docs(amm-v4): update current program and instruction guidance` |
+| **Changed files** | 9 (11 on the remote head `9213dce4`) |
+| **Review status** | Ready for review — not pushed |
+| **Engineering-review dependencies** | AMMV4-001 to AMMV4-011 and the compute figures, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#amm-v4-mathematics) |
 
-**In short.** AMM v4 is Raydium's original pool program. Two upgrades changed it: in **July 2026** Raydium removed its link to the **OpenBook** order book, and in **September 2026** it rebuilt the program for Solana 3.0. The docs still described the old program in places. Readers and integrators got wrong answers about how fees are taken, which accounts to pass, what the SDK sends and what a swap costs. This pass brings every AMM v4 page in line with the program's public source at `9c54069`. No deployed binary was compared with that source.
+**In short.** AMM v4 is Raydium's original constant-product pool. In July 2026 Raydium removed its OpenBook link, and in September 2026 rebuilt it for Solana 3.0. This PR describes the program as it runs now: its accounts and their roles, every callable instruction with its accounts, arguments, signers and errors, and what the SDK sends. The swap, deposit, withdrawal and PnL-settlement math stays at its upstream wording until engineering decides.
 
-The mathematical and fee-distribution corrections are summarised below and listed one line each, as Was and Now with why it matters, on [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections). A 2026-11-27 recheck there found that "`k` shrinks by 12% of the growth" holds for `√k`, not for `k`, and corrected the Math page.
+## Pages changed
 
-## Final PR scope
+- [AMM v4 accounts](/docs/en/products/amm-v4/accounts)
+- [AMM v4 instructions](/docs/en/products/amm-v4/instructions)
+- [AMM v4 code demos](/docs/en/products/amm-v4/code-demos)
+- [AMM v4 fees](/docs/en/products/amm-v4/fees)
+- [AMM v4 overview](/docs/en/products/amm-v4/overview) and [chapter index](/docs/en/products/amm-v4)
+- [Documentation home](/docs/en), [Swap](/docs/en/user-flows/swap), [SPL Token and Token-2022](/docs/en/solana-fundamentals/spl-token-and-token-2022)
 
-- **PR:** [#45](https://github.com/raydium-io/raydium-docs-v1/pull/45)
-- **Title preview:** `docs: align the AMM v4 chapter with the constant-product program`
-- **Description preview:** Updates the seven AMM v4 pages and directly related guidance for the current constant-product program, retired OpenBook behavior, accounts, instructions, SDK use, fees, and integer math.
-- **Changed files:** 11 originally; 11 after finalisation.
-- **Retained:** The seven AMM v4 product pages and four directly related supporting pages.
-- **Reassigned from PR #49:** Final math and fee refinements now live in `fees.mdx`, `instructions.mdx`, and `math.mdx`.
-- **Reverted:** None.
-- **Remote branch:** `docs/amm-v4-docs-updates`, pushed at `9213dce4`.
-- **Verification:** The final diff name list, stat, and whitespace check were reviewed against `upstream/main`. Prior source, measurement, and numerical checks below were not rerun during finalisation.
+## Before and after
 
-## Pages edited
+### Accounts and PDA roles
 
-- [AMM v4 chapter](/docs/en/products/amm-v4): updates the chapter summary and navigation to describe the current constant-product program instead of the retired OpenBook hybrid.
-- [Overview](/docs/en/products/amm-v4/overview): corrects the program model, the CPMM comparison, pool creation, fee behavior, and the role of legacy market accounts.
-- [Accounts](/docs/en/products/amm-v4/accounts): corrects the account inventory, layouts, PDA roles, legacy fields, status values, LP accounting, and protocol-PnL state.
-- [Math](/docs/en/products/amm-v4/math): corrects swap, deposit, withdrawal, reserve, rounding, and protocol-fee calculations while moving the former order grid into historical context.
-- [Instructions](/docs/en/products/amm-v4/instructions): corrects instruction arguments, account lists, signers, validation rules, errors, and the removal of live order-book operations.
-- [Fees](/docs/en/products/amm-v4/fees): replaces the claimed per-swap protocol split with the actual later PnL realization and collection flow.
-- [Code demos](/docs/en/products/amm-v4/code-demos): fixes SDK builders, transaction formats, account lists, setup requirements, and direct Rust CPI examples.
+- **Was:** No program-wide config; vaults described as ATAs; `amm_target_orders` described as an unused legacy account; a `status & 1` example that said bit 0 is set in the trading state.
+- **Now:** The inventory adds the program-wide `AmmConfig` (`pnl_owner`, `create_pool_fee`) and the `amm_authority` PDA. The vaults are PDAs owned by `amm_authority`. `TargetOrders` holds the protocol-fee baseline (`calc_pnl_x`, `calc_pnl_y`). State `6` is `0b110`, so bit 0 is clear. The legacy market accounts are named as the program names them.
+- **Why:** Integrators derive and pass these accounts.
 
-**How to read this page.** Each change links to the affected section and supporting source. **Was** records the previous wording or missing coverage. **Now** records the replacement or addition. Quotation marks indicate exact wording; "…" marks omitted text.
+### Instructions
 
-**How it was checked.**
+- **Was:** Approximate account lists, missing arguments (`other_amount_min`, withdrawal minimums), `TakePnl` named as an instruction, and incomplete error lists.
+- **Now:** Exact layouts for `Initialize2` (19 or legacy 21 accounts), `Deposit`, `Withdraw`, v1 and V2 swaps, `WithdrawPnl`, `SetParams` payloads, and `CreateConfigAccount` / `UpdateConfigAccount`, with signers, checks and errors. Retired tags are listed in the [2026-07-22 changelog](/docs/en/reference/changelog/2026-07-22-amm-v4-openbook-removal).
+- **Why:** Hand-built and CPI clients need the exact positions and failure modes.
 
-- **Source-inspected** at commits: `raydium-amm` at [`9c54069`](https://github.com/raydium-io/raydium-amm/tree/9c54069c6bd86d52cd6622705b98c274ee33ba4a) (current) and [`c613c87`](https://github.com/raydium-io/raydium-amm/tree/c613c87c41edbe21112c9b8341774a70009c6d7b) (the last version with OpenBook, marked "old" below), `raydium-cp-swap` at [`3d69122`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c), and the TypeScript SDK at [`32a184e`](https://github.com/raydium-io/raydium-sdk-V2/tree/32a184eb0aea15ddbb485e24a1a73d3723fd94d6) and as the published `0.2.85-alpha` package, the docs' pin at the time of this review. The AMM v4 SDK claims also hold in `0.2.64-alpha`, except the V1-transaction behaviour, which `0.2.64-alpha` does not have.
-- **On-chain:** the deployed AMM v4 program was observed with a last-deploy slot of 445763204 on 10 September 2026, the day of the Solana 3.0 rebuild commit. Public source was checked separately for the removed handlers and rejection path. No deployed ELF, hash, or reproducible binary-to-source comparison was retained, so this does not prove that the deployment was built from the cited commit.
-- **Measured** on mainnet through a Triton One RPC on 20 November 2026: 400 recent transactions per watched address, five blocks either side of the AMM v4 redeploy, and the five highest-TVL API pages of standard pools.
-- **Engineering review:** the changes under [The protocol fee is not split per swap](#the-protocol-fee-is-not-split-per-swap) and the deposit, withdraw, rounding and grid formulas change fee-distribution wording, formulas and a worked example. They follow the cited source, but Raydium's smart-contract engineers have not reviewed them. Treat them as pending that review. They are entries `MATH-AMMV4-001` to `MATH-AMMV4-011` on [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections).
-- **Numerically reproduced on 2026-11-27:** the worked example and the settlement, swap, deposit and withdraw rounding, with an exact-integer port of the pinned source (`scripts/check-devrel-maths.py`). The 2026-11-20 pass itself ran no numeric check.
-- **Not verified:** the raydium.io web app (only a public copy of its code from June 2025 was available), the AMM Routing program's code (Raydium hasn't published it, so only its mainnet transactions were checked), and Devnet or other clusters.
+### SDK builders and CPI
 
-## The OpenBook link is gone
+- **Was:** Version pin `0.2.64-alpha`; `poolKeys` described as an ordered account list; no V2 CPI example.
+- **Now:** SDK `0.2.87-alpha`. `liquidity.swap()` builds the 8-account V2 instructions; the AMM Routing program sends the 17-account v1 form. `poolKeys` is a keyed `AmmV4Keys` object. Compute-budget defaults per transaction version, withdrawal minimums, a V2 Rust CPI sketch, and the crate's plain-Rust builders.
+- **Why:** Parsers and routers see both swap forms, and the SDK's defaults affect fees.
 
-AMM v4 was originally designed to place buy and sell orders on an **OpenBook** market, an on-chain order book. Raydium deleted that code in July 2026. The program still accepts the legacy layout so existing integrations keep working. It ignores the legacy OpenBook account data, but `Initialize2` still stores the supplied `market` pubkey and uses it as a pool-address seed. Several pages still described the order book as live, which sent integrators after account data and behaviour that no longer matter.
+### Fees: configuration and collection
 
-- **[Landing page, Overview card](/docs/en/products/amm-v4#chapter-contents):** the card described the OpenBook coupling as current, but the program now rejects every order-book instruction. Source: [instruction.rs L480–483](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L480-L483)
-  - **Was:** "Conceptual model: how AMM v4 couples a constant-product curve to an OpenBook market, and why the design exists."
-  - **Now:** "Conceptual model: AMM v4 as a pure constant-product pool, the OpenBook hybrid it started as, and why that design existed."
-- **[Accounts, Inventory](/docs/en/products/amm-v4/accounts#inventory):** a pool is not tied to a market. The `market` key only seeds its addresses. Source: [processor.rs L592–594](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L592-L594)
-  - **Was:** "An AMM v4 pool records one bound market on `AmmInfo` at creation."
-  - **Now:** "Each pool's `AmmInfo` stores the `market` key supplied at creation. Since the OpenBook removal, the program uses that key only as a seed for the pool's addresses."
-- **[Instructions, `Initialize2`](/docs/en/products/amm-v4/instructions#initialize2):** the same correction for pool creation, plus how extra accounts are treated. Source: [processor.rs L592–594](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L592-L594) · [L622–673](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L622-L673)
-  - **Was:** "Bootstrap a new AMM v4 pool bound to an existing OpenBook market." … "Any other length is parsed positionally against the legacy layout and will fail."
-  - **Now:** "The `market` account is only a seed for the pool's PDAs, so it doesn't need to be an OpenBook market." … "Exactly 19 accounts selects the list above." … "21 accounts work, and accounts after the 21st are ignored. A count of 20, or below 19, fails"
-- **[Accounts, The OpenBook wiring](/docs/en/products/amm-v4/accounts#the-openbook-wiring):** removes a code sample that decoded market accounts the program ignores, using two helpers (`OpenBookMarket`, `u64ToBytes`) that are never defined, and puts the order grid in the past tense. Source: [processor.rs L1865–1877](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1865-L1877) · [old processor.rs L6051–6127](https://github.com/raydium-io/raydium-amm/blob/c613c87c41edbe21112c9b8341774a70009c6d7b/program/src/processor.rs#L6051-L6127)
-  - **Was:** `const marketDecoded = OpenBookMarket.decode(marketAccountData);` and "The AMM's `amm_open_orders` is an OpenBook-owned account holding the pool's limit-order state on this market"
-  - **Now:** "The program reads these slots into unused `_`-prefixed variables, so there is nothing to decode." … "Before the removal, `amm_open_orders` was the OpenBook account holding the pool's limit orders on its market"
-- **[Accounts, `AmmInfo`](/docs/en/products/amm-v4/accounts#amminfo):** new pools store blank keys in the legacy fields. Source: [processor.rs L972–974](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L972-L974)
-  - **Was:** `pub open_orders: Pubkey,   // pool's OpenOrders on OpenBook`
-  - **Now:** `pub open_orders: Pubkey,   // legacy; Pubkey::default() on pools created since the removal`
-- **[Accounts, Inventory](/docs/en/products/amm-v4/accounts#inventory):** the legacy accounts use the program's own names, and there is no AMM v4 IDL. Source: [state.rs L655–659](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L655-L659) · [instruction.rs L869–878](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L869-L878) · [raydium-idl at `e7e0c96`](https://github.com/raydium-io/raydium-idl/tree/e7e0c96fe77bcf6a020b84a44c47a722aac8e359), which holds only the CLMM, CPMM and LaunchLab IDLs
-  - **Was:** "Note: \"serum\" is kept as the prefix in AMM v4's IDL and field names for backward compatibility." with rows such as `serum_market` and `serum_bids`
-  - **Now:** "The program names these accounts with a `market` prefix" … "Raydium publishes no AMM v4 IDL" with rows such as `market` and `market_bids`
-- **[Overview, Why CPMM is the recommended default](/docs/en/products/amm-v4/overview#why-cpmm-is-the-recommended-default):** OpenBook is no longer a difference between the two programs. Source: [Cargo.toml L24–30](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/Cargo.toml#L24-L30)
-  - **Was:** "CPMM drops the OpenBook dependency. The tradeoffs:"
-  - **Now:** "CPMM is the default for these reasons:", and the operational-risk bullet says "With the OpenBook dependency now removed from the program, that coupling is gone"
-- **Source lists** on [Overview](/docs/en/products/amm-v4/overview#where-to-go-next), [Accounts](/docs/en/products/amm-v4/accounts#what-to-read-where) and [Instructions](/docs/en/products/amm-v4/instructions#where-to-go-next): they cited OpenBook, which the program no longer calls. Source: [processor.rs L1865–1877](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1865-L1877)
-  - **Was:** "OpenBook program repository for the counterparty accounts this page references", "OpenBook / Serum protocol for the counterparty accounts" and "OpenBook program" … "account validations on the market side"
-  - **Now:** the Overview cites "[`raydium-io/raydium-amm`](https://github.com/raydium-io/raydium-amm) for the program source", and the other two lines are removed.
-- **[Math, Order-book interaction](/docs/en/products/amm-v4/math#order-book-interaction-historical):** documents how the retired grid placed levels at additive Fibonacci steps outside a fixed spread, in the past tense. The full Was/Now is [MATH-AMMV4-009](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-009).
-- **[Fees, The one published tier](/docs/en/products/amm-v4/fees#the-one-published-tier):** `min_separate` is now only validated; it formerly widened the grid's spread. See [MATH-AMMV4-009](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-009).
-- **[Instructions, `SetParams`](/docs/en/products/amm-v4/instructions#setparams):** two more removed settings. Source: [old state.rs L372–391](https://github.com/raydium-io/raydium-amm/blob/c613c87c41edbe21112c9b8341774a70009c6d7b/program/src/state.rs#L372-L391)
-  - **Was:** "`AmmOwner`, `LastOrderDistance`, `UpdateOpenOrder` were removed"
-  - **Now:** "`AmmOwner`, `LastOrderDistance`, `SetSwitchTime`, `ClearOpenTime` and `UpdateOpenOrder` were removed"
+- **Was:** "No `AmmConfig` account; fees fixed at creation."
+- **Now:** Fees live on each pool's `AmmInfo.fees`, start at the published defaults, and the admin can change them with `SetParams`. `WithdrawPnl` is signed by `amm_owner` or `AmmConfig.pnl_owner`, to any token accounts with the pool's mints. The SDK's `computeAmountOut` / `computeAmountIn` use a fixed `25 / 10_000` fee.
+- **Why:** Quotes for a non-default pool must read the pool's own fees.
 
-## The protocol fee is not split per swap
+### Current-state wording
 
-The docs said each swap splits its default **0.25% fee** on the spot: 0.22% to liquidity providers and 0.03% to the protocol. In the program, the **whole fee stays in the pool** and grows its reserves. With the default parameters, the protocol takes its **12% share of that growth later**, when someone deposits, withdraws or sweeps fees. This matters to anyone who reads the pool's fee counters, quotes from its reserves or tracks what liquidity providers earn: the counters lag behind, and the pool's `k` shrinks a little each time the protocol takes its share.
+The overview, index cards, documentation home, Swap guide and Token-2022 table describe AMM v4 as a constant-product pool reached through both v1 and V2 swap entrypoints. The SDK still creates pools with `Initialize2`.
 
-- **[Math, Settlement step](/docs/en/products/amm-v4/math#settlement-step-pnl):** rewritten around `calc_take_pnl`, which books the protocol's share later, from growth, in both tokens. The full Was/Now, and the 2026-11-27 correction of how much `k` shrinks, are in [MATH-AMMV4-001](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-001).
-- **[Math, Fee convention](/docs/en/products/amm-v4/math#fee-convention):** the 12% applies to calculated growth, and `0.03%` of volume is an economic equivalent. See [MATH-AMMV4-002](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-002).
-- **[Fees, How the split is realised](/docs/en/products/amm-v4/fees#how-the-split-is-realised):** the share is booked in both tokens at settlement, not in the swap's input token. See [MATH-AMMV4-003](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-003).
-- **[Math, Worked example](/docs/en/products/amm-v4/math#worked-example):** the swap books no fee share, so `k` after it is higher, and settlement is shown as a second step. See [MATH-AMMV4-004](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-004).
-- **[Accounts, `TargetOrders`](/docs/en/products/amm-v4/accounts#targetorders):** this account holds the baseline the share is measured from. Source: [state.rs L94–95](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L94-L95) · [L152–178](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L152-L178)
-  - **Was:** "Legacy target-orders account. Still referenced by `WithdrawPnl` (as account #10) but no grid is built."
-  - **Now:** "Holds `calc_pnl_x` / `calc_pnl_y`, the baseline the protocol fee is measured from. `Deposit`, `Withdraw` and `WithdrawPnl` read and rewrite it." It also has a new section of its own.
-- **[Accounts, `AmmInfo`](/docs/en/products/amm-v4/accounts#amminfo):** corrects what the unswept protocol-fee counter tracks and names the instruction that resets it. Source: [processor.rs L245–254](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L245-L254) · [L1528–1529](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1528-L1529)
-  - **Was:** "delta between gross accrued fees and what's been swept. `TakePnl` zeroes these."
-  - **Now:** "protocol fee owed but not yet swept. Only `calc_take_pnl` adds to it" … "`WithdrawPnl` pays it out and resets it to zero."
-- **[Fees, Collection](/docs/en/products/amm-v4/fees#collection):** who may sweep and where the fees go. What the sweep does to `k` is in [MATH-AMMV4-006](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-006). Source: [processor.rs L1406–1411](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1406-L1411) · [L1447–1456](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1447-L1456)
-  - **Was:** "The admin (Raydium multisig) calls `WithdrawPnl` to sweep `need_take_pnl_*` into the pool-level \"PnL owner\" accounts configured on the program's `AmmConfig`"
-  - **Now:** "The signer must be the program admin (`amm_owner`) or the `pnl_owner` stored on the program-wide `AmmConfig`. The caller supplies the two destination token accounts"
-- **[Instructions, `WithdrawPnl`](/docs/en/products/amm-v4/instructions#withdrawpnl):** the same signer correction on the Instructions page. There is no separate `TakePnl` instruction, so the heading drops the name. The order of realisation and transfer, and its effect on `k`, are in [MATH-AMMV4-006](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-006).
-  - **Was:** "`WithdrawPnl` / `TakePnl`" … "Admin multisig."
-  - **Now:** "`WithdrawPnl`" … "The program admin (`amm_owner`) or `AmmConfig.pnl_owner`."
-- **[Fees, `total_pnl_*` counters](/docs/en/products/amm-v4/fees#total_pnl_-counters-historical):** these retired counters recorded pool growth, not profit from OpenBook fills, and the maker-rebate claims are removed. See [MATH-AMMV4-006](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-006).
-- **[Fees, LP fee redemption](/docs/en/products/amm-v4/fees#lp-fee-redemption):** each PnL booking takes reserves back out, so the reserves behind an LP token do not grow monotonically. See [MATH-AMMV4-005](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-005).
-- **[Fees, Visualization](/docs/en/products/amm-v4/fees#visualization-where-1000-usdc-of-volume-goes):** the ≈$0.30 share is booked from growth in both tokens, and $997.50 is the curve's input. See [MATH-AMMV4-005](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-005).
-- **[Instructions, State-change matrix](/docs/en/products/amm-v4/instructions#state-change-matrix):** `Deposit` and `Withdraw` realise PnL first, so they can raise the counters. See [MATH-AMMV4-007](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-007).
-- **[Math, Deposit and withdraw math](/docs/en/products/amm-v4/math#deposit-and-withdraw-math):** a new section with both formulas and their rounding. See [MATH-AMMV4-007](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-007).
+## Moved to engineering review
 
-## Fees can change after a pool is created
+Restored to the upstream wording in this PR and listed on the [engineering-review page](/docs/en/resources/devrel-edits/math-and-fee-corrections):
 
-The docs said a pool's fees are **fixed at creation**. Every pool does start with the same defaults, but the **admin can change any pool's fees later**. An integrator that hardcodes the defaults could quote the wrong price.
+- `products/amm-v4/math.mdx` and `algorithms/constant-product.mdx`: swap, exact-output, deposit, withdrawal and settlement formulas, worked examples and the historical grid (AMMV4-001, 004, 007, 008, 009).
+- Fee-split realisation, LP value, `WithdrawPnl`'s effect on `k`, the \$1,000 visualisation and tier comparison on the fees page (AMMV4-002, 003, 005, 006, 010).
+- The SDK `computeAmountIn` rounding pitfall (AMMV4-011).
+- Mainnet compute medians and the compute rows on the overview and code demos.
 
-- **[Fees, The one published tier](/docs/en/products/amm-v4/fees#the-one-published-tier):** AMM v4 does have a config account, and fees can change. Source: [state.rs L780–791](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L780-L791) · [processor.rs L2689–2696](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2689-L2696)
-  - **Was:** "Unlike CPMM and CLMM, AMM v4 has **no `AmmConfig` account**. Fees are stored directly on each pool's `AmmInfo.fees` struct and are fixed at pool creation."
-  - **Now:** "Its program-wide `AmmConfig` account holds the fee owners and the pool-creation fee." … "The admin can change a pool's fees afterwards with `SetParams`."
-- **[Overview, How AMM v4 differs from CPMM](/docs/en/products/amm-v4/overview#how-amm-v4-differs-from-cpmm):** the protocol fee is ≈0.03% as an economic equivalent, booked from growth, and admin-settable per pool. See [MATH-AMMV4-002](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-002).
-- **[Fees, Integrator notes](/docs/en/products/amm-v4/fees#integrator-notes):** replaces an unchecked statement about live pools with a dated 2026-11-20 sample. See [MATH-AMMV4-002](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-002).
-- **[Fees, Integrator notes](/docs/en/products/amm-v4/fees#integrator-notes):** the SDK quote helpers ignore `AmmInfo.fees`, assume the default `25 / 10_000` and round down. See [MATH-AMMV4-011](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-011).
-- **[Fees, Integrator notes](/docs/en/products/amm-v4/fees#integrator-notes):** Farm v6 is the current farm program, as `AGENTS.md` says.
-  - **Was:** "Legacy ecosystem farms (Farm v3 / v5 / v6)"
-  - **Now:** "Farm v6 is current, and Farm v3 / v5 are wind-down only"
-- **[Fees, Comparison table](/docs/en/products/amm-v4/fees#comparison-table):** compares the right CLMM tier, index 1 at 0.25%, with its 0.21% LP share. See [MATH-AMMV4-010](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-010).
-- **[Accounts, `AmmConfig`](/docs/en/products/amm-v4/accounts#ammconfig):** documents the program-wide config. Source: [processor.rs L716–740](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L716-L740) · [L1406–1411](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1406-L1411)
-  - **Was:** No previous coverage.
-  - **Now:** a new section starting "AMM v4 has one program-wide config account: a 544-byte PDA at seed `["amm_config_account_seed"]`".
+## Verification
 
-## Compute costs after the rebuild
+- `raydium-amm` at `9c54069`; SDK `0.2.87-alpha` package source and `raydium-sdk-V2-demo`.
+- Existing evidence: `public/tino-changes/evidence/amm-v4-2026-11-20/`. No tests were rerun for this refinement.
+- `git diff --check` against `upstream/main` is clean.
 
-The prior docs carried compute estimates from before the September rebuild. The new figures come from mainnet on 20 November 2026.
+## Draft PR description
 
-**How to reproduce.** Take the 400 most recent successful transactions for the AMM v4 program and for the CPMM program. In each transaction's logs, find the pool program's line `Program <id> consumed N of M compute units`. N is that swap's compute, including the pool's own token transfers. Take the median per swap type. Any single transaction's logs in a Solana explorer show the same line.
+```markdown
+docs(amm-v4): update current program and instruction guidance
 
-**Results.** Median consumption was 15,397 CU for 98 AMM v4 `SwapBaseInV2` swaps, 16,091 CU for 34 v1 `SwapBaseIn` swaps, and 25,152 CU for 384 CPMM `swap_base_input` swaps. Swaps in five blocks either side of the AMM v4 redeploy at slot `445763204` (slots `445762804`–`445762808` and `445763604`–`445763608`) dropped from a median of 25,681 CU to 15,404 CU.
+## Problem addressed
 
-- **[Overview, How AMM v4 differs from CPMM](/docs/en/products/amm-v4/overview#how-amm-v4-differs-from-cpmm):** reports typical compute per swap from the sample: about 15,400 CU with `SwapBaseInV2` (98 swaps) and 16,100 CU with v1 `SwapBaseIn` (34 swaps) for AMM v4, against about 25,200 CU with `swap_base_input` (384 swaps) for CPMM. A note under the table says these count only the pool program's own compute.
-- **[Overview, What AMM v4 gives you](/docs/en/products/amm-v4/overview#what-amm-v4-gives-you-that-cpmm-does-not):** scopes the lower-compute comparison to the measured sample: 15,397 CU for `SwapBaseInV2` against 25,152 CU for CPMM `swap_base_input`.
-- **[Code demos, Compute-unit tuning](/docs/en/products/amm-v4/code-demos#compute-unit-/-priority-fee-tuning):** reports the measured AMM v4 medians, 15,397 CU for 98 `SwapBaseInV2` calls and 16,091 CU for 34 v1 `SwapBaseIn` calls, then tells you to simulate the complete transaction before choosing a limit.
-- **Resolved:** [fee comparison](/docs/en/reference/fee-comparison), the CPI guides, and the [routing](/docs/en/products/routing) pages now use the measured figures from the 2026-11-22 follow-up. See [CPMM docs updates](/docs/en/resources/devrel-edits/cpmm-docs-updates#compute-figures-on-other-pages).
+The AMM v4 chapter described the retired OpenBook hybrid as the current design, gave incomplete account lists and arguments, and named instructions and SDK behaviour that no longer match the program.
 
-## Follow-ups outside the AMM v4 chapter
+## Changes made
 
-The 2026-11-20 SDK and fee-accounting pass resolved two fee-related follow-ups. The other pages below still need separate changes.
+- `products/amm-v4/accounts.mdx`: adds the program-wide `AmmConfig` and the `amm_authority` PDA; describes the live `TargetOrders` baseline; corrects vault derivation, the `status` example, the legacy market fields and the account lifecycle.
+- `products/amm-v4/instructions.mdx`: account layouts, arguments, signers, checks and errors for `Initialize2`, `Deposit`, `Withdraw`, the v1 and V2 swaps, `WithdrawPnl`, `SetParams`, `CreateConfigAccount` and `UpdateConfigAccount`.
+- `products/amm-v4/code-demos.mdx`: SDK `0.2.87-alpha` builder behaviour, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders.
+- `products/amm-v4/fees.mdx`: the program-wide config, `SetParams` fee changes, `WithdrawPnl` signers and destinations, and the SDK's fixed-fee quoting.
+- `products/amm-v4/overview.mdx`, `products/amm-v4/index.mdx`, `index.mdx`, `user-flows/swap.mdx`, `solana-fundamentals/spl-token-and-token-2022.mdx`: describe AMM v4 as the current constant-product pool.
 
-- **Resolved:** the [constant-product algorithm](/docs/en/algorithms/constant-product#amm-v4-convention) now applies `pnl_numerator / pnl_denominator` to the growth calculated by `calc_take_pnl`, not directly to each swap's fee. It also documents configurable PnL parameters.
-- **Resolved:** [fee comparison](/docs/en/reference/fee-comparison) now describes AMM v4's 0.03% as a default economic equivalent and notes that the admin can change pool fees. Its pre-rebuild compute figures were replaced on 2026-11-22; see [CPMM docs updates](/docs/en/resources/devrel-edits/cpmm-docs-updates#compute-figures-on-other-pages).
-- **Resolved:** the CLMM fee-index correction is included in the [CLMM docs pass](/docs/en/resources/devrel-edits/clmm-docs-updates).
-- The **[routing](/docs/en/products/routing)** pages still describe OpenBook pricing. Their compute figures, and those in [CPI integration](/docs/en/integration-guides/cpi-integration) and [Rust CPI](/docs/en/sdk-api/rust-cpi), were replaced on 2026-11-22 with measured ones; see [CPMM docs updates](/docs/en/resources/devrel-edits/cpmm-docs-updates#stable-amm-and-routing-compute).
-- **Resolved:** the CPMM compute figures no longer disagree. Fee comparison, CPI integration and Rust CPI now use the 2026-11-20 sample, like the AMM v4 overview. See [CPMM docs updates](/docs/en/resources/devrel-edits/cpmm-docs-updates#compute-figures-on-other-pages).
+## Result
 
-## What the SDK and router send
+Integrators can build, parse and sign current AMM v4 instructions from the docs, and readers see the program as it runs today.
 
-Integrators build transactions from what the docs say Raydium's tools do. AMM v4 has two swap formats: the older **v1**, which still carries the market accounts, and the leaner **V2**. The pinned SDK sends V2 for AMM v4 pools. Raydium's closed-source on-chain router used v1 for all 33 AMM v4 hops observed in the Triton sample.
+## Verification
 
-- **[Instructions, `SwapBaseInV2` / `SwapBaseOutV2`](/docs/en/products/amm-v4/instructions#swapbaseinv2-/-swapbaseoutv2):** corrects the SDK path and scopes the router statement to the measured sample. Sources: the Triton sample (33 router hops, all v1) · [SDK `liquidity.swap()`](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/liquidity.ts#L1340-L1365) · [V2 builder](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/instruction.ts#L477-L512)
-  - **Was:** "The Raydium router always uses the V2 form when routing through AMM v4."
-  - **Now:** "`raydium.liquidity.swap()` in SDK V2 builds the eight-account `SwapBaseInV2` or `SwapBaseOutV2` instruction for AMM v4 pools. In a 2026-11-20 mainnet sample, Raydium's on-chain AMM Routing program used the 17-account v1 instructions for all 33 observed AMM v4 hops."
-- **[Overview, One-paragraph summary](/docs/en/products/amm-v4/overview#one-paragraph-summary):** swaps can use both formats.
-  - **Was:** "all current swap traffic flows through the AMM-only V2 swap entrypoints"
-  - **Now:** "Swaps reach the curve through both the v1 entrypoints, whose market accounts are now ignored, and the V2 entrypoints, which drop them."
-- **[Overview, One-paragraph summary](/docs/en/products/amm-v4/overview#one-paragraph-summary) and [What AMM v4 does not give you](/docs/en/products/amm-v4/overview#what-amm-v4-does-not-give-you):** the SDK can still create AMM v4 pools, and CPMM is no longer described as cheaper. Source: [liquidity/instruction.ts L166–245](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/instruction.ts#L166-L245)
-  - **Was:** "the UI and SDK default new pool creation to [CPMM](/docs/en/products/cpmm) because CPMM is cheaper and supports more mint types." … "The Raydium UI, SDK, and `api-v3.raydium.io` no longer surface a \"create AMM v4 pool\" button"
-  - **Now:** "Raydium recommends [CPMM](/docs/en/products/cpmm) for new constant-product pools because it supports Token-2022 mints. The SDK can still create AMM v4 pools." … "To create an AMM v4 pool, use `createPoolV4` or `createMarketAndPoolV4` from `raydium.liquidity`; both send `Initialize2`."
-- **[Code demos banner](/docs/en/products/amm-v4/code-demos):** the same claim about the UI, which this pass could not verify.
-  - **Was:** "The Raydium UI no longer offers AMM v4 pool creation"
-  - **Now:** "Raydium recommends [CPMM](/docs/en/products/cpmm/code-demos) for new constant-product pools. The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it"
-- **[Instructions, Instruction inventory](/docs/en/products/amm-v4/instructions#instruction-inventory):** the SDK still exports builders for two removed instructions. Source: [liquidity/instruction.ts L544–552](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/instruction.ts#L544-L552) · [L257–262](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/instruction.ts#L257-L262)
-  - **Was:** "**Removed / no longer callable** (their client builders were deleted):"
-  - **Now:** the page documents only callable instructions and points to the [2026-07-22 changelog entry](/docs/en/reference/changelog/2026-07-22-amm-v4-openbook-removal) for the retired tags. The 2026-11-20 wording named the two builders the TypeScript SDK still exports for removed instructions, `makeInitPoolInstructionV4` (tag 0) and `simulatePoolInfoInstruction` (tag 12). That note went with the retired-instruction sections on 2026-11-22.
-- **[Instructions, Instruction inventory](/docs/en/products/amm-v4/instructions#instruction-inventory), 2026-11-23:** the editorial pass removed a claim about the web UI from otherwise unchanged text; this pass could not verify the UI.
-  - **Was:** "Only pool-creation instruction (UI defaults to CPMM for new pools)."
-  - **Now:** "Only pool-creation instruction. Raydium recommends CPMM for new pools."
-- **[Code demos, Compute-unit tuning](/docs/en/products/amm-v4/code-demos#compute-unit-/-priority-fee-tuning):** what the pinned SDK does without a budget, separated by transaction version. Source: [txTool.ts L719–770](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/common/txTool/txTool.ts#L719-L770)
-  - **Was:** "If you omit `computeBudgetConfig`, the SDK may still use its own default; inspect the returned `transaction` to confirm."
-  - **Now:** legacy and V0 transactions add no Compute Budget instruction and pay no priority fee. V1 transactions carry their compute limit and priority fee in the V1 configuration. Their builder fetches a default fee configuration and falls back to a 600,000 CU limit.
-- **[Code demos, Pitfalls](/docs/en/products/amm-v4/code-demos#pitfalls):** documents three causes of failed transactions or unnecessary fees. Source: [txTool.ts L384](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/common/txTool/txTool.ts#L384) · [processor.rs L1930–1938](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1930-L1938) · [liquidity.ts L1205–1209](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/liquidity.ts#L1205-L1209) · [processor.rs L2180–2191](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2180-L2191)
-  - **Was:** No previous coverage.
-  - **Now:** "`execute` defaults to `skipPreflight = true`", "A pool at status `7` (`WaitingTrade`) rejects swaps with `InvalidStatus` until `pool_open_time`" and "`computeAmountIn` rounds both of its divisions down, while the program rounds them up." The rounding comparison, with vectors, is [MATH-AMMV4-011](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-011).
-- **[Accounts, Lifecycle quick reference](/docs/en/products/amm-v4/accounts#lifecycle-quick-reference):** the program never creates token accounts for deposits or swaps; the SDK does. Source: [processor.rs L1007–1022](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1007-L1022) · [liquidity.ts L252–260](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/liquidity.ts#L252-L260)
-  - **Was:** "(may create user LP ATA)" … "(may create user ATA)"
-  - **Now:** "`Deposit` and the swaps expect the user's token accounts to exist already. The SDK adds the ATA-creation instructions to the transaction when one is missing"
-- **[Accounts, Deriving a pool's accounts](/docs/en/products/amm-v4/accounts#deriving-a-pool%E2%80%99s-accounts-from-scratch):** the helper's real name. Source: [liquidity/utils.ts L65](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/utils.ts#L65)
-  - **Was:** "`raydium-sdk-v2`'s `Liquidity.getAssociatedPoolKeys`"
-  - **Now:** "its `getAssociatedPoolKeys` helper (`src/raydium/liquidity/utils.ts` in `raydium-sdk-v2`)"
-- **[Code demos, Fetch a pool by id](/docs/en/products/amm-v4/code-demos#fetch-a-pool-by-id):** `poolKeys` is looked up by name, not position, and an unused variable is gone. Source: [api/type.ts L413–454](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/api/type.ts#L413-L454)
-  - **Was:** "It carries every AMM v4 account in the order the program expects" and `const { poolInfo, poolKeys, poolRpcData } = data;`
-  - **Now:** "`poolKeys` is a keyed object (`AmmV4Keys`) that the instruction builders read by field name" and `const { poolInfo, poolKeys } = data;`
-- **[Instructions page note](/docs/en/products/amm-v4/instructions):** the page's account names come from neither the SDK nor the program. Source: [instruction.rs L863–880](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L863-L880) · [api/type.ts L413–454](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/api/type.ts#L413-L454)
-  - **Was:** "The account lists below use the field names from the Raydium SDK; the underlying IDL sometimes uses `serum_*` prefixes."
-  - **Now:** "The account names on this page are descriptive." … "Match accounts by position."
-
-## Instruction and account details
-
-The **Instructions** and **Accounts** pages are where integrators check accounts, arguments, sizes and errors. Several of these were missing or wrong. A wrong account list or a missing error makes a failed transaction hard to diagnose.
-
-- **[Landing page, Instructions card](/docs/en/products/amm-v4#chapter-contents) and [Overview, Where to go next](/docs/en/products/amm-v4/overview#where-to-go-next):** three instructions were missing. Source: [instruction.rs L434–479](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L434-L479)
-  - **Was:** "SetParams, WithdrawPnl. (Order-book instructions such as MonitorStep are removed.)"
-  - **Now:** "SetParams, WithdrawPnl, CreateConfigAccount, UpdateConfigAccount, WithdrawExcessLamports."
-- **[Instructions, `Initialize2`](/docs/en/products/amm-v4/instructions#initialize2):** how the creation fee is charged, and four missing errors. Source: [processor.rs L716–740](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L716-L740) · [L685–706](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L685-L706) · [L313–316](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L313-L316)
-  - **Was:** the error list began "`InvalidCoinMint` (coin and pc mint identical)", and the fee was not covered.
-  - **Now:** the list adds `InvalidSignAccount`, `InvalidSysProgramAddress`, `InvalidSplTokenProgram` and `ExpectedAccount`, and the page says "The program transfers that many lamports from `user_wallet` to `create_fee_destination` and then calls `SyncNative` on it".
-- **[Instructions, `Deposit`](/docs/en/products/amm-v4/instructions#deposit):** adds an accepted argument, documents the program's calculation, and lists the checks. Source: [instruction.rs L355–371](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L355-L371) · [processor.rs L1080–1103](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1080-L1103) · [L1166–1325](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1166-L1325)
-  - **Was:** `// (some SDK variants also accept other_amount_min)` and "Using the pool's *effective* reserves (vaults + on-book), the SDK computes the coin/pc pair that yields the given LP amount"
-  - **Now:** `other_amount_min: u64    // optional; the minimum for the non-base side` and "the program first realises PnL (`calc_take_pnl`). It then takes the base side's `max_*` amount as given, computes the other side from the reserves (rounding up)", followed by a list of checks and errors.
-- **[Instructions, `Withdraw`](/docs/en/products/amm-v4/instructions#withdraw):** two optional arguments and the checks were missing. Source: [instruction.rs L372–386](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L372-L386) · [processor.rs L1652](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1652) · [L1740](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1740) · [L1779–1816](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1779-L1816)
-  - **Was:** only `amount: u64    // LP to burn`
-  - **Now:** adds `min_coin_amount: u64    // optional; sent together with min_pc_amount`, the status rules, the `WithdrawOnly` case and "Each output must be below its raw vault balance, or the call fails with `TakePnlError`."
-- **[Instructions, `SwapBaseIn`](/docs/en/products/amm-v4/instructions#swapbasein) and [`SwapBaseOut`](/docs/en/products/amm-v4/instructions#swapbaseout):** adds complete account and error lists and corrects the open-time rule. Source: [processor.rs L1848–1861](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1848-L1861) · [L1930–1938](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1930-L1938) · [L1843–2004](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1843-L2004) · [L2172–2210](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2172-L2210)
-  - **Was:** "(abridged)", "`amm.state_data.pool_open_time <= now`." and "`ExceededSlippage`, `InvalidInput`, `InvalidStatus`, `NotAllowed` (coin/pc mint identical)."
-  - **Now:** "17, or 18 with `amm_target_orders`", "If `status` is `7` (`WaitingTrade`), the current time must be at or after `pool_open_time`" and nine named errors for `SwapBaseIn`, with a separate list for `SwapBaseOut`.
-- **[Instructions, `SetParams`](/docs/en/products/amm-v4/instructions#setparams) and [config instructions](/docs/en/products/amm-v4/instructions#createconfigaccount-/-updateconfigaccount):** what each admin instruction actually takes. Source: [instruction.rs L387–416](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L387-L416) · [L435–462](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L435-L462) · [processor.rs L2765–2810](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2765-L2810)
-  - **Was:** "`UpdateConfigAccount` sets `pnl_owner` with `param = 0`, `cancel_owner` with `param = 1`, and `create_pool_fee` with `param = 2`." There was no payload layout for `SetParams`.
-  - **Now:** payload tables for both, the two accounts `UpdateConfigAccount` takes, and "`CreateConfigAccount` (tag `14`, no arguments) sets `pnl_owner` from the account in slot 3 and writes `create_pool_fee = 0`."
-- **[Instructions, `WithdrawExcessLamports`](/docs/en/products/amm-v4/instructions#withdrawexcesslamports):** distinguishes the missing TypeScript SDK builder from the builder in the program's Rust crate. Source: [instruction.rs L1168](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L1168) · [commit 9c54069](https://github.com/raydium-io/raydium-amm/commit/9c54069c6bd86d52cd6622705b98c274ee33ba4a)
-  - **Was:** "**No SDK builder.**"
-  - **Now:** "The program crate provides `withdraw_excess_lamports` in `instruction.rs`. Use a crate revision from 2026-11-18 or later" … "The TypeScript SDK `@raydium-io/raydium-sdk-v2` and the `raydium-sdk-V2-demo` repo have no builder for this admin instruction."
-- **[Overview, How AMM v4 differs from CPMM](/docs/en/products/amm-v4/overview#how-amm-v4-differs-from-cpmm):** exact account counts. Source: [processor.rs L2271–2283](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2271-L2283) · [swap_base_input.rs L10–72](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/swap_base_input.rs#L10-L72)
-  - **Was:** "Account count per V2 swap", "~9" for AMM v4 and "~11" for CPMM
-  - **Now:** "Accounts per swap", "8 (`SwapBaseInV2`, `SwapBaseOutV2`)" for AMM v4 and "13 (`SwapBaseInput`)" for CPMM
-- **[Accounts, Inventory](/docs/en/products/amm-v4/accounts#inventory):** the authority is never created as an account, the vaults are not associated token accounts, and `AmmConfig` is listed. Source: [processor.rs L284–290](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L284-L290) · [L307–323](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L307-L323)
-  - **Was:** "Program-owned PDA that signs vault moves." … "Pool's coin-side vault (ATA of `amm_authority`)."
-  - **Now:** "PDA `["amm authority"]` that the program signs with for every pool. It is an address only; no account data is stored there." … "Pool's coin-side vault: a PDA token account owned by `amm_authority`, not an ATA."
-- **[Accounts, `AmmInfo`](/docs/en/products/amm-v4/accounts#amminfo):** the exact size, and the full definition. Source: [state.rs L603–674](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L603-L674) · [L222–235](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L222-L235)
-  - **Was:** "Large (≈ 752 bytes)", `// (abridged; field order / names follow the IDL)` and `// bitmask: swap/deposit/withdraw/crank enabled`
-  - **Now:** The page now reproduces the packed definition from `program/src/state.rs` and removes the IDL claim. It states that the account is "exactly 752 bytes" and labels `status` as `// AmmStatus value, not a bitmask; see Status below`.
-- **[Accounts, Status](/docs/en/products/amm-v4/accounts#status):** the bit arithmetic was backwards. Source: [state.rs L232](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L232)
-  - **Was:** "the normal trading state is `6`, which has bit 0 set."
-  - **Now:** "the normal trading state is `6` (`0b110`), whose bit 0 is clear."
-- **[Math, The invariant](/docs/en/products/amm-v4/math#the-invariant):** the program has no separate `k` check; `k' ≥ k` follows from its rounding. See [MATH-AMMV4-008](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-008).
-- **[Math, Direct swap math](/docs/en/products/amm-v4/math#direct-swap-math-amm-path):** the reserves exclude `need_take_pnl_*`, and the exact-output step's first quantity is `amount_in_before_fee`. See [MATH-AMMV4-008](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-008).
-- **[Math, Precision rules](/docs/en/products/amm-v4/math#precision-rules):** every rounding direction, and `InvalidInput` for a zero input or output. See [MATH-AMMV4-008](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-ammv4-008).
-- **[Math, Limitations vs CPMM](/docs/en/products/amm-v4/math#limitations-vs-cpmm):** how to read the program's trade records, for anyone building a price history. Source: [log.rs L41–60](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/log.rs#L41-L60)
-  - **Was:** "External consumers that want an AMM-v4-backed price must compute it themselves from trade logs."
-  - **Now:** "To build a price series, decode the `ray_log: <base64>` line that swaps, deposits and withdrawals emit."
-- **[Code demos, Direct Rust CPI](/docs/en/products/amm-v4/code-demos#direct-rust-cpi):** the account count, and an account the call cannot work without. Source: [processor.rs L1848–1861](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1848-L1861)
-  - **Was:** "(tag 9, 17 accounts)", and the sketch's account struct had no program account.
-  - **Now:** "(tag 9, 18 accounts, including the optional `amm_target_orders`)", and the struct starts with `pub amm_program: UncheckedAccount<'info>,`.
-- **Same section:** a V2 example and the crate's own builders. Source: [processor.rs L2271–2283](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2271-L2283) · [instruction.rs L863](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L863) · [L924](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/instruction.rs#L924)
-  - **Was:** No previous coverage.
-  - **Now:** a `proxy_swap_v2` sketch and "The program crate also exports plain-Rust builders that return an `Instruction`: `swap_base_in` and `swap_base_in_v2`"
-
-## Wording, notation and conventions
-
-Smaller fixes that make the pages consistent and follow the repository's rules in `AGENTS.md`.
-
-- **[Landing page, What it is](/docs/en/products/amm-v4#what-it-is)** and the Math card use the notation the rest of the chapter uses.
-  - **Was:** "(xy=k)"
-  - **Now:** "(`x · y = k`)"
-- **[Landing page, Code demos card](/docs/en/products/amm-v4#chapter-contents)** promised Rust examples that never existed.
-  - **Was:** "TypeScript (raydium-sdk-v2) and Rust CPI examples for deposit, withdraw, and swap."
-  - **Now:** "TypeScript (raydium-sdk-v2) examples for swap, deposit, and withdraw, plus Rust CPI sketches for SwapBaseIn and SwapBaseInV2."
-- **[Overview, Mental model](/docs/en/products/amm-v4/overview#mental-model)** spells the product name correctly and names both swap formats.
-  - **Was:** "open-book orders" … "(user ↔ pool, via `SwapBaseInV2` / `SwapBaseOutV2`)"
-  - **Now:** "OpenBook orders" … "(user ↔ pool, via the V2 entrypoints `SwapBaseInV2` / `SwapBaseOutV2` or the legacy v1 `SwapBaseIn` / `SwapBaseOut`)"
-- **Page descriptions** for Accounts, Math, Fees and Instructions now describe what each page covers. For example, on Math:
-  - **Was:** "reserve-to-orderbook price conversion, target-order grid construction, and the PnL settlement step."
-  - **Now:** "the swap, deposit and withdraw formulas, how the protocol fee is realised, and the retired OpenBook order grid."
-- **[Code demos](/docs/en/products/amm-v4/code-demos)** links the program ID instead of restating it, as `AGENTS.md` requires.
-  - **Was:** the banner wrote the program ID out in full.
-  - **Now:** "The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses)."
-- **[Code demos, Fetch a pool by id](/docs/en/products/amm-v4/code-demos#fetch-a-pool-by-id)**: a comment pointed at a page that doesn't list the pool.
-  - **Was:** `// SOL-USDC, see reference/program-addresses`
-  - **Now:** `// SOL-USDC AMM v4 pool; any AMM v4 pool id works`
-- **[Code demos, Direct Rust CPI](/docs/en/products/amm-v4/code-demos#direct-rust-cpi)** and **[Accounts, Authority PDAs](/docs/en/products/amm-v4/accounts#authority-pdas)** mark their program IDs so a future address change can be found, as `AGENTS.md` requires, and use the correct instruction term.
-  - **Was:** `// Instruction discriminator for SwapBaseIn is 9 on AMM v4.`, and program ID literals with no comment
-  - **Now:** `// Instruction tag for SwapBaseIn is 9 on AMM v4.`, and `// see reference/program-addresses` after each program ID literal
-- **[Code demos, Remove liquidity](/docs/en/products/amm-v4/code-demos#remove-liquidity)** contradicted its own example.
-  - **Was:** "Slippage mins protect against the pool's state shifting between your pre-quote and the land time."
-  - **Now:** "The example sets both minimum outputs to `0`, so it provides no slippage protection."
-- **[Code demos, Where to go next](/docs/en/products/amm-v4/code-demos#where-to-go-next)** no longer calls AMM v4 swaps heavy.
-  - **Was:** "priority-fee sizing for heavy AMM v4 swaps."
-  - **Now:** "priority-fee sizing for AMM v4 swaps."
-- **[Accounts, `AmmInfo`](/docs/en/products/amm-v4/accounts#amminfo)** titles its code block with the source file path.
-  - **Was:** `programs/amm/src/state.rs`
-  - **Now:** `program/src/state.rs`
-
-## Documentation follow-up on 28 November
-
-- **[Math](/docs/en/products/amm-v4/math):** the frontmatter no longer promises a description of the retired OpenBook order grid, which the 28 November math review reduced to current-behavior guidance. Its `Fees::initialize` source link is pinned to the audited `9c54069` commit.
-- **[Home page](/docs/en), [Swap](/docs/en/user-flows/swap#how-routing-picks-a-pool), and [Token support](/docs/en/solana-fundamentals/spl-token-and-token-2022#which-raydium-products-support-what):** remove current-tense OpenBook integration claims. AMM v4 is described as an existing constant-product pool whose OpenBook integration is retired.
-- The 99-vector independent math check passed. The saved native run passed all 10 new AMM v4 regression tests; the separate upstream `test_calc_take_pnl` still fails on its own below-baseline fixture, as documented in `public/tino-changes/evidence/devrel-maths-native-2026-11-28/REPORT.md`.
+- Program source: `raydium-amm` at `9c54069`. SDK: published `0.2.87-alpha` package source and `raydium-sdk-V2-demo`.
+- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation. The swap, deposit, withdrawal and PnL-settlement formulas, the worked examples and the compute figures keep their current wording in this PR.
+- Examples were not executed on a cluster.
+```

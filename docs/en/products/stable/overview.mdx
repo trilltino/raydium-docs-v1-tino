@@ -5,7 +5,7 @@ description: "Stable AMM is a standalone Raydium program that replaces the const
 
 ## One-paragraph summary
 
-Stable AMM is a **standalone Raydium program** — its own deployment, not a mode of AMM v4 — that trades a curve formula for a **pre-populated lookup table**. Instead of using x·y=k, the pool stores a sparse array of (x, y, price) points and uses **binary search + linear interpolation** to quote prices. This design excels at stablecoin pairs and other assets with known price relationships: swaps between 1-to-1 pegged tokens have near-zero slippage. It is a **pure AMM**: all liquidity sits in the pool's own vaults. (It carried an OpenBook market-making path early in its life, but that path has been dormant for years; the [2026-06-22 upgrade](/reference/changelog) finally removed the dead market code.) Liquidity is currently thin; most integrators reach Stable pools through the [AMM Routing program](/products/routing).
+Stable AMM is a **standalone Raydium program** — its own deployment, not a mode of AMM v4 — that trades a curve formula for a **pre-populated lookup table**. Instead of using x·y=k, the pool stores a sparse array of (x, y, price) points and uses **binary search + linear interpolation** to quote prices. This design excels at stablecoin pairs and other assets with known price relationships: swaps between 1-to-1 pegged tokens have near-zero slippage. It is a **pure AMM**: all liquidity sits in the pool's own vaults. (It carried an OpenBook market-making path early in its life, but that path has been dormant for years; the [2026-06-22 upgrade](/docs/en/reference/changelog) finally removed the dead market code.) Liquidity is currently thin; most integrators reach Stable pools through the [AMM Routing program](/docs/en/products/routing).
 
 ## Why a lookup table instead of xy=k
 
@@ -60,17 +60,17 @@ A Stable AMM pool is an **interpolated lookup-table AMM** that holds all of its 
 - You have deep knowledge of your pair's price relationship and want to encode it directly as a curve.
 - You already have integrations for AMM v4 and simply need a different curve flavor.
 
-For a fresh, general-purpose pool with no tight-correlation requirement, [CPMM](/products/cpmm) is the simpler and more liquid default.
+For a fresh, general-purpose pool with no tight-correlation requirement, [CPMM](/docs/en/products/cpmm) is the simpler and more liquid default.
 
 ## Where to go next
 
-- [Accounts](/products/stable/accounts) — `AmmInfo`, `ModelDataInfo`, `DataElement` field reference.
-- [Math](/products/stable/math) — binary search, interpolation, and fee application.
-- [Instructions](/products/stable/instructions) — the callable set (swap, deposit, withdraw, `WithdrawPnl`) and the removed instructions.
-- [Fees](/products/stable/fees) — the 0.02% fee and its 88 / 12 split.
-- [Code demos](/products/stable/code-demos) — routing and direct integration.
+- [Accounts](/docs/en/products/stable/accounts) — `AmmInfo`, `ModelDataInfo`, `DataElement` field reference.
+- [Math](/docs/en/products/stable/math) — binary search, interpolation, and fee application.
+- [Instructions](/docs/en/products/stable/instructions) — the callable set (swap, deposit, withdraw, `WithdrawPnl`) and the removed instructions.
+- [Fees](/docs/en/products/stable/fees) — the 0.02% fee and its 88 / 12 split.
+- [Code demos](/docs/en/products/stable/code-demos) — routing and direct integration.
 
 Sources:
 
-- [`reference/program-addresses`](/reference/program-addresses) for the canonical program ID
-- [`reference/changelog`](/reference/changelog) for the 2026-06-22 market-code-removal upgrade
+- [`reference/program-addresses`](/docs/en/reference/program-addresses) for the canonical program ID
+- [`reference/changelog`](/docs/en/reference/changelog) for the 2026-06-22 market-code-removal upgrade

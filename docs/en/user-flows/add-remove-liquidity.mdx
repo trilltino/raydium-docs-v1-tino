@@ -16,7 +16,7 @@ Check that you have:
 - The correct pool on Raydium.io.
 - A clear understanding of whether the position is full-range CPMM liquidity or range-bound CLMM liquidity.
 
-If you are creating a new pool, start with [Pool creation](/docs/en/user-flows/choosing-a-pool-type).
+If you are creating a new pool, start with [Pool Creation](/docs/en/user-flows/choosing-a-pool-type).
 
 ## Add liquidity to a CPMM pool
 
@@ -36,7 +36,7 @@ The UI creates missing token accounts, accounts for supported Token-2022 transfe
 4. Review the two token amounts you will receive.
 5. Confirm and approve in your wallet.
 
-CPMM withdrawal rounds computed token amounts down to integers, which can leave a small remainder in pool reserves. Separately, every new CPMM pool permanently locks 100 LP base units at initialization. Neither mechanism indicates a failed withdrawal. Token-2022 transfer deductions are also separate from this rounding.
+Small rounding dust can remain after withdrawal. This is normal for constant-product pools.
 
 ## Open or manage a CLMM position
 
@@ -59,7 +59,7 @@ CLMM positions are NFTs. They have four common actions:
 4. Review whether the position is in range or out of range at the current tick.
 5. Confirm and approve.
 
-Your selected range determines the token ratio. If the current price is near the lower edge, the position may require mostly one token. If it is near the upper edge, it may require mostly the other token. At any given tick, the position is either in range or out of range.
+Your selected range determines the token ratio. If the current price is near the lower edge, the position may require mostly one token. If it is near the upper edge, it may require mostly the other token.
 
 ## Increase, decrease, or close a CLMM position
 
@@ -67,25 +67,9 @@ Your selected range determines the token ratio. If the current price is near the
 - **Decrease**: click **Decrease**, choose a percentage or amount, review the estimated token return and pending balances, and sign.
 - **Close**: decrease liquidity to zero, collect unclaimed fees and rewards, then close the position. Closing burns the empty position NFT and returns rent where applicable.
 
-The UI can combine these operations into one workflow. On-chain, `ClosePosition` is a separate final instruction that requires zero liquidity and zero pending fee and reward balances.
-
 If the position belongs to a restricted-issuer pool, use the current Raydium UI or an updated SDK to close it. The close transaction must include the pool account so the CLMM program can atomically thaw and burn the frozen position NFT.
 
 If the current price is outside your selected range, the deposit may be single-sided. The UI warns before you sign a single-sided or out-of-range position.
-
-## How fee and reward claims differ
-
-```text
-CPMM swap fee → pool reserves → realized by withdrawing LP
-
-CLMM fee or reward → per-position pending balance
-                   → DecreaseLiquidity, including a zero-liquidity collection
-
-Farm reward → farm ledger pending balance
-            → Withdraw with amount = 0 on Farm v6 or legacy v3/v5
-```
-
-For the complete claim paths and troubleshooting, see [Claim rewards](/docs/en/user-flows/claim-rewards).
 
 ## Harvest farm rewards
 
@@ -97,11 +81,11 @@ Farm rewards accrue while your LP tokens are staked in an active farm. Harvestin
 4. Review pending amounts per reward stream.
 5. Confirm and approve in your wallet.
 
-**Harvest** is the UI action. On Farm v6 and on legacy Farm v3 and v5, the SDK behind it sends `Withdraw` with `amount = 0`, which claims without changing your stake. Farm deposits and withdrawals can also settle pending rewards, so review the confirmation carefully.
+Farm deposits and withdrawals often settle pending rewards as part of the same action. Review the confirmation carefully because it may also harvest pending rewards.
 
 ## Collect CLMM fees and rewards
 
-Only in-range CLMM liquidity accrues new fees and rewards. `FromInput` pools charge the token entering the pool, so both mints can accrue fees over multiple trade directions. `Token0Only` and `Token1Only` pools always charge their configured token, including from swap output in one direction. Read the pool's `fee_on` setting rather than inferring the fee token from direction. Pending amounts remain attached to the position and do not auto-compound.
+CLMM positions earn swap fees while the price is inside their range. Most pools charge fees in the token being sold, so fees accrue in both pool tokens; single-sided pools charge one configured token. Fees accrue on the position and do not auto-compound.
 
 1. Open your CLMM position from [raydium.io/portfolio](https://raydium.io/portfolio).
 2. Click **Collect fees** or **Collect rewards**.
@@ -110,21 +94,11 @@ Only in-range CLMM liquidity accrues new fees and rewards. `FromInput` pools cha
 
 If the UI offers **Collect all**, use it to collect fees and rewards together.
 
-Whatever the UI label, CLMM pays fees and rewards through `DecreaseLiquidity` or `DecreaseLiquidityV2`. A collect-only call uses these arguments:
-
-```text
-liquidity    = 0
-amount_0_min = 0
-amount_1_min = 0
-```
-
-For active reward streams, the instruction also needs one remaining-account group per stream, in this order: reward vault, recipient token account, reward mint. See [CLMM reward collection](/docs/en/products/clmm/instructions#collecting-rewards) for the account contract.
-
 To compound manually, collect fees, rebalance the two tokens if needed, then increase liquidity on the position.
 
 ## Claim costs
 
-Every claim costs a Solana transaction fee and may include a priority fee during congestion. Compare the pending amount with that cost and whether you intend to compound it. No protocol rule requires a daily, weekly, or monthly claim schedule.
+Every claim costs a Solana transaction fee and may include a priority fee during congestion. Compare the pending amount with that cost and whether you intend to compound it.
 
 ## Verification
 
@@ -156,17 +130,17 @@ The deposit ratio is computed at quote time. If the pool price moves before you 
 
 If a Token-2022 mint charges transfer fees, the pool receives less than you send. Raydium shows the transfer-fee warning before you sign.
 
-### Small remainder at withdrawal
+### Dust at withdrawal
 
-Integer rounding can leave a small amount in pool reserves. Check the transaction's actual balance changes before treating an expected amount as missing.
+Rounding may leave tiny amounts in the pool or in your wallet. This is normal and does not indicate a failed withdrawal.
 
 ### CLMM position is not an LP token
 
 CLMM positions are NFTs. Check Raydium's portfolio page or your wallet's NFT view instead of looking for fungible LP tokens.
 
-### Harvesting after a reward ends
+### Harvesting just before a reward ends
 
-Ending a reward stream stops new emissions. Claiming previously earned rewards still requires the applicable farm instruction, available reward-vault funds, and a farm state that has not been wound down.
+If a reward stream ends while you have pending rewards, the pending amount stops growing. You can still claim it after the end time unless the farm has been wound down in an unusual way.
 
 ### Priority fee too low
 

@@ -1,243 +1,90 @@
 ---
 title: "User-flow docs updates"
-description: "Corrections to the liquidity-provider and LaunchLab user flows, with the old and new wording and links to the source behind each change."
+description: "PR #48: liquidity-provider and LaunchLab user flows: pool selection, liquidity, claims, Burn & Earn, migration and the LaunchLab lifecycle, in user-facing language."
 ---
 
-- 2026-11-21 to 2026-11-22 · **[Liquidity-provider and LaunchLab user flows](/docs/en/user-flows):** Corrects the 11 audited user-flow pages and the linked references that repeated the same errors. A [follow-up pass](#follow-up-pass-on-22-november) corrects the Farm v6 claim path, shows from mainnet transactions when the LaunchLab vesting clock starts, and saves evidence for the Raydium UI and API values the pages quote. [Upstream PR #48](https://github.com/raydium-io/raydium-docs-v1/pull/48) is open. The changes are in this checkout.
+| | |
+|---|---|
+| **Pull request** | [#48](https://github.com/raydium-io/raydium-docs-v1/pull/48) |
+| **Draft title** | `docs: update liquidity-provider and LaunchLab user flows` |
+| **Changed files** | 27 (26 on the remote head `3b06c04f`; the LaunchLab glossary entry moved here from PR #46) |
+| **Review status** | Ready for review — not pushed |
+| **Engineering-review dependencies** | The fee-APR example, AMM v4 economic-equivalent figures, LaunchLab fee formulas and the vesting rounding note, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#user-flow-mathematics) |
+| **Pending product updates** | See [Pending product or deployment updates](/docs/en/resources/devrel-edits/pull-requests#pending-product-or-deployment-updates) |
 
-**In short.** The user guides mixed current behavior with retired AMM v4 and LaunchLab models. They described orderbook operations that AMM v4 now rejects, CLMM collection instructions that do not exist, permissionless LaunchLab migration that the IDL does not permit, and a referral rate that no longer matches the Raydium UI. This pass corrects those mechanics, replaces unsupported return and security claims, and adds the missing state, account, fee, lock, and claim flows.
+**In short.** The user guides mixed current behaviour with retired AMM v4 and LaunchLab models. This PR describes what users do now, what happens when they do it, and what to check. The SDK and instruction mechanics stay on the product pages, and the APR methodology goes to engineering review.
 
-## Final PR scope
+## Pages changed
 
-- **PR:** [#48](https://github.com/raydium-io/raydium-docs-v1/pull/48)
-- **Title preview:** `docs: correct the liquidity-provider and LaunchLab user flows`
-- **Description preview:** Corrects liquidity-provider, LaunchLab, farm reward, Burn & Earn, migration, creator-fee, referral, and directly related supporting guidance.
-- **Changed files:** 26 originally; 26 after finalisation.
-- **Retained:** The complete existing user-flow and supporting-page diff.
-- **Reverted or reassigned:** None.
-- **Remote branch:** `docs/user-flow-docs-updates`, unchanged at `3b06c04f`.
-- **Verification:** The existing branch was compared with `upstream/main`; no tests or technical investigation were rerun during finalisation.
+- **Liquidity:** [Add or remove liquidity](/docs/en/user-flows/add-remove-liquidity), [Claim rewards](/docs/en/user-flows/claim-rewards), [Burn & Earn](/docs/en/user-flows/burn-and-earn), [Pool Creation](/docs/en/user-flows/choosing-a-pool-type), [Migrate AMM v4 to CPMM](/docs/en/user-flows/migrate-amm-v4-to-cpmm), [User flows](/docs/en/user-flows)
+- **LaunchLab user flows:** [overview](/docs/en/user-flows/launchlab-overview), [buying](/docs/en/user-flows/buying-a-launchlab-token), [creating](/docs/en/user-flows/creating-a-launchlab-token), [creator fees](/docs/en/user-flows/how-creator-fees-work), [referral fees](/docs/en/user-flows/earn-referral-fees-launchlab), [platforms](/docs/en/user-flows/launchlab-platforms), [launch guide](/docs/en/user-flows/launch-token-launchlab), [Referrals and Blinks](/docs/en/user-flows/referrals-and-blinks)
+- **LaunchLab product pages:** [index](/docs/en/products/launchlab), [overview](/docs/en/products/launchlab/overview), [accounts](/docs/en/products/launchlab/accounts), [instructions](/docs/en/products/launchlab/instructions), [platforms](/docs/en/products/launchlab/platforms), [vesting](/docs/en/products/launchlab/vesting)
+- **Farm and shared pages:** [Farm instructions](/docs/en/products/farm-staking/instructions), [Farm overview](/docs/en/products/farm-staking/overview), [Glossary](/docs/en/reference/glossary), [What is Raydium](/docs/en/introduction/what-is-raydium), [CPI integration](/docs/en/integration-guides/cpi-integration), [Rust CPI](/docs/en/sdk-api/rust-cpi), [Documentation home](/docs/en)
 
-## Pages edited
+## Before and after
 
-**For traders:**
+### LaunchLab lifecycle
 
-- [Referrals & Blinks](/docs/en/user-flows/referrals-and-blinks): its pointer to LaunchLab referrals now gives the Raydium UI's 1% rate instead of 0.1%. The page's swap-referral content was not audited. [Swap](/docs/en/user-flows/swap) and [Perpetuals](/docs/en/user-flows/perpetuals) were not edited.
+- **Was:** A `Graduate` instruction; automatic migration by any caller with a bounty; quadratic pricing only; vesting starting at migration.
+- **Now:** When the launch reaches its funding threshold, curve trading closes. The authorized migration wallet then creates the CPMM pool. Curves can be constant-product, fixed-price or linear. New launches are CPMM-only. The vesting clock starts when fundraising completes. The upgrade note and the "When to use LaunchLab" section are kept.
 
-**For liquidity providers:**
+### Creating and buying
 
-- [Add or remove liquidity](/docs/en/user-flows/add-remove-liquidity): corrects CPMM withdrawal rounding, CLMM close and collection mechanics, and farm harvest paths.
-- [Pool creation](/docs/en/user-flows/choosing-a-pool-type): removes the retired OpenBook model and corrects pool fees, instruction names, APR examples, and selection guidance.
-- [Burn & Earn (permanent liquidity lock)](/docs/en/user-flows/burn-and-earn): documents partial CPMM locks, the actual LP-Lock flow, Fee Key ownership, and the limits of lock-based safety claims.
-- [Claim rewards](/docs/en/user-flows/claim-rewards): separates CPMM, CLMM, Farm v6, legacy farm, and locked-position claim paths with their common failure causes.
-- [Migrate AMM v4 → CPMM](/docs/en/user-flows/migrate-amm-v4-to-cpmm): explains the optional, non-atomic migration flow and corrects its fee, OpenBook, execution, and verification guidance.
+- **Was:** "LaunchLab mode", fixed SOL creation estimates, a 0.1% referral and a creator Fee Key from every migration.
+- **Now:** JustSendIt and Advanced modes; 100M, 1B or 10B supply; an 85 SOL default target with a 24 SOL minimum; a 30% UI vesting limit; vesting records created separately; a 1% UI referral rate. Current migrations send the locked-LP Fee Key to the platform. Buyers check the launch status, fees and Token-2022 authorities.
 
-**For token creators:**
+### Liquidity, claims and locks
 
-- [LaunchLab overview](/docs/en/user-flows/launchlab-overview): replaces automatic graduation with the `Fund` → `Migrate` → `Trade` lifecycle and explains curve types, creation modes, and authorized migration.
-- [Buying a LaunchLab token](/docs/en/user-flows/buying-a-launchlab-token): corrects curve pricing, fees, launch states, slippage wording, token checks, and post-migration risks.
-- [Creating a LaunchLab token](/docs/en/user-flows/creating-a-launchlab-token): updates the UI modes and configuration limits, then corrects vesting, costs, migration, LP handling, and Fee Key ownership.
-- [Earn referral fees (LaunchLab)](/docs/en/user-flows/earn-referral-fees-launchlab): updates the Raydium UI rate to 1% and explains URL attribution, transaction settlement, and the lack of a separate claim step.
-- [How creator fees work](/docs/en/user-flows/how-creator-fees-work): separates bonding-curve creator fees, CPMM creator fees, and locked-LP Fee Key revenue by beneficiary and claim path.
-- [LaunchLab platforms](/docs/en/user-flows/launchlab-platforms): replaces invented platform fields with the current `PlatformConfig` model for fees, vesting, LP rights, Token-2022 authority, and launch restrictions.
+- **Was:** Farm v6 `Harvest` and CLMM `CollectFee` as instructions; no partial Burn & Earn lock.
+- **Now:** Users harvest and collect from the UI. Product pages state that farms claim with `Withdraw(0)` on every version and that CLMM collects through `DecreaseLiquidity`. CPMM allows a partial lock, and the Fee Key holder collects that lock's LP fees.
 
-**Elsewhere in the user guide:** the [landing-page cards](/docs/en/user-flows) and the [developer launch flow](/docs/en/user-flows/launch-token-launchlab) received consistency edits only. See [Linked-page consistency](#linked-page-consistency-and-repository-guidance).
+### Pool selection and migration
 
-**How to read this page.** Each change links to the affected section and supporting source. **Was** records the previous wording or missing coverage. **Now** records the replacement or addition. Quotation marks indicate exact wording; "…" marks omitted text.
+- **Now:** CPMM fee tiers are read from `AmmConfig`; AMM v4 runs without OpenBook and can still be created; migration is two non-atomic steps; the tax note is kept.
 
-**How it was checked.**
+## Moved to engineering review
 
-- **Public program source:** `raydium-amm` at [`9c54069`](https://github.com/raydium-io/raydium-amm/tree/9c54069c6bd86d52cd6622705b98c274ee33ba4a), `raydium-cp-swap` at [`3d69122`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c), and `raydium-clmm` at [`6d7a0f8`](https://github.com/raydium-io/raydium-clmm/tree/6d7a0f82d2f293c553c69aaf943377367c6c4cc6).
-- **Published interfaces:** LaunchLab IDL at [`e7e0c96`](https://github.com/raydium-io/raydium-idl/tree/e7e0c96fe77bcf6a020b84a44c47a722aac8e359), SDK source at [`32a184e`](https://github.com/raydium-io/raydium-sdk-V2/tree/32a184eb0aea15ddbb485e24a1a73d3723fd94d6), and the official LP-Lock CPI interface at [`115df27`](https://github.com/raydium-io/raydium-cpi/tree/115df2779d53bacc7db9d0be2773a4b48a6d372b).
-- **Current product behavior:** the Raydium production UI was inspected without a wallet on 19 November 2026. Its LaunchLab creation tabs were **JustSendIt** and **Advanced**. That observation was not captured, so treat it as dated. The other UI and API values were captured on 22 November by `scripts/check-user-flow-live-values.py`:
-  - From the production JavaScript bundle: the LaunchLab referral `shareFeeRate` of `10_000 / 1_000_000 = 1%`, and the default LaunchLab slippage of 2.5%. The evidence records the bundle URL, its SHA-256 and the matched code.
-  - From the live [CPMM config](https://api-v3.raydium.io/main/cpmm-config) and [LaunchLab config](https://launch-mint-v1.raydium.io/main/configs) APIs: the CPMM fee tiers the UI shows, and the public SOL config's 85 SOL default raise, 24 SOL minimum, 1% maximum share fee, 80% maximum lock and 15% minimum migration rate. Both responses are saved verbatim, and every value matched the 19 November check.
-  - The evidence is in `public/tino-changes/evidence/user-flows-2026-11-22/`.
-- **Source unavailable:** LaunchLab, LP-Lock, and Farm program implementations are not public. Claims about them use their IDLs, SDKs, official interfaces, local technical references, APIs, UI evidence and, from 22 November, mainnet transactions read over RPC. No transaction was signed or submitted, and no code example was executed on a cluster.
+- The rewritten fee-APR example on Pool creation; the upstream example is kept.
+- The AMM v4 "0.22% / 0.21% economic equivalent" comparisons on Pool creation and Migrate.
+- The LaunchLab fee-component formulas and rounding notes on Buying and Earn referral fees, and the vesting-example rounding note.
+- Out-of-range reward accrual and withdrawal-rounding wording in the liquidity guides.
 
-## AMM v4 and pool-selection corrections
+## Removed in this refinement
 
-- **[Pool creation, AMM v4 recommendation](/docs/en/user-flows/choosing-a-pool-type):** removes the obsolete recommendation to use AMM v4 for OpenBook connectivity. Current AMM v4 rejects `MonitorStep` and `MigrateToOpenBook`, and new pools store default keys in the legacy fields. Source: [AMM v4 processor](https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2999-L3012)
-  - **Was:** "Do not open new **AMM v4** positions unless you specifically need OpenBook orderbook connectivity for an existing pair."
-  - **Now:** "Choose **CPMM** for new full-range constant-product liquidity represented by fungible LP tokens." … "**AMM v4**, Raydium's original constant-product pool, remains operational."
-- **[Pool creation, CPMM fee configurations](/docs/en/user-flows/choosing-a-pool-type#3-which-fee-configuration-does-the-pool-use):** replaces the obsolete fixed tier list with the configurations currently exposed in the Raydium UI and distinguishes them from other possible on-chain configurations. Source: [CPMM config API](https://api-v3.raydium.io/main/cpmm-config)
-  - **Was:** "CPMM is a standard `xy=k` constant-product pool … accepts 0.01% / 0.25% / 1% fee tiers."
-  - **Now:** "Read the selected `AmmConfig` rather than relying on a generic tier list. The Raydium CPMM UI currently exposes `0.25%`, `0.3%`, `0.5%`, `1%`, `1.5%`, `2%`, `2.5%`, and `4%` configurations. Other configuration accounts can exist, and the live API is the source for currently available values."
-- **[Pool creation, AMM v4 mechanics](/docs/en/user-flows/choosing-a-pool-type#amm-v4):** deposit, fee, and withdrawal text no longer mentions orderbook assets or unwinding.
-  - **Was:** "Pool is also registered against an OpenBook market, and pool assets sit partly on the orderbook." … "the program must also unwind orderbook orders before settling."
-  - **Now:** "No OpenBook orders are unwound." … "The `market` key that pool creation takes is now only an address seed."
-- **[Pool creation, CPMM and CLMM mechanics](/docs/en/user-flows/choosing-a-pool-type#cpmm-vs-clmm-in-practice):** names the correct swap and collection instructions and removes the claim that out-of-range positions lose asset exposure. Sources: [CLMM decrease/collection](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/decrease_liquidity.rs#L178-L266) · [CLMM close requirements](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/close_position.rs#L54-L77)
-  - **Was:** "CPMM handles them natively via `SwapV2`" … "claimed explicitly (`collectFee`)" … "you also stop being exposed if price leaves the range."
-  - **Now:** "the program exposes `SwapBaseInput` and `SwapBaseOutput`" … "A zero-liquidity decrease collects without reducing position liquidity" … "You remain exposed to the asset it holds."
-- **[Pool creation, fee configuration](/docs/en/user-flows/choosing-a-pool-type#3-which-fee-configuration-does-the-pool-use):** the old recommendation implied CPMM always improved the LP split. The standard values show the opposite.
-  - **Was:** the page compared CPMM and AMM v4 without calculating the standard LP shares.
-  - **Now:** "Under the standard CPMM 0.25% configuration, LPs receive 84% of the trade fee, equivalent to 0.21% of volume. AMM v4's default economic LP equivalent is 0.22% of volume."
-- **[Pool creation, worked fee APR](/docs/en/user-flows/choosing-a-pool-type#worked-fee-apr-example):** corrects the arithmetic and removes unreproducible CLMM outputs.
-  - **Was:** CPMM "~27%", CLMM "~110%" and "~180%", and AMM v4 "~18%".
-  - **Now:** `CPMM simple APR = ($63 / $10,000) × (365 / 30) = 7.665%` and `AMM v4 simple APR = ($110 / $10,000) × (365 / 30) = 13.383%`. CLMM now requires explicit active-liquidity and time-in-range inputs.
-- **Same page:** removes the universal `4–40×` CLMM return multiplier and the uncited "top-100 … April 2026" empirical source. It adds a mechanics matrix and selection flow instead of unsupported strategy guarantees.
-- **[Migrate AMM v4 to CPMM](/docs/en/user-flows/migrate-amm-v4-to-cpmm):** makes migration optional, non-atomic, and independent of OpenBook.
-  - **Was:** "CPMM offers a better LP fee split by default, lower creation costs, Token-2022 support, and no OpenBook dependency." … "The migration is two actions: remove liquidity from AMM v4, then add liquidity to CPMM."
-  - **Now:** "AMM v4 is fully operational and has no announced sunset, so migration is optional. CPMM supports Token-2022 and configurable fee accounts." … "The two steps are not atomic. Unstaking, destination-pool creation, ATA creation, and new-farm staking can add transactions."
-- **[Migration, treasury and rollback](/docs/en/user-flows/migrate-amm-v4-to-cpmm#ui-migration-project-treasury):** projects can stop promoting a pool but cannot disable it for everyone. Current AMM v4 creation does not require OpenBook setup.
-  - **Was:** "**Deprecate the old pool** only after users had enough time to move." … "AMM v4 pool creation is more expensive and requires OpenBook market setup."
-  - **Now:** "**Delist or stop promoting the old pool** only after users have had enough time to move." … "Current AMM v4 pool creation does not require OpenBook market setup."
-- **[Migration, execution concerns](/docs/en/user-flows/migrate-amm-v4-to-cpmm#common-concerns):** different pool ratios do not necessarily leave dust, and slicing does not guarantee lower total impact.
-  - **Was:** "some tokens may remain as dust in your wallet" … "Withdraw and deposit in smaller slices if your position is large relative to pool TVL."
-  - **Now:** "Different pool ratios can leave a meaningful amount of one token in your wallet." … "Splitting execution into smaller slices does not automatically reduce total price impact and adds transaction costs."
+- Instruction names, `Withdraw(0)` / `liquidity = 0` code blocks, remaining-account orders and state diagrams from the user guides.
+- `Fund` / `Migrate` / `Trade` jargon and dated "checked on 2026-11-19" hedges in user guides.
+- An evidence path that exists only in this checkout.
+- A table that placed `enable_creator_fee` on `AmmConfig`; it is a `PoolState` field, so the upstream sentence was restored.
+- Redundant creator-fee exclusions.
 
-## Claim and lock mechanics
+## Verification
 
-- **[Add or remove liquidity, CLMM positions](/docs/en/user-flows/add-remove-liquidity#open-or-manage-a-clmm-position):** distinguishes the UI workflow from the final close instruction and removes "partially in range."
-  - **Was:** "**Close position**: remove all liquidity, collect pending fees and rewards, then burn the NFT." … "Review whether the position is in range, partially in range, or out of range."
-  - **Now:** "On-chain, `ClosePosition` is a separate final instruction that requires zero liquidity and zero pending fee and reward balances." … "Review whether the position is in range or out of range at the current tick."
-- **[Add or remove liquidity, CPMM rounding](/docs/en/user-flows/add-remove-liquidity#remove-liquidity-from-a-cpmm-pool):** separates withdrawal rounding, initialization lock, and Token-2022 deductions. Source: [CPMM initialization lock](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/initialize.rs#L373-L395)
-  - **Was:** "Small rounding dust can remain after withdrawal. This is normal for constant-product pools."
-  - **Now:** "CPMM withdrawal rounds computed token amounts down to integers, which can leave a small remainder in pool reserves. Separately, every new CPMM pool permanently locks 100 LP base units at initialization. Neither mechanism indicates a failed withdrawal. Token-2022 transfer deductions are also separate from this rounding."
-- **[Claim rewards](/docs/en/user-flows/claim-rewards) and [Add or remove liquidity](/docs/en/user-flows/add-remove-liquidity#how-fee-and-reward-claims-differ):** adds the actual CLMM and farm claim paths.
-  - **Was:** the UI buttons were documented without explaining that no standalone `CollectFees` or `CollectReward` instruction exists.
-  - **Now:** "CLMM pays both through `DecreaseLiquidity` or `DecreaseLiquidityV2`." The new argument block sets `liquidity = 0`, `amount_0_min = 0`, and `amount_1_min = 0`, and lists each reward's vault, recipient, and mint remaining-account group.
-- **[Claim rewards, claim paths](/docs/en/user-flows/claim-rewards#claim-paths-at-a-glance):** separates CPMM reserve accrual, CLMM position counters, farm claims, and Fee Key harvesting. The [follow-up pass](#farm-claim-path) corrected the farm instruction this entry first gave.
-  - **Was:** farm harvesting was described without version-specific instructions.
-  - **Now:** "**Harvest** is the UI action. On Farm v6 and on legacy Farm v3 and v5, the SDK behind it sends `Withdraw` with `amount = 0`, which settles rewards without changing your stake."
-- **Both claim sections:** removes prescribed weekly/monthly cadence and indefinite reward availability language.
-  - **Was:** "For larger positions, weekly or monthly claims are often enough." … "You can still claim it after the end time unless the farm has been wound down in an unusual way."
-  - **Now:** "No protocol rule requires a particular claim cadence." … "Claiming previously earned rewards still requires available reward-vault funds and a farm state that has not been wound down."
-- **[Burn & Earn, supported pools](/docs/en/user-flows/burn-and-earn#supported-pool-types):** CPMM permits partial locks, and CLMM full range is a recommendation rather than a demonstrated protocol restriction. Source: [official LP-Lock CPI, `lock_cp_liquidity(lp_amount)`](https://github.com/raydium-io/raydium-cpi/blob/115df2779d53bacc7db9d0be2773a4b48a6d372b/programs/locking-cpi/src/lib.rs#L51-L56)
-  - **Was:** "There is no partial lock. If you want 50% locked and 50% movable, split the position into two positions first."
-  - **Now:** "You can lock part of a CPMM LP balance directly. CLMM locks the whole position NFT."
-- **[Burn & Earn, program flow](/docs/en/user-flows/burn-and-earn#how-the-lock-works-at-the-program-level):** uses the actual lock and collection names and documents the separate Fee Key owner and optional metadata.
-  - **Was:** "A **Fee Key NFT** is minted to the caller. Its metadata points back to the locked position's PDA." … "Burn & Earn exposes `collectFees`"
-  - **Now:** "LP-Lock mints a **Fee Key NFT** to the configured `fee_nft_owner`." … "CPMM uses `collect_cp_fees`. CLMM uses `collect_clmm_fees_and_rewards`."
-- **[Burn & Earn, verification](/docs/en/user-flows/burn-and-earn#verifying-a-lock):** removes the blanket rug-protection and universal marketplace/collateral claims.
-  - **Was:** "a token whose LP is 99%+ burned is dramatically less rug-able" … "It can be sold on any Solana NFT marketplace … used as collateral"
-  - **Now:** "A high locked share in one pool does not establish that the token is safe." The page tells readers to check other pools, unlocked LP, holder concentration, token authorities, and project controls. Marketplace or collateral support for a Fee Key depends on the third party.
-- **[Burn & Earn, UI and API](/docs/en/user-flows/burn-and-earn#ui-walk-through):** replaces the old navigation with the current lock routes and removes the invalid, undocumented JSON example. Verification now starts from actual lock and pool records rather than an undefined `burnPercent` denominator.
+- LaunchLab is closed-source. The changes rest on the published IDL and SDK, configuration reads and mainnet samples: `farm-claims-2026-11-22/`, `launchlab-vesting-2026-11-22/` and `user-flows-2026-11-22/` under `public/tino-changes/evidence/`.
+- No tests were rerun for this refinement. `git diff --check` against `upstream/main` is clean.
 
-## LaunchLab lifecycle and buyer safety
+## Draft PR description
 
-- **[LaunchLab overview, lifecycle](/docs/en/user-flows/launchlab-overview#how-a-launch-works):** threshold completion is no longer treated as completed migration. Source: [LaunchLab states and migration wallet constraint](https://github.com/raydium-io/raydium-idl/blob/e7e0c96fe77bcf6a020b84a44c47a722aac8e359/raydium_launchpad/raydium_launchpad.json#L3377-L3402)
-  - **Was:** "When the curve reaches its graduation target, liquidity migrates to a Raydium pool."
-  - **Now:** "When the launch meets its funding condition, its status becomes `Migrate`." … "The authorized `migrate_to_cpswap_wallet` executes migration." … "There is no permissionless migration caller bounty in this flow."
-- **[LaunchLab overview, creation modes](/docs/en/user-flows/launchlab-overview#creation-modes):** uses the current UI names and separates creator inputs from global and platform configuration.
-  - **Was:** "JustSendit", "LaunchLab" mode, and "post-migration fee share" as creator-controlled settings.
-  - **Now:** The current modes are "JustSendIt" and "Advanced". "Neither mode lets a creator independently override all global or platform fee settings."
-- **[Buying a LaunchLab token, curve mechanics](/docs/en/user-flows/buying-a-launchlab-token#understand-the-curve-mechanics):** fixed-price launches do not move price on every buy or sell. Source: [SDK fixed-price curve](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/launchpad/curve/fixedPriceCurve.ts#L33-L42)
-  - **Was:** "Prices on the bonding curve are **not fixed**. Every buy moves the price up; every sell moves it down."
-  - **Now:** "On price-responsive curves, buys raise the price and sells lower it, so a large trade can move execution before your transaction lands. Fixed-price launches keep the curve price constant."
-- **[Buying, launch states](/docs/en/user-flows/buying-a-launchlab-token#after-the-funding-threshold):** removes permissionless automatic migration and guaranteed aggregator timing.
-  - **Was:** "the token migrates to a Raydium AMM pool automatically" … "You can sell back to the curve at any time before graduation"
-  - **Now:** "The last qualifying trade makes the launch eligible for migration by the authorized migration wallet." Curve selling is now restricted to `Fund`, with `Migrate` and `Trade` explained separately.
-- **[Buying, slippage](/docs/en/user-flows/buying-a-launchlab-token#slippage):** replaces generic trading advice with the observed UI default. Evidence: `public/tino-changes/evidence/user-flows-2026-11-22/ui-bundle.json`
-  - **Was:** "A reasonable starting point for most launches is 1–3%; raise it only if needed on very low-liquidity launches nearing graduation."
-  - **Now:** "The Raydium LaunchLab UI's default was **2.5%** when checked on 2026-11-19. Review the actual minimum-received or maximum-spent bound before signing."
-- **[Buying, verification and risks](/docs/en/user-flows/buying-a-launchlab-token#verify-the-token-and-launch):** adds quote-mint identity, launch state, fee components, Token-2022 authorities, migrated pool identity, and the limits of mint-authority checks. LP risk now distinguishes current platform Fee Keys from historical creator keys.
+```markdown
+docs: update liquidity-provider and LaunchLab user flows
 
-## Creation, fees, referrals, and platforms
+## Problem addressed
 
-- **[Creating a LaunchLab token, migration](/docs/en/user-flows/creating-a-launchlab-token#migration):** removes the nonexistent caller bounty.
-  - **Was:** "this can be called by any user (the caller earns a small bounty). No action is required from you as creator."
-  - **Now:** "The `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig` must then sign `MigrateToCpswap`."
-- **[Creation, modes and parameters](/docs/en/user-flows/creating-a-launchlab-token#configuration-options):** replaces "fully configurable" supply with current UI presets and config validation. Source: [SDK curve validation](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/launchpad/curve/curve.ts#L196-L245)
-  - **Was:** "Token supply | Fixed default | Fully configurable" … "The minimum graduation threshold is **24 SOL**."
-  - **Now:** "Current UI presets: 100M, 1B, or 10B" … "The public SOL configuration's default target was **85 SOL** and its minimum was **24 SOL** when checked on 2026-11-19." A table now separates live config values from UI limits and protocol validation.
-- **[Creation, vesting](/docs/en/user-flows/creating-a-launchlab-token#vesting):** starts the schedule at fundraising completion, not the later migration transaction, and separates beneficiary records from initialization. The follow-up pass confirmed the start from [mainnet execution](#launchlab-vesting-clock-start).
-  - **Was:** "Wait time after graduation before any tokens unlock" and step 5 said to "set beneficiary wallets and schedule" during initialization.
-  - **Now:** "The buy that completes fundraising records the vesting `start_time` as its block time plus the cliff period. The later `MigrateToCpswap` transaction does not change it." … "`InitializeV2` or `InitializeWithToken2022` records the total locked amount and schedule, not a list of beneficiary wallets."
-- **[Creation, LP and Fee Keys](/docs/en/user-flows/creating-a-launchlab-token#post-migration-lp-and-creator-fees):** removes the old creator-LP-share toggle and the promise of a new creator Fee Key.
-  - **Was:** "LP tokens are minted to the CPMM pool." … "If you enabled post-migration fees, a **Fee Key NFT** is minted to your wallet."
-  - **Now:** "The pool's initial LP tokens are minted to the migration recipient controlled by the launch flow" … "No new creator-owned Fee Key is minted merely because you created the token."
-- **[Creation, cost and pitfalls](/docs/en/user-flows/creating-a-launchlab-token#what-creation-costs):** replaces stale fixed SOL estimates with fee/rent review and removes the unsupported claim that an initial buy prevents near-zero-cost sniping.
-  - **Was:** "~0.05–0.1 SOL for creation", "~0.1–0.5 SOL for creation and vault rent", and "Without an early buy, sniping bots may capture all early tokens at near-zero cost"
-  - **Now:** "Review the exact balance changes before signing. A fixed SOL estimate becomes stale when account requirements, rent, priority fees, or platform configuration change." The sniping strategy row is removed.
-- **[Earn referral fees](/docs/en/user-flows/earn-referral-fees-launchlab):** changes the Raydium UI rate from 0.1% to 1% while preserving the per-integration `shareFeeRate` cap model. Evidence: `public/tino-changes/evidence/user-flows-2026-11-22/ui-bundle.json`
-  - **Was:** "anyone who trades via your link generates a **0.1% commission** paid directly to your wallet."
-  - **Now:** "The referral rate is **1%** of the applicable trade amount." … "Payment goes directly to your quote-token associated token account."
-- **[Referral attribution](/docs/en/user-flows/earn-referral-fees-launchlab#link-and-attribution-scope):** replaces the durable-session implication with observed `lreferrer` propagation.
-  - **Was:** "if the user who clicked your link then trades *other* LaunchLab tokens within the same browser session, you may also earn commissions on those trades."
-  - **Now:** "If the parameter is removed or replaced, do not assume the referral still applies."
-- **Same page:** adds the protocol/platform/creator/referral fee model, integer-rounding note, and transaction-settlement flow. The vague Swap comparison "Manual claim or auto depending on integration" is removed.
-- **[How creator fees work, CPMM](/docs/en/user-flows/how-creator-fees-work#phase-2-cpmm-creator-fees):** enablement and fee side now accompany the rate, and collection includes the protocol share. Sources: [creator-signed collection](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/collect_creator_fee.rs#L101-L120) · [permissionless collection](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/collect_creator_fee_permissionless.rs#L108-L134)
-  - **Was:** "CPMM creator fees accrue only when the selected `AmmConfig` has a non-zero creator-fee rate."
-  - **Now:** Creator-fee accrual depends on `AmmConfig.creator_fee_rate`, `AmmConfig.enable_creator_fee`, and `PoolState.creator_fee_on`. The protocol retains its configured share of the accrued creator-fee bucket, and the remainder goes to the recorded creator.
-- **[Creator fees, bonding-curve vault and claims](/docs/en/user-flows/how-creator-fees-work#claim-paths):** adds the creator/quote-mint vault scope and an explicit LaunchLab, CPMM, and Fee Key claim table.
-  - **Was:** the vault was described only as a launch creator vault, and the page did not distinguish all claim paths.
-  - **Now:** "The creator-fee vault is keyed by **creator and quote mint**." The table names `ClaimCreatorFee`, CPMM creator-signed or permissionless collection, and LP-Lock harvest by the current Fee Key holder.
-- **[LaunchLab platforms](/docs/en/user-flows/launchlab-platforms) and [platform reference](/docs/en/products/launchlab/platforms):** replaces invented field names and direct-fee-payment wording. Source: [SDK PlatformConfig layout](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/launchpad/layout.ts#L106-L150)
-  - **Was:** "Platform PDAs", `platform_fee_destination`, `platform_fee_bps`, `description`, `image_url`, and `tokens_launched`.
-  - **Now:** "PlatformConfig PDAs", `platformClaimFeeWallet`, `platformLockNftWallet`, `feeRate`, `name`, `web`, and `img`. The pages now cover vesting, Token-2022 authority, CPMM creator, allowlist, and curve-rule fields.
+The liquidity-provider and LaunchLab guides mixed current behaviour with retired models: AMM v4 orderbook operations, CLMM and farm claim instructions that don't exist, an automatic LaunchLab graduation step, a creator Fee Key from every migration and an outdated referral rate.
 
-## Linked-page consistency and repository guidance
+## Changes made
 
-- **[LaunchLab protocol overview](/docs/en/products/launchlab/overview), [chapter landing](/docs/en/products/launchlab), [developer launch flow](/docs/en/user-flows/launch-token-launchlab), and [What is Raydium](/docs/en/introduction/what-is-raydium):** remove automatic-migration shorthand that contradicted the authorized migration flow. The protocol overview now uses `Fund → Migrate → Trade`, curve-specific pricing, creation-time mint revocation, separate fee vaults, and current platform Fee Key ownership.
-  - **Was:** "once a graduation threshold is met, the curve's accumulated liquidity migrates automatically to a fully-fledged CPMM pool." The protocol overview also placed mint revocation at graduation and called the final status `Graduated`.
-  - **Now:** "Reaching the funding threshold makes the launch ready for the authorized migration wallet to create a CPMM pool." The protocol overview now says "Reaching the threshold and migrating are separate events."
-- **[CLMM fees](/docs/en/products/clmm/fees), [chapter landing](/docs/en/products/clmm), [overview](/docs/en/products/clmm/overview), [accounts](/docs/en/products/clmm/accounts#lifecycle-quick-reference), [math](/docs/en/products/clmm/math#what-a-position-stores-and-what-it-reads), and [position ownership](/docs/en/products/clmm/ticks-and-positions#positions-as-nfts):** all nonexistent `CollectFee`, `CollectFees`, `CollectReward`, and `CollectRewards` references now use `DecreaseLiquidity` or `DecreaseLiquidityV2`. The pages state that a zero-liquidity decrease collects outstanding fees and rewards; there is no standalone CLMM collection instruction. Source: [CLMM collection code](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/decrease_liquidity.rs#L178-L266)
-- **[CLMM algorithm](/docs/en/algorithms/clmm-math), [farm overview](/docs/en/products/farm-staking/overview#what-farms-are-not), and [error 6030](/docs/en/reference/error-codes):** the consistency sweep also removes `CollectFees` from the position-checkpoint description, corrects the farm page's CLMM fee path, and points reward-account count error 6030 at `DecreaseLiquidity` rather than a nonexistent `CollectReward` instruction.
-- **[CPMM creator-fee share authority](/docs/en/reference/program-addresses#cpmm-creator-fee-share-authority):** adds the missing canonical mainnet and devnet keys referenced by the CPMM instruction and fee pages.
-  - **Was:** three pages linked to `#cpmm-creator-fee-share-authority`, but the canonical address page had no such heading or entry.
-  - **Now:** The canonical page includes the missing heading and dedicated mainnet and devnet owner entries. It states: "`CreateCreatorFeeShare` and `CloseCreatorFeeShare` accept either the shared program admin above or this dedicated owner." The source confirms the authority and both keys in [`lib.rs`](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/program/src/lib.rs#L74-L80).
-- **[CPMM fees](/docs/en/products/cpmm/fees#comparison-with-clmm-and-amm-v4):** removes `CollectFees` from the CLMM summary and no longer calls AMM v4 fees fixed.
-- **[Referrals & Blinks](/docs/en/user-flows/referrals-and-blinks), [user-flow cards](/docs/en/user-flows), and [LaunchLab chapter card](/docs/en/products/launchlab):** stale 0.1% LaunchLab referral mentions now match the current Raydium UI's 1% rate. Creation cards use **JustSendIt** and **Advanced**.
-- **[Resources quick links](/docs/en/resources#quick-links):** links this change record.
-- **[`AGENTS.md`](https://github.com/trilltino/raydium-docs-v1-tino/blob/main/AGENTS.md):** replaces the reference to missing `UNSLOP.md` with the repository's actual style preferences and `CONTRIBUTION_STANDARDS.md`.
+- LaunchLab product pages (`index`, `overview`, `accounts`, `instructions`, `platforms`, `vesting`): no separate graduate instruction; the authorized migration wallet creates the CPMM pool; supported curve types; CPMM-only new launches; when the vesting clock starts; platform fee, Fee Key and creator-of-record settings.
+- LaunchLab user flows (`launchlab-overview`, `buying-a-launchlab-token`, `creating-a-launchlab-token`, `how-creator-fees-work`, `earn-referral-fees-launchlab`, `launchlab-platforms`, `launch-token-launchlab`, `referrals-and-blinks`): creation modes and current UI limits, launch status, fee components, the 1% UI referral rate, Fee Key ownership after the 2026-08-17 upgrade, and vesting records.
+- Liquidity flows (`add-remove-liquidity`, `claim-rewards`, `burn-and-earn`, `choosing-a-pool-type`, `migrate-amm-v4-to-cpmm`, `index`): collection and harvest behaviour, partial CPMM locks, current AMM v4 behaviour and pool selection.
+- Farm and shared pages (`products/farm-staking/instructions`, `products/farm-staking/overview`, `reference/glossary`, `introduction/what-is-raydium`, `integration-guides/cpi-integration`, `sdk-api/rust-cpi`, `index`): farm claims with `Withdraw(0)` on every version and its Farm v6 account order, and the LaunchLab migration model.
 
-## Follow-up pass on 22 November
+## Result
 
-A review of the 21 November pass asked for execution evidence behind the Farm v6 claim path and the LaunchLab vesting start, a corrected page inventory, and saved evidence for the UI and API values. The LaunchLab pages also disagreed with each other: the vesting page put the start at fundraising completion and the instructions page at migration. An uncommitted edit between the passes had settled this in favour of migration. This pass checks each point against mainnet transactions, the SDK or the production UI, corrects what was wrong, and saves the evidence. The farm claim path turned out to be wrong on every farm version, not only v6.
+Users get guides that match what Raydium does today, and integrators find the matching mechanics on the product pages.
 
-### Farm claim path
+## Verification
 
-- **[Claim rewards](/docs/en/user-flows/claim-rewards#farm-harvest), [Add or remove liquidity](/docs/en/user-flows/add-remove-liquidity#harvest-farm-rewards), [Farm instructions](/docs/en/products/farm-staking/instructions#instruction-inventory) and [Farm overview](/docs/en/products/farm-staking/overview):** the 21 November pass said Farm v6 has an explicit `Harvest` instruction, and that legacy v3 and v5 claim with `Deposit` and `amount = 0`. The SDK and mainnet both claim with `Withdraw` and `amount = 0` on every version. Sources: [`harvestAllRewards`, farm.ts L964–982](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/farm/farm.ts#L964-L982) · [`makeWithdrawInstructionV6`, instruction.ts L838–876](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/farm/instruction.ts#L838-L876)
-  - **Was:** "Farm v6 has an explicit `Harvest` instruction. Legacy Farm v3 and v5 instead use `Deposit` with `amount = 0` to settle rewards without changing stake." The farm instruction page had a `Harvest` (v6) section that took no arguments.
-  - **Now:** "**Harvest** is the UI action. On Farm v6 and on legacy Farm v3 and v5, the SDK behind it sends `Withdraw` with `amount = 0`, which settles rewards without changing your stake." The farm instruction page replaces the `Harvest` section with "Claim-only settlement".
-  - **Evidence:** `scripts/check-farm-claims.py` decoded the 1,000 most recent successful transactions of each farm program by the SDK's instruction tags:
-
-    | Program | Window | `Withdraw`, amount 0 | `Deposit`, amount 0 | Other calls |
-    |---|---|---|---|---|
-    | Farm v6 | 15 Oct – 22 Nov 2026 | 563 | 0 | 372 stakes, 235 unstakes, 89 farm-creator calls |
-    | Farm v5 | 23 Jan – 22 Nov 2026 | 490 | 3 | 322 unstakes, 57 ledger creations, 606 calls with tag 2, which the SDK does not build |
-    | Farm v3 | 17 – 22 Nov 2026 | 424 | 0 | 433 stakes, 143 unstakes, 71 ledger creations |
-
-    The Farm v6 sample contained no instruction outside the SDK's six. The evidence is in `public/tino-changes/evidence/farm-claims-2026-11-22/`.
-- **[Rust CPI, Farm v6](/docs/en/sdk-api/rust-cpi#farm-v6), [CPI integration](/docs/en/integration-guides/cpi-integration#remaining-accounts) and the [home page](/docs/en):** these described a separate harvest call, and Rust CPI gave an account order that does not match a real claim. The SDK builds a 9-byte `Withdraw`: the tag and a zero `u64`. In three saved claims, the fourth account is the farm's LP vault: it holds the same mint as the caller's LP account, seventh, and is owned by the farm authority. The reward pairs start with the first reward.
-  - **Was:** "For the zero-argument instruction shape consistent with a harvest or claim call, the real account order is a fixed prefix (`token_program`, the farm's state account, a vault-authority PDA, that PDA's first reward vault, a second PDA, the caller, and the caller's ATA for that first reward mint), followed by `(reward_vault_i, user_reward_ata_i)` pairs in `remaining_accounts` for every reward stream after the first." CPI integration listed "Farm v6 `Deposit` / `Harvest` / `Withdraw`", and the home page's farm card listed `harvest` as an instruction.
-  - **Now:** "Seven fixed accounts come first: `token_program`, the farm's state account, the farm authority PDA, the farm's LP vault, the caller's ledger PDA, the caller (signer), and the caller's LP token account. Then come `(reward_vault_i, user_reward_ata_i)` pairs, one per reward stream, starting with the first." The home page card lists `createFarm · deposit · withdraw`.
-
-### LaunchLab vesting clock start
-
-- **Evidence:** the IDL's `PoolState` has no timestamp besides `vesting_schedule.start_time`. Whichever instruction writes it therefore does so at block time `start_time − cliff_period`. `scripts/check-launchlab-vesting.py` read all 18,902 migrated LaunchLab pools and took the 12 most recent of the 102 that lock tokens with a cliff. For each, it decoded the transactions within 60 seconds of that block time, including the `pool_status` each trade event reports. It found the completing buy, the first trade whose event reports `Migrate`, in 10 pools:
-  - In 9, the completing buy's block time equals `start_time − cliff_period`.
-  - In 8, migration landed in a later slot. In 3 of those it also landed in a later second, 1 to 9 seconds after the clock start, so migration cannot have set the clock.
-  - In the tenth, the buy and the migration share a slot one second after `start_time − cliff_period`, which fits neither reading exactly.
-  - The other 2 pools had no transaction within 60 seconds of the clock start in the RPC's history.
-
-  The evidence is in `public/tino-changes/evidence/launchlab-vesting-2026-11-22/result.json`.
-- **[Vesting](/docs/en/products/launchlab/vesting), [accounts](/docs/en/products/launchlab/accounts) and [Creating a LaunchLab token](/docs/en/user-flows/creating-a-launchlab-token#vesting):** keep fundraising completion as the start, and name the instruction that sets it.
-  - **Was:** "These three values live on `PoolState.vesting_schedule` (a `VestingSchedule` struct) plus the on-chain `start_time`, which the program records as `block_time + cliff_period` at the moment fundraising successfully ends (when graduation conditions are first met)."
-  - **Now:** "The buy that completes fundraising records `start_time` as its own `block_time + cliff_period`. The later `MigrateToCpswap` transaction does not change it, so a delayed migration does not delay the unlock schedule."
-- **[LaunchLab instructions, `Buy`](/docs/en/products/launchlab/instructions#buy-canonical-variant-buyexactin):** said a separate `Graduate` instruction ends the curve. The IDL has no such instruction, and the completing buy's own trade event reports `Migrate`.
-  - **Was:** "If `quote_reserve_real ≥ quote_reserve_target` after the update, the SDK typically chains a `Graduate` ix in the same transaction. The program does not auto-graduate inside `Buy` — a subsequent `Graduate` is required."
-  - **Now:** "If this buy completes fundraising, the program moves `pool_state.status` to `Migrate` and sets `vesting_schedule.start_time = block_time + cliff_period` in the same instruction. There is no separate graduate instruction."
-- **[LaunchLab instructions, migration](/docs/en/products/launchlab/instructions#migratetoamm-/-migratetocpswap) and the state tables on [instructions](/docs/en/products/launchlab/instructions#state-change-matrix) and [accounts](/docs/en/products/launchlab/accounts#lifecycle-account-transitions):** had migration set `start_time`, and used a `Migrated` status that the IDL's `PoolStatus` (`Fund`, `Migrate`, `Trade`) does not have.
-  - **Was:** "Flip `pool_state.status = Migrated`, set `vesting_schedule.start_time = block_time + cliff_period`." The accounts table showed migration as "Funding → Migrate → Migrated".
-  - **Now:** "Set `pool_state.status = Trade`. `vesting_schedule.start_time` is left unchanged: the buy that completed fundraising already set it." Both tables use `Fund`, `Migrate` and `Trade`, with the completing buy as the `Fund → Migrate` step.
-
-### Inventory and UI evidence
-
-- **[Pages edited](#pages-edited):** said no trader page was edited. The 21 November pass changed the LaunchLab-referral pointer on [Referrals & Blinks](/docs/en/user-flows/referrals-and-blinks) and made consistency edits to the [landing-page cards](/docs/en/user-flows) and the [developer launch flow](/docs/en/user-flows/launch-token-launchlab). The inventory now lists all three.
-- **How it was checked:** the 21 November record quoted UI values with nothing saved, including "its CPMM lock UI offers partial percentages". That claim is dropped, and the partial-lock statement now rests on the LP-Lock interface's `lp_amount` argument. `scripts/check-user-flow-live-values.py` now captures the LaunchLab referral rate and default slippage from the production bundle, and both config APIs. Every value matched the 19 November check.
-
-## Follow-ups
-
-- **LaunchLab `Buy` details:** the `Buy` section on [LaunchLab instructions](/docs/en/products/launchlab/instructions#buy-canonical-variant-buyexactin) still uses names that are not in the IDL, such as `launch_state.status == Active` and `state_data.num_buys`. This pass corrected only its graduation step; the rest needs its own audit.
-- **Farm instruction inventory:** 606 of the sampled Farm v5 calls use tag 2, which the SDK does not build. The [farm instruction page](/docs/en/products/farm-staking/instructions#instruction-inventory) lists `SetRewards` for v5 and v6, but the SDK has no builder for it and the Farm v6 sample held no unknown tag. Neither has been identified.
-- **Translations:** this pass changes English pages only. Locale navigation and fallback redirects are regenerated for the new DevRel page; translated content still needs to pick up the English corrections.
-- **Live configuration:** CPMM tiers, LaunchLab limits, UI defaults, routes, and referral rates are point-in-time observations. Recheck the API or production UI before treating them as current later.
-- **Deployed binaries:** this pass checked public source and current interfaces. It did not prove that deployed binaries were built from the cited source commits.
-
-## Documentation follow-up on 28 November
-
-- **LaunchLab vesting evidence:** the 22 November transaction sample supports an association between fundraising completion and the stored `start_time`; it does not prove which closed-source instruction writes the field. The Now entries above remain the historical record, not source proof. Current [Vesting](/docs/en/products/launchlab/vesting), [Accounts](/docs/en/products/launchlab/accounts), and [Instructions](/docs/en/products/launchlab/instructions) text now tells integrators to read `vesting_schedule.start_time`, describes the completing-buy relationship as sampled, and avoids a categorical writer claim. The native audit records this as `UFLOW-009`, blocked pending LaunchLab source or stronger transaction evidence.
-- **CLMM fee side:** [Add or remove liquidity](/docs/en/user-flows/add-remove-liquidity#collect-clmm-fees-and-rewards) and [Claim rewards](/docs/en/user-flows/claim-rewards#clmm-collect-fees) no longer say every swap charges its input token. They now distinguish `FromInput` from `Token0Only` / `Token1Only`, consistent with the public CLMM program and `MATH-CLMM-003`.
-- **Swap:** the [routing comparison](/docs/en/user-flows/swap#how-routing-picks-a-pool) no longer describes AMM v4 as having deep OpenBook integration. It now says existing AMM v4 pools execute against the constant-product curve. The rest of the Swap page was not audited in this pass.
+- LaunchLab implementation source is not public. The changes follow the published IDL and SDK, configuration reads, and sampled mainnet farm-claim and vesting transactions.
+- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation, including the fee-APR methodology and fee-formula examples.
+- Unreleased functionality is not documented as current behaviour.
+```

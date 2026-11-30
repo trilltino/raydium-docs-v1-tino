@@ -1,171 +1,91 @@
 ---
 title: "CLMM docs updates"
-description: "Every correction to the CLMM chapter, grouped by why it was needed, with the old and new wording and links to the changed section and to the source behind it."
+description: "PR #47: CLMM accounts, tick-array and bitmap requirements, instructions, collection, limit orders, dynamic-fee configuration and SDK builders. Mathematical findings are on the engineering-review page."
 ---
 
-- 2026-11-22 · **[CLMM chapter](/docs/en/products/clmm):** Corrects seven of the eight CLMM pages against the program source, the published SDK and mainnet. [Upstream PR #47](https://github.com/raydium-io/raydium-docs-v1/pull/47) is open. The changes are in this checkout.
+| | |
+|---|---|
+| **Pull request** | [#47](https://github.com/raydium-io/raydium-docs-v1/pull/47) |
+| **Draft title** | `docs(clmm): update accounts, instructions and SDK guidance` |
+| **Changed files** | 37: 11 English, 13 locale `accounts.mdx`, 13 locale `api-v3.yaml` (38 on the remote head `6a1706e6`) |
+| **Review status** | Ready for review — not pushed |
+| **Engineering-review dependencies** | CLMM-002, 003 (fee-growth part), 004, 006, 007, 008 and the SDK `splitFee` / `computeDynamicFeeRate` discrepancies, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#clmm-mathematics) |
 
-**In short.** The CLMM pages described the program's overall structure largely accurately, but several behavior claims and some account-table details did not match the source. The fee-tier table had indexes 0–2 wrong. The math and fees pages said fees always come off the input, but nearly half the busiest pools take them from one fixed token. They said limit-order fills are fee-free and happen after the tick is crossed; both are wrong. Several pages said swaps and increase-liquidity create tick arrays, that a decrease closes a filled limit order, and that out-of-range positions can earn rewards. The code demos had one example that does not type-check against the SDK.
+**In short.** The CLMM pages described the structure correctly but got account and instruction details wrong. They named collection instructions that don't exist, said swaps create tick arrays, gave a fee-tier table that no longer matches, and used SDK parameters the SDK rejects. This PR corrects those. The swap-step, limit-order, dynamic-fee and reward math stays at its upstream wording until engineering decides.
 
-The mathematical and fee-distribution corrections are summarised below and listed one line each, as Was and Now with why it matters, on [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections). A 2026-11-27 recheck there completed the step-fee branches and corrected the Math page's worked-example liquidity and decay rounding.
+## Pages changed
 
-## Final PR scope
+- [CLMM accounts](/docs/en/products/clmm/accounts), [instructions](/docs/en/products/clmm/instructions), [fees](/docs/en/products/clmm/fees), [code demos](/docs/en/products/clmm/code-demos), [overview](/docs/en/products/clmm/overview), [ticks and positions](/docs/en/products/clmm/ticks-and-positions)
+- [TypeScript SDK](/docs/en/sdk-api/typescript-sdk), [API v3 spec](/docs/en/api-reference/openapi/api-v3.yaml) and its 13 locale copies, [Error codes](/docs/en/reference/error-codes), [Farm overview](/docs/en/products/farm-staking/overview), [CLMM math algorithm](/docs/en/algorithms/clmm-math)
+- 13 locale `products/clmm/accounts.mdx` pages: the `PoolState.owner` comment only
 
-- **PR:** [#47](https://github.com/raydium-io/raydium-docs-v1/pull/47)
-- **Title preview:** `docs: correct CLMM accounts, instructions, math and SDK guidance`
-- **Description preview:** Corrects CLMM accounts, instructions, fee tiers, fee-side behavior, integer math, SDK examples, dynamic-fee API guidance, errors, and matching localized mirrors.
-- **Changed files:** 38 originally; 38 after finalisation.
-- **Retained:** All existing CLMM product, API, SDK, error-code, farm-collection, and directly corresponding localization changes.
-- **Reassigned from PR #49:** Final CLMM math and fee refinements now live in `accounts.mdx`, `code-demos.mdx`, `fees.mdx`, `instructions.mdx`, `math.mdx`, and `ticks-and-positions.mdx`.
-- **Reverted:** None. No new translations were added.
-- **Remote branch:** `docs/clmm-docs-updates`, pushed at `6a1706e6`.
-- **Verification:** The final diff name list, stat, and whitespace check were reviewed against `upstream/main`. Prior source, mainnet, type-check, and numerical results below were not rerun during finalisation.
+## Before and after
 
-## Pages edited
+### Fee and reward collection
 
-- [Overview](/docs/en/products/clmm/overview): corrects the opening cost, the limit-order and OpenBook statements, and when fees are paid.
-- [Accounts](/docs/en/products/clmm/accounts): corrects the fee-tier table, tick-array creation, the bitmap extension, NFT ownership and the lifecycle table.
-- [Ticks and positions](/docs/en/products/clmm/ticks-and-positions): corrects tick-array creation and cost, NFT authority and metadata, and out-of-range rewards.
-- [Math](/docs/en/products/clmm/math): corrects the step fee, limit-order matching and settlement, the dynamic-fee decay rule and the price-limit behavior.
-- [Instructions](/docs/en/products/clmm/instructions): corrects `CreatePool` preconditions, `SwapRouterBaseIn`, reward and fee-collection rules, the limit-order effects and the state-change matrix.
-- [Fees and rewards](/docs/en/products/clmm/fees): replaces the fee tiers and dynamic-fee ranges with live values, and corrects the fee side, reward settlement and collection.
-- [Code demos](/docs/en/products/clmm/code-demos): fixes the increase-liquidity example, the pool-creation and limit-order notes, and the close-position warning.
-- `docs/en/api-reference/openapi/api-v3.yaml`: replaces the nonexistent `enableDynamicFee` SDK parameter with `dynamicFeeConfig` and names both customizable-pool builders.
-- **Localized mirrors:** applies the OpenAPI correction and the `PoolState.owner` correction to all 13 locales.
+- **Was:** `CollectFee`, `CollectFees`, `CollectReward` and `collectFee` named as instructions.
+- **Now:** `DecreaseLiquidity` / `DecreaseLiquidityV2` pay fees and rewards; a zero-liquidity call collects without reducing liquidity. `CollectRemainingRewards` returns an ended stream's unallocated budget to its funder.
+- **Why:** Clients built against the old names fail.
 
-The [CLMM landing page](/docs/en/products/clmm) checked out and is unchanged.
+### Accounts, tick arrays and bitmap
 
-**How to read this page.** Each change links to the affected section and supporting source. **Was** records the previous wording. **Now** records the replacement. Quotation marks indicate exact wording; "…" marks omitted text.
+- **Was:** `PoolState.owner` was an admin multisig; swaps and `IncreaseLiquidity` create tick arrays; the bitmap extension was optional.
+- **Now:** `owner` is the pool creator. Only `OpenPosition*` and `OpenLimitOrder` create tick arrays; a position needs at most its two endpoint arrays. Every pool-creation instruction creates the bitmap extension, and positions need it only beyond the inline range. A token account holding the position NFT authorizes the owner, ATA or not.
+- **Why:** Account lists and rent estimates depend on it.
 
-**How it was checked.**
+### Pool creation, swaps and limit orders
 
-- **Source-inspected** at `raydium-clmm` [`6d7a0f82`](https://github.com/raydium-io/raydium-clmm/tree/6d7a0f82d2f293c553c69aaf943377367c6c4cc6), the head of `master` on 2026-11-22 and the commit the docs already cite, on Anchor `1.0.2`. The TypeScript SDK source at [`32a184e`](https://github.com/raydium-io/raydium-sdk-V2/tree/32a184eb0aea15ddbb485e24a1a73d3723fd94d6) and the published `0.2.85-alpha` package were inspected. `scripts/check-sdk-source-identity.py` found the commit's 129 `src/` files byte-identical to the package's; the hashes are in `public/tino-changes/evidence/sdk-source-identity-2026-11-22/`. The demo repo at [`679e0c6`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/679e0c6cfae44ce5cc9e5eefc36c39025b7c7783) was used for comparison only.
-- **On-chain:** the collection run completed near slot 472,532,811 on 2026-11-22 through the Triton One mainnet RPC with `scripts/measure-clmm.py`: all 21 `AmmConfig` accounts, all 4 `DynamicFeeConfig` accounts, the count of `LimitOrderState` accounts (787), and the `PoolState` of the 2,000 highest-TVL CLMM pools listed by `api-v3` (lowest about $5,100). These were multiple RPC and API reads, not an atomic common-slot snapshot. The evidence is in `public/tino-changes/evidence/clmm-2026-11-22/`. Router usage comes from the samples in `stable-routing-2026-11-22/` and `compute-2026-11-22/`.
-- **Tested:** `scripts/typecheck-code-demos.mjs` compiles every TypeScript block on Code demos (14) and Fees (1) with `strict` against the published `0.2.85-alpha` and TypeScript 5.6.3. Each block is its own module, and names that earlier blocks define are declared with the SDK's own types. The one exception is the Anchor `program` in the close-position example, which has no SDK type and is declared `any`. All 15 pass. The result, with each block's hash and page line, is in `public/tino-changes/evidence/code-demo-typecheck-2026-11-22/`.
-- **Engineering review:** the step-fee, limit-order settlement and dynamic-fee formulas change mathematics and fee distribution. They follow the cited source, but Raydium's smart-contract engineers have not reviewed them. Treat them as pending that review. They are entries `MATH-CLMM-001` to `MATH-CLMM-013` on [Math and fee corrections](/docs/en/resources/devrel-edits/math-and-fee-corrections).
-- **Numerically reproduced on 2026-11-27:** the step fee in every branch, the worked example, the fee split, the dynamic-fee surcharge and its time boundaries, and limit-order settlement, with an exact-integer port of the pinned source (`scripts/check-devrel-maths.py`). The 2026-11-22 pass read the SDK's swap simulator but did not run it.
-- **Not verified:** the raydium.io web app, Devnet, and the SDK's swap simulator numerically; it was read against the program, not run. No transaction was signed or submitted.
+- **Now:** `open_time` must be in the past, so it never delays swaps; CLMM charges no creation fee. Remaining accounts are classified by length. A swap stops at its price limit and fills partly. `decreaseLimitOrder` settles first, and closing needs a settled order.
 
-## The live fee tiers
+### Fee configuration and dynamic fees
 
-Three pages and a code comment gave index 0 as 0.01% at spacing 1, index 1 as 0.05% and index 2 as 0.25%. On mainnet index 0 is 0.01% at spacing 10, index 1 is 0.25% and index 2 is 0.05%. There are 21 tiers, and the API leaves out three. Source: `amm-configs.csv` and `pools.csv` in the 2026-11-22 evidence
+- **Was:** A fixed index-to-tier table; "pilot-pool" dynamic-fee ranges.
+- **Now:** Select a tier by rate and tick spacing; single-sided pools charge their configured token; dynamic-fee parameters have the program's validation bounds; reward and collection signers are documented.
 
-- **[Accounts, `AmmConfig`](/docs/en/products/clmm/accounts#ammconfig) and [Fees, Fee tiers](/docs/en/products/clmm/fees#fee-tiers):** replaces the tier table with the 21 tiers read on 2026-11-22 and their pool counts, and notes the three the API leaves out. See [MATH-CLMM-001](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-001).
-- **[Ticks and positions, Tick spacing](/docs/en/products/clmm/ticks-and-positions#tick-spacing):** spacing belongs to the tier, not the rate, and the table now gives the price step per spacing. See [MATH-CLMM-001](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-001).
-- **[Code demos, Create a CLMM pool](/docs/en/products/clmm/code-demos#create-a-clmm-pool):**
-  - **Was:** `const picked = clmmConfigs.find((c) => c.index === 1)!;        // 0.05% tier`
-  - **Now:** `const picked = clmmConfigs.find((c) => c.index === 1)!;        // 0.25% tier, tick spacing 60`
+### SDK builders
 
-## Which side pays the fee, and how much
+- **Now:** SDK `0.2.87-alpha`: `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint`, and `createCustomizablePoolV2` for an extra seed-indexed pool. Its seed-index fallback is [SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235). The `dynamicFeeConfig` parameter replaces the nonexistent `enableDynamicFee`, also in the API spec.
 
-The pages said every fee comes off the swap input, "same convention as CPMM". A pool's `fee_on` decides: `Token0Only` and `Token1Only` pools take the fee from the output in one direction. On 2026-11-22, 978 of the 2,000 highest-TVL pools were single-sided. Source: [pool_fee.rs L258–276](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L258-L276) · [swap_math.rs L133–160](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/libraries/swap_math.rs#L133-L160) · [swap.rs L235–292](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L235-L292)
+## Moved to engineering review
 
-- **[Math, Fees on each step](/docs/en/products/clmm/math#fees-on-each-step):** the step fee depends on the fee side and on whether the step reaches the next tick, and with no liquidity in range the LP portion goes to the protocol. The 2026-11-27 recheck added the exact-output branches and corrected the worked example's liquidity. See [MATH-CLMM-002](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-002).
-- **[Fees, Why fees are per-side](/docs/en/products/clmm/fees#why-fees-are-per-side) and [Per-swap fee split](/docs/en/products/clmm/fees#per-swap-fee-split):** single-sided pools charge one fixed token, and fee growth accrues in the fee-side token. See [MATH-CLMM-003](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-003).
-- **[Math, Single-tick swap step](/docs/en/products/clmm/math#single-tick-swap-step):** a direction slip (`token1 → token0` moves the price up), and the Uniswap comparison now names the output-side fee mode. See [MATH-CLMM-002](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-002).
+- `products/clmm/math.mdx` in full: step fees, limit-order matching and hold-back, dynamic-fee rounding, rewards and the price-limit wording.
+- On fees: the per-step split formula, the zero-liquidity LP-share fallback and its SDK `splitFee` warning, and the dynamic-fee update sequence and rounding.
+- On instructions: fill-before-cross with fee on the fill, reward deposit rounding, and reward-growth matrix cells.
+- On code demos, the SDK dynamic-fee and split warning; on ticks-and-positions, out-of-range reward accrual.
 
-## Limit orders
+## Verification
 
-The math page said fills are fee-free and come after the tick is crossed. The program fills orders at the tick before crossing it, and charges the swapper the pool's fee on that portion, which LPs, protocol and fund share as usual. Source: [swap.rs L672–730](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L672-L730) · [tick_array.rs L18–25](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/tick_array.rs#L18-L25) · [limit_order.rs L78–232](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/limit_order.rs#L78-L232) · [close_limit_order.rs L18–31](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/limit_order/close_limit_order.rs#L18-L31)
+- `raydium-clmm` at `6d7a0f8`; SDK `0.2.87-alpha` package source; evidence in `public/tino-changes/evidence/clmm-2026-11-22/`, `clmm-dynamic-config-2026-11-22/`, `clmm-seed-index-2026-11-23/`.
+- Locale changes mirror the retained English `owner` comment and API description only.
+- No tests were rerun for this refinement. `git diff --check` against `upstream/main` is clean.
 
-- **[Math, Interaction with the LP curve](/docs/en/products/clmm/math#interaction-with-the-lp-curve):** orders fill at the tick before it is crossed, and the swapper pays the pool's fee on that portion. See [MATH-CLMM-004](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-004).
-- **[Math, Matching step](/docs/en/products/clmm/math#matching-step):** the settlement formula, rewritten from `settle_filled_order`. See [MATH-CLMM-006](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-006).
-- **[Instructions, `DecreaseLimitOrder`](/docs/en/products/clmm/instructions#decreaselimitorder) and [Accounts, Lifecycle](/docs/en/products/clmm/accounts#lifecycle-quick-reference):** a decrease never closes the order.
-  - **Was:** "If the new unfilled remainder is zero, the program closes the account and refunds rent to `owner`." … "| `DecreaseLimitOrder` | — | Closes `limitOrderState` if order is fully consumed |"
-  - **Now:** "It never closes the account, even when nothing is left; call `CloseLimitOrder` for that."
-- **[Accounts, `LimitOrderState`](/docs/en/products/clmm/accounts#limitorderstate):** what `filled_amount` gates.
-  - **Was:** "`filled_amount: u64, // informational; computed precisely on settle`" … "**Close** — once `unfilled_amount == 0`, the account is closeable."
-  - **Now:** "updated by settle and decrease; close needs it == total_amount" … "A filled order must be settled first, because only settle and decrease update `filled_amount`."
-- **[Code demos, Increase / decrease an open order](/docs/en/products/clmm/code-demos#increase-/-decrease-an-open-order) and Common pitfalls:**
-  - **Was:** "Both instructions revert with `InvalidOrderPhase` if the order has already been fully filled." … "**Calling `decreaseLimitOrder` on a fully-filled order** → `InvalidOrderPhase`."
-  - **Now:** "On a fully filled order it just pays out the output and removes nothing. `increaseLimitOrder` reverts with `InvalidOrderPhase` as soon as the order's cohort has started filling." The example's tick check is now `<=`, because the program rejects an order at the current tick ([open_limit_order.rs L271–291](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/limit_order/open_limit_order.rs#L271-L291)).
+## Draft PR description
 
-## Dynamic fee
+```markdown
+docs(clmm): update accounts, instructions and SDK guidance
 
-Source: [pool_fee.rs L75–160](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L75-L160) · [swap.rs L456–497](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L456-L497) · `dynamic-fee-configs.csv` in the 2026-11-22 evidence
+## Problem addressed
 
-- **[Math, Accumulator update](/docs/en/products/clmm/math#accumulator-update):** the boundaries were off by one, and the reference reset was missing. The 2026-11-27 recheck added the decay's floor. See [MATH-CLMM-007](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-007).
-- **[Fees, Choosing parameters](/docs/en/products/clmm/fees#choosing-parameters):** the "pilot pool" ranges are replaced with the four on-chain configs read on 2026-11-22. See [MATH-CLMM-005](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-005).
-- **[Instructions, `CreateDynamicFeeConfig`](/docs/en/products/clmm/instructions#createdynamicfeeconfig-admin):** the valid ranges are open at the top, with an overflow bound. See [MATH-CLMM-005](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-005).
+The CLMM pages named collection instructions that don't exist, said swaps and increase-liquidity create tick arrays, gave an outdated fee-tier table, and used SDK parameters the current SDK rejects.
 
-## Tick arrays and positions
+## Changes made
 
-Only opening a position or a limit order creates a tick array; every pool gets its bitmap extension at creation. Source: [open_position.rs](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/open_position.rs) · [increase_liquidity_v2.rs L31–36](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/increase_liquidity_v2.rs#L31-L36) · [create_pool.rs L84–93](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/create_pool.rs#L84-L93)
+- `products/clmm/accounts.mdx`, `products/clmm/ticks-and-positions.mdx`: `PoolState.owner` as the pool creator, the bitmap extension created with every pool, tick-array creation and rent, position-NFT authority, limit-order fields and the account lifecycle.
+- `products/clmm/instructions.mdx`: `open_time`, remaining-account rules, collection through `DecreaseLiquidity`, limit-order instructions, reward signers, dynamic-fee config bounds and requested-amount protocol and fund collection.
+- `products/clmm/fees.mdx`: tier selection, single-sided fee tokens, dynamic-fee parameter bounds, reward and collection instructions and signers.
+- `products/clmm/code-demos.mdx`, `sdk-api/typescript-sdk.mdx`: SDK `0.2.87-alpha` builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint`, and `createCustomizablePoolV2` with its seed-index behaviour.
+- `products/clmm/overview.mdx`, `algorithms/clmm-math.mdx`, `products/farm-staking/overview.mdx`, `reference/error-codes.mdx`: the same collection and tick-array corrections where those pages repeat them.
+- `api-reference/openapi/api-v3.yaml` and its 13 locale copies: `dynamicFeeConfig` replaces the nonexistent `enableDynamicFee`.
+- 13 locale `products/clmm/accounts.mdx` pages: the `PoolState.owner` comment.
 
-- **[Accounts](/docs/en/products/clmm/accounts#tickarraystate), [Ticks and positions, When an array is created](/docs/en/products/clmm/ticks-and-positions#when-an-array-is-created) and [Instructions](/docs/en/products/clmm/instructions#instruction-inventory):**
-  - **Was:** "the first position or swap that touches an uninitialized array creates it" … "`OpenPosition*` and `IncreaseLiquidity*` call `TickArrayState::get_or_create_tick_array`" … "| `SwapV2` | Possibly new `tickArrayState` |"
-  - **Now:** "`OpenPosition*` and `OpenLimitOrder` call `TickArrayState::get_or_create_tick_array`" … "Swaps skip uninitialized arrays using the bitmap, and `IncreaseLiquidity*` uses the arrays that opening the position created" … "| `SwapV2` | — |"
-- **[Accounts, Account inventory and `TickArrayBitmapExtension`](/docs/en/products/clmm/accounts#tickarraybitmapextension):** The arithmetic is in [MATH-CLMM-010](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-010).
-  - **Was:** "| `TickArrayBitmapExtension` | … | 0 or 1 |" … "Full-range positions (e.g., `(MIN_TICK, MAX_TICK)`) require it"
-  - **Now:** "Created by every pool-creation instruction. | 1 |" … "512 arrays of 60 ticks reach `MAX_TICK = 443636` at a spacing of 15 or more, so smaller spacings need the extension."
-- **[Overview, What CLMM is not](/docs/en/products/clmm/overview#what-clmm-is-not) and [Ticks and positions, Tick spacing](/docs/en/products/clmm/ticks-and-positions#tick-spacing):** a position's width does not change what it pays to open. See [MATH-CLMM-009](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-009).
-- **[Ticks and positions, Positions as NFTs](/docs/en/products/clmm/ticks-and-positions#positions-as-nfts) and [Accounts, Position NFT mint](/docs/en/products/clmm/accounts#position-nft-mint):** authority and metadata. Source: [open_position.rs L785–806](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/open_position.rs#L785-L806) · [decrease_liquidity_v2.rs L13–18](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/decrease_liquidity_v2.rs#L13-L18)
-  - **Was:** "the mint's authority is the CLMM program. The program keys position ownership to **whoever holds a balance in an ATA of that mint**" … "The SDK sets a reasonable `name`/`symbol` on the mint metadata."
-  - **Now:** "mints its single token to the owner, and then removes the mint authority. The pool PDA stays as freeze authority" … "**whoever signs as the authority of a token account holding that NFT**, ATA or not" … "the program itself writes the metadata: name `Raydium Concentrated Liquidity`, symbol `RCL`"
-- **[Ticks and positions, "In-range" vs "out-of-range"](/docs/en/products/clmm/ticks-and-positions#%E2%80%9Din-range%E2%80%9D-vs-%E2%80%9Cout-of-range%E2%80%9D):** out-of-range positions earn no rewards. See [MATH-CLMM-008](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-008).
+## Result
 
-## Pool creation, swaps and the router
+Integrators get account lists, instruction behaviour and SDK calls that match the current CLMM program and SDK.
 
-- **[Instructions, `CreatePool`](/docs/en/products/clmm/instructions#createpool):** a CPMM precondition, and what `open_time` does. Source: [config.rs L13–32](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/config.rs#L13-L32) · [create_pool.rs L123–138](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/create_pool.rs#L123-L138) · [swap_v2.rs L116](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap_v2.rs#L116)
-  - **Was:** "`open_time: u64 // swaps rejected before this time`" … "`amm_config.disable_create_pool == false`." … "`now >= open_time`."
-  - **Now:** "must be earlier than now, so it never delays swaps" … "`now > open_time` (always true; see `CreatePool`)." The `disable_create_pool` precondition, which belongs to CPMM, is removed. The accounts page's `open_time` and `owner` comments are corrected the same way; `owner` is the pool creator, not "admin (multisig)". All 13 localized account mirrors now carry the same owner correction.
-  - **Why:** CLMM requires `open_time` to precede pool creation, has no CPMM `disable_create_pool` check, and stores the V2 pool creator in `PoolState.owner`; the previous comments described behavior the program does not implement.
-- **API v3 OpenAPI description, `GET /main/clmm-dynamic-config`:** the endpoint description repeated the nonexistent SDK parameter that the API v3 overview had already removed. The correction applies to `docs/en/api-reference/openapi/api-v3.yaml` and all 13 locale copies.
-  - **Was:** "`enableDynamicFee=true` is passed to `CreateCustomizablePool`."
-  - **Now:** "Pass an entry's `id` as `dynamicFeeConfig` to `createCustomizablePool` or `createCustomizablePoolV2`; supplying it enables dynamic fees."
-  - **Why:** `enableDynamicFee` is not part of either SDK builder. Passing `dynamicFeeConfig` is the actual enablement mechanism, so every generated API reference must name it.
-- **[Math, Numerical robustness](/docs/en/products/clmm/math#numerical-robustness) and [Instructions, `SwapV2`](/docs/en/products/clmm/instructions#swapv2):** a swap that reaches its price limit stops and fills partly. See [MATH-CLMM-012](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-012).
-- **[Instructions, Instruction inventory](/docs/en/products/clmm/instructions#instruction-inventory):** no `SwapRouterBaseIn` call appeared in the retained router sample: 660 of 661 CLMM hops used `SwapV2`, and one used `Swap`. This finite sample does not prove the router never uses it. Source: router hops in `stable-routing-2026-11-22/` and `compute-2026-11-22/`
-  - **Was:** "| Swap | `SwapRouterBaseIn` | Multi-hop, used by the router. |"
-  - **Now:** "Exact-input multi-hop across several CLMM pools in one instruction. In mainnet samples on 2026-11-22, Raydium's AMM Routing program called `SwapV2` for 660 of 661 CLMM hops and `Swap` once."
-- **[Instructions, `SwapV2`](/docs/en/products/clmm/instructions#swapv2) and [Code demos, Rust CPI skeleton](/docs/en/products/clmm/code-demos#rust-cpi-skeleton):** the account table merged two accounts into one row, and the bitmap extension's position is not fixed. Source: [swap_v2.rs L132–137](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap_v2.rs#L132-L137)
-  - **Was:** "| 12 | `input_vault_mint`, `output_vault_mint` |" … "If the swap never needs the extension, omit it; otherwise it is the first remaining account."
-  - **Now:** separate rows 12 and 13, with the extension and tick arrays marked as remaining accounts, and "The program classifies recognized remaining accounts by data length, so the extension may sit anywhere. It preserves tick-array encounter order."
+## Verification
 
-## Rewards and fee collection
-
-- **[Instructions, admin gating](/docs/en/products/clmm/instructions#instruction-inventory):** Source: [transfer_reward_owner.rs L8](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/admin/transfer_reward_owner.rs#L8) · [initialize_reward.rs L105–157](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/initialize_reward.rs#L105-L157) · [set_reward_params.rs L48–80](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/set_reward_params.rs#L48-L80)
-  - **Was:** "Reward-stream admin instructions (`TransferRewardOwner`, `CollectRemainingRewards`) are gated by the reward funder, not the program admin." … "Whitelisted reward mint per `operation_state`."
-  - **Now:** "`TransferRewardOwner` is admin-only too. `CollectRemainingRewards` is gated by the stream's own `authority`." … `InitializeReward` accepts "the program admin, the pool's recorded `owner`, or an `operation_state` owner" … "The reward mint passes the same Token-2022 extension allow-list as pool mints, or has a `SupportMintAssociated` record" `SetRewardParams` instead accepts the stream's current `authority`, an operation-account owner, or the admin.
-- **[Instructions, `CollectProtocolFee` / `CollectFundFee`](/docs/en/products/clmm/instructions#collectprotocolfee-/-collectfundfee) and [Fees, Admin collection](/docs/en/products/clmm/fees#admin-collection):** Source: [collect_protocol_fee.rs L11, L75–80](https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/admin/collect_protocol_fee.rs#L75-L80) The fee-accounting part is in [MATH-CLMM-011](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-011).
-  - **Was:** "zeroing the corresponding `PoolState.protocol_fees_*` / `fund_fees_*` fields." … "| `amm_config.owner` | `CollectProtocolFee` | Sweep `protocol_fees_token_{0,1}` to a recipient. |"
-  - **Now:** "Each side moves `min(amount_requested, accrued)` and lowers the … counter by that amount" … "| `amm_config.owner` or the program admin | `CollectProtocolFee` | Move up to the requested amounts …"
-- **[Fees, Reward streams](/docs/en/products/clmm/fees#reward-streams) and [Math, Rewards](/docs/en/products/clmm/math#rewards):** a field name, and what happens to emissions with no liquidity in range. The reward-accounting part is in [MATH-CLMM-008](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-008).
-  - **Was:** "`pub reward_total_emissioned: u64,`" … "`Uninitialized | Initialized | Open | Ended`" … "Protocols that mint and forget can top up or end the stream via `SetRewardParams`."
-  - **Now:** "`pub reward_total_emitted: u64,`" … "`Uninitialized | Initialized | Opening | Ended`" … "after `end_time` the stream's `authority` can recover it with `CollectRemainingRewards`."
-- **[Instructions, State-change matrix](/docs/en/products/clmm/instructions#state-change-matrix):** swaps and openings also settle reward growth.
-  - **Was:** "| `SwapV2` | ± on crossings | + | — |" … "| `OpenPosition` | + if in range | — | — |"
-  - **Now:** "| `SwapV2` | ± on crossings | + | + (settled to now) |" … "| `OpenPosition` | + if in range | — | + (settled to now) |"
-
-## Code examples
-
-- **[Code demos, Increase liquidity](/docs/en/products/clmm/code-demos#increase-liquidity-on-an-existing-position):** the example did not type-check. `increasePositionFromBase` wants a `ClmmPoolPersonalPosition`; `getOwnerPositionInfo()` returns the raw layout. Source: [SDK type.ts L344–372](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/clmm/type.ts#L344-L372) · [demo increaseLiquidity.ts](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/679e0c6cfae44ce5cc9e5eefc36c39025b7c7783/src/clmm/increaseLiquidity.ts)
-  - **Was:** `const { execute } = await raydium.clmm.increasePositionFromBase({ poolInfo, ownerPosition: positionAccount, …`
-  - **Now:** a `PoolUtils.getLiquidityAmountOutFromAmountIn` quote, then `raydium.clmm.increasePositionFromLiquidity({ poolInfo, poolKeys, ownerPosition: positionAccount, … liquidity, amountMaxA, amountMaxB, … })`, as the demo repo does.
-- **[Code demos, Create a CLMM pool](/docs/en/products/clmm/code-demos#create-a-clmm-pool):** CLMM charges no pool-creation fee. See [MATH-CLMM-013](/docs/en/resources/devrel-edits/math-and-fee-corrections#math-clmm-013).
-- **[Code demos, Decrease liquidity](/docs/en/products/clmm/code-demos#decrease-liquidity-and-collect-fees-at-the-same-time):** the SDK already supports frozen positions. Source: [SDK instrument.ts L1555–1590](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/clmm/instrument.ts#L1555-L1590)
-  - **Was:** "The program-source branch does not include an SDK change. Confirm that your SDK release explicitly supports the frozen close path" … "last verified against CLMM source `ecb1577` on 2026-08-13."
-  - **Now:** "SDK `0.2.85-alpha` does this on every close: `closePositionInstructions` passes `poolInfo.id` as that account." … "checked against CLMM source `6d7a0f82` on 2026-11-22."
-
-## Wording
-
-- **[Overview](/docs/en/products/clmm/overview):** "LPs can now park a single-tick order" is now "Any wallet can park a single-tick order"; limit orders are not opt-in at creation, including on classic `CreatePool` pools unless status disables them. "Unlike AMM v4, CLMM has no OpenBook dependency" and "Prefer AMM v4 when: You specifically need the hybrid-CLOB depth AMM v4 places on OpenBook" are gone, because AMM v4 no longer uses OpenBook. "collect accumulated fees at the same time" now says only a decrease pays them out. AMM v4's fee tier is "0.25% by default; admin-settable per pool" rather than "Fixed 0.25%".
-- **Unverifiable claims removed:** "The web UI and routers surface whichever tier has the most liquidity" and "the web UI clamps the range to something much narrower".
-- **[Accounts](/docs/en/products/clmm/accounts):** `TICK_ARRAY_SIZE` is 60, not "typically 60 or 88 depending on program version"; the `DynamicFeeConfig` block now names its source file, `dynamic_fee_config.rs`.
-
-## Follow-ups outside the CLMM chapter
-
-- **Translations:** all 13 locales still carry most of the older CLMM chapter content. The `PoolState.owner` comment and API v3 OpenAPI dynamic-fee guidance are now aligned with English in every locale; the remaining CLMM audit changes still await translation.
-- **CLMM compute figures** in CPI integration, fee comparison, Rust CPI and the priority-fee guide are reported upstream in [issue #36](https://github.com/raydium-io/raydium-docs-v1/issues/36) and not changed here.
-- **The Raydium API** omitted CLMM tiers 0, 2 and 20 from `/main/clmm-config` in the retained check. Its `/main/clmm-dynamic-config` also disagrees with the on-chain accounts on 14 of the 20 calibration fields. For index 3 it gives a 180 s filter period and a `dynamic_fee_control` of 25,000; on-chain they are 30 s and 1,736. A quote built from the API values would use the wrong calibration. `scripts/check-clmm-dynamic-config-api.py` read both in one run on 22 November; the run completed near slot 472,598,884. The evidence is in `public/tino-changes/evidence/clmm-dynamic-config-2026-11-22/`.
-- **SDK:** `createCustomizablePoolV2` checks seed indexes 1–100 and, if all are taken, falls back to index 1, which then fails. With `forerunCreate` it always uses index 1 ([SDK clmm.ts L440–452](https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/clmm/clmm.ts#L440-L452)). Reported upstream in [SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235). The code demos and TypeScript SDK pages now warn about both cases; the [Issues](/docs/en/resources/devrel-edits/issues) page has the old and new wording.
-- **Not reviewed in this pass:** the CLMM rows of [error codes](/docs/en/reference/error-codes) and the shared [`algorithms/clmm-math`](/docs/en/algorithms/clmm-math) page.
-
-## SDK simulator follow-up on 28 November
-
-Native program-versus-SDK checks found two defects in SDK `0.2.87-alpha` at commit [`44d856a`](https://github.com/raydium-io/raydium-sdk-V2/tree/44d856ae7cfd2a25fa3b62724a564502978d7589). The original chapter corrections did not include them. Warnings now appear on [Math](/docs/en/products/clmm/math#dynamic-fee-derivation), [Fees](/docs/en/products/clmm/fees#per-swap-fee-split), and [Code demos](/docs/en/products/clmm/code-demos#swap):
-
-- **`SwapState.computeDynamicFeeRate`:** squares a JavaScript number and constructs a `BN`, so it can throw once `volatility_accumulator × tick_spacing > 94_906_265`; the program returns the capped rate. Source: [`swapMath.ts` L113–129](https://github.com/raydium-io/raydium-sdk-V2/blob/44d856ae7cfd2a25fa3b62724a564502978d7589/src/raydium/clmm/libraries/swapMath.ts#L113-L129).
-- **`SwapState.splitFee`:** when active liquidity is zero, it drops the LP remainder instead of adding it to protocol fees as the program does. Swap amounts are unaffected; the simulated fee breakdown is wrong. Source: [`swapMath.ts` L214–238](https://github.com/raydium-io/raydium-sdk-V2/blob/44d856ae7cfd2a25fa3b62724a564502978d7589/src/raydium/clmm/libraries/swapMath.ts#L214-L238).
-
-The saved parity run reports 17 passes and these two intentional failures. The independent 99-vector math check passed. No upstream issue or fix is asserted here.
+- Program source: `raydium-clmm` at `6d7a0f8`. SDK: published `0.2.87-alpha` package source.
+- Mathematical discrepancies identified during the review have been recorded separately for smart-contract engineering validation. Swap-step, limit-order settlement, dynamic-fee, fee-growth and reward-growth calculations keep their current wording in this PR.
+- Locale changes mirror the retained English changes only.
+- Examples were not executed on a cluster.
+```

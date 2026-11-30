@@ -68,7 +68,7 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 | 5 | `token_0_mint` |   |   | Sorted: `token_0_mint < token_1_mint`. |
 | 6 | `token_1_mint` |   |   | |
 | 7 | `lp_mint` | W |   | `init`ed here as an SPL Token mint with 9 decimals. Authority set to `authority`. |
-| 8 | `creator_token_0` | W |   | Source for `init_amount_0`. Any token account the creator owns for `token_0_mint`; it need not be an ATA. |
+| 8 | `creator_token_0` | W |   | Source for `init_amount_0`. Any token account the creator owns for `token_0_mint`. |
 | 9 | `creator_token_1` | W |   | Source for `init_amount_1`. Same rule. |
 | 10 | `creator_lp_token` | W |   | Creator's ATA on `lp_mint`, `init`ed here alongside `lp_mint`. |
 | 11 | `token_0_vault` | W |   | Created here as a token account at its PDA, owned by `authority`. |
@@ -94,8 +94,8 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 
 **Postconditions**
 
-- `pool_state.lp_supply = floor(sqrt(vault_0 * vault_1))`, using the vault balances after the deposit. For a Token-2022 mint with a transfer fee, the vault holds `init_amount` minus that fee, so `lp_supply` is lower than `sqrt(init_amount_0 * init_amount_1)`. The creator is minted `lp_supply − 100`; the 100 locked base units are counted in `lp_supply` but never minted.
-- So at creation `lp_mint.supply == pool_state.lp_supply − 100`. The gap grows if anyone later burns LP tokens directly through the token program. All LP-share math (deposit, withdraw) divides by `lp_supply`, so use that field, not the mint's on-chain supply. Reverts with `InitLpAmountTooLess` if `sqrt(...) < 100`.
+- `pool_state.lp_supply = sqrt(init_amount_0 * init_amount_1)` — the **full** square root. The creator is minted `lp_supply − 100`; the 100 locked base units are counted in `lp_supply` but never minted.
+- So `lp_mint.supply == pool_state.lp_supply − 100` for the life of the pool. All LP-share math (deposit, withdraw) divides by `lp_supply`, so use that field and do not substitute the mint's on-chain supply. Reverts with `InitLpAmountTooLess` if `sqrt(...) < 100`.
 - `observation_state` is initialized; `observation_index = 0` and `pool_id = pool_state.key()`.
 - If `create_pool_fee` is non-zero, that many lamports are transferred from the creator to the receiver and synced as native SOL (it is a wSOL token account).
 - The pool's status bitmask is `0` (deposit / withdraw / swap all enabled).
@@ -108,14 +108,14 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 - `NotSupportMint` (`6007`) — blocked Token-2022 extension, or a registered mint whose `SupportMintAssociated` PDA was not passed.
 - `NotApproved` (`6000`) — `disable_create_pool` is set on the tier, or `pool_state` is already in use.
 - `EmptySupply` (`6002`) — either vault holds nothing after the deposit.
-- `InitLpAmountTooLess` (`6009`) — `sqrt(vault_0 * vault_1)` is below 100.
+- `InitLpAmountTooLess` (`6009`) — the initial LP supply is below 100.
 - `RequireEqViolated` (`2501`) — `pool_state` is not the canonical PDA and did not sign.
 
 ## `InitializeV2`
 
 Create a new CPMM pool and choose its creator-fee settings. Added in the 2026-10-30 upgrade.
 
-`InitializeV2` runs the same creation flow as `Initialize`. The only difference is what it writes into `enable_creator_fee` and `creator_fee_on` on the new pool.
+`InitializeV2` runs the same creation flow as `Initialize`. The only difference is what it writes into `enable_creator_fee` and `creator_fee_on` on the new pool. Before this instruction, only `InitializeWithPermission` could create a pool with the creator fee enabled, and that path needs an admin-issued `Permission` PDA.
 
 **Arguments**
 
@@ -171,18 +171,20 @@ The first 19 accounts are identical to [`Initialize`](#initialize), in the same 
 `remaining_accounts` work the same way as on `Initialize`: append the `SupportMintAssociated` PDA for any Token-2022 mint that needs the registry bypass.
 
 <Note>
-  Because the first 19 accounts match, you can adapt an existing `Initialize` builder: change the discriminator, append the `creator_fee_on` bytes, and drop `rent`. If you leave `rent` in, Anchor passes it through as a `remaining_accounts` entry, and the support-mint scan skips it because it is not a CPMM-owned account. Drop it anyway to save the account slot.
+  **SDK `0.2.87-alpha` builds this instruction.** `raydium.cpmm.createPool` selects `InitializeV2` when you pass `creatorFeeOn` (`FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken`), and `Initialize` when you omit it. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
+
+  If you construct instructions directly, you can adapt an existing `Initialize` builder: change the discriminator, append the `creator_fee_on` bytes, and drop `rent`. If you leave `rent` in, Anchor passes it through as a `remaining_accounts` entry, and the support-mint scan skips it because it is not a CPMM-owned account. Drop it anyway to save the account slot.
 </Note>
 
-**Preconditions** — the same as `Initialize`.
+**Preconditions** — the same as `Initialize`. There is no permission check and no new constraint on `creator_fee_on`.
 
 **Postconditions** — the same as `Initialize`, except:
 
 - `enable_creator_fee` and `creator_fee_on` are set from the argument, as in the table above.
-- `pool_creator` is always the signing `creator`. (`InitializeWithPermission` records a separate, non-signing creator account.)
+- `pool_creator` is always the signing `creator`. On `InitializeWithPermission` the creator is a separate, non-signing account; on `InitializeV2` it cannot be set to anyone else.
 
 <Note>
-  **The fee tier sets the creator-fee rate.** The pool charges `AmmConfig.creator_fee_rate` of the tier it binds to, so read the config before you pick a tier. `enable_creator_fee` and `creator_fee_on` are fixed at creation. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees#creator-fee).
+  **Enabling the creator fee does not choose its rate.** The pool charges `AmmConfig.creator_fee_rate` of the fee tier it binds to. On a tier where that rate is `0`, an enabled pool accrues nothing. Read the config before you pick a tier. The choice is also permanent: no instruction changes `enable_creator_fee` or `creator_fee_on` after creation. See [`products/cpmm/fees`](/docs/en/products/cpmm/fees#creator-fee).
 </Note>
 
 When the fee is enabled, swaps accrue it to `creator_fees_token_{0,1}`. The creator collects it through `CollectCreatorFee` or `CollectCreatorFeePermissionless`, and the protocol share from the 2026-09-19 upgrade applies as usual.
@@ -271,7 +273,7 @@ maximum_token_1_amount:   u64
 ```
 total_0 = vault_0 − protocol_fees_0 − fund_fees_0 − creator_fees_0    // same for side 1
 
-needed_token_0 = ceil(lp_token_amount * total_0 / lp_supply)            // stays 0 if the floor is 0
+needed_token_0 = ceil(lp_token_amount * total_0 / lp_supply)
 require(needed_token_0 > 0 and needed_token_1 > 0, ZeroTradingTokens)
 transfer_0     = needed_token_0 + inverse_transfer_fee(needed_token_0) // Token-2022
 require(transfer_0 <= maximum_token_0_amount, ExceededSlippage)        // same for side 1
@@ -407,7 +409,7 @@ amount_out:     u64   // what the user receives, after the output mint's transfe
 
 **Accounts** — same as `SwapBaseInput`.
 
-**Math** — inverse curve with ceiling, see [`products/cpmm/math`](/docs/en/products/cpmm/math#swapbaseoutput-output-exact). The program adds the output mint's transfer fee to `amount_out` before it inverts the curve, so the user receives exactly `amount_out`.
+**Math** — inverse curve with ceiling, see [`products/cpmm/math`](/docs/en/products/cpmm/math).
 
 **Common errors** — `ExceededSlippage` (`6005`) when the required input, including its transfer fee, exceeds `max_amount_in`; `RequireGtViolated` (`2505`) for `amount_out = 0`; `NotApproved` (`6000`); and the same constraint errors as `SwapBaseInput`. Requesting the whole output reserve or more makes the curve arithmetic fail.
 
@@ -541,7 +543,7 @@ The original `CollectCreatorFee` remains callable, so a creator who wants to sig
 **Effect** — identical to `CollectCreatorFee` above: the share is resolved from `creator_fee_share` or `amm_config`, the protocol's part is booked into `protocol_fees_token_{0,1}`, the creator's part is transferred to the creator ATAs, both creator counters are zeroed, and `recent_epoch` is updated. Returns `NoFeeCollect` when both counters are zero.
 
 <Note>
-  The TypeScript SDK's `collectCreatorFeesPermissionless` in `0.2.87-alpha` accepts an optional `poolCreator`; without it, the builder fetches and decodes `PoolState.poolCreator`. Its optional `feePayer` defaults to the SDK owner and is separate from the non-signing creator. The low-level `collectCreatorFeePermissionlessInInstruction` builder exposes the same accounts directly. See [Code demos](/docs/en/products/cpmm/code-demos#collect-protocol/fund/creator-fees).
+  The TypeScript SDK's `collectCreatorFeesPermissionless` in `0.2.87-alpha` accepts an optional `poolCreator`; without it, the builder fetches and decodes `PoolState.poolCreator`. Its optional `feePayer` defaults to the SDK owner and is separate from the non-signing creator. The low-level `collectCreatorFeePermissionlessInInstruction` builder exposes the same accounts directly. See [Code demos](/docs/en/products/cpmm/code-demos).
 </Note>
 
 ## `UpdatePoolStatus`
@@ -752,8 +754,8 @@ A mint not owned by Token-2022 fails the support-mint instructions with `NotAppr
 | `InitializeWithPermission` | + init LP | + `init_amount_{0,1}` | 0 | init |
 | `Deposit` | + | + both | — | — |
 | `Withdraw` | − | − both | — | — |
-| `SwapBaseInput` | — | + in, − out | + protocol and fund shares of `trade_fee`, in the input token; + `creator_fee` if enabled | updated (new entry if 15 s have passed since the newest, otherwise in place) |
-| `SwapBaseOutput` | — | + in, − out | + protocol and fund shares of `trade_fee`, in the input token; + `creator_fee` if enabled | updated (as above) |
+| `SwapBaseInput` | — | + in, − out | + protocol and fund shares of `trade_fee`, in the input token; + `creator_fee` if enabled | + (if interval elapsed) |
+| `SwapBaseOutput` | — | + in, − out | + protocol and fund shares of `trade_fee`, in the input token; + `creator_fee` if enabled | + (if interval elapsed) |
 | `CollectProtocolFee` | — | − (by the amount collected) | `protocol_*` − amount collected | — |
 | `CollectFundFee` | — | − (by the amount collected) | `fund_*` − amount collected | — |
 | `CollectCreatorFee` | — | − (by the creator's part only) | `creator_*` → 0; `protocol_*` += the shared part | — |

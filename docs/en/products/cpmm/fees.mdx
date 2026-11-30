@@ -42,7 +42,7 @@ Example tier (read your pool's `AmmConfig` for its rates):
 
 So on a \$1,000 swap against this tier with `enable_creator_fee = false`: \$2.50 total trade fee, of which \$2.10 stays with LPs, \$0.30 goes to protocol, \$0.10 to the fund. The creator bucket is 0 because creator fee is disabled.
 
-If the pool was created with `enable_creator_fee = true`, the trader pays an additional \$0.50 to the creator bucket, for \$3.00 of total fees, rounded up once on the combined rate. The creator fee is taken on the side set by `creator_fee_on`. The trade-fee bucket and its protocol/fund splits are unchanged. When the fee is collected, 5% of that \$0.50, \$0.025, moves to the protocol bucket and the creator receives \$0.475.
+If the same pool had `enable_creator_fee = true` and `creator_fee_rate = 1000` (0.10%), the user pays an additional \$1.00 to the creator bucket — taken on the same side of the trade configured by `creator_fee_on` — for \$3.50 of total fees. The trade-fee bucket and its protocol/fund splits are unchanged.
 
 Rates are admin-mutable, so read them rather than hardcoding them. Read the `AmmConfig` account for every tier and for `creator_fee_share_rate`; see [Reading fees from a running pool](#reading-fees-from-a-running-pool).
 
@@ -145,7 +145,7 @@ curve_x = raw_vault_0_balance − (protocol_fees_token0
                                   + creator_fees_token0)
 ```
 
-The program prices every swap, deposit and withdrawal from `curve_x` and the analogous `curve_y`. This is how the non-LP fees reach their destinations **without** inflating the LP share of the pool.
+The program uses `curve_x` (and the analogous `curve_y`) when enforcing `k' ≥ k`. This is how the non-LP fees reach their destinations **without** inflating the LP share of the pool.
 
 Consequences you should design around:
 
@@ -163,7 +163,7 @@ So in the worst case a user pays three distinct taxes on an input-exact swap:
 2. The pool's `trade_fee` on the remainder (split per above).
 3. The output mint's transfer fee on `amount_out` (to the mint's fee authority).
 
-The program checks `minimum_amount_out` against what the user actually receives, after the output mint's transfer fee. Apply both transfer fees in your own quote before you set the bound: the SDK's `CurveCalculator.swapBaseInput` and `raydium.cpmm.computeSwapAmount` in `0.2.87-alpha` return amounts before transfer fees, and the program rejects a bound above what arrives with `ExceededSlippage`.
+The SDK's quoter accounts for all three so `minimum_amount_out` is denominated in what the user actually receives. If you are writing your own quoter, mirror that behavior, or your slippage checks will be systematically too generous.
 
 See [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees) for the detailed derivation.
 
@@ -181,7 +181,7 @@ The creator fee is optional and per-pool. The **rate** lives on `AmmConfig.creat
 - **Fixed at creation.** `enable_creator_fee` and `creator_fee_on` keep the values set when the pool was created.
 - **The tier sets the rate.** A pool created with the fee enabled charges its tier's `creator_fee_rate`. Check the config before you create the pool.
 
-Burn & Earn locks an LP position under the [LP Lock](/docs/en/reference/program-addresses) program and routes that position's LP fees to the Fee Key holder. The CPMM creator fee stays with `PoolState.pool_creator`, less the protocol share at collection, whoever holds the locked LP or the Fee Key.
+Burn & Earn locks an LP position under the [LP Lock](/docs/en/reference/program-addresses) program and routes that position's LP fees to the Fee Key holder.
 
 
 ## Protocol share of the creator fee
@@ -199,7 +199,8 @@ Both are `u64`s over the same `FEE_RATE_DENOMINATOR = 1_000_000`, and both are c
 
 ### What the split does
 
-```rust programs/cp-swap/src/states/creator_fee_share.rs
+```rust
+// programs/cp-swap/src/states/creator_fee_share.rs
 shared_amount  = floor(creator_fee * share_rate / 1_000_000);   // to the protocol
 creator_amount = creator_fee - shared_amount;                   // to the creator
 ```

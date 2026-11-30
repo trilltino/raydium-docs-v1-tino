@@ -41,8 +41,8 @@ LaunchLab has distinct platform, creator, referral, and locked-LP paths:
 
 - **Platform fee:** `feeRate` accrues to the applicable platform fee vault. `platformClaimFeeWallet` claims it through the supported claim instruction.
 - **Bonding-curve creator fee:** `creatorFeeRate` accrues to the vault keyed by creator and quote mint. The creator claims it with `ClaimCreatorFee`.
-- **Referral fee:** a per-trade `shareFeeRate` pays the supplied referrer's quote-token account. It is bounded by `GlobalConfig.maxShareFeeRate`, not by the platform fee-rate cap.
-- **Locked-LP fee:** the current platform Fee Key holder harvests fees from the locked share. This is separate from CPMM creator fees.
+- **Referral fee:** a per-trade `shareFeeRate` pays the supplied referrer's quote-token account. It is bounded by `GlobalConfig.maxShareFeeRate`.
+- **Locked-LP fee:** the current platform Fee Key holder harvests fees from the locked share.
 
 ```text
 Curve trade
@@ -66,7 +66,7 @@ All newly initialized launches use CPMM. `cpConfigId` selects its `AmmConfig`. E
 
 For migrations executed after the 2026-08-17 upgrade, `platformScale + creatorScale` becomes one platform-owned locked-LP position and `burnScale` is burned. Earlier migrations could create a separate creator Fee Key. Completed Fee Key records keep their original holders.
 
-`platformCpCreator` determines the CPMM creator-fee beneficiary independently of the Fee Key. CPMM creator fees also require the relevant enablement, nonzero rate, and fee-side settings.
+`platformCpCreator` determines the CPMM creator-fee beneficiary independently of the Fee Key.
 
 ## Launch restrictions
 
@@ -89,12 +89,12 @@ See [`products/launchlab/platform-config`](/docs/en/products/launchlab/platform-
 
 The current IDL exposes `CreatePlatformConfig` for initialization and `UpdatePlatformConfig` for supported field updates. The platform admin pays the account rent and signs updates. Fee rates and other fields remain subject to program validation.
 
-Use [`products/launchlab/instructions`](/docs/en/products/launchlab/instructions) for the current instruction interface and [`products/launchlab/platform-config`](/docs/en/products/launchlab/platform-config) for exact parameters and update variants. Do not substitute descriptive names such as `platform_fee_destination` or `platform_fee_bps` for the SDK's actual fields.
+Use [`products/launchlab/instructions`](/docs/en/products/launchlab/instructions) for the current instruction interface and [`products/launchlab/platform-config`](/docs/en/products/launchlab/platform-config) for exact parameters and update variants.
 
 ## Integrator notes
 
 - **Decode by the real layout.** Use the SDK's `PlatformConfig.decode` example in the technical reference.
-- **Read branding from `name`, `web`, and `img`.** There are no `description`, `image_url`, or `tokens_launched` fields in this layout.
+- **Read branding from `name`, `web`, and `img`.**
 - **Include every fee component.** Quotes can need protocol, platform, creator, referral, and Token-2022 transfer-fee accounting.
 - **Verify migration outcomes.** Read the CPMM pool, LP lock or burn record, Fee Key owner, and `pool_creator` rather than inferring current ownership from historical rules.
 

@@ -4,7 +4,7 @@ description: "Share a LaunchLab token page with your wallet as the referrer and 
 ---
 
 <Info>
-  LaunchLab referrals are separate from [Raydium Swap referrals and Blinks](/docs/en/user-flows/referrals-and-blinks). On 2026-11-19, the Raydium LaunchLab UI was recorded using a **1%** referral rate. Integrators can choose a different per-trade rate within the selected `GlobalConfig` cap.
+  LaunchLab referrals are separate from [Raydium Swap referrals and Blinks](/docs/en/user-flows/referrals-and-blinks). The Raydium LaunchLab UI uses a **1%** referral rate.
 </Info>
 
 <Warning>
@@ -15,18 +15,15 @@ description: "Share a LaunchLab token page with your wallet as the referrer and 
 
 Any wallet holder can act as a referrer. When a trade carries your wallet as its referral recipient, the referral component is paid in the launch's quote token as part of that confirmed trade transaction.
 
-For the Raydium LaunchLab UI observed on 2026-11-19:
+On the Raydium LaunchLab UI:
 
 - The referral rate is **1%** of the applicable trade amount.
 - Buys and sells on the bonding curve can carry the referral.
 - Payment goes directly to your quote-token associated token account.
-- There is no separate LaunchLab referral claim step.
-
-"Real time" means settlement in the trader's confirmed transaction.
 
 ## Link and attribution scope
 
-The Raydium UI uses the `lreferrer` URL/query parameter to carry the referrer address. If a recipient navigates to another token and that parameter survives in the trade URL or application state, the later trade can remain attributed to you. If the parameter is removed or replaced, do not assume the referral still applies.
+The Raydium UI uses the `lreferrer` URL/query parameter to carry the referrer address. If a recipient navigates to another token and that parameter survives in the trade URL or application state, the later trade can remain attributed to you. Only trades that carry your `lreferrer` value pay you.
 
 ## Generating your referral link
 
@@ -42,37 +39,14 @@ The Raydium UI uses the `lreferrer` URL/query parameter to carry the referrer ad
 
 ## What you earn
 
-| Scenario | Raydium UI observed on 2026-11-19 |
+| Scenario | Referral fee |
 |---|---|
 | Attributed buy of the linked token | 1% of the applicable trade amount |
 | Attributed sell of the linked token | 1% of the applicable trade amount |
 | Attributed trade of another LaunchLab token | 1% only if your `lreferrer` value remains attached to that trade |
 | Trade without your referral parameter | No referral payment to you |
 
-The program accepts a per-trade `shareFeeRate`. It must not exceed `GlobalConfig.maxShareFeeRate`; the live public configuration's cap was 1% when checked on 2026-11-19. Raydium's UI uses 1%; other integrations can set a different rate up to the cap.
-
-## Fee accounting
-
-Referral fees are one component of the curve trade's total charges:
-
-```text
-protocol_fee = protocol rate × trade amount
-platform_fee = platform rate × trade amount
-creator_fee  = creator rate × trade amount
-referral_fee = shareFeeRate × trade amount
-```
-
-Rates use integer base units and their configured denominators. Program rounding can create small differences from a decimal estimate. Review the trade quote and actual balance changes.
-
-```text
-Shared URL with lreferrer
-          ↓
-Recipient opens token and keeps the referral parameter
-          ↓
-Trade transaction includes shareFeeRate + referral recipient
-          ↓
-Confirmed trade pays the referrer's quote-token ATA
-```
+Other integrations can set a different rate, up to the selected config's maximum share rate.
 
 For the SDK parameters and remaining accounts, see [LaunchLab code demos](/docs/en/products/launchlab/code-demos) and [LaunchLab instructions](/docs/en/products/launchlab/instructions).
 
