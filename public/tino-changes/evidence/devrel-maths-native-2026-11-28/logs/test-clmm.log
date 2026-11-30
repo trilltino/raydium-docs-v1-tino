@@ -1,0 +1,1072 @@
+$ cargo test -p raydium-clmm --lib  (commit 6d7a0f82d2f293c553c69aaf943377367c6c4cc6)
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.119
+   Compiling num-traits v0.2.19
+   Compiling memchr v2.8.3
+   Compiling sha2 v0.11.0
+   Compiling syn v1.0.109
+   Compiling ff v0.13.1
+   Compiling bitflags v2.13.1
+   Compiling cc v1.2.67
+   Compiling rand v0.8.7
+   Compiling rand_chacha v0.9.0
+   Compiling group v0.13.0
+   Compiling ahash v0.8.12
+   Compiling tempfile v3.27.0
+   Compiling hashbrown v0.13.2
+   Compiling rand v0.9.5
+   Compiling uint v0.9.5 (https://github.com/raydium-io/parity-common#43a0303b)
+   Compiling serde_json v1.0.150
+   Compiling aho-corasick v1.1.4
+   Compiling rusty-fork v0.3.1
+   Compiling num-integer v0.1.46
+   Compiling proptest v1.11.0
+   Compiling num-bigint v0.4.8
+   Compiling regex-automata v0.4.16
+   Compiling borsh-derive-internal v0.10.4
+   Compiling borsh-schema-derive-internal v0.10.4
+   Compiling solana-big-mod-exp v3.0.0
+   Compiling blake3 v1.8.5
+   Compiling regex v1.13.1
+   Compiling env_logger v0.7.1
+   Compiling quickcheck v0.9.2
+   Compiling num-derive v0.3.3
+   Compiling zeroize_derive v1.5.0
+   Compiling serde_derive v1.0.228
+   Compiling borsh-derive v1.7.0
+   Compiling bytemuck_derive v1.11.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling thiserror-impl v1.0.69
+   Compiling thiserror-impl v2.0.18
+   Compiling solana-sdk-macro v3.0.1
+   Compiling num-derive v0.4.2
+   Compiling num_enum_derive v0.7.6
+   Compiling anchor-attribute-access-control v1.1.2
+   Compiling anchor-derive-space v1.1.2
+   Compiling zeroize v1.9.0
+   Compiling generic-array v0.14.7
+   Compiling der v0.7.10
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling hmac v0.12.1
+   Compiling sha3 v0.10.9
+   Compiling inout v0.1.4
+   Compiling universal-hash v0.5.1
+   Compiling cipher v0.4.4
+   Compiling polyval v0.6.2
+   Compiling thiserror v1.0.69
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling num_enum v0.7.6
+   Compiling pbkdf2 v0.11.0
+   Compiling spki v0.7.3
+   Compiling aead v0.5.2
+   Compiling bytemuck v1.25.1
+   Compiling pkcs8 v0.10.2
+   Compiling aes-gcm-siv v0.11.1
+   Compiling solana-seed-phrase v3.0.0
+   Compiling spl-discriminator-syn v0.2.1
+   Compiling solana-nullable v1.2.0
+   Compiling sec1 v0.7.3
+   Compiling crypto-bigint v0.5.5
+   Compiling merlin v3.0.0
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling thiserror v2.0.18
+   Compiling elliptic-curve v0.13.8
+   Compiling ecdsa v0.16.9
+   Compiling spl-discriminator-derive v0.2.0
+   Compiling k256 v0.13.4
+   Compiling borsh v1.7.0
+   Compiling solana-secp256k1-recover v3.2.0
+   Compiling serde v1.0.228
+   Compiling curve25519-dalek v4.1.3
+   Compiling bincode v1.3.3
+   Compiling solana-fee-calculator v3.2.2
+   Compiling bv v0.11.1
+   Compiling solana-serde-varint v3.0.1
+   Compiling anchor-syn v1.1.2
+   Compiling toml v0.5.11
+   Compiling solana-hash v4.5.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-zero-copy v1.1.1
+   Compiling solana-borsh v3.0.2
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-instruction-error v2.4.0
+   Compiling solana-program-pack v3.1.0
+   Compiling solana-transaction-error v3.3.1
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-hash v3.1.0
+   Compiling anchor-lang-idl-spec v0.1.0
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling proc-macro-crate v0.1.5
+   Compiling solana-address v2.6.1
+   Compiling solana-curve25519 v3.1.14
+   Compiling solana-pubkey v4.2.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-instruction v3.4.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-address v1.1.0
+   Compiling solana-get-sysvar v1.0.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-account-info v3.1.1
+   Compiling solana-signer v3.0.1
+   Compiling solana-clock v3.1.1
+   Compiling solana-slot-hashes v3.1.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-serialize-utils v3.1.2
+   Compiling solana-system-interface v2.0.0
+   Compiling solana-instructions-sysvar v3.0.1
+   Compiling solana-epoch-schedule v3.2.0
+   Compiling solana-epoch-rewards v3.1.0
+   Compiling solana-last-restart-slot v3.1.0
+   Compiling solana-slot-history v3.1.0
+   Compiling solana-rent v3.1.0
+   Compiling solana-cpi v3.1.0
+   Compiling solana-stable-layout v3.0.1
+   Compiling spl-discriminator v0.5.2
+   Compiling solana-zk-sdk v4.0.0
+   Compiling solana-sysvar v3.1.1
+   Compiling solana-address-lookup-table-interface v3.1.0
+   Compiling solana-message v3.1.0
+   Compiling solana-nonce v3.2.0
+   Compiling spl-type-length-value v0.9.1
+   Compiling solana-system-interface v3.2.0
+   Compiling anchor-lang-idl v0.1.4
+   Compiling solana-epoch-stake v3.0.1
+   Compiling solana-stake-interface v2.0.2
+   Compiling solana-loader-v3-interface v6.1.1
+   Compiling spl-token-group-interface v0.7.2
+   Compiling solana-invoke v0.5.0
+   Compiling solana-feature-gate-interface v3.1.0
+   Compiling solana-example-mocks v3.0.0
+   Compiling borsh-derive v0.10.4
+   Compiling spl-token-interface v2.0.0
+   Compiling spl-associated-token-account-interface v2.0.0
+   Compiling solana-program v3.0.0
+   Compiling spl-memo-interface v2.1.0
+   Compiling borsh v0.10.4
+   Compiling kaigan v0.3.0
+   Compiling mpl-token-metadata v5.1.2-alpha.2
+   Compiling anchor-derive-serde v1.1.2
+   Compiling anchor-attribute-event v1.1.2
+   Compiling anchor-attribute-constant v1.1.2
+   Compiling anchor-derive-accounts v1.1.2
+   Compiling spl-pod v0.7.3
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling spl-token-confidential-transfer-proof-generation v0.5.1
+   Compiling anchor-attribute-error v1.1.2
+   Compiling anchor-attribute-account v1.1.2
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling anchor-attribute-program v1.1.2
+   Compiling anchor-lang v1.0.2
+   Compiling anchor-spl v1.0.2
+   Compiling raydium-clmm v0.1.0 (C:\Users\isich\AppData\Local\Temp\claude\963390a52654293a\4f9fa3c5-4dad-446e-9c8f-8dd8490062c3\scratchpad\upstream\raydium-clmm\programs\amm)
+warning: trailing semicolon in macro used in expression position
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: macro invocations at the end of a block are treated as expressions
+  = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+  = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+  = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+  = note: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+  = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: macro invocations at the end of a block are treated as expressions
+   = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: macro invocations at the end of a block are treated as expressions
+   = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated module `std::u64`: all constants in this module replaced by associated constants on the type
+    --> programs\amm\src\instructions\swap.rs:2750:38
+     |
+2750 |         use std::{convert::identity, u64};
+     |                                      ^^^
+     |
+     = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2759:43
+     |
+2759 |                 amount_0 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2760:43
+     |
+2760 |                 amount_1 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2778:67
+     |
+2778 |                     let amount_specified  = rng.gen_range(1..u64::MAX - sum_amount_0);
+     |                                                                   ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2851:43
+     |
+2851 |                 amount_0 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2852:43
+     |
+2852 |                 amount_1 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2942:43
+     |
+2942 |                 amount_0 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2943:43
+     |
+2943 |                 amount_1 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:2961:67
+     |
+2961 |                     let amount_specified  = rng.gen_range(1..u64::MAX - sum_amount_1);
+     |                                                                   ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:3032:43
+     |
+3032 |                 amount_0 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::u64::MAX`: replaced by the `MAX` associated constant on this type
+    --> programs\amm\src\instructions\swap.rs:3033:43
+     |
+3033 |                 amount_1 in 1000000..u64::MAX,
+     |                                           ^^^
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: Use of ambiguously glob imported trait `Rng`
+    --> programs\amm\src\instructions\swap.rs:2778:49
+     |
+2748 |         use super::*;
+     |             ----- `Rng` imported ambiguously here
+...
+2778 |                     let amount_specified  = rng.gen_range(1..u64::MAX - sum_amount_0);
+     |                                                 ^^^^^^^^^
+     |
+     = help: Import `Rng` explicitly
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     = note: for more information, see issue #152822 <https://github.com/rust-lang/rust/issues/152822>
+     = note: `#[warn(ambiguous_glob_imported_traits)]` (part of `#[warn(future_incompatible)]`) on by default
+
+warning: Use of ambiguously glob imported trait `Rng`
+    --> programs\amm\src\instructions\swap.rs:2869:49
+     |
+2748 |         use super::*;
+     |             ----- `Rng` imported ambiguously here
+...
+2869 |                     let amount_specified  = rng.gen_range(1..sum_amount_1);
+     |                                                 ^^^^^^^^^
+     |
+     = help: Import `Rng` explicitly
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     = note: for more information, see issue #152822 <https://github.com/rust-lang/rust/issues/152822>
+
+warning: Use of ambiguously glob imported trait `Rng`
+    --> programs\amm\src\instructions\swap.rs:2961:49
+     |
+2748 |         use super::*;
+     |             ----- `Rng` imported ambiguously here
+...
+2961 |                     let amount_specified  = rng.gen_range(1..u64::MAX - sum_amount_1);
+     |                                                 ^^^^^^^^^
+     |
+     = help: Import `Rng` explicitly
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     = note: for more information, see issue #152822 <https://github.com/rust-lang/rust/issues/152822>
+
+warning: Use of ambiguously glob imported trait `Rng`
+    --> programs\amm\src\instructions\swap.rs:3051:49
+     |
+2748 |         use super::*;
+     |             ----- `Rng` imported ambiguously here
+...
+3051 |                     let amount_specified  = rng.gen_range(1..sum_amount_0);
+     |                                                 ^^^^^^^^^
+     |
+     = help: Import `Rng` explicitly
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     = note: for more information, see issue #152822 <https://github.com/rust-lang/rust/issues/152822>
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\amm\src\libraries\big_num.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\amm\src\libraries\big_num.rs:13:1
+   |
+13 | / construct_uint! {
+14 | |     pub struct U512(8);
+15 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+   --> programs\amm\src\libraries\big_num.rs:119:39
+    |
+119 |               pub const MAX: $name = $name([u64::max_value(); $n_words]);
+    |                                                  ^^^^^^^^^
+...
+342 | / construct_bignum! {
+343 | |     pub struct U1024(16);
+344 | | }
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `$crate::construct_bignum` which comes from the expansion of the macro `construct_bignum` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+   --> programs\amm\src\libraries\big_num.rs:129:45
+    |
+129 |                   if !self.fits_word() || arr[0] > usize::max_value() as u64 {
+    |                                                           ^^^^^^^^^
+...
+342 | / construct_bignum! {
+343 | |     pub struct U1024(16);
+344 | | }
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `$crate::construct_bignum` which comes from the expansion of the macro `construct_bignum` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+   --> programs\amm\src\libraries\big_num.rs:87:30
+    |
+ 87 |                   if i > i128::max_value() as u128 {
+    |                                ^^^^^^^^^
+...
+342 | / construct_bignum! {
+343 | |     pub struct U1024(16);
+344 | | }
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `construct_bignum` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+   --> programs\amm\src\libraries\tick_array_bit_map.rs:160:18
+    |
+160 |             u64::max_value() & 1 << 63,
+    |                  ^^^^^^^^^
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+   --> programs\amm\src\states\tickarray_bitmap_extension.rs:621:20
+    |
+621 |             [[u64::max_value(); 8]; EXTENSION_TICKARRAY_BITMAP_SIZE];
+    |                    ^^^^^^^^^
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+   --> programs\amm\src\states\tickarray_bitmap_extension.rs:623:20
+    |
+623 |             [[u64::max_value(); 8]; EXTENSION_TICKARRAY_BITMAP_SIZE];
+    |                    ^^^^^^^^^
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> programs\amm\src\instructions\swap.rs:1083:34
+     |
+1083 |         deque_tick_array_states: &VecDeque<RefCell<TickArrayState>>,
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the lifetime is elided here
+1084 |     ) -> RefCell<VecDeque<RefMut<TickArrayState>>> {
+     |                           ^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+     = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+     |
+1084 |     ) -> RefCell<VecDeque<RefMut<'_, TickArrayState>>> {
+     |                                  +++
+
+warning: `raydium-clmm` (lib test) generated 76 warnings (6 duplicates) (run `cargo fix --lib -p raydium-clmm --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 36s
+     Running unittests src\lib.rs (<scratchpad>/target\debug\deps\raydium_clmm-f43e883cef7e119a.exe)
+
+running 210 tests
+test instructions::swap::clmm_doc_regression::clmm_001_price_steps ... ok
+test instructions::swap::clmm_doc_regression::clmm_005_dynamic_fee_param_bounds ... ok
+test instructions::swap::clmm_doc_regression::clmm_002_compute_swap_branches ... ok
+test instructions::open_position::modify_position_test::init_position_in_right_of_current_tick_test ... ok
+test instructions::open_position::modify_position_test::init_position_in_left_of_current_tick_test ... ok
+test instructions::open_position::modify_position_test::init_position_in_range_test ... ok
+test instructions::swap::clmm_doc_regression::clmm_006_limit_order_settlement ... ok
+test instructions::swap::clmm_doc_regression::clmm_007_dynamic_fee ... ok
+test instructions::swap::clmm_doc_regression::clmm_003_split_fees ... ok
+test instructions::swap::clmm_doc_regression::clmm_010_default_bitmap ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_basic_dynamic_fee_calculation ... ok
+test instructions::swap::swap_test::cross_tick_array_test::one_for_zero_base_input_test ... ok
+test instructions::swap::swap_test::cross_tick_array_test::one_for_zero_base_output_test ... ok
+test instructions::swap::swap_test::cross_tick_array_test::zero_for_one_base_input_test ... ok
+test instructions::swap::swap_test::cross_tick_array_test::zero_for_one_base_output_test ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_dynamic_fee_disabled ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_dynamic_fee_pool_left_of_position ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_dynamic_fee_pool_inside_position_both_directions ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_fee_rate_cap ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_dynamic_fee_applies_per_group_without_initialized_ticks ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_spacing_bounded_price_exact_boundary_returns_bounded_tick ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_dynamic_fee_pool_right_of_position ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_update_reference_time_windows ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_volatility_accumulator_cap ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_volatility_accumulation_multiple_swaps ... ok
+test instructions::swap::swap_test::dynamic_fee_swap_test::test_volatility_accumulator_update ... ok
+test instructions::swap::swap_test::exact_input_fee_from_output_dust_is_consumed_one_for_zero ... ok
+test instructions::swap::swap_test::exact_input_fee_from_output_dust_is_consumed_zero_for_one ... ok
+test instructions::swap::swap_test::explain_why_zero_for_one_less_or_equal_current_tick ... ok
+test instructions::swap::swap_test::fee_collect_mode_test::compare_fee_collection_exact_output_token0 ... ok
+test instructions::swap::swap_test::fee_collect_mode_test::compare_fee_collection_exact_output_token1 ... ok
+test instructions::swap::swap_test::fee_collect_mode_test::verify_fee_calculation_accuracy ... ok
+test instructions::swap::swap_test::fee_collect_mode_test::compare_with_same_net_input ... ok
+test instructions::swap::swap_test::fee_collect_mode_test::compare_fee_collection_when_token1_is_output ... ok
+test instructions::swap::swap_test::find_next_initialized_tick_test::one_for_zero_current_tick_array_not_initialized_test ... ok
+test instructions::swap::swap_test::find_next_initialized_tick_test::zero_for_one_current_tick_array_not_initialized_test ... ok
+test instructions::swap::swap_test::fee_collect_mode_test::compare_fee_collection_when_token0_is_output ... ok
+test instructions::swap::swap_test::limit_order_swap_test::base_input_tick_assignment_and_cross_with_limit_orders_test::test_one_for_zero_tick_assignment_with_limit_order ... ok
+test instructions::swap::swap_test::limit_order_swap_test::base_input_tick_assignment_and_cross_with_limit_orders_test::test_tick_assignment_after_full_execution_and_crossing_empty_ticks ... ok
+test instructions::swap::swap_test::limit_order_swap_test::base_input_tick_assignment_and_cross_with_limit_orders_test::test_tick_assignment_during_oscillation_without_execution ... ok
+test instructions::swap::swap_test::limit_order_swap_test::base_input_tick_assignment_and_cross_with_limit_orders_test::test_tick_assignment_after_partial_execution_and_oscillation ... ok
+test instructions::swap::swap_test::limit_order_swap_test::base_input_tick_assignment_and_cross_with_limit_orders_test::test_zero_for_one_tick_assignment_with_limit_order ... ok
+test instructions::swap::swap_test::limit_order_swap_test::partially_filled_orders_remaining_test::test_consumes_beyond_part_remaining_increments_epoch_and_moves_orders ... ok
+test instructions::swap::swap_test::limit_order_swap_test::partially_filled_orders_remaining_test::test_consumes_part_remaining_first_zero_for_one ... ok
+test instructions::swap::swap_test::limit_order_swap_test::partially_filled_orders_remaining_test::test_consumes_part_remaining_first_no_epoch_increment ... ok
+test instructions::swap::swap_test::limit_order_swap_test::partially_filled_orders_remaining_test::test_full_consumption_of_part_remaining_zero_for_one_allows_cross ... ok
+test instructions::swap::swap_test::limit_order_swap_test::partially_filled_orders_remaining_test::test_consumes_beyond_part_remaining_zero_for_one_increments_epoch ... ok
+test instructions::swap::swap_test::limit_order_swap_test::test_limit_order_full_consumption_invariant ... ok
+test instructions::swap::swap_test::limit_order_swap_test::partially_filled_orders_remaining_test::test_full_consumption_of_part_remaining_allows_cross ... ok
+test instructions::swap::swap_test::limit_order_swap_test::test_base_output_both_directions_partial_then_full_execution ... ok
+test instructions::swap::swap_test::liquidity_insufficient_test::no_enough_initialized_tickarray_in_pool_test ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_max_specified_test::one_for_zero_base_in_with_max_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_max_specified_test::one_for_zero_base_out_with_min_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_max_specified_test::zero_for_one_base_input_with_max_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_max_specified_test::zero_for_one_base_out_with_max_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_min_specified_test::one_for_zero_base_in_with_min_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_min_specified_test::zero_for_one_base_input_with_min_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_min_specified_test::one_for_zero_base_out_with_min_amount_specified ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_min_specified_test::zero_for_one_base_out_with_min_amount_specified ... ok
+test instructions::swap::swap_test::swap_edge_test::zero_for_one_swap_edge_case ... ok
+test libraries::full_math::muldiv_u64_tests::scale_ceil ... ok
+test libraries::full_math::muldiv_u128_tests::scale_floor ... ok
+test libraries::swap_math::swap_math_test::compute_swap_matches_reference_exhaustive_sweep ... ignored
+test libraries::full_math::muldiv_u64_tests::scale_floor ... ok
+test libraries::full_math::muldiv_u128_tests::scale_ceil ... ok
+test libraries::swap_math::swap_math_test::fee_calculate_mode_test::basic_fee_mode_tests ... ok
+test libraries::liquidity_math::delta_amounts_for_swap_tests::combined_matches_individual_unsigned ... ok
+test libraries::swap_math::swap_math_test::exact_output_swap_loop_converges ... ok
+test libraries::swap_math::swap_math_test::fee_calculate_mode_test::compare_fee_from_input_vs_output_exact_input ... ok
+test libraries::swap_math::swap_math_test::fee_calculate_mode_test::compare_fee_from_input_vs_output_exact_output ... ok
+test instructions::swap::clmm_doc_regression::clmm_002_step_bounds ... ok
+test libraries::swap_math::swap_math_test::outcome_equivalent_under_max_token_overflow_scenarios ... ok
+test libraries::swap_math::swap_math_test::partial_step_exact_input_fee_invariants ... ok
+test libraries::tick_array_bit_map::test::find_next_init_pos_in_bit_map_negative_price_down ... ok
+test libraries::tick_array_bit_map::test::find_next_init_pos_in_bit_map_negative_price_down_crose_zero ... ok
+test libraries::swap_math::swap_math_test::outcome_equivalent_when_target_overflows_but_swap_succeeds ... ok
+test libraries::tick_array_bit_map::test::find_next_init_pos_in_bit_map_positive_price_down ... ok
+test libraries::tick_array_bit_map::test::find_previous_init_pos_in_bit_map_negative_price_up_crose_zero ... ok
+test libraries::tick_array_bit_map::test::find_previous_init_pos_in_bit_map_positive_price_up ... ok
+test libraries::tick_array_bit_map::test::get_bitmap_tick_boundary_test ... ok
+test libraries::tick_array_bit_map::test::next_initialized_tick_array_start_index_boundary_test ... ok
+test libraries::tick_array_bit_map::test::find_next_init_pos_in_bit_map_with_eigenvalues ... ok
+test libraries::tick_array_bit_map::test::find_previous_init_pos_in_bit_map_negative_price_up ... ok
+test libraries::tick_array_bit_map::test::next_initialized_tick_array_with_all_initialized_bit_test ... ok
+test libraries::tick_array_bit_map::test::test_check_current_tick_array_is_initialized ... ok
+test instructions::swap::clmm_doc_regression::clmm_parity_dump ... ok
+test libraries::tick_math::tick_math_test::fuzz_tests::get_sqrt_price_at_tick_is_sequence_test ... ok
+test libraries::tick_math::tick_math_test::fuzz_tests::get_sqrt_price_at_tick_test ... ok
+test libraries::tick_math::tick_math_test::fuzz_tests::get_tick_at_sqrt_price_test ... ok
+test libraries::tick_math::tick_math_test::fuzz_tests::get_tick_at_sqrt_price_is_sequence_test ... ok
+test libraries::tick_math::tick_math_test::get_sqrt_price_at_tick_test::check_get_sqrt_price_at_tick_at_min_or_max_tick ... ok
+test libraries::tick_math::tick_math_test::get_tick_at_sqrt_price_test::check_get_tick_at_sqrt_price_at_min_or_max_sqrt_price ... ok
+test libraries::tick_math::tick_math_test::tick_round_down ... ok
+test libraries::unsafe_math::tests::divide_and_round_up ... ok
+test libraries::unsafe_math::tests::divide_by_factor ... ok
+test states::limit_order::tests::cancel_does_not_affect_other_order_settlement_non_round_test ... ok
+test states::limit_order::tests::cancel_does_not_affect_other_order_settlement_test ... ok
+test libraries::unsafe_math::tests::divide_by_zero - should panic ... ok
+test states::limit_order::tests::all_users_exit_cohort_then_settle_test ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_test::one_for_zero_base_input_test ... ok
+test states::limit_order::tests::cancel_solvency_sequential_exits_non_round_test ... ok
+test states::limit_order::tests::decrease_after_settle_same_cohort_test ... ok
+test states::limit_order::tests::decrease_amount_exceeds_available_test ... ok
+test states::limit_order::tests::cross_cohort_decrease_solvency_test ... ok
+test states::limit_order::tests::decrease_exact_unfilled_amount_test ... ok
+test states::limit_order::tests::decrease_in_same_phase_test ... ok
+test states::limit_order::tests::decrease_then_match_solvency_test ... ok
+test states::limit_order::tests::decrease_down_realistic_multi_round_last_users_get_not_zero ... ok
+test states::limit_order::tests::decrease_then_new_orders_join_test ... ok
+test states::limit_order::tests::exhaust_part_remaining_then_new_orders_settle_test ... ok
+test states::limit_order::tests::fifo_edge_case_empty_part_filled_test ... ok
+test states::limit_order::tests::extreme_asymmetry_no_underflow_test ... ok
+test states::limit_order::tests::fifo_order_priority_preservation_test ... ok
+test states::limit_order::tests::full_lifecycle_partial_decrease_settle_test ... ok
+test states::limit_order::tests::fully_filled_order_handling_test ... ok
+test states::limit_order::tests::interleaved_settle_cancel_settle_test ... ok
+test states::limit_order::tests::interleaved_settle_decrease_match_settle_test ... ok
+test states::limit_order::tests::many_orders_interleaved_decrease_stress_test ... ok
+test states::limit_order::tests::match_limit_order_consume_from_both_part_remaining_and_orders_amount_test ... ok
+test states::limit_order::tests::match_limit_order_base_input_flow_test ... ok
+test states::limit_order::tests::match_limit_order_fee_from_output_test ... ok
+test states::limit_order::tests::match_limit_order_exact_input_exceeds_total_unfilled_recalculation_test ... ok
+test states::limit_order::tests::match_limit_order_exact_output_exceeds_total_unfilled_test ... ok
+test states::limit_order::tests::match_limit_order_is_base_input_false_fee_on_input_test ... ok
+test states::limit_order::tests::match_limit_order_part_filled_total_overwrite_after_complete_consumption_test ... ok
+test states::limit_order::tests::match_limit_order_zero_fee_rate_test ... ok
+test states::limit_order::tests::match_tiny_amount_extreme_tick_zero_output_test ... ok
+test states::limit_order::tests::mult_order_settlement_test ... ok
+test states::limit_order::tests::multi_order_settlement_by_order_phase_test ... ok
+test states::limit_order::tests::multi_user_orders_test ... ok
+test states::limit_order::tests::multiple_partial_fills_same_cohort_solvency_test ... ok
+test states::limit_order::tests::non_round_ratio_preservation_test ... ok
+test states::limit_order::tests::order_decrease_test ... ok
+test states::limit_order::tests::order_increase_test ... ok
+test states::limit_order::tests::part_filled_orders_total_complete_consumption_test ... ok
+test states::limit_order::tests::part_filled_orders_total_order_settlement_accuracy_test ... ok
+test states::limit_order::tests::part_filled_orders_total_proportional_settlement_test ... ok
+test states::limit_order::tests::partial_decrease_does_not_affect_other_order_settlement_test ... ok
+test states::limit_order::tests::partial_decrease_fully_consumed_after_test ... ok
+test states::limit_order::tests::partial_decrease_in_part_filled_cohort_test ... ok
+test states::limit_order::tests::partial_then_double_settle_before_second_match_test ... ok
+test states::limit_order::tests::partial_decrease_non_round_isolation_test ... ok
+test states::limit_order::tests::prime_amounts_sequential_exits_test ... ok
+test states::limit_order::tests::protocol_solvency_fills_never_exceed_consumed_test ... ok
+test states::limit_order::tests::repeated_match_decrease_cycles_test ... ok
+test states::limit_order::tests::sequential_decreases_preserve_ratio_test ... ok
+test states::limit_order::tests::settle_order_with_non_zero_tick_test ... ok
+test states::limit_order::tests::small_amounts_ceil_partial_decrease_test ... ok
+test states::limit_order::tests::three_cohort_interleaved_decrease_test ... ok
+test states::limit_order::tests::token_conservation_asymmetric_orders_test ... ok
+test states::limit_order::tests::token_conservation_comprehensive_test ... ok
+test states::operation_account::test::operation_layout_test ... ok
+test states::operation_account::test::test_remove_operator_owner ... ok
+test states::operation_account::test::test_update_operation_owner_with_empty ... ok
+test states::operation_account::test::test_update_operation_owner_with_full_array ... ok
+test states::operation_account::test::test_update_operation_owner_with_not_empty ... ok
+test states::operation_account::test::test_update_operation_owner_with_repeat_key ... ok
+test states::operation_account::test::test_update_operation_owner_with_over_flow_array - should panic ... ok
+test states::oracle::oracle_layout_test::test_observation_layout ... ok
+test states::pool::pool_test::pool_layout_test::test_pool_layout ... ok
+test states::pool::pool_test::pool_status_test::get_set_status_by_bit ... ok
+test states::pool::pool_test::tick_array_bitmap_test::full_range_default_bitmap_returns_none_not_missing_extension ... ok
+test states::pool::pool_test::tick_array_bitmap_test::default_tick_array_start_index_range_test ... ok
+test states::pool::pool_test::tick_array_bitmap_test::get_arrary_start_index_negative ... ok
+test states::pool::pool_test::tick_array_bitmap_test::get_arrary_start_index_positive ... ok
+test states::pool::pool_test::update_reward_infos_test::reward_info_test ... ok
+test states::pool::pool_test::update_reward_infos_test::reward_total_emitted_uses_ceil_to_stay_solvent ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::get_first_initialized_tick_array_test ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::next_initialized_tick_array_start_index_test::from_extension_negative_bitmap_to_extension_positive_bitmap ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::get_initialized_tick_array_with_extension_info_test ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::next_initialized_tick_array_start_index_test::from_pool_bitmap_to_extension_positive_bitmap ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::next_initialized_tick_array_start_index_test::from_pool_bitmap_to_extension_negative_bitmap ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::next_initialized_tick_array_start_index_test::from_extension_positive_bitmap_to_extension_negative_bitmap ... ok
+test states::pool::seed_index_tests::legacy_seeds_match_four_seed_derivation ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::next_initialized_tick_array_start_index_test::no_initialized_tick_array ... ok
+test states::pool::pool_test::use_tickarray_bitmap_extension_test::next_initialized_tick_array_start_index_test::min_tick_max_tick_initialized_test ... ok
+test states::pool_fee::pool_fee_test::test_tick_spacing_index_from_tick ... ok
+test states::pool::seed_index_tests::seeded_key_matches_five_seed_derivation_and_differs_from_legacy ... ok
+test states::tick_array::tick_array_test::get_fee_growth_inside_test::price_in_tick_range_left_move_to_right_test ... ok
+test states::tick_array::tick_array_test::get_fee_growth_inside_test::price_in_tick_range_move_to_left_test ... ok
+test states::tick_array::tick_array_test::get_fee_growth_inside_test::price_in_tick_range_move_to_right_test ... ok
+test states::tick_array::tick_array_test::get_fee_growth_inside_test::price_in_tick_range_right_move_to_left_test ... ok
+test states::tick_array::tick_array_test::get_reward_growths_inside_test::price_in_tick_range_move_to_left_test ... ok
+test states::tick_array::tick_array_test::get_reward_growths_inside_test::price_in_tick_range_move_to_right_test ... ok
+test states::tick_array::tick_array_test::get_reward_growths_inside_test::uninitialized_reward_index_test ... ok
+test states::tick_array::tick_array_test::limit_order_conversion_test::test_limit_order_conversion_u64_threshold_boundary ... ok
+test states::tick_array::tick_array_test::tick_array_test::first_initialized_tick_test ... ok
+test states::tick_array::tick_array_test::tick_array_test::get_array_start_index_test ... ok
+test states::tick_array::tick_array_test::tick_array_test::get_tick_offset_in_array_test ... ok
+test states::tick_array::tick_array_test::tick_array_test::next_initialized_tick_when_tick_is_negative ... ok
+test states::tick_array::tick_array_test::tick_array_test::next_initialized_tick_when_tick_is_positive ... ok
+test states::tick_array::tick_array_test::tick_array_layout_test::test_tick_array_layout ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::bitmap_extension_layout_test ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::flip_tick_array_bit_test ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::get_bitmap_offset_test ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::get_bitmap_test ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::negative_next_initialized_tick_array_start_index_test ... ok
+test states::tick_array::tick_array_test::limit_order_conversion_test::test_limit_order_conversion_sweep_no_panic_and_correct ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::positive_next_initialized_tick_array_start_index_test ... ok
+test states::tick_array::tick_array_test::tick_array_test::next_tick_arrary_start_index_test ... ok
+test test_id ... ok
+test states::tickarray_bitmap_extension::tick_array_bitmap_extension_test::next_initialized_tick_array_with_all_initialized_bit_test ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_test::one_for_zero_base_output_test ... ok
+test states::tick_array::tick_array_test::limit_order_conversion_test::test_match_limit_order_grid_no_panic_and_bounded ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_test::zero_for_one_base_input_test ... ok
+test instructions::swap::swap_test::sqrt_price_limit_optimization_test::zero_for_one_base_output_test ... ok
+test libraries::swap_math::swap_math_test::compute_swap_step_test ... ok
+test libraries::tick_math::tick_math_test::tick_sqrt_price_roundtrip_exhaustive ... ok
+test libraries::swap_math::swap_math_test::compute_swap_matches_reference ... ok
+test libraries::swap_math::swap_math_test::compute_swap_matches_reference_boundary_samples ... ok
+
+test result: ok. 209 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.28s
+
+EXIT 0

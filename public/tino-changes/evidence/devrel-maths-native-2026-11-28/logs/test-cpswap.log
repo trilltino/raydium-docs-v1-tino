@@ -1,0 +1,384 @@
+$ cargo test -p raydium-cp-swap --lib  (commit 3d69122790e97cd6aff24e8ba95940793773f58c)
+   Compiling raydium-cp-swap v0.2.0 (C:\Users\isich\AppData\Local\Temp\claude\963390a52654293a\4f9fa3c5-4dad-446e-9c8f-8dd8490062c3\scratchpad\upstream\raydium-cp-swap\programs\cp-swap)
+warning: trailing semicolon in macro used in expression position
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: macro invocations at the end of a block are treated as expressions
+  = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+  = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+  = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+  = note: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+  = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: macro invocations at the end of a block are treated as expressions
+   = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: `#[warn(deprecated)]` on by default
+  = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+ --> programs\cp-swap\src\utils\math.rs:5:1
+  |
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+  | |_^
+  |
+  = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+  --> programs\cp-swap\src\utils\math.rs:9:1
+   |
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `raydium-cp-swap` (lib test) generated 36 warnings (3 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.64s
+     Running unittests src\lib.rs (<scratchpad>/target\debug\deps\raydium_cp_swap-2a53b4cc35376bb1.exe)
+
+running 33 tests
+test cpmm_doc_regression::cpmm_007_combined_input_fee ... ok
+test cpmm_doc_regression::cpmm_011_deposit_withdraw_rounding ... ok
+test cpmm_doc_regression::cpmm_005_vault_without_fee ... ok
+test cpmm_doc_regression::cpmm_001_002_creator_fee_share ... ok
+test cpmm_doc_regression::cpmm_009_exact_output_and_transfer_fees ... ok
+test cpmm_doc_regression::cpmm_006_fee_side ... ok
+test cpmm_doc_regression::cpmm_012_observation_update ... ok
+test curve::constant_product::tests::constant_product_swap_rounding ... ok
+test cpmm_doc_regression::cpmm_004_005_swap_base_input_worked_example ... ok
+test cpmm_doc_regression::cpmm_010_initial_lp ... ok
+test curve::constant_product::tests::fail_trading_token_conversion ... ok
+test curve::constant_product::tests::curve_value_does_not_decrease_from_swap ... ok
+test states::creator_fee_share::creator_fee_share_test::creator_fee_share_size_test ... ok
+test states::config::config_test::amm_config_size_is_unchanged ... ok
+test states::creator_fee_share::creator_fee_share_test::a_share_rate_above_the_denominator_is_rejected ... ok
+test curve::constant_product::tests::curve_value_does_not_decrease_from_deposit ... ok
+test states::creator_fee_share::creator_fee_share_test::full_share_rate_leaves_nothing_to_the_creator ... ok
+test curve::constant_product::tests::trading_token_conversion ... ok
+test states::creator_fee_share::creator_fee_share_test::split_is_exact_and_rounds_the_shared_amount_down ... ok
+test states::creator_fee_share::creator_fee_share_test::split_never_loses_or_creates_value ... ok
+test states::creator_fee_share::creator_fee_share_test::the_shared_amount_never_exceeds_the_fee ... ok
+test states::creator_fee_share::creator_fee_share_test::zero_share_rate_leaves_the_whole_fee_to_the_creator ... ok
+test states::oracle::observation_test::observation_state_size_test ... ok
+test states::pool::pool_test::pool_state_size_is_unchanged ... ok
+test states::pool::pool_test::pool_state_size_test ... ok
+test states::pool::pool_test::pool_status_test::get_set_status_by_bit ... ok
+test states::pool::pool_test::settle_creator_fee_books_the_shared_part_and_accumulates ... ok
+test states::pool::pool_test::settle_creator_fee_reports_overflow_of_the_booked_share ... ok
+test test_id ... ok
+test cpmm_doc_regression::cpmm_007_split_rounding_gap ... ok
+test cpmm_doc_regression::cpmm_invariant_and_round_trip ... ok
+test curve::constant_product::tests::curve_value_does_not_decrease_from_withdraw ... ok
+test cpmm_doc_regression::cpmm_parity_dump ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+EXIT 0

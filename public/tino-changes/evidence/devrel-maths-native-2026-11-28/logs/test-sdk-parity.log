@@ -1,0 +1,25 @@
+$ node tests/sdk_parity.cjs parity sdk-test/node_modules sdk-085/node_modules
+PASS CPMM CurveCalculator program parity, SDK 0.2.87-alpha — 6000 cases, 0 mismatches (creator-on-input exact-in: 0, other: 0, fund_fee-only: 0), max output shortfall 0, max extra input fee 0
+PASS CPMM CurveCalculator program parity, SDK 0.2.85-alpha — 6000 cases, 1077 mismatches (creator-on-input exact-in: 1077, other: 0, fund_fee-only: 0), max output shortfall 311, max extra input fee 1
+   first mismatch: {"row":{"mode":"in","amount":"148089489239679","x":"366778330111372","y":"482210063260415","t":"10000","c":"3000","p":"120000","f":"40000","on_input":"true","input_amount":"148089489239679","output_amount":"137406994730509","trade_fee":"1480894892397","protocol_fee":"177707387087","fund_fee":"59235795695","creator_fee":"444268467719","new_in":"512942655990935","new_out":"344803068529906"},"diff":["output_amount","creator_fee","new_in","new_out"]}
+PASS CPMM computeSwapAmount fee side + disabled pool, SDK 0.2.87-alpha — wrong side 0/5, disabled pool charged creator fee: false
+PASS CPMM computeSwapAmount fee side + disabled pool, SDK 0.2.85-alpha — wrong side 2/5, disabled pool charged creator fee: true
+PASS AMM v4 computeAmountOut = program SwapBaseIn, SDK 0.2.87-alpha — 2000 cases, 0 mismatches
+INFO AMM v4 computeAmountIn vs program SwapBaseOut, SDK 0.2.87-alpha: 2000 cases; SDK below program 2000 (max 2 units), equal 0, above 0
+PASS AMM v4 computeAmountIn quotes 1 where program needs 3 (1 unit out) — SDK 1
+PASS CLMM computeSwap program parity, SDK 0.2.87-alpha — 6000 cases compared, 0 mismatches, program errors 0, SDK threw 0
+PASS CLMM computeDynamicFeeRate program parity where the SDK returns, SDK 0.2.87-alpha — 71 cases returned, 0 mismatches
+FAIL CLMM computeDynamicFeeRate never throws, SDK 0.2.87-alpha — threw on 2929 of 3000 cases; smallest va*tick_spacing that threw 96315240, largest that returned 93870360; program rate below the 100_000 cap in 0 thrown cases
+PASS CLMM splitFee with liquidity (program 120/40/841) — 120/40/841
+FAIL CLMM splitFee with zero liquidity matches program (protocol 961) — SDK protocol 120, lp 0
+PASS CLMM settleFilledOrder partial, inexact (program pays output(666) = 666 at tick 0) — SDK 666
+PASS CLMM settleFilledOrder full settle repays the held-back unit — SDK 666+334
+PASS Token-2022 exact-input fee on 10,001 at 1% (program 101) — SDK fee 101, net 10001
+PASS Token-2022 gross-up of 9,900 net at 1% (program fee 100) — SDK fee 100, gross 10000
+PASS Token-2022 fee cap 5,000 on 1,000,000 — SDK fee 5000
+PASS LaunchLab FixedPriceCurve: second identical buy gets the same amount (price constant) — 35766666666666 vs 35766666666666
+PASS LaunchLab constant-product curve: second identical buy gets less (price rises) — 34612903225806 then 32449596774193
+PASS LaunchLab shareFeeRate 10_000 is 1% of the quote amount — fee 10000000
+
+2 FAILED
+EXIT 1

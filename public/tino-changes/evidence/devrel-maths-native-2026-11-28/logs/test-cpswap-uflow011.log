@@ -1,0 +1,108 @@
+$ cargo test -p raydium-cp-swap --lib uflow_011 -- --nocapture
+   Compiling raydium-cp-swap v0.2.0 (C:\Users\isich\AppData\Local\Temp\claude\963390a52654293a\4f9fa3c5-4dad-446e-9c8f-8dd8490062c3\scratchpad\upstream\raydium-cp-swap\programs\cp-swap)
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+5 | / construct_uint! {
+6 | |     pub struct U128(2);
+7 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+ 9 | / construct_uint! {
+10 | |     pub struct U256(4);
+11 | | }
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.30s
+     Running unittests src\lib.rs (<scratchpad>/target\debug\deps\raydium_cp_swap-2a53b4cc35376bb1.exe)
+running 1 test
+UFLOW-011 one trade 181404864741 vs ten slices 181389821918
+test cpmm_doc_regression::uflow_011_slicing_does_not_reduce_price_impact ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.00s
+EXIT 0

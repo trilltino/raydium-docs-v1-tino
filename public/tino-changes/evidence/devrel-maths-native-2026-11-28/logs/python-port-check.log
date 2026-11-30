@@ -1,0 +1,3 @@
+$ py scripts/check-devrel-maths.py --check
+99 vectors, 0 failed
+EXIT 0

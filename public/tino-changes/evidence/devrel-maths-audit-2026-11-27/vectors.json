@@ -1,0 +1,1503 @@
+{
+  "generated_by": "scripts/check-devrel-maths.py",
+  "date": "2026-11-27",
+  "arithmetic": "Python int (arbitrary precision) for every program path; fractions.Fraction or 100-digit decimal for idealised models",
+  "sources": {
+    "raydium-amm": "9c54069c6bd86d52cd6622705b98c274ee33ba4a",
+    "raydium-cp-swap": "3d69122790e97cd6aff24e8ba95940793773f58c",
+    "raydium-clmm": "6d7a0f82d2f293c553c69aaf943377367c6c4cc6",
+    "raydium-sdk-V2 0.2.85-alpha": "32a184eb0aea15ddbb485e24a1a73d3723fd94d6",
+    "raydium-sdk-V2 0.2.87-alpha": "44d856ae7cfd2a25fa3b62724a564502978d7589"
+  },
+  "not_executed": "No RPC, no transaction, no on-chain simulation. These are ports of public source, not runs of deployed programs.",
+  "vector_count": 99,
+  "failed_count": 0,
+  "vectors": [
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "swap fee",
+      "inputs": {
+        "amount_in": 1000000000
+      },
+      "expected": 2500000,
+      "actual": 2500000,
+      "pass": true,
+      "rounding_rule": "ceil(amount_in*25/10_000)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "amount_out",
+      "inputs": {
+        "coin": 1000000000000,
+        "pc": 2000000000000
+      },
+      "expected": 1993011970,
+      "actual": 1993011970,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "pc reserve after swap",
+      "inputs": {},
+      "expected": 1998006988030,
+      "actual": 1998006988030,
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "k after swap (first 10 significant digits)",
+      "inputs": {},
+      "expected": "2.000004995E24",
+      "actual": "2.000004995E24",
+      "pass": true,
+      "rounding_rule": "display",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "x2",
+      "inputs": {},
+      "expected": 1998004493014,
+      "actual": 1998004493014,
+      "pass": true,
+      "rounding_rule": "isqrt floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "y2",
+      "inputs": {},
+      "expected": 1000998749998,
+      "actual": 1000998749998,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "pnl_pc",
+      "inputs": {},
+      "expected": 299401,
+      "actual": 299401,
+      "pass": true,
+      "rounding_rule": "floor(diff*12/100)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "pnl_coin",
+      "inputs": {},
+      "expected": 150000,
+      "actual": 150000,
+      "pass": true,
+      "rounding_rule": "floor(diff*12/100)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-004",
+      "vector": "k after realisation (first 10 significant digits)",
+      "inputs": {},
+      "expected": "2.000004396E24",
+      "actual": "2.000004396E24",
+      "pass": true,
+      "rounding_rule": "display",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "k quadrupled: removed share of k-growth is not 12%",
+      "inputs": {
+        "K1/K0": 4
+      },
+      "expected": "0.155200",
+      "actual": "0.155200",
+      "pass": true,
+      "rounding_rule": "real-number model",
+      "note": "alpha + alpha(1-alpha)(r-1)/(r+1) with r=2"
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "asymmetric decimals settle without error (pc 6 dec, coin 9 dec)",
+      "inputs": {
+        "pc_dec": 6,
+        "coin_dec": 9
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "rounding_rule": "port",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "asymmetric decimals settle without error (pc 9 dec, coin 6 dec)",
+      "inputs": {
+        "pc_dec": 9,
+        "coin_dec": 6
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "rounding_rule": "port",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "dust growth books nothing",
+      "inputs": {
+        "amount_in": 3
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "rounding_rule": "both pnl amounts must be non-zero",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "baseline resets to current reserves when nothing is booked",
+      "inputs": {},
+      "expected": [
+        1999999999997,
+        1000000000003
+      ],
+      "actual": [
+        1999999999997,
+        1000000000003
+      ],
+      "pass": true,
+      "rounding_rule": "WithdrawPnl L1531-1532 with delta=0",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "k below baseline",
+      "inputs": {},
+      "expected": "CalcPnlError",
+      "actual": "CalcPnlError",
+      "pass": true,
+      "rounding_rule": "guard L189-191",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-001",
+      "vector": "2000 seeded random histories: no checked_sub panic",
+      "inputs": {
+        "seed": 20261127
+      },
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "rounding_rule": "port",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-011",
+      "vector": "SDK computeAmountIn vs program, 1 unit out",
+      "inputs": {
+        "amount_out": 1,
+        "in_reserve": 1000000007,
+        "out_reserve": 999999991
+      },
+      "expected": {
+        "program": 3,
+        "sdk": 1
+      },
+      "actual": {
+        "program": 3,
+        "sdk": 1
+      },
+      "pass": true,
+      "rounding_rule": "SDK floor/floor vs program ceil/ceil",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-011",
+      "vector": "SDK computeAmountIn vs program, worked-example size",
+      "inputs": {
+        "amount_out": 1993011970
+      },
+      "expected": {
+        "program": 1000000000,
+        "sdk": 999999998
+      },
+      "actual": {
+        "program": 1000000000,
+        "sdk": 999999998
+      },
+      "pass": true,
+      "rounding_rule": "SDK floor/floor vs program ceil/ceil",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-007",
+      "vector": "deposit paired side rounds up",
+      "inputs": {
+        "max_coin": 10000000,
+        "coin": 1000000007,
+        "pc": 2000000011
+      },
+      "expected": 20000000,
+      "actual": 20000000,
+      "pass": true,
+      "rounding_rule": "ceil (floor would give 19,999,999)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-007",
+      "vector": "deposit minted LP rounds down",
+      "inputs": {
+        "lp_amount": 1414213562
+      },
+      "expected": 14142135,
+      "actual": 14142135,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-007",
+      "vector": "withdraw coin rounds down",
+      "inputs": {
+        "burn": 1000000
+      },
+      "expected": 707106,
+      "actual": 707106,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "trade fee",
+      "inputs": {},
+      "expected": 2500000,
+      "actual": 2500000,
+      "pass": true,
+      "rounding_rule": "ceil",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "protocol fee",
+      "inputs": {},
+      "expected": 300000,
+      "actual": 300000,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "fund fee",
+      "inputs": {},
+      "expected": 100000,
+      "actual": 100000,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "amount_out",
+      "inputs": {},
+      "expected": 1993011970,
+      "actual": 1993011970,
+      "pass": true,
+      "rounding_rule": "floor(net*y/(x+net))",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "superseded form y - floor(x*y/(x+net)) rounds the output up",
+      "inputs": {},
+      "expected": 1993011971,
+      "actual": 1993011971,
+      "pass": true,
+      "rounding_rule": "old docs formula",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-005",
+      "vector": "swap check (x+net)(y-out) >= x*y",
+      "inputs": {},
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "rounding_rule": "require_gte constant_after >= constant_before",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "swap check product, first 15 significant digits",
+      "inputs": {},
+      "expected": "2.00000000000056E24",
+      "actual": "2.00000000000056E24",
+      "pass": true,
+      "rounding_rule": "display",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-004",
+      "vector": "k_next, first 10 significant digits",
+      "inputs": {},
+      "expected": "2.000004196E24",
+      "actual": "2.000004196E24",
+      "pass": true,
+      "rounding_rule": "display",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-006",
+      "vector": "combined input fee, creator 0.10%",
+      "inputs": {},
+      "expected": [
+        1000000,
+        2500000,
+        996500000
+      ],
+      "actual": [
+        1000000,
+        2500000,
+        996500000
+      ],
+      "pass": true,
+      "rounding_rule": "ceil once, split floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-007",
+      "vector": "program total input fee",
+      "inputs": {
+        "amount_in": 1000
+      },
+      "expected": 3,
+      "actual": 3,
+      "pass": true,
+      "rounding_rule": "ceil(1000*3000/1e6)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-007",
+      "vector": "SDK 0.2.85-alpha total input fee",
+      "inputs": {
+        "amount_in": 1000
+      },
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "rounding_rule": "ceil(2.5)+ceil(0.5)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-007",
+      "vector": "equal reserves: SDK 0.2.85 quotes 1 unit less",
+      "inputs": {
+        "reserves": "10^12 / 10^12"
+      },
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-007",
+      "vector": "10^9 in / 10^15 out: SDK 0.2.85 shortfall",
+      "inputs": {
+        "reserves": "10^9 / 10^15"
+      },
+      "expected": 999998,
+      "actual": 999998,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-007",
+      "vector": "SDK 0.2.85 total input fee is the program's or one unit more (4,000 seeded cases)",
+      "inputs": {
+        "seed": 20261127
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "rounding_rule": "ceil(a)+ceil(b) - ceil(a+b) in {0,1}",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-006",
+      "vector": "output-side creator fee",
+      "inputs": {
+        "gross_out": 1993011970,
+        "creator_fee_rate": 500
+      },
+      "expected": 996506,
+      "actual": 996506,
+      "pass": true,
+      "rounding_rule": "ceil(gross_out*rate/1e6)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-009",
+      "vector": "exact-output inverts exact-input (creator off)",
+      "inputs": {
+        "amount_out": 1993011970
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "rounding_rule": "ceil, ceil",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-009",
+      "vector": "exact-output, creator fee on output: gross-up before the curve",
+      "inputs": {
+        "amount_out": 1000000
+      },
+      "expected": 1000501,
+      "actual": 1000501,
+      "pass": true,
+      "rounding_rule": "ceil(out*1e6/(1e6-rate))",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-001",
+      "vector": "$1,000 at tier 0 with creator fee on input",
+      "inputs": {},
+      "expected": [
+        2500000,
+        500000,
+        25000,
+        475000
+      ],
+      "actual": [
+        2500000,
+        500000,
+        25000,
+        475000
+      ],
+      "pass": true,
+      "rounding_rule": "ceil total, floor split, floor share",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-002",
+      "vector": "share of 19 units at 5%",
+      "inputs": {
+        "creator_fee": 19,
+        "share_rate": 50000
+      },
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-002",
+      "vector": "share of 20 units at 5%",
+      "inputs": {
+        "creator_fee": 20,
+        "share_rate": 50000
+      },
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-010",
+      "vector": "initial LP minted for vaults 1000000000/2000000000",
+      "inputs": {
+        "vault_0": 1000000000,
+        "vault_1": 2000000000
+      },
+      "expected": 1414213462,
+      "actual": 1414213462,
+      "pass": true,
+      "rounding_rule": "floor(sqrt(v0*v1)) - 100",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-010",
+      "vector": "initial LP minted for vaults 10000/1",
+      "inputs": {
+        "vault_0": 10000,
+        "vault_1": 1
+      },
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "rounding_rule": "floor(sqrt(v0*v1)) - 100",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-010",
+      "vector": "initial LP minted for vaults 99/101",
+      "inputs": {
+        "vault_0": 99,
+        "vault_1": 101
+      },
+      "expected": "InitLpAmountTooLess",
+      "actual": "InitLpAmountTooLess",
+      "pass": true,
+      "rounding_rule": "floor(sqrt(v0*v1)) - 100",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-011",
+      "vector": "deposit ceiling does not lift a zero side",
+      "inputs": {
+        "lp": 1,
+        "supply": 1000000000,
+        "v0": 3000000000,
+        "v1": 100000000
+      },
+      "expected": [
+        3,
+        0
+      ],
+      "actual": [
+        3,
+        0
+      ],
+      "pass": true,
+      "rounding_rule": "ceil only when floor > 0",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "sqrt price at tick 0",
+      "inputs": {},
+      "expected": 18446744073709551616,
+      "actual": 18446744073709551616,
+      "pass": true,
+      "rounding_rule": "tick_math",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "worked example: partial step fee = remaining - amount_in",
+      "inputs": {
+        "L": 1000000,
+        "amount": 1000,
+        "fee_rate": 500
+      },
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "rounding_rule": "remaining - amount_in",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "worked example: amount_out",
+      "inputs": {},
+      "expected": 998,
+      "actual": 998,
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "worked example: token0 needed to reach tick -60",
+      "inputs": {},
+      "expected": 3005,
+      "actual": 3005,
+      "pass": true,
+      "rounding_rule": "ceil",
+      "note": "the page shows about 3004.4 as a real number; the program rounds the input up"
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "with L = 1e6 * 2^64 the step cannot move the price: whole input becomes fee",
+      "inputs": {},
+      "expected": {
+        "amount_in": 0,
+        "amount_out": 0,
+        "fee": 1000
+      },
+      "actual": {
+        "amount_in": 0,
+        "amount_out": 0,
+        "fee": 1000
+      },
+      "pass": true,
+      "rounding_rule": "fee = remaining - amount_in",
+      "note": "the page states this L but computes with L = 1,000,000"
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "full step, fee on input",
+      "inputs": {
+        "amount_in": 349838562
+      },
+      "expected": 876789,
+      "actual": 876789,
+      "pass": true,
+      "rounding_rule": "ceil(amount_in*f/(1e6-f))",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "exact-input, fee on output, partial step charges the full input",
+      "inputs": {},
+      "expected": 1000000,
+      "actual": 1000000,
+      "pass": true,
+      "rounding_rule": "amount_in = amount_remaining",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "exact-output, fee on input",
+      "inputs": {
+        "amount_in": 1000002
+      },
+      "expected": 2507,
+      "actual": 2507,
+      "pass": true,
+      "rounding_rule": "ceil(amount_in*f/(1e6-f))",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-002",
+      "vector": "exact-output, fee on output: net output equals request",
+      "inputs": {},
+      "expected": 1000000,
+      "actual": 1000000,
+      "pass": true,
+      "rounding_rule": "gross = ceil(out*1e6/(1e6-f)); fee = ceil(gross*f/1e6), capped",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-003",
+      "vector": "fee split, tier 0.25% fee 1,001 units",
+      "inputs": {},
+      "expected": {
+        "protocol": 120,
+        "fund": 40
+      },
+      "actual": {
+        "protocol": 120,
+        "fund": 40
+      },
+      "pass": true,
+      "rounding_rule": "floor",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-003",
+      "vector": "no active liquidity: LP portion goes to protocol",
+      "inputs": {},
+      "expected": 961,
+      "actual": 961,
+      "pass": true,
+      "rounding_rule": "spilt_fees else-branch",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "dynamic surcharge va=0 ts=60",
+      "inputs": {
+        "dfc": 1736
+      },
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "dynamic surcharge va=10000 ts=60",
+      "inputs": {
+        "dfc": 1736
+      },
+      "expected": 63,
+      "actual": 63,
+      "pass": true,
+      "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "dynamic surcharge va=200000 ts=60",
+      "inputs": {
+        "dfc": 1736
+      },
+      "expected": 24999,
+      "actual": 24999,
+      "pass": true,
+      "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "dynamic surcharge va=35000 ts=1",
+      "inputs": {
+        "dfc": 1736
+      },
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "dynamic surcharge clamps at 10%",
+      "inputs": {
+        "va": 500000,
+        "ts": 60,
+        "dfc": 99999
+      },
+      "expected": 100000,
+      "actual": 100000,
+      "pass": true,
+      "rounding_rule": "min(.., 100_000)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "dynamic surcharge rounds a tiny value up to 1",
+      "inputs": {
+        "va": 1,
+        "ts": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "pass": true,
+      "rounding_rule": "ceil",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "update_reference at dt=29",
+      "inputs": {
+        "filter": 30,
+        "decay": 900
+      },
+      "expected": "no update",
+      "actual": "no update",
+      "pass": true,
+      "rounding_rule": "< filter: none; < decay: decay; else reset",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "update_reference at dt=30",
+      "inputs": {
+        "filter": 30,
+        "decay": 900
+      },
+      "expected": "decay",
+      "actual": "decay",
+      "pass": true,
+      "rounding_rule": "< filter: none; < decay: decay; else reset",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "update_reference at dt=31",
+      "inputs": {
+        "filter": 30,
+        "decay": 900
+      },
+      "expected": "decay",
+      "actual": "decay",
+      "pass": true,
+      "rounding_rule": "< filter: none; < decay: decay; else reset",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "update_reference at dt=899",
+      "inputs": {
+        "filter": 30,
+        "decay": 900
+      },
+      "expected": "decay",
+      "actual": "decay",
+      "pass": true,
+      "rounding_rule": "< filter: none; < decay: decay; else reset",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "update_reference at dt=900",
+      "inputs": {
+        "filter": 30,
+        "decay": 900
+      },
+      "expected": "reset",
+      "actual": "reset",
+      "pass": true,
+      "rounding_rule": "< filter: none; < decay: decay; else reset",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "update_reference at dt=901",
+      "inputs": {
+        "filter": 30,
+        "decay": 900
+      },
+      "expected": "reset",
+      "actual": "reset",
+      "pass": true,
+      "rounding_rule": "< filter: none; < decay: decay; else reset",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "decay floors vol_ref",
+      "inputs": {
+        "vol_acc": 123457,
+        "rf": 5000
+      },
+      "expected": 61728,
+      "actual": 61728,
+      "pass": true,
+      "rounding_rule": "floor(vol_acc*rf/10_000)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "tick_spacing_index(-1, 60)",
+      "inputs": {},
+      "expected": -1,
+      "actual": -1,
+      "pass": true,
+      "rounding_rule": "floor division",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "tick_spacing_index(-60, 60)",
+      "inputs": {},
+      "expected": -1,
+      "actual": -1,
+      "pass": true,
+      "rounding_rule": "floor division",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "tick_spacing_index(-61, 60)",
+      "inputs": {},
+      "expected": -2,
+      "actual": -2,
+      "pass": true,
+      "rounding_rule": "floor division",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "tick_spacing_index(59, 60)",
+      "inputs": {},
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "rounding_rule": "floor division",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "tick_spacing_index(-120, 60)",
+      "inputs": {},
+      "expected": -2,
+      "actual": -2,
+      "pass": true,
+      "rounding_rule": "floor division",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-007",
+      "vector": "tick_spacing_index(-121, 60)",
+      "inputs": {},
+      "expected": -3,
+      "actual": -3,
+      "pass": true,
+      "rounding_rule": "floor division",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-010",
+      "vector": "default bitmap reaches MAX_TICK at spacing 15",
+      "inputs": {
+        "MAX_TICK": 443636
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true,
+      "rounding_rule": "512*60*s",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-010",
+      "vector": "default bitmap falls short at spacing 14",
+      "inputs": {},
+      "expected": false,
+      "actual": false,
+      "pass": true,
+      "rounding_rule": "512*60*s",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-006",
+      "vector": "partial settle, inexact division holds back 1 unit",
+      "inputs": {
+        "settle_base": 1000,
+        "tick_ratio": "floor(2^64/3)",
+        "order_ratio": "2^64"
+      },
+      "expected": {
+        "ideal_remaining": 333,
+        "effective_filled": 666,
+        "exact": false
+      },
+      "actual": {
+        "ideal_remaining": 333,
+        "effective_filled": 666,
+        "exact": false
+      },
+      "pass": true,
+      "rounding_rule": "floor remaining; -1 when inexact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-006",
+      "vector": "partial settle, exact division",
+      "inputs": {
+        "tick_ratio": "2^63"
+      },
+      "expected": {
+        "ideal_remaining": 500,
+        "effective_filled": 500,
+        "exact": true
+      },
+      "actual": {
+        "ideal_remaining": 500,
+        "effective_filled": 500,
+        "exact": true
+      },
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-002",
+      "vector": "CPMM 30-day fee income",
+      "inputs": {
+        "volume": 150000000,
+        "tvl": 50000000,
+        "stake": 10000
+      },
+      "expected": "63",
+      "actual": "63",
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-002",
+      "vector": "AMM v4 30-day fee income",
+      "inputs": {
+        "tvl": 30000000
+      },
+      "expected": "110",
+      "actual": "110",
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-002",
+      "vector": "CPMM simple APR",
+      "inputs": {},
+      "expected": "0.07665",
+      "actual": "0.07665",
+      "pass": true,
+      "rounding_rule": "exact rational 1533/20000",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-002",
+      "vector": "AMM v4 simple APR (3 dp of percent)",
+      "inputs": {},
+      "expected": "13.383",
+      "actual": "13.383",
+      "pass": true,
+      "rounding_rule": "exact rational 803/6000 = 13.38333...%",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-001",
+      "vector": "CPMM tier-0 LP share of volume",
+      "inputs": {
+        "trade_fee_rate": 2500,
+        "protocol": 120000,
+        "fund": 40000
+      },
+      "expected": "21/10000",
+      "actual": "21/10000",
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-001",
+      "vector": "AMM v4 default LP economic equivalent",
+      "inputs": {
+        "swap_fee": "25/10000",
+        "pnl": "12/100"
+      },
+      "expected": "11/5000",
+      "actual": "11/5000",
+      "pass": true,
+      "rounding_rule": "first-order approximation",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-007",
+      "vector": "LaunchLab UI referral shareFeeRate",
+      "inputs": {
+        "shareFeeRate": 10000
+      },
+      "expected": "1/100",
+      "actual": "1/100",
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-AMMV4-005",
+      "vector": "fee visualisation: 12% of $2.50",
+      "inputs": {},
+      "expected": "0.3",
+      "actual": "0.3",
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-013",
+      "vector": "vesting start: 2027-01-01 + 180 days",
+      "inputs": {},
+      "expected": "2027-06-30",
+      "actual": "2027-06-30",
+      "pass": true,
+      "rounding_rule": "calendar",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-013",
+      "vector": "first claim: start + 90 days",
+      "inputs": {},
+      "expected": "2027-09-28",
+      "actual": "2027-09-28",
+      "pass": true,
+      "rounding_rule": "calendar",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-013",
+      "vector": "second claim: start + 270 days",
+      "inputs": {},
+      "expected": "2028-03-26",
+      "actual": "2028-03-26",
+      "pass": true,
+      "rounding_rule": "calendar",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-013",
+      "vector": "unlocked at 90 days, nearest and floor",
+      "inputs": {
+        "share": 70000000
+      },
+      "expected": [
+        17260274,
+        17260273
+      ],
+      "actual": [
+        17260274,
+        17260273
+      ],
+      "pass": true,
+      "rounding_rule": "program rounding not public",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-013",
+      "vector": "unlocked at 270 days, nearest and floor",
+      "inputs": {},
+      "expected": [
+        51780822,
+        51780821
+      ],
+      "actual": [
+        51780822,
+        51780821
+      ],
+      "pass": true,
+      "rounding_rule": "program rounding not public",
+      "note": ""
+    },
+    {
+      "entry": "MATH-UFLOW-013",
+      "vector": "second delta is 34,520,548 under either rounding",
+      "inputs": {},
+      "expected": [
+        34520548,
+        34520548
+      ],
+      "actual": [
+        34520548,
+        34520548
+      ],
+      "pass": true,
+      "rounding_rule": "difference",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-001",
+      "vector": "price step at tick spacing 1 (percent, 2 dp)",
+      "inputs": {
+        "spacing": 1
+      },
+      "expected": "0.01",
+      "actual": "0.01",
+      "pass": true,
+      "rounding_rule": "1.0001^spacing - 1",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-001",
+      "vector": "price step at tick spacing 10 (percent, 2 dp)",
+      "inputs": {
+        "spacing": 10
+      },
+      "expected": "0.10",
+      "actual": "0.10",
+      "pass": true,
+      "rounding_rule": "1.0001^spacing - 1",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-001",
+      "vector": "price step at tick spacing 60 (percent, 2 dp)",
+      "inputs": {
+        "spacing": 60
+      },
+      "expected": "0.60",
+      "actual": "0.60",
+      "pass": true,
+      "rounding_rule": "1.0001^spacing - 1",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CLMM-001",
+      "vector": "price step at tick spacing 120 (percent, 2 dp)",
+      "inputs": {
+        "spacing": 120
+      },
+      "expected": "1.21",
+      "actual": "1.21",
+      "pass": true,
+      "rounding_rule": "1.0001^spacing - 1",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-015",
+      "vector": "priority fee at 10,000 uLamports/CU for 25,000 CU",
+      "inputs": {},
+      "expected": 250,
+      "actual": 250,
+      "pass": true,
+      "rounding_rule": "ceil(price*limit/1e6)",
+      "note": ""
+    },
+    {
+      "entry": "MATH-CPMM-015",
+      "vector": "CU price at which priority equals the 5,000-lamport base fee",
+      "inputs": {},
+      "expected": 200000,
+      "actual": 200000,
+      "pass": true,
+      "rounding_rule": "exact",
+      "note": ""
+    }
+  ],
+  "summary": {
+    "amm_v4": {
+      "worked_example": {
+        "k0": 2000000000000000000000000,
+        "k1": 2000004995018030000000000,
+        "k_after_integer": 2000004395616625705650000,
+        "k_after_idealised_sqrt_model": "2000004395615537057703683",
+        "k_after_if_exactly_12pct_of_k_growth_removed": "2000004395615866400000000",
+        "gap_k_lin_minus_k_s": "329342296317",
+        "removed_fraction_of_k_growth_integer": "0.119999847987",
+        "settlement": {
+          "sys_decimal_value": 1000000,
+          "x1": 1998006988030,
+          "y1": 1001000000000,
+          "x2_power": 3992021954105894105894105,
+          "x2": 1998004493014,
+          "y2": 1000998749998,
+          "diff_x": 2495016,
+          "diff_y": 1250002,
+          "restored_diff_pc": 2495016,
+          "restored_diff_coin": 1250002,
+          "pc_pnl_amount": 299401,
+          "coin_pnl_amount": 150000,
+          "booked": true,
+          "delta_x": 299401,
+          "delta_y": 150000,
+          "pool_pc_after": 1998006688629,
+          "pool_coin_after": 1000999850000,
+          "baseline_after_x": 1998006688629,
+          "baseline_after_y": 1000999850000
+        },
+        "protocol_value_in_pc_units_at_post_swap_price": "598803",
+        "twelve_pct_of_fee_in_pc_units_at_post_swap_price": "598803"
+      },
+      "idealised_removed_fraction_table": [
+        {
+          "k_growth": "0.01%",
+          "sqrt_k_ratio_r": "1.000049999",
+          "fraction_of_k_growth_removed": "0.120003",
+          "fraction_of_sqrt_k_growth_removed": "0.12"
+        },
+        {
+          "k_growth": "1%",
+          "sqrt_k_ratio_r": "1.004987562",
+          "fraction_of_k_growth_removed": "0.120263",
+          "fraction_of_sqrt_k_growth_removed": "0.12"
+        },
+        {
+          "k_growth": "10%",
+          "sqrt_k_ratio_r": "1.048808848",
+          "fraction_of_k_growth_removed": "0.122516",
+          "fraction_of_sqrt_k_growth_removed": "0.12"
+        },
+        {
+          "k_growth": "100%",
+          "sqrt_k_ratio_r": "1.414213562",
+          "fraction_of_k_growth_removed": "0.138118",
+          "fraction_of_sqrt_k_growth_removed": "0.12"
+        },
+        {
+          "k_growth": "300%",
+          "sqrt_k_ratio_r": "2.000000000",
+          "fraction_of_k_growth_removed": "0.155200",
+          "fraction_of_sqrt_k_growth_removed": "0.12"
+        }
+      ],
+      "asymmetric_decimals": [
+        {
+          "case": "pc 6 dec, coin 9 dec",
+          "settlement": {
+            "sys_decimal_value": 1000000000,
+            "x1": 150373601165000,
+            "y1": 1002490675598,
+            "x2_power": 22499999973860105996129746158,
+            "x2": 149999999912867,
+            "y2": 1000000000580,
+            "diff_x": 373601252133,
+            "diff_y": 2490675018,
+            "restored_diff_pc": 373601252,
+            "restored_diff_coin": 2490675018,
+            "pc_pnl_amount": 44832150,
+            "coin_pnl_amount": 298881002,
+            "booked": true,
+            "delta_x": 44832150255,
+            "delta_y": 298881002,
+            "pool_pc_after": 150328769015,
+            "pool_coin_after": 1002191794596,
+            "baseline_after_x": 150328769014745,
+            "baseline_after_y": 1002191794596
+          },
+          "fraction_of_k_growth_removed_integer": "0.120131344",
+          "k_after_integer": 150658258798550409242940,
+          "k_after_idealised": "150658258798285830615263",
+          "k_after_if_exactly_12pct": "150658357061124443887070"
+        },
+        {
+          "case": "pc 9 dec, coin 6 dec",
+          "settlement": {
+            "sys_decimal_value": 1000000000,
+            "x1": 150373630950029,
+            "y1": 1002490671000,
+            "x2_power": 22500004533712364092413584165,
+            "x2": 150000015112373,
+            "y2": 999999899250,
+            "diff_x": 373615837656,
+            "diff_y": 2490771750,
+            "restored_diff_pc": 373615837656,
+            "restored_diff_coin": 2490771,
+            "pc_pnl_amount": 44833900518,
+            "coin_pnl_amount": 298892,
+            "booked": true,
+            "delta_x": 44833900518,
+            "delta_y": 298892610,
+            "pool_pc_after": 150328797049511,
+            "pool_coin_after": 1002191779,
+            "baseline_after_x": 150328797049511,
+            "baseline_after_y": 1002191778390
+          },
+          "fraction_of_k_growth_removed_integer": "0.120131227",
+          "k_after_integer": 150658284549979380170069,
+          "k_after_idealised": "150658284458293548905093",
+          "k_after_if_exactly_12pct": "150658382728784826917924"
+        }
+      ],
+      "dust_case": {
+        "swap_out": 3,
+        "settlement": {
+          "sys_decimal_value": 1000000,
+          "x1": 1999999999997,
+          "y1": 1000000000003,
+          "x2_power": 3999999999982000000000053,
+          "x2": 1999999999995,
+          "y2": 1000000000001,
+          "diff_x": 2,
+          "diff_y": 2,
+          "restored_diff_pc": 2,
+          "restored_diff_coin": 2,
+          "pc_pnl_amount": 0,
+          "coin_pnl_amount": 0,
+          "booked": false,
+          "delta_x": 0,
+          "delta_y": 0,
+          "pool_pc_after": 1999999999997,
+          "pool_coin_after": 1000000000003,
+          "baseline_after_x": 1999999999997,
+          "baseline_after_y": 1000000000003
+        }
+      },
+      "random_histories": {
+        "cases": 2000,
+        "seed": 20261127,
+        "panics": 0,
+        "worst_relative_gap_booked_pc_vs_idealised_when_ideal_gt_100_units": "9.551e-08"
+      },
+      "sdk_compute_amount_in": [
+        {
+          "amount_out": 1993011970,
+          "in_reserve": 1000000000000,
+          "out_reserve": 2000000000000,
+          "program_amount_in": 1000000000,
+          "sdk_amount_in": 999999998,
+          "program_before_fee": 997500000,
+          "sdk_before_fee": 997499999
+        },
+        {
+          "amount_out": 1,
+          "in_reserve": 1000000007,
+          "out_reserve": 999999991,
+          "program_amount_in": 3,
+          "sdk_amount_in": 1,
+          "program_before_fee": 2,
+          "sdk_before_fee": 1
+        },
+        {
+          "amount_out": 12345,
+          "in_reserve": 5000000,
+          "out_reserve": 7000000,
+          "program_amount_in": 8857,
+          "sdk_amount_in": 8855,
+          "program_before_fee": 8834,
+          "sdk_before_fee": 8833
+        }
+      ]
+    },
+    "cpmm": {
+      "sdk_0285_one_unit_higher_cases_of_4000": 1963,
+      "sdk_0287_note": "SDK 0.2.87-alpha source (44d856a) computes totalFee = tradingFee(in, trade+creator), creatorFee = splitCreatorFee(totalFee, ...), the same operations as the program port; no separate port is kept here because the operations are identical.",
+      "sdk_0285_vs_program_tier0_1000_units": {
+        "program": {
+          "trade_fee": 3,
+          "creator_fee": 0,
+          "protocol_fee": 0,
+          "fund_fee": 0,
+          "net_in": 997,
+          "swapped": 996,
+          "out": 996,
+          "new_x": 1000000000997,
+          "new_y": 999999999004
+        },
+        "sdk_0285": {
+          "trade_fee": 3,
+          "creator_fee": 1,
+          "net_in": 996,
+          "out": 995
+        }
+      }
+    },
+    "clmm": {
+      "sqrt_price_tick_minus_60_x64": 18391489527427966291,
+      "sqrt_price_tick_minus_60": "0.997004645",
+      "worked_example_step": {
+        "sqrt_next": 18428334167875843649,
+        "reached_target": false,
+        "amount_in": 999,
+        "amount_out": 998,
+        "fee": 1
+      },
+      "worked_example_amount0_to_tick_minus_60_ceil": 3005,
+      "worked_example_if_L_is_1e6_times_2_64": {
+        "sqrt_next": 18446744073709551616,
+        "reached_target": false,
+        "amount_in": 0,
+        "amount_out": 0,
+        "fee": 1000
+      },
+      "fee_branches": {
+        "full_step_fee_on_input": {
+          "sqrt_next": 13665889095192207607,
+          "reached_target": true,
+          "amount_in": 349838562,
+          "amount_out": 259170667,
+          "fee": 876789
+        },
+        "exact_in_fee_on_output_partial": {
+          "sqrt_next": 18446725626983924633,
+          "reached_target": false,
+          "amount_in": 1000000,
+          "amount_out": 997499,
+          "fee": 2500
+        },
+        "exact_out_fee_on_input": {
+          "sqrt_next": 18446725626965477906,
+          "reached_target": false,
+          "amount_in": 1000002,
+          "amount_out": 1000000,
+          "fee": 2507
+        },
+        "exact_out_fee_on_output": {
+          "sqrt_next": 18446725580719490513,
+          "reached_target": false,
+          "amount_in": 1002509,
+          "amount_out": 1000000,
+          "fee": 2507
+        }
+      }
+    },
+    "user_flows": {
+      "cpmm_apr_exact": "1533/20000",
+      "amm_v4_apr_exact": "803/6000"
+    }
+  }
+}

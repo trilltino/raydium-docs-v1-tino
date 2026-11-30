@@ -1,0 +1,468 @@
+$ cargo test --lib  (commit 9c54069c6bd86d52cd6622705b98c274ee33ba4a)
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   C:\Users\isich\AppData\Local\Temp\claude\963390a52654293a\4f9fa3c5-4dad-446e-9c8f-8dd8490062c3\scratchpad\upstream\raydium-amm\program\Cargo.toml
+workspace: C:\Users\isich\AppData\Local\Temp\claude\963390a52654293a\4f9fa3c5-4dad-446e-9c8f-8dd8490062c3\scratchpad\upstream\raydium-amm\Cargo.toml
+warning: unexpected `cfg` condition value: `custom-heap`
+  --> program\src\entrypoint.rs:13:1
+   |
+13 | entrypoint!(process_instruction);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `client`, `default`, `devnet`, `no-entrypoint`, `program`, and `testnet`
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::custom_heap_default` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: `#[warn(unexpected_cfgs)]` on by default
+   = note: this warning originates in the macro `$crate::custom_heap_default` which comes from the expansion of the macro `entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `solana`
+  --> program\src\entrypoint.rs:13:1
+   |
+13 | entrypoint!(process_instruction);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `psp`, `psx`, `qnx`, `qurt`, `redox`, `rtems`, and `solaris` and 15 more
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::custom_heap_default` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the macro `$crate::custom_heap_default` which comes from the expansion of the macro `entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `custom-panic`
+  --> program\src\entrypoint.rs:13:1
+   |
+13 | entrypoint!(process_instruction);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `feature` are: `client`, `default`, `devnet`, `no-entrypoint`, `program`, and `testnet`
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::custom_panic_default` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the macro `$crate::custom_panic_default` which comes from the expansion of the macro `entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unexpected `cfg` condition value: `solana`
+  --> program\src\entrypoint.rs:13:1
+   |
+13 | entrypoint!(process_instruction);
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_os` are: `aix`, `amdhsa`, `android`, `cuda`, `cygwin`, `dragonfly`, `emscripten`, `espidf`, `freebsd`, `fuchsia`, `haiku`, `helenos`, `hermit`, `horizon`, `hurd`, `illumos`, `ios`, `l4re`, `linux`, `lynxos178`, `macos`, `managarm`, `motor`, `netbsd`, `none`, `nto`, `nuttx`, `openbsd`, `psp`, `psx`, `qnx`, `qurt`, `redox`, `rtems`, and `solaris` and 15 more
+   = note: using a cfg inside a macro will use the cfgs from the destination crate and not the ones from the defining crate
+   = help: try referring to `$crate::custom_panic_default` crate for guidance on how handle this unexpected cfg
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+   = note: this warning originates in the macro `$crate::custom_panic_default` which comes from the expansion of the macro `entrypoint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: macro invocations at the end of a block are treated as expressions
+   = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: `#[warn(semicolon_in_expressions_from_non_local_macros)]` (part of `#[warn(future_incompatible)]`) on by default
+   = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trailing semicolon in macro used in expression position
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: macro invocations at the end of a block are treated as expressions
+   = note: to ignore the value produced by the macro, add a semicolon after the invocation of `uint_full_mul_reg`
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #79813 <https://github.com/rust-lang/rust/issues/79813>
+   = note: this warning originates in the macro `$crate::uint_full_mul_reg` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: `#[warn(deprecated)]` on by default
+   = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::isize::MAX`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::uint_overflowing_binop` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated constant `std::u128::MAX`: replaced by the `MAX` associated constant on this type
+   --> program\src\state.rs:144:40
+    |
+144 |             free_slot_bits: std::u128::MAX,
+    |                                        ^^^
+
+warning: use of deprecated constant `std::u128::MAX`: replaced by the `MAX` associated constant on this type
+   --> program\src\state.rs:176:42
+    |
+176 |         self.free_slot_bits = std::u128::MAX;
+    |                                          ^^^
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:11:1
+   |
+11 | / construct_uint! {
+12 | |     pub struct U256(4);
+13 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::construct_uint` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl usize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl u64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i8>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i16>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i32>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl isize>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i64>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `$crate::impl_try_from_for_primitive` which comes from the expansion of the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated associated function `core::num::<impl i128>::max_value`: replaced by the `MAX` associated constant on this type
+  --> program\src\math.rs:14:1
+   |
+14 | / construct_uint! {
+15 | |     pub struct U128(2);
+16 | | }
+   | |_^
+   |
+   = note: this warning originates in the macro `construct_uint` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: non-local `impl` definition, `impl` blocks should be written at the same level as their item
+ --> program\src\error.rs:8:35
+  |
+8 | #[derive(Clone, Debug, Eq, Error, FromPrimitive, PartialEq)]
+  |                                   ^------------
+  |                                   |
+  |                                   `FromPrimitive` is not local
+  |                                   move the `impl` block outside of this constant `_IMPL_NUM_FromPrimitive_FOR_AmmError`
+9 | pub enum AmmError {
+  |          -------- `AmmError` is not local
+  |
+  = note: the derive macro `FromPrimitive` defines the non-local `impl`, and may need to be changed
+  = note: the derive macro `FromPrimitive` may come from an old version of the `num_derive` crate, try updating your dependency with `cargo update -p num_derive`
+  = note: an `impl` is never scoped, even when it is nested inside an item, as it may impact type checking outside of that item, which can be the case if neither the trait or the self type are at the same nesting level as the `impl`
+  = note: items in an anonymous const item (`const _: () = { ... }`) are treated as in the same scope as the anonymous const's declaration for the purpose of this lint
+  = note: `#[warn(non_local_definitions)]` on by default
+  = note: this warning originates in the derive macro `FromPrimitive` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `raydium_amm` (lib test) generated 43 warnings (3 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running unittests src\lib.rs (<scratchpad>/target\debug\deps\raydium_amm-9576252fb1c4232d.exe)
+
+running 22 tests
+test instruction::test_withdraw_excess_lamports_helper::test_withdraw_excess_lamports_helper_account_layout ... ok
+test processor::amm_v4_doc_regression::ammv4_001_dust_books_nothing_and_k_below_baseline_errors ... ok
+test processor::amm_v4_doc_regression::ammv4_001_asymmetric_decimals ... ok
+test processor::amm_v4_doc_regression::ammv4_001_k_quadrupled ... ok
+test processor::amm_v4_doc_regression::ammv4_004_worked_example ... ok
+test processor::amm_v4_doc_regression::ammv4_007_deposit_withdraw_rounding ... ok
+test processor::amm_v4_doc_regression::ammv4_008_exact_output ... ok
+test processor::config_feature::amm_owner::test_id ... ok
+test processor::config_feature::collect_lamports::test_id ... ok
+test processor::amm_v4_doc_regression::ammv4_009_fibonacci ... ok
+test processor::config_feature::create_pool_fee_address::test_id ... ok
+test processor::config_feature::openbook_program::test_id ... ok
+test processor::test::test_calc_pnl_precision ... ok
+test processor::config_feature::referrer_pc_wallet::test_id ... ok
+test processor::amm_v4_doc_regression::ammv4_008_exact_output_round_trip ... ok
+test state::test::test_target_info_layout ... ok
+test processor::test::test_calc_take_pnl ... FAILED
+test processor::test::test_swap_base_in ... ok
+test processor::amm_v4_doc_regression::ammv4_parity_dump ... ok
+test state::test::test_amm_info_layout ... ok
+test test_id ... ok
+test processor::amm_v4_doc_regression::ammv4_001_random_histories_settle ... ok
+
+failures:
+
+---- processor::test::test_calc_take_pnl stdout ----
+calc_take_pnl error x:1343675125663, y:1178375344937930000000, calc_pnl_x:900000000000000, calc_pnl_y:150000000000000000000000000
+
+thread 'processor::test::test_calc_take_pnl' (9268) panicked at program\src\processor.rs:3086:10:
+called `Result::unwrap()` on an `Err` value: Custom(37)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    processor::test::test_calc_take_pnl
+
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+error: test failed, to rerun pass `--lib`
+EXIT 101

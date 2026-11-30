@@ -1,0 +1,2258 @@
+{
+  "generated_by": "scripts/build-devrel-math-page.py",
+  "date": "2026-11-27",
+  "page": "docs/en/resources/devrel-edits/math-and-fee-corrections.mdx",
+  "repository": {
+    "origin": "trilltino/raydium-docs-v1-tino",
+    "upstream": "raydium-io/raydium-docs-v1",
+    "branch": "main",
+    "head": "5c612ee0c500b035676a5102c11f723ddce5ecc1",
+    "working_tree": "dirty (uncommitted 2026-11-26 SDK pin follow-up plus this audit)",
+    "baseline_68f5fdaf_present": true
+  },
+  "pass_bases": {
+    "amm": "d6526b64",
+    "cpmm": "68f5fdaf",
+    "clmm": "98a7fbc0",
+    "uflow": "c9b105a1"
+  },
+  "vectors_file": "public/tino-changes/evidence/devrel-maths-audit-2026-11-27/vectors.json",
+  "entries": [
+    {
+      "id": "MATH-AMMV4-001",
+      "title": "Protocol PnL settlement and its effect on k",
+      "product": "AMM v4",
+      "classification": "Economic and fee-accounting semantic correction; likely mathematical defect in the old text; one sentence of the new text modified during this audit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/math.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L159-L281",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1495-L1532",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/math.rs#L50-L104",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L737-L745"
+      ],
+      "rounding_rule": "`U256` for `calc_pnl_x \u00d7 calc_pnl_y \u00d7 x / y`; `integer_sqrt` floors; `y2`, restoration and the PnL multiplication all floor",
+      "edge_conditions": "Books nothing unless both restored PnL amounts are non-zero, then still resets the baseline to the current reserves, so that growth is never booked. Fails with `CalcPnlError` if `x \u00b7 y` is below the baseline product. The seeded random histories found no path where `x2 > x` (a `checked_sub` panic).",
+      "vectors": [
+        {
+          "vector": "k quadrupled: removed share of k-growth is not 12%",
+          "inputs": {
+            "K1/K0": 4
+          },
+          "expected": "0.155200",
+          "actual": "0.155200",
+          "pass": true,
+          "rounding_rule": "real-number model"
+        },
+        {
+          "vector": "asymmetric decimals settle without error (pc 6 dec, coin 9 dec)",
+          "inputs": {
+            "pc_dec": 6,
+            "coin_dec": 9
+          },
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "rounding_rule": "port"
+        },
+        {
+          "vector": "asymmetric decimals settle without error (pc 9 dec, coin 6 dec)",
+          "inputs": {
+            "pc_dec": 9,
+            "coin_dec": 6
+          },
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "rounding_rule": "port"
+        },
+        {
+          "vector": "dust growth books nothing",
+          "inputs": {
+            "amount_in": 3
+          },
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "rounding_rule": "both pnl amounts must be non-zero"
+        },
+        {
+          "vector": "baseline resets to current reserves when nothing is booked",
+          "inputs": {},
+          "expected": [
+            1999999999997,
+            1000000000003
+          ],
+          "actual": [
+            1999999999997,
+            1000000000003
+          ],
+          "pass": true,
+          "rounding_rule": "WithdrawPnl L1531-1532 with delta=0"
+        },
+        {
+          "vector": "k below baseline",
+          "inputs": {},
+          "expected": "CalcPnlError",
+          "actual": "CalcPnlError",
+          "pass": true,
+          "rounding_rule": "guard L189-191"
+        },
+        {
+          "vector": "2000 seeded random histories: no checked_sub panic",
+          "inputs": {
+            "seed": 20261127
+          },
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "rounding_rule": "port"
+        }
+      ],
+      "evidence": "Source-inspected at the pinned commit, which is also the 2026-11-27 upstream HEAD. Numerically reproduced with an exact-integer port: the worked example, both reserve orientations with 6/9 and 9/6 decimals, a dust case, a below-baseline case and 2,000 seeded random swap histories.",
+      "not_available": "No deployed-binary or hash comparison, so source/deployment equivalence is not established. No on-chain simulation.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-002",
+      "title": "Fee convention: the 0.03% protocol and 0.22% LP figures are economic equivalents",
+      "product": "AMM v4",
+      "classification": "Economic and fee-accounting semantic correction; unsupported empirical claim removed (2026-11-23); point-in-time observation (2026-11-20 sample)",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/fees.mdx",
+        "docs/en/products/amm-v4/math.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L199-L254",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/state.rs#L455-L461",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2689-L2696"
+      ],
+      "rounding_rule": "Not applicable to the equivalence itself; see MATH-AMMV4-001 for the booked amounts",
+      "edge_conditions": "Settlement timing: the protocol share is measured over all growth since the last baseline, so it is not attributable to individual swaps.",
+      "vectors": [],
+      "evidence": "Source-inspected. Economic equivalence numerically reproduced on the worked example. The 3,559-pool sample is the saved 2026-11-20 evidence in `public/tino-changes/evidence/amm-v4-2026-11-20/`; it was not re-run.",
+      "not_available": "No per-pool fee census beyond the 2026-11-20 sample.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-003",
+      "title": "The protocol share is booked in both tokens, from growth",
+      "product": "AMM v4",
+      "classification": "Economic and fee-accounting semantic correction; wording modified during this audit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/fees.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L228-L266",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1970-L1975"
+      ],
+      "rounding_rule": "Swap fee `ceil`; booked PnL `floor`",
+      "edge_conditions": "See MATH-AMMV4-001 for the zero guard.",
+      "vectors": [],
+      "evidence": "Source-inspected; reproduced by the port (both counters always move together or not at all).",
+      "not_available": "None beyond MATH-AMMV4-001.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-004",
+      "title": "Worked example: k after the swap and after settlement",
+      "product": "AMM v4",
+      "classification": "Worked-example arithmetic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/math.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L199-L254",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/math.rs#L289-L325"
+      ],
+      "rounding_rule": "Fee `ceil`; output, `isqrt`, `y2` and PnL `floor`",
+      "edge_conditions": "None in this example; both PnL amounts are non-zero.",
+      "vectors": [
+        {
+          "vector": "swap fee",
+          "inputs": {
+            "amount_in": 1000000000
+          },
+          "expected": 2500000,
+          "actual": 2500000,
+          "pass": true,
+          "rounding_rule": "ceil(amount_in*25/10_000)"
+        },
+        {
+          "vector": "amount_out",
+          "inputs": {
+            "coin": 1000000000000,
+            "pc": 2000000000000
+          },
+          "expected": 1993011970,
+          "actual": 1993011970,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "pc reserve after swap",
+          "inputs": {},
+          "expected": 1998006988030,
+          "actual": 1998006988030,
+          "pass": true,
+          "rounding_rule": "exact"
+        },
+        {
+          "vector": "k after swap (first 10 significant digits)",
+          "inputs": {},
+          "expected": "2.000004995E24",
+          "actual": "2.000004995E24",
+          "pass": true,
+          "rounding_rule": "display"
+        },
+        {
+          "vector": "x2",
+          "inputs": {},
+          "expected": 1998004493014,
+          "actual": 1998004493014,
+          "pass": true,
+          "rounding_rule": "isqrt floor"
+        },
+        {
+          "vector": "y2",
+          "inputs": {},
+          "expected": 1000998749998,
+          "actual": 1000998749998,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "pnl_pc",
+          "inputs": {},
+          "expected": 299401,
+          "actual": 299401,
+          "pass": true,
+          "rounding_rule": "floor(diff*12/100)"
+        },
+        {
+          "vector": "pnl_coin",
+          "inputs": {},
+          "expected": 150000,
+          "actual": 150000,
+          "pass": true,
+          "rounding_rule": "floor(diff*12/100)"
+        },
+        {
+          "vector": "k after realisation (first 10 significant digits)",
+          "inputs": {},
+          "expected": "2.000004396E24",
+          "actual": "2.000004396E24",
+          "pass": true,
+          "rounding_rule": "display"
+        }
+      ],
+      "evidence": "Numerically reproduced: every figure on the page matches the port.",
+      "not_available": "Not run against a deployed pool.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-005",
+      "title": "LP value does not grow monotonically; the $1,000 visualisation",
+      "product": "AMM v4",
+      "classification": "Economic semantic correction; worked-example arithmetic correction; wording modified during this audit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/fees.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L257-L262",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1975-L1982"
+      ],
+      "rounding_rule": "Not material at the visualisation's precision",
+      "edge_conditions": "Reserves behind each LP token fall at each booking, so a holder comparing reserves across a settlement sees a drop.",
+      "vectors": [
+        {
+          "vector": "fee visualisation: 12% of $2.50",
+          "inputs": {},
+          "expected": "0.3",
+          "actual": "0.3",
+          "pass": true,
+          "rounding_rule": "exact"
+        }
+      ],
+      "evidence": "Source-inspected; arithmetic reproduced.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-006",
+      "title": "WithdrawPnl: realisation shrinks k, the sweep does not; what total_pnl_* recorded",
+      "product": "AMM v4",
+      "classification": "Economic and fee-accounting semantic correction (mixed entry: the signer and destination-account changes stay on the AMM v4 record); Glossary entry corrected during this audit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/fees.mdx",
+        "docs/en/products/amm-v4/instructions.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1406-L1411",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1495-L1536",
+        "https://github.com/raydium-io/raydium-amm/blob/c613c87c41edbe21112c9b8341774a70009c6d7b/program/src/processor.rs#L407-L418"
+      ],
+      "rounding_rule": "As MATH-AMMV4-001",
+      "edge_conditions": "Fails with `TakePnlError` if either counter exceeds its raw vault balance.",
+      "vectors": [],
+      "evidence": "Source-inspected at the current and the pre-removal commit.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-007",
+      "title": "Deposit and withdraw formulas and their rounding",
+      "product": "AMM v4",
+      "classification": "Missing coverage added (formula and rounding); economic semantic correction to the state-change matrix",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/instructions.mdx",
+        "docs/en/products/amm-v4/math.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1166",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1200-L1302",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1741-L1761",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/math.rs"
+      ],
+      "rounding_rule": "Paired deposit side `ceil` (`checked_ceil_div`); minted LP, withdrawn coin and pc `floor`",
+      "edge_conditions": "`Deposit` into `lp_amount = 0` fails with `NotAllowZeroLP`; `Withdraw` of `amount \u2265 lp_amount` fails with `NotAllowZeroLP`; zero outputs fail with `InvalidInput`.",
+      "vectors": [
+        {
+          "vector": "deposit paired side rounds up",
+          "inputs": {
+            "max_coin": 10000000,
+            "coin": 1000000007,
+            "pc": 2000000011
+          },
+          "expected": 20000000,
+          "actual": 20000000,
+          "pass": true,
+          "rounding_rule": "ceil (floor would give 19,999,999)"
+        },
+        {
+          "vector": "deposit minted LP rounds down",
+          "inputs": {
+            "lp_amount": 1414213562
+          },
+          "expected": 14142135,
+          "actual": 14142135,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "withdraw coin rounds down",
+          "inputs": {
+            "burn": 1000000
+          },
+          "expected": 707106,
+          "actual": 707106,
+          "pass": true,
+          "rounding_rule": "floor"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-008",
+      "title": "Swap math: reserves, the exact-output step, the invariant and rounding",
+      "product": "AMM v4",
+      "classification": "Notation correction (`amount_in_after_fee` renamed `amount_in_before_fee`); integer-rounding correction; semantic correction (no separate `k` check)",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/math.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/math.rs#L238-L366",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L1843-L2051",
+        "https://github.com/raydium-io/raydium-amm/blob/9c54069c6bd86d52cd6622705b98c274ee33ba4a/program/src/processor.rs#L2172-L2191"
+      ],
+      "rounding_rule": "`U128`; fee `ceil`; exact-input output `floor`; exact-output both divisions `ceil`",
+      "edge_conditions": "Zero input or output fails with `InvalidInput`; an output at or above the reserve fails with `InsufficientFunds`.",
+      "vectors": [],
+      "evidence": "Source-inspected; reproduced in the port and in the worked example.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-009",
+      "title": "Historical OpenBook grid: Fibonacci steps and spread",
+      "product": "AMM v4",
+      "classification": "Historical-behaviour correction (formula); no current-program effect",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/math.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-amm/blob/c613c87c41edbe21112c9b8341774a70009c6d7b/program/src/processor.rs#L4848",
+        "https://github.com/raydium-io/raydium-amm/blob/c613c87c41edbe21112c9b8341774a70009c6d7b/program/src/processor.rs#L4923-L4968",
+        "https://github.com/raydium-io/raydium-amm/blob/c613c87c41edbe21112c9b8341774a70009c6d7b/program/src/math.rs"
+      ],
+      "rounding_rule": "Lot-size flooring and ceiling in the old code",
+      "edge_conditions": "Historical only; the current program rejects `MonitorStep`.",
+      "vectors": [],
+      "evidence": "Source-inspected at `c613c87`.",
+      "not_available": "No historical transaction replay.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-010",
+      "title": "Fee comparison table: the CLMM tier and its LP split",
+      "product": "AMM v4",
+      "classification": "Point-in-time configuration correction",
+      "status": "Dated mainnet observation; not re-observed in this audit",
+      "files": [
+        "docs/en/products/amm-v4/fees.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Protocol and fund splits floor; LP gets the remainder",
+      "edge_conditions": "None.",
+      "vectors": [],
+      "evidence": "Arithmetic reproduced; config values from the saved 2026-11-22 CLMM evidence.",
+      "not_available": "Not re-read on-chain in this audit.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-AMMV4-011",
+      "title": "SDK quote helpers: fixed default fee and floor rounding",
+      "product": "AMM v4 (SDK)",
+      "classification": "SDK quote behaviour (not program behaviour); integer-rounding correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/amm-v4/fees.mdx"
+      ],
+      "was_commit": [
+        "d6526b64"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/liquidity/liquidity.ts#L1025-L1210"
+      ],
+      "rounding_rule": "SDK `computeAmountIn`: both divisions `floor`. Program: both `ceil`",
+      "edge_conditions": "The gap matters most for small amounts: one unit out costs 3 input units on-chain and the SDK quotes 1.",
+      "vectors": [
+        {
+          "vector": "SDK computeAmountIn vs program, 1 unit out",
+          "inputs": {
+            "amount_out": 1,
+            "in_reserve": 1000000007,
+            "out_reserve": 999999991
+          },
+          "expected": {
+            "program": 3,
+            "sdk": 1
+          },
+          "actual": {
+            "program": 3,
+            "sdk": 1
+          },
+          "pass": true,
+          "rounding_rule": "SDK floor/floor vs program ceil/ceil"
+        },
+        {
+          "vector": "SDK computeAmountIn vs program, worked-example size",
+          "inputs": {
+            "amount_out": 1993011970
+          },
+          "expected": {
+            "program": 1000000000,
+            "sdk": 999999998
+          },
+          "actual": {
+            "program": 1000000000,
+            "sdk": 999999998
+          },
+          "pass": true,
+          "rounding_rule": "SDK floor/floor vs program ceil/ceil"
+        }
+      ],
+      "evidence": "SDK and program source-inspected; numerically reproduced with ports of both. The SDK liquidity module is identical at `32a184e` and `44d856a`.",
+      "not_available": "SDK not executed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-001",
+      "title": "Live fee-tier values and the creator-fee dollar example",
+      "product": "CPMM",
+      "classification": "Point-in-time configuration correction; worked-example arithmetic correction",
+      "status": "Dated mainnet observation; not re-observed in this audit; arithmetic pending raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/fees.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/config.rs#L6-L35",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/create_config.rs#L32-L52"
+      ],
+      "rounding_rule": "Combined input fee `ceil`; creator split `floor`; protocol share of the creator fee `floor`",
+      "edge_conditions": "A tier with `creator_fee_rate = 0` accrues nothing for an enabled pool; a pool with the fee disabled accrues nothing on any tier.",
+      "vectors": [
+        {
+          "vector": "$1,000 at tier 0 with creator fee on input",
+          "inputs": {},
+          "expected": [
+            2500000,
+            500000,
+            25000,
+            475000
+          ],
+          "actual": [
+            2500000,
+            500000,
+            25000,
+            475000
+          ],
+          "pass": true,
+          "rounding_rule": "ceil total, floor split, floor share"
+        }
+      ],
+      "evidence": "Arithmetic numerically reproduced. Config values from the saved 2026-11-21 RPC reads; these were multiple reads, not one common-slot snapshot.",
+      "not_available": "Not re-observed on mainnet in this audit.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-002",
+      "title": "Protocol share of the creator fee: resolution and rounding",
+      "product": "CPMM",
+      "classification": "Economic semantic correction (a missing override is not a zero share); integer-rounding rule made explicit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/fees.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/creator_fee_share.rs#L36-L70",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/pool.rs#L198-L220",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/fees.rs"
+      ],
+      "rounding_rule": "`shared = floor(creator_fee \u00d7 share_rate / 1_000_000)`; the creator receives the remainder, so dust goes to the creator",
+      "edge_conditions": "An empty or foreign-owned `CreatorFeeShare` account resolves to `AmmConfig.creator_fee_share_rate`. The share is applied at collection, to the whole accrued balance, so a rate change applies to fees already accrued.",
+      "vectors": [
+        {
+          "vector": "share of 19 units at 5%",
+          "inputs": {
+            "creator_fee": 19,
+            "share_rate": 50000
+          },
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "share of 20 units at 5%",
+          "inputs": {
+            "creator_fee": 20,
+            "share_rate": 50000
+          },
+          "expected": 1,
+          "actual": 1,
+          "pass": true,
+          "rounding_rule": "floor"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-003",
+      "title": "Protocol and fund collection move min(requested, accrued)",
+      "product": "CPMM",
+      "classification": "Fee-accounting semantic correction (mixed entry: the signer and recipient changes stay on the CPMM record)",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/fees.mdx",
+        "docs/en/products/cpmm/instructions.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/collect_protocol_fee.rs#L59-L131",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/lib.rs#L160-L182"
+      ],
+      "rounding_rule": "None; `min` of two integers",
+      "edge_conditions": "Requesting 0 collects nothing; `u64::MAX` collects everything. The counters fall by the amount moved, so the curve balance and price are unchanged.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "No transaction executed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-004",
+      "title": "SwapBaseInput output formula and the worked example",
+      "product": "CPMM",
+      "classification": "Confirmed mathematical defect in the old text (integer form rounded the output up); worked-example arithmetic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/math.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/constant_product.rs#L19-L30",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/calculator.rs#L95-L143",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/fees.rs"
+      ],
+      "rounding_rule": "Trade fee `ceil`; protocol and fund `floor`; output `floor(\u0394x_net \u00b7 y / (x + \u0394x_net))`",
+      "edge_conditions": "`y \u2212 floor(x\u00b7y/(x+\u0394x_net))` equals `ceil(\u0394x_net\u00b7y/(x+\u0394x_net))`, one unit too many whenever the division is inexact.",
+      "vectors": [
+        {
+          "vector": "trade fee",
+          "inputs": {},
+          "expected": 2500000,
+          "actual": 2500000,
+          "pass": true,
+          "rounding_rule": "ceil"
+        },
+        {
+          "vector": "protocol fee",
+          "inputs": {},
+          "expected": 300000,
+          "actual": 300000,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "fund fee",
+          "inputs": {},
+          "expected": 100000,
+          "actual": 100000,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "amount_out",
+          "inputs": {},
+          "expected": 1993011970,
+          "actual": 1993011970,
+          "pass": true,
+          "rounding_rule": "floor(net*y/(x+net))"
+        },
+        {
+          "vector": "superseded form y - floor(x*y/(x+net)) rounds the output up",
+          "inputs": {},
+          "expected": 1993011971,
+          "actual": 1993011971,
+          "pass": true,
+          "rounding_rule": "old docs formula"
+        },
+        {
+          "vector": "swap check product, first 15 significant digits",
+          "inputs": {},
+          "expected": "2.00000000000056E24",
+          "actual": "2.00000000000056E24",
+          "pass": true,
+          "rounding_rule": "display"
+        },
+        {
+          "vector": "k_next, first 10 significant digits",
+          "inputs": {},
+          "expected": "2.000004196E24",
+          "actual": "2.000004196E24",
+          "pass": true,
+          "rounding_rule": "display"
+        }
+      ],
+      "evidence": "Numerically reproduced; every figure on the page matches the port.",
+      "not_available": "Not run against a deployed pool.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-005",
+      "title": "What the swap's invariant check includes, and where fees are booked",
+      "product": "CPMM",
+      "classification": "Semantic correction to an invariant statement",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/math.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/swap_base_input.rs#L104-L180",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/pool.rs#L225-L395"
+      ],
+      "rounding_rule": "As MATH-CPMM-004",
+      "edge_conditions": "`InsufficientVault` if a vault holds less than its booked fees.",
+      "vectors": [
+        {
+          "vector": "swap check (x+net)(y-out) >= x*y",
+          "inputs": {},
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "rounding_rule": "require_gte constant_after >= constant_before"
+        }
+      ],
+      "evidence": "Source-inspected; check reproduced in the port.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-006",
+      "title": "Which side each fee is taken from",
+      "product": "CPMM",
+      "classification": "Fee-accounting semantic correction; integer-rounding rule made explicit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [],
+      "was_commit": [],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/calculator.rs#L108-L118",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/pool.rs#L278-L349"
+      ],
+      "rounding_rule": "Input side: `ceil` once on `trade + creator`, creator split `floor`. Output side: creator fee `ceil(gross_out \u00d7 rate / 1e6)`",
+      "edge_conditions": "`creator_fee_on`: `BothToken` is always input; `OnlyToken0` is input only for 0\u21921; `OnlyToken1` only for 1\u21920. `enable_creator_fee = false` zeroes the rate.",
+      "vectors": [
+        {
+          "vector": "combined input fee, creator 0.10%",
+          "inputs": {},
+          "expected": [
+            1000000,
+            2500000,
+            996500000
+          ],
+          "actual": [
+            1000000,
+            2500000,
+            996500000
+          ],
+          "pass": true,
+          "rounding_rule": "ceil once, split floor"
+        },
+        {
+          "vector": "output-side creator fee",
+          "inputs": {
+            "gross_out": 1993011970,
+            "creator_fee_rate": 500
+          },
+          "expected": 996506,
+          "actual": 996506,
+          "pass": true,
+          "rounding_rule": "ceil(gross_out*rate/1e6)"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-007",
+      "title": "Combined input-fee rounding: program, SDK 0.2.85-alpha and SDK 0.2.87-alpha",
+      "product": "CPMM (SDK)",
+      "classification": "Integer-rounding correction (SDK behaviour, not program behaviour); self-correction history preserved; superseded by an upstream SDK fix",
+      "status": "Program side pending Raydium smart-contract engineering review; SDK mismatch resolved upstream in 0.2.87-alpha (source-inspected)",
+      "files": [
+        "docs/en/algorithms/slippage-and-price-impact.mdx"
+      ],
+      "was_commit": [
+        "183e81c5",
+        "5c612ee0",
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/calculator.rs#L108-L118",
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/cpmm/curve/calculator.ts#L56-L64",
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/44d856ae7cfd2a25fa3b62724a564502978d7589/src/raydium/cpmm/curve/calculator.ts"
+      ],
+      "rounding_rule": "Program: `ceil(in \u00d7 (trade + creator) / 1e6)`. SDK 0.2.85: `ceil(in \u00d7 trade / 1e6) + ceil(in \u00d7 creator / 1e6)`. SDK 0.2.87: same as the program",
+      "edge_conditions": "`ceil(a) + ceil(b) \u2212 ceil(a + b)` is 0 or 1, so the 0.2.85 fee is the program's or one unit more; one input unit can be worth many output units.",
+      "vectors": [
+        {
+          "vector": "program total input fee",
+          "inputs": {
+            "amount_in": 1000
+          },
+          "expected": 3,
+          "actual": 3,
+          "pass": true,
+          "rounding_rule": "ceil(1000*3000/1e6)"
+        },
+        {
+          "vector": "SDK 0.2.85-alpha total input fee",
+          "inputs": {
+            "amount_in": 1000
+          },
+          "expected": 4,
+          "actual": 4,
+          "pass": true,
+          "rounding_rule": "ceil(2.5)+ceil(0.5)"
+        },
+        {
+          "vector": "equal reserves: SDK 0.2.85 quotes 1 unit less",
+          "inputs": {
+            "reserves": "10^12 / 10^12"
+          },
+          "expected": 1,
+          "actual": 1,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "10^9 in / 10^15 out: SDK 0.2.85 shortfall",
+          "inputs": {
+            "reserves": "10^9 / 10^15"
+          },
+          "expected": 999998,
+          "actual": 999998,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "SDK 0.2.85 total input fee is the program's or one unit more (4,000 seeded cases)",
+          "inputs": {
+            "seed": 20261127
+          },
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "rounding_rule": "ceil(a)+ceil(b) - ceil(a+b) in {0,1}"
+        }
+      ],
+      "evidence": "Program and both SDK revisions source-inspected; 0.2.85 rounding numerically reproduced. The published `0.2.87-alpha` tarball was not compared with `44d856a` in this audit.",
+      "not_available": "No byte-identity check for `0.2.87-alpha`. SDK not executed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-008",
+      "title": "SDK computeSwapAmount creator-fee side and disabled-pool rate",
+      "product": "CPMM (SDK)",
+      "classification": "SDK quote behaviour (economic result of a quote); superseded by an upstream SDK fix",
+      "status": "SDK mismatch resolved upstream in 0.2.87-alpha (source-inspected); not re-measured",
+      "files": [
+        "docs/en/quick-start/swap-from-cli.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/pool.rs#L278-L349",
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/cpmm/cpmm.ts#L1600-L1621",
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/44d856ae7cfd2a25fa3b62724a564502978d7589/src/raydium/cpmm/cpmm.ts#L1593-L1620"
+      ],
+      "rounding_rule": "As MATH-CPMM-007",
+      "edge_conditions": "`OnlyTokenA`/`OnlyTokenB` change side with direction; a disabled pool charges no creator fee whatever the tier rate.",
+      "vectors": [],
+      "evidence": "Both SDK revisions source-inspected in this audit; quote comparison counts are from the saved 2026-11-22 run of `scripts/compare-cpmm-quotes.mjs`, not re-run.",
+      "not_available": "0.2.87-alpha not executed; the quote comparison was not re-run against it.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-009",
+      "title": "Slippage checks, Token-2022 transfer fees and the exact-output gross-up",
+      "product": "CPMM",
+      "classification": "Economic semantic correction (what the slippage bound compares); order-of-operations correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/fees.mdx",
+        "docs/en/products/cpmm/math.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/swap_base_input.rs#L142-L156",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/swap_base_output.rs#L23-L92",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/calculator.rs#L145-L201"
+      ],
+      "rounding_rule": "Exact output: output-side creator gross-up `ceil(out \u00d7 1e6 / (1e6 \u2212 rate))`, curve input `ceil`, fee gross-up `ceil`",
+      "edge_conditions": "Exact input: `amount_received = out \u2212 output transfer fee` must be `\u2265 minimum_amount_out`. Exact output: the output transfer fee is added first, then the creator gross-up, then the curve inverts.",
+      "vectors": [
+        {
+          "vector": "exact-output inverts exact-input (creator off)",
+          "inputs": {
+            "amount_out": 1993011970
+          },
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "rounding_rule": "ceil, ceil"
+        },
+        {
+          "vector": "exact-output, creator fee on output: gross-up before the curve",
+          "inputs": {
+            "amount_out": 1000000
+          },
+          "expected": 1000501,
+          "actual": 1000501,
+          "pass": true,
+          "rounding_rule": "ceil(out*1e6/(1e6-rate))"
+        }
+      ],
+      "evidence": "Source-inspected; gross-up reproduced.",
+      "not_available": "Transfer-fee mints not exercised.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-010",
+      "title": "Initial LP, the 100-unit lock and the lp_supply gap",
+      "product": "CPMM",
+      "classification": "Confirmed defect in an invariant statement; formula correction (vault balances after transfer fees)",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/instructions.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/initialize.rs#L352-L395",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/pool.rs#L105-L106"
+      ],
+      "rounding_rule": "`liquidity = integer_sqrt(vault_0 \u00d7 vault_1)` floors; mint `liquidity \u2212 100`",
+      "edge_conditions": "`liquidity < 100` fails with `InitLpAmountTooLess`; `liquidity = 100` mints 0. The 100 units are counted in `lp_supply` but never minted; this is an intentional lock, separate from rounding dust. Direct burns through the token program widen the gap, which `lp_supply` never sees.",
+      "vectors": [
+        {
+          "vector": "initial LP minted for vaults 1000000000/2000000000",
+          "inputs": {
+            "vault_0": 1000000000,
+            "vault_1": 2000000000
+          },
+          "expected": 1414213462,
+          "actual": 1414213462,
+          "pass": true,
+          "rounding_rule": "floor(sqrt(v0*v1)) - 100"
+        },
+        {
+          "vector": "initial LP minted for vaults 10000/1",
+          "inputs": {
+            "vault_0": 10000,
+            "vault_1": 1
+          },
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "rounding_rule": "floor(sqrt(v0*v1)) - 100"
+        },
+        {
+          "vector": "initial LP minted for vaults 99/101",
+          "inputs": {
+            "vault_0": 99,
+            "vault_1": 101
+          },
+          "expected": "InitLpAmountTooLess",
+          "actual": "InitLpAmountTooLess",
+          "pass": true,
+          "rounding_rule": "floor(sqrt(v0*v1)) - 100"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced; gap count from saved evidence.",
+      "not_available": "Gap count not re-observed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-011",
+      "title": "Precision rules, deposit ceiling and SDK slippage on deposits and withdrawals",
+      "product": "CPMM",
+      "classification": "Integer-rounding correction; SDK behaviour correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/code-demos.mdx",
+        "docs/en/products/cpmm/math.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/curve/constant_product.rs#L36-L70",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/withdraw.rs#L112-L180",
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/cpmm/cpmm.ts#L526-L654"
+      ],
+      "rounding_rule": "Deposit amounts `ceil`, but only when the floor is above zero; withdrawal amounts `floor`",
+      "edge_conditions": "A deposit side whose floor is 0 stays 0, and then fails with `ZeroTradingTokens`. The SDK lowers the requested LP by `slippage` on deposit and sets each withdrawal minimum to `(1 \u2212 slippage)` of the pro-rata share.",
+      "vectors": [
+        {
+          "vector": "deposit ceiling does not lift a zero side",
+          "inputs": {
+            "lp": 1,
+            "supply": 1000000000,
+            "v0": 3000000000,
+            "v1": 100000000
+          },
+          "expected": [
+            3,
+            0
+          ],
+          "actual": [
+            3,
+            0
+          ],
+          "pass": true,
+          "rounding_rule": "ceil only when floor > 0"
+        }
+      ],
+      "evidence": "Source-inspected; deposit edge reproduced.",
+      "not_available": "SDK not executed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-012",
+      "title": "Observation update rule",
+      "product": "CPMM",
+      "classification": "Confirmed defect in the old formula and timing rule",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/accounts.mdx",
+        "docs/en/products/cpmm/math.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/oracle.rs#L11-L141",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states/pool.rs#L248-L254"
+      ],
+      "rounding_rule": "`floor(y \u00b7 2^32 / x)`; cumulatives wrap modulo `2^128`",
+      "edge_conditions": "Entries are at least 15 seconds apart; a full 100-entry buffer spans at least 1,485 seconds; the first swap only sets the start timestamp.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "No TWAP was computed from live observations.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-013",
+      "title": "Creator-fee rate defaults on pages outside the chapter, and the changelog notes",
+      "product": "CPMM",
+      "classification": "Point-in-time configuration correction; separates protocol defaults from live values",
+      "status": "Dated mainnet observation; not re-observed in this audit",
+      "files": [
+        "docs/en/getting-started/faq.mdx",
+        "docs/en/ray/protocol-fees.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/lib.rs#L97-L105",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/create_config.rs#L32-L52"
+      ],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "The share rate starts at 0 on a new config; the creator-fee rate has no default and is an argument.",
+      "vectors": [],
+      "evidence": "Source-inspected; saved config reads.",
+      "not_available": "Not re-observed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-014",
+      "title": "CreateAmmConfig rate bounds",
+      "product": "CPMM",
+      "classification": "Constraint correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/cpmm/instructions.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/lib.rs#L105-L109",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/update_config.rs"
+      ],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "`trade_fee_rate + creator_fee_rate < 1_000_000`, plus single-rate caps enforced with `assert!` (a panic, not a named error).",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CPMM-015",
+      "title": "Priority-fee arithmetic on the fee comparison",
+      "product": "Network fees",
+      "classification": "Worked-example arithmetic correction (follows the CU figure change)",
+      "status": "Arithmetic reproduced; inputs are stated assumptions",
+      "files": [
+        "docs/en/reference/fee-comparison.mdx"
+      ],
+      "was_commit": [
+        "68f5fdaf"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "`ceil`",
+      "edge_conditions": "None.",
+      "vectors": [
+        {
+          "vector": "priority fee at 10,000 uLamports/CU for 25,000 CU",
+          "inputs": {},
+          "expected": 250,
+          "actual": 250,
+          "pass": true,
+          "rounding_rule": "ceil(price*limit/1e6)"
+        },
+        {
+          "vector": "CU price at which priority equals the 5,000-lamport base fee",
+          "inputs": {},
+          "expected": 200000,
+          "actual": 200000,
+          "pass": true,
+          "rounding_rule": "exact"
+        }
+      ],
+      "evidence": "Arithmetic reproduced. The CU medians are the saved 2026-11-20 sample.",
+      "not_available": "CU figures not re-measured.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-001",
+      "title": "Live fee tiers, their split and the tick-spacing price steps",
+      "product": "CLMM",
+      "classification": "Point-in-time configuration correction; table arithmetic",
+      "status": "Dated mainnet observation; not re-observed in this audit",
+      "files": [
+        "docs/en/products/clmm/fees.mdx",
+        "docs/en/products/clmm/ticks-and-positions.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Price steps shown to two decimals",
+      "edge_conditions": "Index is not ordered by fee; spacing belongs to the tier, not the rate.",
+      "vectors": [
+        {
+          "vector": "price step at tick spacing 1 (percent, 2 dp)",
+          "inputs": {
+            "spacing": 1
+          },
+          "expected": "0.01",
+          "actual": "0.01",
+          "pass": true,
+          "rounding_rule": "1.0001^spacing - 1"
+        },
+        {
+          "vector": "price step at tick spacing 10 (percent, 2 dp)",
+          "inputs": {
+            "spacing": 10
+          },
+          "expected": "0.10",
+          "actual": "0.10",
+          "pass": true,
+          "rounding_rule": "1.0001^spacing - 1"
+        },
+        {
+          "vector": "price step at tick spacing 60 (percent, 2 dp)",
+          "inputs": {
+            "spacing": 60
+          },
+          "expected": "0.60",
+          "actual": "0.60",
+          "pass": true,
+          "rounding_rule": "1.0001^spacing - 1"
+        },
+        {
+          "vector": "price step at tick spacing 120 (percent, 2 dp)",
+          "inputs": {
+            "spacing": 120
+          },
+          "expected": "1.21",
+          "actual": "1.21",
+          "pass": true,
+          "rounding_rule": "1.0001^spacing - 1"
+        }
+      ],
+      "evidence": "Arithmetic reproduced; tier values from saved reads (multiple RPC reads, not one common slot).",
+      "not_available": "Not re-observed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-002",
+      "title": "Step fee: input and output side, exact input and output, partial and full steps",
+      "product": "CLMM",
+      "classification": "Confirmed mathematical defect in the old text (one formula for every case); exact-output branches and a liquidity-notation error in the worked example corrected during this audit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/math.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/libraries/swap_math.rs#L31-L212",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L258-L276",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/libraries/liquidity_math.rs",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/libraries/sqrt_price_math.rs"
+      ],
+      "rounding_rule": "Exact input, fee on input: price input `floor(rem \u00d7 (1e6 \u2212 f) / 1e6)`; partial step `fee = rem \u2212 amount_in`; full step `ceil(amount_in \u00d7 f / (1e6 \u2212 f))`. Fee on output: `ceil(gross \u00d7 f / 1e6)`. Exact output, fee on input: `ceil(amount_in \u00d7 f / (1e6 \u2212 f))`. Exact output, fee on output: target `ceil(rem \u00d7 1e6 / (1e6 \u2212 f))`, fee capped so net equals the request. Amounts in round up, amounts out round down",
+      "edge_conditions": "Exact input with the fee on the output, on a partial step, charges the whole remainder as input. A step whose input cannot move the price by one Q64 unit charges the whole remainder as fee and outputs nothing.",
+      "vectors": [
+        {
+          "vector": "sqrt price at tick 0",
+          "inputs": {},
+          "expected": 18446744073709551616,
+          "actual": 18446744073709551616,
+          "pass": true,
+          "rounding_rule": "tick_math"
+        },
+        {
+          "vector": "worked example: partial step fee = remaining - amount_in",
+          "inputs": {
+            "L": 1000000,
+            "amount": 1000,
+            "fee_rate": 500
+          },
+          "expected": 1,
+          "actual": 1,
+          "pass": true,
+          "rounding_rule": "remaining - amount_in"
+        },
+        {
+          "vector": "worked example: amount_out",
+          "inputs": {},
+          "expected": 998,
+          "actual": 998,
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "worked example: token0 needed to reach tick -60",
+          "inputs": {},
+          "expected": 3005,
+          "actual": 3005,
+          "pass": true,
+          "rounding_rule": "ceil"
+        },
+        {
+          "vector": "with L = 1e6 * 2^64 the step cannot move the price: whole input becomes fee",
+          "inputs": {},
+          "expected": {
+            "amount_in": 0,
+            "amount_out": 0,
+            "fee": 1000
+          },
+          "actual": {
+            "amount_in": 0,
+            "amount_out": 0,
+            "fee": 1000
+          },
+          "pass": true,
+          "rounding_rule": "fee = remaining - amount_in"
+        },
+        {
+          "vector": "full step, fee on input",
+          "inputs": {
+            "amount_in": 349838562
+          },
+          "expected": 876789,
+          "actual": 876789,
+          "pass": true,
+          "rounding_rule": "ceil(amount_in*f/(1e6-f))"
+        },
+        {
+          "vector": "exact-input, fee on output, partial step charges the full input",
+          "inputs": {},
+          "expected": 1000000,
+          "actual": 1000000,
+          "pass": true,
+          "rounding_rule": "amount_in = amount_remaining"
+        },
+        {
+          "vector": "exact-output, fee on input",
+          "inputs": {
+            "amount_in": 1000002
+          },
+          "expected": 2507,
+          "actual": 2507,
+          "pass": true,
+          "rounding_rule": "ceil(amount_in*f/(1e6-f))"
+        },
+        {
+          "vector": "exact-output, fee on output: net output equals request",
+          "inputs": {},
+          "expected": 1000000,
+          "actual": 1000000,
+          "pass": true,
+          "rounding_rule": "gross = ceil(out*1e6/(1e6-f)); fee = ceil(gross*f/1e6), capped"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced with ports of `compute_swap`, `get_delta_amounts_for_swap`, the next-sqrt-price helpers and `get_sqrt_price_at_tick`.",
+      "not_available": "SDK swap simulator not run. No on-chain simulation.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-003",
+      "title": "Fee split, the fee-growth token and fees with no liquidity in range",
+      "product": "CLMM",
+      "classification": "Fee-accounting semantic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/fees.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L189-L298",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L258-L276"
+      ],
+      "rounding_rule": "Protocol and fund `floor`; LP remainder; `\u0394fee_growth = floor(lp \u00d7 2^64 / L)`, wrapping add",
+      "edge_conditions": "With `liquidity = 0` the LP portion is added to the protocol counter. `Token0Only` / `Token1Only` pools accrue fee growth in the configured token in both directions.",
+      "vectors": [
+        {
+          "vector": "fee split, tier 0.25% fee 1,001 units",
+          "inputs": {},
+          "expected": {
+            "protocol": 120,
+            "fund": 40
+          },
+          "actual": {
+            "protocol": 120,
+            "fund": 40
+          },
+          "pass": true,
+          "rounding_rule": "floor"
+        },
+        {
+          "vector": "no active liquidity: LP portion goes to protocol",
+          "inputs": {},
+          "expected": 961,
+          "actual": 961,
+          "pass": true,
+          "rounding_rule": "spilt_fees else-branch"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced.",
+      "not_available": "Pool counts not re-observed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-004",
+      "title": "Limit orders fill before the tick is crossed, and pay the swap fee",
+      "product": "CLMM",
+      "classification": "Confirmed defect in the old text (fee-free claim and ordering); fee-accounting correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/math.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L672-L790",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/tick_array.rs#L508-L656"
+      ],
+      "rounding_rule": "Order output `floor`; input to consume an order `ceil`; `amm_fee_amount` `ceil` on the gross input, or `ceil(amount_in \u00d7 f / (1e6 \u2212 f))` when the orders run out",
+      "edge_conditions": "FIFO: the partly filled cohort is consumed first, then the next cohort's phase increments. With the fee on the output, the fee is taken after the order consumption is computed on gross output.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "No numeric limit-order fill was simulated beyond settlement (MATH-CLMM-006).",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-005",
+      "title": "Dynamic-fee parameter ranges and the live configs",
+      "product": "CLMM",
+      "classification": "Point-in-time configuration correction; constraint correction (open upper bounds)",
+      "status": "Dated mainnet observation; not re-observed in this audit",
+      "files": [
+        "docs/en/products/clmm/fees.mdx",
+        "docs/en/products/clmm/instructions.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L75-L100"
+      ],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "`reduction_factor` in 1..9,999; `dynamic_fee_control` in 1..99,999; `decay_period > filter_period > 0`; `max_volatility_accumulator \u00d7 tick_spacing \u2264 u32::MAX`.",
+      "vectors": [],
+      "evidence": "Source-inspected; values from saved reads.",
+      "not_available": "Not re-observed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-006",
+      "title": "Limit-order settlement",
+      "product": "CLMM",
+      "classification": "Confirmed defect in the old formula; integer-rounding rule made explicit",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/math.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/limit_order.rs#L78-L232"
+      ],
+      "rounding_rule": "`ideal_remaining = floor(settle_base \u00d7 tick_ratio / order_ratio)`; one unit held back when the division is inexact; output `floor`",
+      "edge_conditions": "The held-back unit is not lost: a later full settle pays `output(settle_base) \u2212 settled_output`. `filled_amount` uses `ideal_remaining` without the deduction. `total_filled = 0` pays nothing.",
+      "vectors": [
+        {
+          "vector": "partial settle, inexact division holds back 1 unit",
+          "inputs": {
+            "settle_base": 1000,
+            "tick_ratio": "floor(2^64/3)",
+            "order_ratio": "2^64"
+          },
+          "expected": {
+            "ideal_remaining": 333,
+            "effective_filled": 666,
+            "exact": false
+          },
+          "actual": {
+            "ideal_remaining": 333,
+            "effective_filled": 666,
+            "exact": false
+          },
+          "pass": true,
+          "rounding_rule": "floor remaining; -1 when inexact"
+        },
+        {
+          "vector": "partial settle, exact division",
+          "inputs": {
+            "tick_ratio": "2^63"
+          },
+          "expected": {
+            "ideal_remaining": 500,
+            "effective_filled": 500,
+            "exact": true
+          },
+          "actual": {
+            "ideal_remaining": 500,
+            "effective_filled": 500,
+            "exact": true
+          },
+          "pass": true,
+          "rounding_rule": "exact"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced.",
+      "not_available": "No multi-order cohort simulated.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-007",
+      "title": "Dynamic fee: surcharge, reference update and tick-spacing index",
+      "product": "CLMM",
+      "classification": "Confirmed defect in the old boundaries; integer-rounding rules made explicit (decay floor added during this audit)",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/math.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L102-L160",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L456-L497",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool_fee.rs#L278-L287"
+      ],
+      "rounding_rule": "Surcharge `ceil(dfc \u00d7 (va \u00d7 ts)\u00b2 / 10^13)`, clamped at 100,000, and the total clamped again; decay `floor(va \u00d7 rf / 10_000)`; tick-spacing index is floor division",
+      "edge_conditions": "`\u0394t < filter_period`: no change. `filter_period \u2264 \u0394t < decay_period`: decay and reset the reference tick and timestamp. `\u0394t \u2265 decay_period`: reference 0. The reference updates once per swap, before the first step.",
+      "vectors": [
+        {
+          "vector": "dynamic surcharge va=0 ts=60",
+          "inputs": {
+            "dfc": 1736
+          },
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000"
+        },
+        {
+          "vector": "dynamic surcharge va=10000 ts=60",
+          "inputs": {
+            "dfc": 1736
+          },
+          "expected": 63,
+          "actual": 63,
+          "pass": true,
+          "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000"
+        },
+        {
+          "vector": "dynamic surcharge va=200000 ts=60",
+          "inputs": {
+            "dfc": 1736
+          },
+          "expected": 24999,
+          "actual": 24999,
+          "pass": true,
+          "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000"
+        },
+        {
+          "vector": "dynamic surcharge va=35000 ts=1",
+          "inputs": {
+            "dfc": 1736
+          },
+          "expected": 1,
+          "actual": 1,
+          "pass": true,
+          "rounding_rule": "ceil(dfc*(va*ts)^2/10^13), clamp 100_000"
+        },
+        {
+          "vector": "dynamic surcharge clamps at 10%",
+          "inputs": {
+            "va": 500000,
+            "ts": 60,
+            "dfc": 99999
+          },
+          "expected": 100000,
+          "actual": 100000,
+          "pass": true,
+          "rounding_rule": "min(.., 100_000)"
+        },
+        {
+          "vector": "dynamic surcharge rounds a tiny value up to 1",
+          "inputs": {
+            "va": 1,
+            "ts": 1
+          },
+          "expected": 1,
+          "actual": 1,
+          "pass": true,
+          "rounding_rule": "ceil"
+        },
+        {
+          "vector": "update_reference at dt=29",
+          "inputs": {
+            "filter": 30,
+            "decay": 900
+          },
+          "expected": "no update",
+          "actual": "no update",
+          "pass": true,
+          "rounding_rule": "< filter: none; < decay: decay; else reset"
+        },
+        {
+          "vector": "update_reference at dt=30",
+          "inputs": {
+            "filter": 30,
+            "decay": 900
+          },
+          "expected": "decay",
+          "actual": "decay",
+          "pass": true,
+          "rounding_rule": "< filter: none; < decay: decay; else reset"
+        },
+        {
+          "vector": "update_reference at dt=31",
+          "inputs": {
+            "filter": 30,
+            "decay": 900
+          },
+          "expected": "decay",
+          "actual": "decay",
+          "pass": true,
+          "rounding_rule": "< filter: none; < decay: decay; else reset"
+        },
+        {
+          "vector": "update_reference at dt=899",
+          "inputs": {
+            "filter": 30,
+            "decay": 900
+          },
+          "expected": "decay",
+          "actual": "decay",
+          "pass": true,
+          "rounding_rule": "< filter: none; < decay: decay; else reset"
+        },
+        {
+          "vector": "update_reference at dt=900",
+          "inputs": {
+            "filter": 30,
+            "decay": 900
+          },
+          "expected": "reset",
+          "actual": "reset",
+          "pass": true,
+          "rounding_rule": "< filter: none; < decay: decay; else reset"
+        },
+        {
+          "vector": "update_reference at dt=901",
+          "inputs": {
+            "filter": 30,
+            "decay": 900
+          },
+          "expected": "reset",
+          "actual": "reset",
+          "pass": true,
+          "rounding_rule": "< filter: none; < decay: decay; else reset"
+        },
+        {
+          "vector": "decay floors vol_ref",
+          "inputs": {
+            "vol_acc": 123457,
+            "rf": 5000
+          },
+          "expected": 61728,
+          "actual": 61728,
+          "pass": true,
+          "rounding_rule": "floor(vol_acc*rf/10_000)"
+        },
+        {
+          "vector": "tick_spacing_index(-1, 60)",
+          "inputs": {},
+          "expected": -1,
+          "actual": -1,
+          "pass": true,
+          "rounding_rule": "floor division"
+        },
+        {
+          "vector": "tick_spacing_index(-60, 60)",
+          "inputs": {},
+          "expected": -1,
+          "actual": -1,
+          "pass": true,
+          "rounding_rule": "floor division"
+        },
+        {
+          "vector": "tick_spacing_index(-61, 60)",
+          "inputs": {},
+          "expected": -2,
+          "actual": -2,
+          "pass": true,
+          "rounding_rule": "floor division"
+        },
+        {
+          "vector": "tick_spacing_index(59, 60)",
+          "inputs": {},
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "rounding_rule": "floor division"
+        },
+        {
+          "vector": "tick_spacing_index(-120, 60)",
+          "inputs": {},
+          "expected": -2,
+          "actual": -2,
+          "pass": true,
+          "rounding_rule": "floor division"
+        },
+        {
+          "vector": "tick_spacing_index(-121, 60)",
+          "inputs": {},
+          "expected": -3,
+          "actual": -3,
+          "pass": true,
+          "rounding_rule": "floor division"
+        }
+      ],
+      "evidence": "Source-inspected; numerically reproduced.",
+      "not_available": "No pool's live accumulator was read.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-008",
+      "title": "Out-of-range positions earn no rewards; unemitted rewards",
+      "product": "CLMM",
+      "classification": "Economic semantic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/ticks-and-positions.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/states/pool.rs#L346-L412"
+      ],
+      "rounding_rule": "`floor`",
+      "edge_conditions": "With no liquidity in range, emissions are not credited to anyone; after `end_time` the stream's `authority` can recover the remainder with `CollectRemainingRewards`.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-009",
+      "title": "Position cost does not depend on width",
+      "product": "CLMM",
+      "classification": "Economic (rent) semantic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/ticks-and-positions.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/open_position.rs",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/increase_liquidity_v2.rs#L31-L36"
+      ],
+      "rounding_rule": "None",
+      "edge_conditions": "Only opening a position or a limit order creates tick arrays; swaps skip uninitialised arrays.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "Rent not measured.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-010",
+      "title": "Default bitmap coverage",
+      "product": "CLMM",
+      "classification": "Arithmetic correction",
+      "status": "Arithmetic reproduced; inputs are stated assumptions",
+      "files": [
+        "docs/en/products/clmm/accounts.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/create_pool.rs#L84-L93",
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/libraries/tick_math.rs"
+      ],
+      "rounding_rule": "None",
+      "edge_conditions": "Every pool gets the extension at creation, so the count is always 1.",
+      "vectors": [
+        {
+          "vector": "default bitmap reaches MAX_TICK at spacing 15",
+          "inputs": {
+            "MAX_TICK": 443636
+          },
+          "expected": true,
+          "actual": true,
+          "pass": true,
+          "rounding_rule": "512*60*s"
+        },
+        {
+          "vector": "default bitmap falls short at spacing 14",
+          "inputs": {},
+          "expected": false,
+          "actual": false,
+          "pass": true,
+          "rounding_rule": "512*60*s"
+        }
+      ],
+      "evidence": "Arithmetic reproduced; constants source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-011",
+      "title": "Protocol and fund collection move min(requested, accrued)",
+      "product": "CLMM",
+      "classification": "Fee-accounting semantic correction (mixed entry: signer changes stay on the CLMM record)",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/fees.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/admin/collect_protocol_fee.rs#L75-L80"
+      ],
+      "rounding_rule": "None",
+      "edge_conditions": "Counters fall by the amount moved; they are not zeroed.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-012",
+      "title": "A swap that reaches its price limit fills partly",
+      "product": "CLMM",
+      "classification": "Edge-condition correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/math.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/swap.rs#L512-L526"
+      ],
+      "rounding_rule": "None",
+      "edge_conditions": "`SqrtPriceLimitOverflow` only for a limit on the wrong side of the current price or outside the price bounds.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-CLMM-013",
+      "title": "CLMM charges no pool-creation fee",
+      "product": "CLMM",
+      "classification": "Economic semantic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/products/clmm/code-demos.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-clmm/blob/6d7a0f82d2f293c553c69aaf943377367c6c4cc6/programs/amm/src/instructions/create_pool.rs"
+      ],
+      "rounding_rule": "None",
+      "edge_conditions": "Rent for the new accounts is still paid.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-001",
+      "title": "LP shares of volume: CPMM 0.21% and AMM v4 0.22%",
+      "product": "CPMM, AMM v4 (user flows)",
+      "classification": "Unsupported economic claim removed (\"better LP fee split\"); point-in-time UI tier list",
+      "status": "Arithmetic reproduced; inputs are stated assumptions",
+      "files": [
+        "docs/en/user-flows/choosing-a-pool-type.mdx",
+        "docs/en/user-flows/migrate-amm-v4-to-cpmm.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "CPMM protocol and fund floor, so the LP share is at least 84%",
+      "edge_conditions": "The AMM v4 figure is a first-order economic equivalent (MATH-AMMV4-002); a CPMM creator fee, when enabled, is charged on top.",
+      "vectors": [
+        {
+          "vector": "CPMM tier-0 LP share of volume",
+          "inputs": {
+            "trade_fee_rate": 2500,
+            "protocol": 120000,
+            "fund": 40000
+          },
+          "expected": "21/10000",
+          "actual": "21/10000",
+          "pass": true,
+          "rounding_rule": "exact"
+        },
+        {
+          "vector": "AMM v4 default LP economic equivalent",
+          "inputs": {
+            "swap_fee": "25/10000",
+            "pnl": "12/100"
+          },
+          "expected": "11/5000",
+          "actual": "11/5000",
+          "pass": true,
+          "rounding_rule": "first-order approximation"
+        }
+      ],
+      "evidence": "Arithmetic reproduced.",
+      "not_available": "UI tier list not re-observed.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-002",
+      "title": "Worked fee-APR example",
+      "product": "CPMM, AMM v4 (user flows)",
+      "classification": "Worked-example arithmetic correction; unsupported return figures removed",
+      "status": "Arithmetic reproduced; inputs are stated assumptions",
+      "files": [
+        "docs/en/user-flows/choosing-a-pool-type.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Shown to three decimals of a percent",
+      "edge_conditions": "Constant volume and TVL, no compounding, no price change, no creator fee.",
+      "vectors": [
+        {
+          "vector": "CPMM 30-day fee income",
+          "inputs": {
+            "volume": 150000000,
+            "tvl": 50000000,
+            "stake": 10000
+          },
+          "expected": "63",
+          "actual": "63",
+          "pass": true,
+          "rounding_rule": "exact"
+        },
+        {
+          "vector": "AMM v4 30-day fee income",
+          "inputs": {
+            "tvl": 30000000
+          },
+          "expected": "110",
+          "actual": "110",
+          "pass": true,
+          "rounding_rule": "exact"
+        },
+        {
+          "vector": "CPMM simple APR",
+          "inputs": {},
+          "expected": "0.07665",
+          "actual": "0.07665",
+          "pass": true,
+          "rounding_rule": "exact rational 1533/20000"
+        },
+        {
+          "vector": "AMM v4 simple APR (3 dp of percent)",
+          "inputs": {},
+          "expected": "13.383",
+          "actual": "13.383",
+          "pass": true,
+          "rounding_rule": "exact rational 803/6000 = 13.38333...%"
+        }
+      ],
+      "evidence": "Arithmetic reproduced with exact rationals.",
+      "not_available": "No live volume or TVL used; the example is not a forecast.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-003",
+      "title": "The universal CLMM return multiplier is removed",
+      "product": "CLMM (user flows)",
+      "classification": "Unsupported empirical and economic claim removed",
+      "status": "Claim removed; no replacement figure",
+      "files": [
+        "docs/en/user-flows/choosing-a-pool-type.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "Concentrated-liquidity returns depend on range, time in range, active liquidity, price path, volume and fee tier.",
+      "vectors": [],
+      "evidence": "Searched the repository and evidence folders; no dataset found.",
+      "not_available": "The cited dataset.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-004",
+      "title": "CPMM withdrawal rounding, the 100-unit lock and transfer fees",
+      "product": "CPMM (user flows)",
+      "classification": "Integer-rounding correction; separates an intentional lock from rounding dust",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/user-flows/add-remove-liquidity.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/initialize.rs#L373-L395",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/withdraw.rs#L112-L130"
+      ],
+      "rounding_rule": "Withdrawal `floor`",
+      "edge_conditions": "See MATH-CPMM-010 and MATH-CPMM-011.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-005",
+      "title": "Burn & Earn: partial CPMM locks and the lock denominator",
+      "product": "LP-Lock (user flows)",
+      "classification": "Economic semantic correction (lock fractions); interface-verified only",
+      "status": "Interface-verified only (closed-source program); pending engineering review",
+      "files": [
+        "docs/en/user-flows/burn-and-earn.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cpi/blob/115df2779d53bacc7db9d0be2773a4b48a6d372b/programs/locking-cpi/src/lib.rs#L51-L56"
+      ],
+      "rounding_rule": "Unknown (closed source)",
+      "edge_conditions": "CLMM locks a whole position NFT. A high locked share in one pool says nothing about other pools or unlocked LP.",
+      "vectors": [],
+      "evidence": "Interface-verified from the public CPI.",
+      "not_available": "LP-Lock program source is not public; Fee Key payout arithmetic not verified.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-006",
+      "title": "LaunchLab curve pricing: fixed-price and price-responsive curves",
+      "product": "LaunchLab (user flows)",
+      "classification": "Economic semantic correction; SDK-verified only",
+      "status": "Interface-verified only (closed-source program); pending engineering review",
+      "files": [
+        "docs/en/user-flows/buying-a-launchlab-token.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-sdk-V2/blob/32a184eb0aea15ddbb485e24a1a73d3723fd94d6/src/raydium/launchpad/curve/fixedPriceCurve.ts#L33-L42"
+      ],
+      "rounding_rule": "Not checked",
+      "edge_conditions": "Fixed-price curves keep the price constant; other curves move with each trade.",
+      "vectors": [],
+      "evidence": "SDK source-inspected.",
+      "not_available": "LaunchLab program source is not public; on-chain curve arithmetic not verified.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-007",
+      "title": "LaunchLab referral rate and fee accounting",
+      "product": "LaunchLab (user flows)",
+      "classification": "Point-in-time UI value correction; fee-model coverage added",
+      "status": "Dated mainnet observation; not re-observed in this audit; interface-verified only (closed-source program); pending engineering review",
+      "files": [
+        "docs/en/user-flows/earn-referral-fees-launchlab.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Integer rounding in the closed program, not verified",
+      "edge_conditions": "The rate is set per integration up to the config's maximum share fee.",
+      "vectors": [
+        {
+          "vector": "LaunchLab UI referral shareFeeRate",
+          "inputs": {
+            "shareFeeRate": 10000
+          },
+          "expected": "1/100",
+          "actual": "1/100",
+          "pass": true,
+          "rounding_rule": "exact"
+        }
+      ],
+      "evidence": "Arithmetic reproduced; UI bundle saved with its SHA-256 on 2026-11-22.",
+      "not_available": "LaunchLab program source is not public.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-008",
+      "title": "LaunchLab public SOL configuration and UI defaults",
+      "product": "LaunchLab (user flows)",
+      "classification": "Point-in-time configuration and UI value correction",
+      "status": "Dated mainnet observation; not re-observed in this audit",
+      "files": [
+        "docs/en/user-flows/buying-a-launchlab-token.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "Values change with `GlobalConfig` and the UI release.",
+      "vectors": [],
+      "evidence": "Saved API and bundle evidence.",
+      "not_available": "Not re-observed in this audit.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-009",
+      "title": "When the LaunchLab vesting clock starts",
+      "product": "LaunchLab (user flows)",
+      "classification": "Timing semantic correction from a transaction sample; interface-verified only; intermediate contradiction preserved",
+      "status": "Interface-verified only (closed-source program); pending engineering review",
+      "files": [
+        "docs/en/products/launchlab/instructions.mdx",
+        "docs/en/products/launchlab/vesting.mdx",
+        "docs/en/user-flows/creating-a-launchlab-token.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0",
+        "c9b105a1"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-idl/blob/e7e0c96fe77bcf6a020b84a44c47a722aac8e359/raydium_launchpad/raydium_launchpad.json"
+      ],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "The sample is 12 of 102 cliff-locking migrated pools.",
+      "vectors": [],
+      "evidence": "Saved mainnet transaction study (`scripts/check-launchlab-vesting.py`).",
+      "not_available": "LaunchLab program source is not public.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-013",
+      "title": "Vesting worked example: dates, unlock amounts and rounding",
+      "product": "LaunchLab",
+      "classification": "Unresolved implementation question (rounding direction); worked-example arithmetic checked; caveat added during this audit",
+      "status": "Unresolved; interface-verified only (closed-source program); pending engineering review",
+      "files": [
+        "docs/en/products/launchlab/vesting.mdx"
+      ],
+      "was_commit": [
+        "98a7fbc0"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-idl/blob/e7e0c96fe77bcf6a020b84a44c47a722aac8e359/raydium_launchpad/raydium_launchpad.json"
+      ],
+      "rounding_rule": "Not public. The example rounds to the nearest unit",
+      "edge_conditions": "`unlock_period = 0` unlocks everything at `start_time`; a claim before `start_time` fails with `VestingNotStarted`.",
+      "vectors": [
+        {
+          "vector": "vesting start: 2027-01-01 + 180 days",
+          "inputs": {},
+          "expected": "2027-06-30",
+          "actual": "2027-06-30",
+          "pass": true,
+          "rounding_rule": "calendar"
+        },
+        {
+          "vector": "first claim: start + 90 days",
+          "inputs": {},
+          "expected": "2027-09-28",
+          "actual": "2027-09-28",
+          "pass": true,
+          "rounding_rule": "calendar"
+        },
+        {
+          "vector": "second claim: start + 270 days",
+          "inputs": {},
+          "expected": "2028-03-26",
+          "actual": "2028-03-26",
+          "pass": true,
+          "rounding_rule": "calendar"
+        },
+        {
+          "vector": "unlocked at 90 days, nearest and floor",
+          "inputs": {
+            "share": 70000000
+          },
+          "expected": [
+            17260274,
+            17260273
+          ],
+          "actual": [
+            17260274,
+            17260273
+          ],
+          "pass": true,
+          "rounding_rule": "program rounding not public"
+        },
+        {
+          "vector": "unlocked at 270 days, nearest and floor",
+          "inputs": {},
+          "expected": [
+            51780822,
+            51780821
+          ],
+          "actual": [
+            51780822,
+            51780821
+          ],
+          "pass": true,
+          "rounding_rule": "program rounding not public"
+        },
+        {
+          "vector": "second delta is 34,520,548 under either rounding",
+          "inputs": {},
+          "expected": [
+            34520548,
+            34520548
+          ],
+          "actual": [
+            34520548,
+            34520548
+          ],
+          "pass": true,
+          "rounding_rule": "difference"
+        }
+      ],
+      "evidence": "Arithmetic reproduced; IDL and SDK inspected.",
+      "not_available": "LaunchLab program source is not public; no claim transaction was decoded.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-010",
+      "title": "CPMM creator-fee accrual in the creator guide",
+      "product": "CPMM (user flows)",
+      "classification": "Fee-accounting semantic correction",
+      "status": "Pending Raydium smart-contract engineering review",
+      "files": [
+        "docs/en/user-flows/how-creator-fees-work.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/collect_creator_fee.rs#L101-L120",
+        "https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/collect_creator_fee_permissionless.rs#L108-L134"
+      ],
+      "rounding_rule": "As MATH-CPMM-002",
+      "edge_conditions": "Accrual needs a non-zero `creator_fee_rate` and `enable_creator_fee`; `creator_fee_on` decides the token.",
+      "vectors": [],
+      "evidence": "Source-inspected.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-011",
+      "title": "Migration economics: ratio remainders and sliced execution",
+      "product": "AMM v4, CPMM (user flows)",
+      "classification": "Unsupported economic claims removed",
+      "status": "Arithmetic reproduced; inputs are stated assumptions",
+      "files": [
+        "docs/en/user-flows/migrate-amm-v4-to-cpmm.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "Two pools at different price ratios cannot both take a withdrawn pair in full.",
+      "vectors": [],
+      "evidence": "Derived from the constant-product formulas.",
+      "not_available": "None.",
+      "evidence_timestamp": "2026-11-27"
+    },
+    {
+      "id": "MATH-UFLOW-012",
+      "title": "LaunchLab creation-cost estimates and the sniping claim",
+      "product": "LaunchLab (user flows)",
+      "classification": "Unsupported cost and economic claims removed",
+      "status": "Claims removed; no replacement figure",
+      "files": [
+        "docs/en/user-flows/creating-a-launchlab-token.mdx"
+      ],
+      "was_commit": [
+        "c9b105a1"
+      ],
+      "pinned_sources": [],
+      "rounding_rule": "Not applicable",
+      "edge_conditions": "Rent, priority fees and platform configuration change the cost.",
+      "vectors": [],
+      "evidence": "No evidence existed for the removed figures.",
+      "not_available": "No creation transaction was costed.",
+      "evidence_timestamp": "2026-11-27"
+    }
+  ]
+}
