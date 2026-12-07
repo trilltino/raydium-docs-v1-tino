@@ -10,7 +10,7 @@ description: "Corrections to the 2026-12-07 LaunchLab fee-vault migration entry 
 | **Scope** | The [2026-12-07 LaunchLab fee-vault migration](https://docs.raydium.io/reference/changelog/2026-12-07-launchlab-fee-vault-migration) changelog entry, the pages that repeat its claims, and the SDK version it requires |
 | **Changed files** | 18 proposed upstream. The SDK pin rows are applied in this checkout; the wording rows are proposals, because the entry and its sibling passages are not in this checkout yet. |
 | **Review status** | Recorded 7 Dec 2026. The SDK pin rows are committed in this checkout; the wording rows are proposed. The upstream pull request is not opened, awaiting approval. The draft is also on [PR drafts](/docs/en/resources/devrel-edits/pr-drafts). |
-| **Engineering-review dependency** | What a claim does between the 2026-12-21 upgrade and the admin's move of a legacy vault. Not yet raised with Stendhal. |
+| **Engineering-review dependency** | What a claim does between the 2026-12-21 upgrade and the admin's move of a legacy vault. Not yet raised with Raydium. |
 | **Deadline** | 2026-12-21 13:00 UTC, when the program starts rejecting legacy fee-vault addresses |
 
 **In short.** The entry is right about the seeds, the rollout dates and the SDK floor. Several sentences promise more than the program and the SDK deliver. Upgraded apps can still hit a claim failure after the 2026-12-21 upgrade, "never lost" ignores the Token-2022 transfer fee that the same page describes, and the entry still calls a live upgrade "upcoming". The pages around it pin an SDK version that the entry says stops working. This record lists each sentence as it reads on the live site and what it should say.
@@ -59,7 +59,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Was:** "During the transition they also include a legacy vault that still holds a balance, so a single call sweeps both."
 - **Now:** "Until 2026-12-21 they also include a legacy vault that still holds a balance, so one call sweeps both. From 2026-12-21 until the admin has moved that vault, the call fails."
 - **Why:** In `0.2.88-alpha`, `getClaimableFeeVaults` adds a claim for any legacy vault that holds tokens, on any date. It puts the legacy and current claims in one transaction. After step 2 the program rejects the legacy address, so the whole transaction fails, current-vault claim included. The multi-mint builders pack up to 12 claims per transaction, so one funded legacy vault also blocks the other mints in that transaction.
-- **Status:** Pending the engineering answer. The question for Stendhal: will the SDK skip legacy vaults after step 2, or should the docs describe the failure?
+- **Status:** Pending the engineering answer. The open question: will the SDK skip legacy vaults after step 2, or should the docs describe the failure?
 
 ### Creators and platforms
 

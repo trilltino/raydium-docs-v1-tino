@@ -1232,7 +1232,7 @@ description: "Every mathematical and fee-distribution correction from the AMM v4
 
 - 2026-11-27 · **Math and fee review:** collects the mathematical and economic corrections from the [AMM v4](/docs/en/resources/devrel-edits/amm-v4-docs-updates), [CPMM](/docs/en/resources/devrel-edits/cpmm-docs-updates), [CLMM](/docs/en/resources/devrel-edits/clmm-docs-updates) and [user-flow](/docs/en/resources/devrel-edits/user-flow-docs-updates) records into one page, rechecks each against the program source with exact integer arithmetic, and corrects five statements those passes left inexact or unqualified. No upstream PR has been opened. The changes are in this checkout.
 
-**In short.** Stendhal asked on 23 November that mathematical changes be validated by a smart-contract engineer, because wrong math is more serious than an inconsistent instruction list. This page is the package for that review. Each entry gives the complete affected section as it was before the pass and as it is now, the pinned source lines, the units, denominators and rounding rules, the edge cases and integer test vectors. The other DevRel records keep a one-line summary that links here.
+**In short.** Mathematical changes need validation by a smart-contract engineer, because wrong math is more serious than an inconsistent instruction list. This page is the package for that review. Each entry gives the complete affected section as it was before the pass and as it is now, the pinned source lines, the units, denominators and rounding rules, the edge cases and integer test vectors. The other DevRel records keep a one-line summary that links here.
 
 Rechecking found five statements that needed correcting:
 

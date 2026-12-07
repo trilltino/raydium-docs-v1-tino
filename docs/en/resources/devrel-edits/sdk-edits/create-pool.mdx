@@ -11,7 +11,7 @@ description: "PR #41: how the SDK's createPool builds InitializeV2 when creatorF
 | **Changed files** | 6 (originally 35) |
 | **Review status** | Ready for review, not pushed. Local, on top of remote head `22ba9d68`. Updated 7 Dec 2026: SDK references moved to `0.2.88-alpha`, uncommitted. |
 | **Upstream merge** | Clean against current upstream `main` (`2d040c47`) |
-| **Stendhal's review** | Follow-up call: describe adding `creatorFeeOn` to charge a creator fee instead of omitting it, without nudging users toward creator fees, and name the fee tier (`AmmConfig`) as the source of the rate. Both applied. |
+| **Wording** | The pages describe adding `creatorFeeOn` to charge a creator fee instead of omitting it, without nudging users toward creator fees, and name the fee tier (`AmmConfig`) as the source of the rate. |
 | **Engineering-review dependencies** | None |
 
 **In short.** To charge a creator fee with `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, add `creatorFeeOn` to `raydium.cpmm.createPool`; the SDK then builds `InitializeV2`. The pool-creation pages, the SDK reference and the CPMM UI guide now say so, and SDK users are pointed to `createPool` instead of the IDL.
