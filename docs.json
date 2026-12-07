@@ -82,6 +82,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ar/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ar/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -134,6 +139,11 @@
     {
       "source": "/docs/i18n/de/resources/devrel-edits/math-and-fee-corrections",
       "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/de/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
       "permanent": false
     },
     {
@@ -192,6 +202,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/es/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/es/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -244,6 +259,11 @@
     {
       "source": "/docs/i18n/fr/resources/devrel-edits/math-and-fee-corrections",
       "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/fr/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
       "permanent": false
     },
     {
@@ -302,6 +322,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/id/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/id/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -354,6 +379,11 @@
     {
       "source": "/docs/i18n/ja/resources/devrel-edits/math-and-fee-corrections",
       "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/ja/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
       "permanent": false
     },
     {
@@ -412,6 +442,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ko/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ko/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -464,6 +499,11 @@
     {
       "source": "/docs/i18n/pt/resources/devrel-edits/math-and-fee-corrections",
       "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/pt/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
       "permanent": false
     },
     {
@@ -522,6 +562,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ru/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ru/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -574,6 +619,11 @@
     {
       "source": "/docs/i18n/tr/resources/devrel-edits/math-and-fee-corrections",
       "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/tr/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
       "permanent": false
     },
     {
@@ -632,6 +682,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/vi/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/vi/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -687,6 +742,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/zh-Hant/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/zh-Hant/resources/devrel-edits/pull-requests",
       "destination": "/docs/en/resources/devrel-edits/pull-requests",
       "permanent": false
@@ -739,6 +799,11 @@
     {
       "source": "/docs/i18n/zh/resources/devrel-edits/math-and-fee-corrections",
       "destination": "/docs/en/resources/devrel-edits/math-and-fee-corrections",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/zh/resources/devrel-edits/pr-drafts",
+      "destination": "/docs/en/resources/devrel-edits/pr-drafts",
       "permanent": false
     },
     {
@@ -1275,6 +1340,7 @@
                 "group": "Pull Requests",
                 "pages": [
                   "docs/en/resources/devrel-edits/pull-requests",
+                  "docs/en/resources/devrel-edits/pr-drafts",
                   "docs/en/resources/devrel-edits/issues"
                 ]
               },
