@@ -48,12 +48,7 @@
     },
     {
       "source": "/docs/en/resources/tino-changes",
-      "destination": "/docs/en/resources/devrel-edits/pull-requests",
-      "permanent": false
-    },
-    {
-      "source": "/docs/en/resources/devrel-edits",
-      "destination": "/docs/en/resources/devrel-edits/pull-requests",
+      "destination": "/docs/en/resources/devrel-edits",
       "permanent": false
     },
     {
@@ -69,6 +64,11 @@
     {
       "source": "/docs/i18n/ar/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/ar/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -132,6 +132,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/de/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/de/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
       "permanent": false
@@ -189,6 +194,11 @@
     {
       "source": "/docs/i18n/es/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/es/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -252,6 +262,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/fr/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/fr/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
       "permanent": false
@@ -309,6 +324,11 @@
     {
       "source": "/docs/i18n/id/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/id/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -372,6 +392,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ja/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ja/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
       "permanent": false
@@ -429,6 +454,11 @@
     {
       "source": "/docs/i18n/ko/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/ko/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -492,6 +522,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/pt/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/pt/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
       "permanent": false
@@ -549,6 +584,11 @@
     {
       "source": "/docs/i18n/ru/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/ru/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -612,6 +652,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/tr/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/tr/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
       "permanent": false
@@ -669,6 +714,11 @@
     {
       "source": "/docs/i18n/vi/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/vi/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -732,6 +782,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/zh-Hant/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/zh-Hant/resources/devrel-edits/issues",
       "destination": "/docs/en/resources/devrel-edits/issues",
       "permanent": false
@@ -789,6 +844,11 @@
     {
       "source": "/docs/i18n/zh/resources/devrel-edits/cpmm-docs-updates",
       "destination": "/docs/en/resources/devrel-edits/cpmm-docs-updates",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/zh/resources/devrel-edits/index",
+      "destination": "/docs/en/resources/devrel-edits/index",
       "permanent": false
     },
     {
@@ -1336,6 +1396,12 @@
           {
             "tab": "DevRel Edits",
             "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "docs/en/resources/devrel-edits/index"
+                ]
+              },
               {
                 "group": "Pull Requests",
                 "pages": [

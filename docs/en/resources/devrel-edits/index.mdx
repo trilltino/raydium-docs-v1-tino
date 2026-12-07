@@ -1,0 +1,17 @@
+---
+title: "DevRel edits"
+description: "Every change this checkout makes to the Raydium docs, with the review status of each record and pull request."
+---
+
+Pick a record to see what changed. Each one lists the pages it changes, describes the old and new wording, links to the rendered page, and names the source or evidence behind the change. On 30 November the records were refined after Stendhal's review: each pull request now carries only its own retained changes, and the mathematical corrections are on a separate page for Raydium's smart-contract engineers.
+
+Open and closed pull requests are listed on [Pull requests](/docs/en/resources/devrel-edits/pull-requests). Their titles and descriptions are on [PR drafts](/docs/en/resources/devrel-edits/pr-drafts), and reported issues are on [Issues](/docs/en/resources/devrel-edits/issues).
+
+## Review status
+
+| Group | Pull requests | Status |
+|---|---|---|
+| **Documentation ready for review** | [#41](/docs/en/resources/devrel-edits/sdk-edits/create-pool), [#45](/docs/en/resources/devrel-edits/amm-v4-docs-updates), [#46](/docs/en/resources/devrel-edits/cpmm-docs-updates), [#47](/docs/en/resources/devrel-edits/clmm-docs-updates), [#48](/docs/en/resources/devrel-edits/user-flow-docs-updates) | Refined after Stendhal's follow-up review. On 7 Dec their SDK references moved to `0.2.88-alpha`. #41 and #47 merge cleanly with current upstream; #45, #46 and #48 have recorded conflict resolutions. Not pushed, awaiting approval |
+| **Mathematical findings awaiting engineering review** | [#49](/docs/en/resources/devrel-edits/math-and-fee-corrections) | Narrowed to a 4-file draft locally; its CLMM math page now names `0.2.88-alpha` and merges cleanly with current upstream. Not pushed, awaiting approval |
+| **Drafted, not opened** | [LaunchLab fee-vault migration](/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration) | Recorded 7 Dec 2026. SDK pin committed in this checkout, wording proposed, one engineering question open. Not opened upstream, awaiting approval |
+| **Other open PRs** | #32, #34, #35 | #32 and #34 reviewed by Stendhal; #35's corrected diagram is ready locally, not pushed, awaiting approval |
