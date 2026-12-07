@@ -235,9 +235,9 @@ Read it only when the owning `PlatformConfig.restrict_curve_param` is `1` — at
 |-------|--------|-------------|--------------|----------------------|
 | `Initialize` | Fund | 0 | 0 | — |
 | `BuyExactIn` / `BuyExactOut` | Fund | `+base_out` | `+quote_in_after_fee` | — |
-| Buy that completes fundraising | Fund → Migrate | `+base_out` | `+quote_in_after_fee` | — (sets `vesting_schedule.start_time`) |
+| Buy that completes fundraising | Fund to Migrate | `+base_out` | `+quote_in_after_fee` | Sets `vesting_schedule.start_time` |
 | `SellExactIn` / `SellExactOut` | Fund | `−base_in` | `−quote_out_before_fee` | — |
-| `MigrateToCpswap` (or legacy `MigrateToAmm`) | Migrate → Trade | (frozen) | (frozen) | created; CPMM LP is split into platform-owned locked LP and burned LP |
+| `MigrateToCpswap` (or legacy `MigrateToAmm`) | Migrate to Trade | (frozen) | (frozen) | created; CPMM LP is split into platform-owned locked LP and burned LP |
 | `ClaimCreatorFee` / `ClaimPlatformFee*` | any | — | — | drains a fee vault |
 | `CreateVestingAccount` | Fund | — | — | bumps `vesting_schedule.allocated_share_amount` |
 | `ClaimVestedToken` | Trade only | — | — | drains `base_vault` |

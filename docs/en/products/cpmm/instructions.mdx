@@ -21,7 +21,7 @@ description: "Every instruction on the CPMM program, with its arguments, account
 |-------|-----------|--------------|
 | `Initialize` | pool creator | Create a new CPMM pool from two mints and an `AmmConfig`. Permissionless; anyone can call it. Hardcodes `enable_creator_fee = false` on the new pool. The `pool_state` account can be either the canonical PDA or a fresh random keypair (see Initialize accounts). |
 | `InitializeV2` | pool creator | Same as `Initialize`, plus an optional `creator_fee_on` argument. Permissionless. `Some(...)` stores `enable_creator_fee = true` with the chosen side; `None` stores the same creator-fee settings as `Initialize`. Same accounts as `Initialize` minus the trailing `rent` sysvar. Added 2026-10-30. |
-| `InitializeWithPermission` | `payer`, which must hold a `Permission` grant | Permissioned variant of `Initialize`. A `Permission` PDA must exist at `["permission", payer]`. Used by platforms that need gated pool creation (e.g. LaunchLab migrations). Lets the caller pin `creator_fee_on` (`BothToken` / `OnlyToken0` / `OnlyToken1`) and forces `enable_creator_fee = true` on the new pool. The payer funds the pool and receives the LP tokens; `pool_creator` is set to a separately passed, non-signing `creator` account. Same canonical-PDA-or-random-keypair flexibility for `pool_state` as `Initialize`. See [`InitializeWithPermission`](#initializewithpermission). |
+| `InitializeWithPermission` | `payer`, which must hold a `Permission` grant | Permissioned variant of `Initialize`. A `Permission` PDA must exist at `["permission", payer]`. Platforms that need gated pool creation use it, for example for LaunchLab migrations. The caller can pin `creator_fee_on` (`BothToken` / `OnlyToken0` / `OnlyToken1`), and the instruction forces `enable_creator_fee = true` on the new pool. The payer funds the pool and receives the LP tokens. The instruction sets `pool_creator` to a separately passed, non-signing `creator` account. As with `Initialize`, `pool_state` can be the canonical PDA or a random keypair. See [`InitializeWithPermission`](#initializewithpermission). |
 | `Deposit` | LP | Add liquidity in both tokens; receive LP tokens. |
 | `Withdraw` | LP | Burn LP tokens; receive both underlying tokens pro-rata. |
 | `SwapBaseInput` | swapper | Exact-input swap (`amount_in` in, ≥ `minimum_amount_out` out). |
@@ -41,7 +41,7 @@ description: "Every instruction on the CPMM program, with its arguments, account
 | `CreateCreatorFeeShare` | `admin` or the dedicated creator-fee-share owner | Set a custom protocol share of the creator fee for one `(creator, amm_config)` pair, overriding `AmmConfig.creator_fee_share_rate`. Added 2026-09-19. |
 | `CloseCreatorFeeShare` | `admin` or the dedicated creator-fee-share owner | Remove that override; the pair falls back to the config default. Added 2026-09-19. |
 
-Status bitmask: each pool's `status` is a `u8` where bit 0 = deposit disabled, bit 1 = withdraw disabled, bit 2 = swap disabled (`PoolStatusBitIndex { Deposit, Withdraw, Swap }` in the program). A clear bit means the operation is allowed; a set bit means it is paused. `UpdatePoolStatus` takes a raw `u8` and overwrites the existing value. A paused operation fails with `NotApproved` (`6000`).
+Each pool's `status` is a `u8` bitmask. Bit 0 disables deposits, bit 1 disables withdrawals and bit 2 disables swaps (`PoolStatusBitIndex { Deposit, Withdraw, Swap }` in the program). A clear bit means the operation is allowed; a set bit means it is paused. `UpdatePoolStatus` takes a raw `u8` and overwrites the existing value. A paused operation fails with `NotApproved` (`6000`).
 
 The next sections go through each in detail. Account order follows the `#[derive(Accounts)]` structs in `programs/cp-swap/src/instructions`; the IDL and the SDK builders use the same order. Constraint failures return Anchor's own errors, such as `ConstraintRaw` (`2003`) and `ConstraintAddress` (`2012`), before the handler runs.
 
@@ -64,7 +64,7 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 | 1 | `creator` | W | S | Pays rent; recorded as `pool_state.pool_creator`. |
 | 2 | `amm_config` |   |   | The chosen fee tier. |
 | 3 | `authority` |   |   | CPMM global authority PDA. |
-| 4 | `pool_state` | W | S* | `init`ed here. **Either** the canonical PDA `["pool", amm_config, token_0_mint, token_1_mint]` **or** a fresh random keypair — when not the canonical PDA, the program requires `pool_state` to sign (`require_eq!(pool_account_info.is_signer, true)`). The random-keypair path permits creation at a non-canonical address, including when the canonical pool already exists. The downstream PDAs (`lp_mint`, `vaults`, `observation_state`) are derived from `pool_state.key()` either way. |
+| 4 | `pool_state` | W | S* | `init`ed here. **Either** the canonical PDA `["pool", amm_config, token_0_mint, token_1_mint]` **or** a fresh random keypair. When it is not the canonical PDA, the program requires `pool_state` to sign (`require_eq!(pool_account_info.is_signer, true)`). The random-keypair path permits creation at a non-canonical address, including when the canonical pool already exists. The downstream PDAs (`lp_mint`, `vaults`, `observation_state`) are derived from `pool_state.key()` either way. |
 | 5 | `token_0_mint` |   |   | Sorted: `token_0_mint < token_1_mint`. |
 | 6 | `token_1_mint` |   |   | |
 | 7 | `lp_mint` | W |   | `init`ed here as an SPL Token mint with 9 decimals. Authority set to `authority`. |
@@ -87,7 +87,7 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 **Preconditions**
 
 - Mints are sorted (`token_0_mint < token_1_mint` by byte order). Unsorted or identical mints fail with `ConstraintRaw` (`2003`).
-- `pool_state` is unused: an account still owned by the System Program. Otherwise the call fails with `NotApproved`.
+- `pool_state` is unused, so the System Program still owns it. Otherwise the call fails with `NotApproved`.
 - Neither mint uses an extension outside the CPMM allow-list (`TransferFeeConfig`, `MetadataPointer`, `TokenMetadata`, `InterestBearingConfig`, `ScaledUiAmount`) — see [`products/cpmm/accounts`](/docs/en/products/cpmm/accounts#vaults-and-token-2022). A mint whose `SupportMintAssociated` PDA (seed `[b"support_mint", mint]`) exists skips the extension check — **but you must append that PDA to `remaining_accounts`**. The program only scans the accounts you pass and never loads the PDA itself, so relying on the registry without supplying the account still fails with `NotSupportMint` (`6007`). Order does not matter (matching is by key); pass one entry per mint that needs the bypass. That registry is the only bypass since the 2026-09 upgrade removed the hardcoded four-mint whitelist.
 - `creator` has at least `init_amount_0` and `init_amount_1` in the source accounts, plus enough SOL for rent and `create_pool_fee`.
 - `amm_config.disable_create_pool == false`, otherwise `NotApproved`.
@@ -104,12 +104,12 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 
 **Common errors** (full list in [`reference/error-codes`](/docs/en/reference/error-codes))
 
-- `ConstraintRaw` (`2003`) — mints unsorted, or identical mints.
-- `NotSupportMint` (`6007`) — blocked Token-2022 extension, or a registered mint whose `SupportMintAssociated` PDA was not passed.
-- `NotApproved` (`6000`) — `disable_create_pool` is set on the tier, or `pool_state` is already in use.
-- `EmptySupply` (`6002`) — either vault holds nothing after the deposit.
-- `InitLpAmountTooLess` (`6009`) — the initial LP supply is below 100.
-- `RequireEqViolated` (`2501`) — `pool_state` is not the canonical PDA and did not sign.
+- `ConstraintRaw` (`2003`) if the mints are unsorted or identical.
+- `NotSupportMint` (`6007`) if a mint has a blocked Token-2022 extension, or a registered mint's `SupportMintAssociated` PDA was not passed.
+- `NotApproved` (`6000`) if `disable_create_pool` is set on the tier, or `pool_state` is already in use.
+- `EmptySupply` (`6002`) if either vault holds nothing after the deposit.
+- `InitLpAmountTooLess` (`6009`) if the initial LP supply is below 100.
+- `RequireEqViolated` (`2501`) if `pool_state` is not the canonical PDA and did not sign.
 
 ## `InitializeV2`
 
@@ -204,7 +204,7 @@ open_time:      u64            // Unix timestamp; swaps rejected before this
 creator_fee_on: CreatorFeeOn   // BothToken | OnlyToken0 | OnlyToken1; not an Option
 ```
 
-Discriminator: `initialize_with_permission` → `[63, 55, 254, 65, 49, 178, 89, 121]`.
+The discriminator of `initialize_with_permission` is `[63, 55, 254, 65, 49, 178, 89, 121]`.
 
 **Accounts** (W = writable, S = signer)
 
@@ -214,7 +214,7 @@ Discriminator: `initialize_with_permission` → `[63, 55, 254, 65, 49, 178, 89, 
 | 2 | `creator` |   |   | Recorded as `pool_state.pool_creator`, the creator-fee recipient. Unchecked and does not sign. |
 | 3 | `amm_config` |   |   | The chosen fee tier. |
 | 4 | `authority` |   |   | CPMM global authority PDA. |
-| 5 | `pool_state` | W | S* | Canonical PDA **or** a fresh random keypair, exactly as on `Initialize`. |
+| 5 | `pool_state` | W | S* | Canonical PDA **or** a fresh random keypair, as on `Initialize`. |
 | 6 | `token_0_mint` |   |   | Sorted: `token_0_mint < token_1_mint`. |
 | 7 | `token_1_mint` |   |   | |
 | 8 | `lp_mint` | W |   | `init`ed here. |
@@ -234,9 +234,9 @@ Discriminator: `initialize_with_permission` → `[63, 55, 254, 65, 49, 178, 89, 
 
 `*` `pool_state` signs only on the random-keypair path. `remaining_accounts` carry `SupportMintAssociated` PDAs, as on `Initialize`.
 
-**Postconditions** — the same as `Initialize`, except that `enable_creator_fee = true`, `creator_fee_on` is the argument, `pool_creator` is the `creator` account, and the LP tokens go to the payer.
+**Postconditions.** The same as `Initialize`, except that `enable_creator_fee = true`, `creator_fee_on` is the argument, `pool_creator` is the `creator` account, and the LP tokens go to the payer.
 
-**Common errors** — the same as `Initialize`. A missing or mismatched `permission` account fails Anchor's account checks before the handler runs.
+**Common errors.** The same as `Initialize`. A missing or mismatched `permission` account fails Anchor's account checks before the handler runs.
 
 ## `Deposit`
 
@@ -289,7 +289,7 @@ Both totals and `lp_supply` scale by the same factor, so the price is unchanged.
 - `vault_0 += needed_token_0` (net of any Token-2022 transfer fee on input).
 - `vault_1 += needed_token_1` (net of any Token-2022 transfer fee on input).
 
-**Common errors** — `NotApproved` (`6000`) if deposit is paused, `ExceededSlippage` (`6005`), `ZeroTradingTokens` (`6006`), `IncorrectLpMint` (`6004`) for a wrong `lp_mint`, and `RequireGtViolated` (`2505`) for `lp_token_amount = 0`.
+**Common errors.** `NotApproved` (`6000`) if deposit is paused, `ExceededSlippage` (`6005`), `ZeroTradingTokens` (`6006`), `IncorrectLpMint` (`6004`) for a wrong `lp_mint`, and `RequireGtViolated` (`2505`) for `lp_token_amount = 0`.
 
 ## `Withdraw`
 
@@ -322,7 +322,7 @@ minimum_token_1_amount:   u64
 | 13 | `lp_mint` | W |   |
 | 14 | `memo_program` |   |   |
 
-The first 13 accounts are in the same order as `Deposit`, and `lp_mint` is writable because the LP tokens are burned. `Withdraw` additionally takes a 14th account, `memo_program` (constrained `address = memo::ID`). A 13-account `Withdraw` fails with Anchor's `AccountNotEnoughKeys` (`3005`).
+The first 13 accounts are in the same order as `Deposit`, and `lp_mint` is writable because the LP tokens are burned. `Withdraw` also takes a 14th account, `memo_program` (constrained `address = memo::ID`). A 13-account `Withdraw` fails with Anchor's `AccountNotEnoughKeys` (`3005`).
 
 One constraint differs from `Deposit`: only `owner_lp_token` must belong to `owner`. `token_0_account` and `token_1_account` only have to hold the right mints, so the withdrawn tokens can go to any token account.
 
@@ -345,7 +345,7 @@ require(receive_token_0 >= minimum_token_0_amount, ExceededSlippage)  // same fo
 - `lp_supply -= lp_token_amount`, and the same amount is burned from `owner_lp_token`.
 - Vaults send `out_token_0` / `out_token_1` (gross; the user receives net of any Token-2022 transfer fee).
 
-**Common errors** — `NotApproved` (`6000`) if withdraw is paused, `ExceededSlippage` (`6005`), `ZeroTradingTokens` (`6006`) when either side rounds to zero, `IncorrectLpMint` (`6004`), and `RequireGteViolated` (`2506`) when `lp_token_amount` exceeds the owner's LP balance. Like `Deposit`, `Withdraw` ignores `open_time`.
+**Common errors.** `NotApproved` (`6000`) if withdraw is paused, `ExceededSlippage` (`6005`), `ZeroTradingTokens` (`6006`) when either side rounds to zero, `IncorrectLpMint` (`6004`), and `RequireGteViolated` (`2506`) when `lp_token_amount` exceeds the owner's LP balance. Like `Deposit`, `Withdraw` ignores `open_time`.
 
 ## `SwapBaseInput`
 
@@ -376,7 +376,7 @@ minimum_amount_out:   u64
 | 12 | `output_token_mint` |   |   |
 | 13 | `observation_state` | W |   |
 
-The ordering **input → output** is by the user's direction, not by the pool's canonical `token_0 / token_1`. The program works out the direction by comparing `input_vault` and `output_vault` with the vault addresses stored on `pool_state`. Each mint account must be its vault's mint.
+The **input** and **output** order follows the user's direction, not by the pool's canonical `token_0 / token_1`. The program works out the direction by comparing `input_vault` and `output_vault` with the vault addresses stored on `pool_state`. Each mint account must be its vault's mint.
 
 **Math** — see [`products/cpmm/math`](/docs/en/products/cpmm/math).
 
@@ -389,12 +389,12 @@ The ordering **input → output** is by the user's direction, not by the pool's 
 
 **Common errors**
 
-- `ExceededSlippage` (`6005`) — what the user would receive, after the output mint's transfer fee, is below `minimum_amount_out`.
-- `RequireGtViolated` (`2505`) — the input after its transfer fee, or the output after its transfer fee, is zero.
-- `NotApproved` (`6000`) — the pool is paused for swaps, or `open_time` has not been reached.
-- `ConstraintRaw` (`2003`) — a vault is not one of the pool's vaults.
-- `InvalidVault` (`6008`) — `input_vault` and `output_vault` are the same vault.
-- `ConstraintAddress` (`2012`) — a mint account does not match its vault, or `amm_config` / `observation_state` is not the pool's.
+- `ExceededSlippage` (`6005`) if what the user would receive, after the output mint's transfer fee, is below `minimum_amount_out`.
+- `RequireGtViolated` (`2505`) if the input after its transfer fee, or the output after its transfer fee, is zero.
+- `NotApproved` (`6000`) if the pool is paused for swaps, or `open_time` has not been reached.
+- `ConstraintRaw` (`2003`) if a vault is not one of the pool's vaults.
+- `InvalidVault` (`6008`) if `input_vault` and `output_vault` are the same vault.
+- `ConstraintAddress` (`2012`) if a mint account does not match its vault, or `amm_config` / `observation_state` is not the pool's.
 
 ## `SwapBaseOutput`
 
@@ -411,7 +411,7 @@ amount_out:     u64   // what the user receives, after the output mint's transfe
 
 **Math** — inverse curve with ceiling, see [`products/cpmm/math`](/docs/en/products/cpmm/math).
 
-**Common errors** — `ExceededSlippage` (`6005`) when the required input, including its transfer fee, exceeds `max_amount_in`; `RequireGtViolated` (`2505`) for `amount_out = 0`; `NotApproved` (`6000`); and the same constraint errors as `SwapBaseInput`. Requesting the whole output reserve or more makes the curve arithmetic fail.
+**Common errors.** `ExceededSlippage` (`6005`) when the required input, including its transfer fee, exceeds `max_amount_in`; `RequireGtViolated` (`2505`) for `amount_out = 0`; `NotApproved` (`6000`); and the same constraint errors as `SwapBaseInput`. Requesting the whole output reserve or more makes the curve arithmetic fail.
 
 ## `CollectProtocolFee`
 
@@ -424,7 +424,7 @@ amount_0_requested: u64   // most token_0 to send; 0 collects none
 amount_1_requested: u64   // most token_1 to send; 0 collects none
 ```
 
-Discriminator: `collect_protocol_fee` → `[136, 136, 252, 221, 194, 66, 126, 89]`.
+The discriminator of `collect_protocol_fee` is `[136, 136, 252, 221, 194, 66, 126, 89]`.
 
 **Accounts**
 
@@ -456,11 +456,11 @@ transfer amount_1 from vault_1 to recipient_1
 
 Pass `u64::MAX` for both amounts to collect everything. The vault and the counter drop by the same amount, so the curve's balances stay unchanged. A call with nothing accrued succeeds and moves nothing.
 
-**Common error** — `InvalidOwner` (`6001`) if the signer is neither `amm_config.protocol_owner` nor the program admin.
+**Common error.** `InvalidOwner` (`6001`) if the signer is neither `amm_config.protocol_owner` nor the program admin.
 
 ## `CollectFundFee`
 
-Same shape and arguments as `CollectProtocolFee` (`amount_0_requested`, `amount_1_requested`), but signed by `amm_config.fund_owner` — or, again, the program admin — and drawing down the `fund_fees_*` counters. Discriminator: `collect_fund_fee` → `[167, 138, 78, 149, 223, 194, 6, 126]`. Same `InvalidOwner` on a wrong signer.
+Same shape and arguments as `CollectProtocolFee` (`amount_0_requested`, `amount_1_requested`), but `amm_config.fund_owner` or the program admin signs it, and it draws down the `fund_fees_*` counters. The discriminator of `collect_fund_fee` is `[167, 138, 78, 149, 223, 194, 6, 126]`. A wrong signer gets the same `InvalidOwner`.
 
 ## `CollectCreatorFee`
 
@@ -537,7 +537,7 @@ The original `CollectCreatorFee` remains callable, so a creator who wants to sig
 | 16 | `creator_fee_share` |   |   | **Added 2026-09-19**, appended last. Same PDA and same optional-existence rule as on `CollectCreatorFee`. |
 
 <Warning>
-  The two new accounts are **appended after `system_program`**, so every earlier account keeps its position. Both are mandatory: a transaction built against the pre-upgrade fourteen-account layout passes too few accounts and fails with `AccountNotEnoughKeys` (`3005`). Append both and refresh the IDL.
+  The two new accounts are **appended after `system_program`**, so every earlier account keeps its position. Both are mandatory. A transaction built against the pre-upgrade fourteen-account layout passes too few accounts and fails with `AccountNotEnoughKeys` (`3005`). Append both and refresh the IDL.
 </Warning>
 
 **Effect** — identical to `CollectCreatorFee` above: the share is resolved from `creator_fee_share` or `amm_config`, the protocol's part is booked into `protocol_fees_token_{0,1}`, the creator's part is transferred to the creator ATAs, both creator counters are zeroed, and `recent_epoch` is updated. Returns `NoFeeCollect` when both counters are zero.
@@ -601,7 +601,7 @@ creator_fee_rate:  u64
 - `protocol_fee_rate <= FEE_RATE_DENOMINATOR_VALUE` and `fund_fee_rate <= FEE_RATE_DENOMINATOR_VALUE`.
 - `protocol_fee_rate + fund_fee_rate <= FEE_RATE_DENOMINATOR_VALUE`.
 
-**Postconditions** — the new config stores the arguments, `disable_create_pool = false`, the fixed fee-owner keys described below, and `creator_fee_share_rate = 0`. Use `UpdateAmmConfig` param `8` to set a protocol share of the creator fee.
+**Postconditions.** The new config stores the arguments, `disable_create_pool = false`, the fixed fee-owner keys described below, and `creator_fee_share_rate = 0`. Use `UpdateAmmConfig` param `8` to set a protocol share of the creator fee.
 
 <Note>
   **Changed in 2026-09: new configs store the fixed fee-owner keys.** `create_amm_config` writes the program's hardcoded `protocol_fee_owner::ID` into `protocol_owner` and `fund_fee_owner::ID` into `fund_owner`, instead of copying the admin signer's key into both. Addresses are in [`reference/program-addresses`](/docs/en/reference/program-addresses#cpmm-fee-owner-wallets).
@@ -611,7 +611,7 @@ creator_fee_rate:  u64
 
 ## `UpdateAmmConfig`
 
-Change fee rates or ownership on an existing `AmmConfig`. Takes a `param: u8` (which field to update) and a `value: u64`.
+Change fee rates or ownership on an existing `AmmConfig`. It takes a `param: u8` that selects the field to update, and a `value: u64`.
 
 **Accounts**
 
@@ -626,12 +626,12 @@ The full dispatch table (the rate checks are `assert!`s, like `CreateAmmConfig`'
 - `param = 0` → `trade_fee_rate` (asserts `trade_fee_rate + creator_fee_rate < 1_000_000`)
 - `param = 1` → `protocol_fee_rate` (asserts `≤ 1_000_000` and `+ fund_fee_rate ≤ 1_000_000`)
 - `param = 2` → `fund_fee_rate` (asserts `≤ 1_000_000` and `+ protocol_fee_rate ≤ 1_000_000`)
-- `param = 3` → `protocol_owner`. Append the new key as `remaining_accounts[0]` (read-only is fine); `value` is unused. It must not be the default pubkey, and omitting the account panics on an `unwrap()`.
+- `param = 3` sets `protocol_owner`. Append the new key as `remaining_accounts[0]` (read-only is fine); `value` is unused. It must not be the default pubkey, and omitting the account panics on an `unwrap()`.
 - `param = 4` → `fund_owner`. Same mechanism as `3`.
 - `param = 5` → `create_pool_fee`
 - `param = 6` → `disable_create_pool` (any non-zero `value` disables)
 - `param = 7` → `creator_fee_rate` (asserts `creator_fee_rate + trade_fee_rate < 1_000_000`)
-- `param = 8` → `creator_fee_share_rate` (asserts `≤ 1_000_000`). Added 2026-09-19. The protocol's default share **of the creator fee** on this tier; see [`products/cpmm/fees`](/docs/en/products/cpmm/fees#protocol-share-of-the-creator-fee).
+- `param = 8` sets `creator_fee_share_rate`, which must be at most `1_000_000`. Added 2026-09-19. The protocol's default share **of the creator fee** on this tier; see [`products/cpmm/fees`](/docs/en/products/cpmm/fees#protocol-share-of-the-creator-fee).
 
 Any other `param` returns `InvalidInput`.
 
@@ -652,7 +652,7 @@ share_rate: u64   // protocol's share OF the creator fee, over FEE_RATE_DENOMINA
 | # | Name | W | S | Notes |
 |---|------|---|---|-------|
 | 1 | `owner` | W | S | Must be the CPMM program admin **or** the dedicated creator-fee-share owner — see [`reference/program-addresses`](/docs/en/reference/program-addresses#cpmm-creator-fee-share-authority). Any other signer fails with `InvalidOwner` (`6001`). Pays rent. |
-| 2 | `creator` |   |   | The pool creator the rate applies to. Unchecked: any pubkey, and it does not sign. |
+| 2 | `creator` |   |   | The pool creator the rate applies to. The program does not check it, so it can be any pubkey. It does not sign. |
 | 3 | `amm_config` |   |   | The fee tier the rate applies to. |
 | 4 | `creator_fee_share` | W |   | `init`ed here at `["creator_fee_share", creator, amm_config]`, `space = 145`. |
 | 5 | `system_program` |   |   | |
@@ -722,7 +722,7 @@ The program dispatches on the source account's `owner`:
 |---|---|
 | SPL Token or Token-2022, non-native token account or mint — pool vaults and LP mints | CPI `WithdrawExcessLamports` (token-program discriminant `38`), signed by `authority`. |
 | SPL Token or Token-2022, **native** (wSOL) token account | `WithdrawExcessLamports` rejects native accounts. The program CPIs `SyncNative`, measures how much the wrapped `amount` grew, `UnwrapLamports` (discriminant `45`) for exactly that delta, then requires the wrapped balance to equal its pre-sync value — otherwise `LamportsCalculateError` (`6015`). A SOL-side pool vault therefore keeps its full liquidity. |
-| The CPMM program itself — `PoolState`, `AmmConfig`, `ObservationState`, `Permission`, `SupportMintAssociated`, `CreatorFeeShare` | The program debits the account directly down to `rent.minimum_balance(data_len)`. |
+| The CPMM program, for `PoolState`, `AmmConfig`, `ObservationState`, `Permission`, `SupportMintAssociated` and `CreatorFeeShare` | The program debits the account directly down to `rent.minimum_balance(data_len)`. |
 | Anything else | **Skipped silently.** No error, no lamports moved. |
 
 Because it takes an unbounded `remaining_accounts` list, transaction size is the real limit — the same constraint as the wallet-side sweep described in [`solana-fundamentals/rent-and-reclaimable-rent`](/docs/en/solana-fundamentals/rent-and-reclaimable-rent#batching-how-many-fit-in-one-transaction).
@@ -773,5 +773,5 @@ A mint not owned by Token-2022 fails the support-mint instructions with `NotAppr
 
 Sources:
 
-- [`raydium-io/raydium-cp-swap` — instructions](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions), checked at commit `3d69122`
-- [Raydium SDK v2 — `@raydium-io/raydium-sdk-v2`](https://github.com/raydium-io/raydium-sdk-V2), checked as the published `0.2.88-alpha` package
+- [The instructions in `raydium-io/raydium-cp-swap`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions), checked at commit `3d69122`
+- [The `@raydium-io/raydium-sdk-v2` package](https://github.com/raydium-io/raydium-sdk-V2), checked as the published `0.2.88-alpha` package

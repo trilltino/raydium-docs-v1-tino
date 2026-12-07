@@ -1,6 +1,6 @@
 ---
 title: "Farm / Staking instructions"
-description: "CreateFarm, Deposit, Withdraw, AddReward / SetRewards / RestartRewards, and WithdrawReward — the instruction surface across farm v3, v5, and v6."
+description: "The farm instructions across farm v3, v5 and v6: CreateFarm, Deposit, Withdraw, AddReward / SetRewards / RestartRewards and WithdrawReward."
 ---
 
 <Info>
@@ -143,7 +143,7 @@ Claim pending rewards without changing stake.
 
 On every version, call `Withdraw` with `amount = 0`. This is what the SDK's `harvestAllRewards` sends.
 
-**Accounts** — the same accounts as the selected version's `Withdraw` or `Deposit`. No staking-side tokens move when the amount is zero.
+**Accounts.** It takes the same accounts as the selected version's `Withdraw` or `Deposit`. No staking-side tokens move when the amount is zero.
 
 **Effect** — refresh `reward_per_share_x64[i]`, pay out `pending_i`, re-snapshot `reward_debts[i]`. No change to `total_staked` or `deposited`.
 

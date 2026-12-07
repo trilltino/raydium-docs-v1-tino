@@ -14,7 +14,7 @@ LaunchLab lets creators issue tokens and bootstrap initial liquidity through a b
 | Audience | Common tasks |
 |---|---|
 | Traders | Discover early-stage tokens, buy or sell on the curve, and track migration progress. |
-| Creators | Launch a token without code, choose parameters allowed by the selected configs, and potentially earn creator fees. |
+| Creators | Launch a token without code, choose parameters allowed by the selected configs, and may earn creator fees. |
 | Platforms | Build branded launch environments with platform-specific fee settings, branding, launch rules, and migration settings. |
 
 ## How a launch works
@@ -32,7 +32,7 @@ Reaching the threshold and completing migration are separate steps.
 
 | Mode | Use it when | Key settings |
 |---|---|---|
-| JustSendIt | You want the Raydium UI's streamlined launch with deployment defaults. | Name, ticker, image, optional social links, optional first buy. |
+| JustSendIt | You want the Raydium UI's quick launch with deployment defaults. | Name, ticker, image, optional social links, optional first buy. |
 | Advanced | You need to choose from the supply presets and configure the permitted raise target, curve allocation, or vesting. | Supply preset, raise target, curve allocation, vesting, and platform-defined migration settings. |
 
 JustSendIt uses the selected deployment's default funding target. Advanced exposes more launch parameters, subject to UI restrictions, `GlobalConfig` limits, and any platform curve rules. Neither mode lets a creator independently override all global or platform fee settings.
@@ -56,8 +56,8 @@ Migration happens in two steps: the curve closes when it reaches its funding tar
 
 ## Pointers
 
-- [Buying a LaunchLab token](/docs/en/user-flows/buying-a-launchlab-token) — how the trading flow works before and after migration.
-- [Creating a LaunchLab token](/docs/en/user-flows/creating-a-launchlab-token) — JustSendIt and Advanced creation walkthroughs.
+- [Buying a LaunchLab token](/docs/en/user-flows/buying-a-launchlab-token) explains trading before and after migration.
+- [Creating a LaunchLab token](/docs/en/user-flows/creating-a-launchlab-token) walks through creation in JustSendIt and Advanced modes.
 - [How creator fees work](/docs/en/user-flows/how-creator-fees-work) — bonding-curve and CPMM creator fees versus platform Fee Key rights.
 - [LaunchLab platforms](/docs/en/user-flows/launchlab-platforms) — what platform configurations can control.
 - [LaunchLab protocol overview](/docs/en/products/launchlab/overview) — deeper protocol mechanics.

@@ -219,7 +219,7 @@ To **collect fees and rewards only**, call `decreaseLiquidity` with `liquidity =
 To close the position entirely after zeroing liquidity and fees, pass `ownerInfo: { closePosition: true }` on the final `decreaseLiquidity` call. The SDK appends `ClosePosition` and burns the NFT.
 
 <Warning>
-  **Restricted-issuer positions require a compatible close builder.** These positions have a frozen NFT token account. `ClosePosition` must append the position's pool ID as the first remaining account so CLMM can thaw the account before burning it. SDK `0.2.88-alpha` does this on every close: `closePositionInstructions` passes `poolInfo.id` as that account. Older SDK releases may not.
+  **Restricted-issuer positions require a compatible close builder.** These positions have a frozen NFT token account. `ClosePosition` must append the position's pool ID as the first remaining account so CLMM can thaw the account before burning it. SDK `0.2.88-alpha` does this on every close, because `closePositionInstructions` passes `poolInfo.id` as that account. Older SDK releases may not.
 </Warning>
 
 For a direct Anchor client, keep the declared accounts unchanged and append the pool:
@@ -461,7 +461,7 @@ await raydium.clmm.decreaseLimitOrder({
 }).then((b) => b.execute({ sendAndConfirm: true }));
 ```
 
-`decreaseLimitOrder` settles any filled output first, then removes up to `amount` from the **unfilled** portion. On a fully filled order it just pays out the output and removes nothing. `increaseLimitOrder` reverts with `InvalidOrderPhase` as soon as the order's cohort has started filling.
+`decreaseLimitOrder` settles any filled output first, then removes up to `amount` from the **unfilled** portion. On a fully filled order it pays out the output and removes nothing. `increaseLimitOrder` reverts with `InvalidOrderPhase` as soon as the order's cohort has started filling.
 
 ### Settle a filled order
 
@@ -586,13 +586,13 @@ If the swap never needs the extension, omit it. The program classifies recognize
 
 - **Off-spacing tick endpoints** → `TickAndSpacingNotMatch`. Always snap via `TickUtil.getPriceAndTick` (singular `TickUtil`).
 - **Not enough tick arrays supplied in `SwapV2`** → `NotEnoughTickArrayAccount`. Take the list from `swapInternal(...).accounts`.
-- **Position endpoints outside the inline bitmap** → pass the bitmap-extension PDA as writable. A full-range position needs it only when its endpoint arrays fall outside inline coverage; at tick spacing 15 or greater, the full range fits inline. The SDK handles this automatically.
-- **Mistaking `sqrt_price_x64` for `price`** → `sqrt_price_x64` is `sqrt(price) × 2^64`. Let the SDK compute it from a human-readable price.
+- **Position endpoints outside the inline bitmap.** Pass the bitmap-extension PDA as writable. A full-range position needs it only when its endpoint arrays fall outside inline coverage; at tick spacing 15 or greater, the full range fits inline. The SDK adds it for you.
+- **Mistaking `sqrt_price_x64` for `price`.** `sqrt_price_x64` is `sqrt(price) × 2^64`. Let the SDK compute it from a human-readable price.
 - **Collecting rewards too eagerly** → each collect is a zero-liquidity `DecreaseLiquidity` and costs one transaction. Batch via `harvestAllRewards` across many positions, and remember its `execute` needs `{ sequentially: true }`.
 - **Closing NFT accounts yourself** → `ClosePosition` burns the NFT and closes its ATA. It also closes a Token-2022 NFT mint; a classic SPL Token mint remains at supply zero because that program cannot close mints. Do not close supported accounts separately or the instruction will revert.
 - **Opening a limit order at a non-spaced tick** → `TickAndSpacingNotMatch`. Always quantize via the exported `getOrderTick` helper.
-- **Calling `increaseLimitOrder` after the order started filling** → `InvalidOrderPhase`. Open a new order instead. For a filled order, `settleLimitOrder` then `closeLimitOrder`; `closeLimitOrder` fails with `InvalidLimitOrderAmount` until the fill has been settled.
-- **Enabling dynamic fees** → pass the `DynamicFeeConfig` account's `PublicKey` as `dynamicFeeConfig`, picked from `/main/clmm-dynamic-config`. Without it the pool is created with a static fee and no error.
+- **Calling `increaseLimitOrder` after the order started filling.** It fails with `InvalidOrderPhase`. Open a new order instead. For a filled order, call `settleLimitOrder` and then `closeLimitOrder`. `closeLimitOrder` fails with `InvalidLimitOrderAmount` until the fill has been settled.
+- **Enabling dynamic fees.** Pass the `DynamicFeeConfig` account's `PublicKey` as `dynamicFeeConfig`, picked from `/main/clmm-dynamic-config`. Without it, the pool gets a static fee and no error is raised.
 
 ## Where to go next
 

@@ -290,7 +290,7 @@ Neither takes any.
 
 **Effect (common to both)**
 
-1. Verify `pool_state.status == Migrate` (i.e., `quote_reserve_target` has been reached). Otherwise revert with `PoolMigrated` (status is already `Trade`) or `PoolFunding` (still in funding).
+1. Verify `pool_state.status == Migrate`, which means the pool has reached `quote_reserve_target`. Otherwise revert with `PoolMigrated` if the status is already `Trade`, or with `PoolFunding` if the pool is still funding.
 2. Verify `pool_state.migrate_type` matches the instruction (`0` for AMM, `1` for CPMM). Otherwise revert with `MigrateTypeNotMatch`.
 3. Compute the post-graduation reserves:
    - `base_amount_out = base_vault.amount − vesting_schedule.total_locked_amount`
@@ -548,8 +548,8 @@ These are documented on dedicated pages because each has its own state model:
 | `Initialize{V2,WithToken2022}` | Fund | 0 | 0 | 0 | — |
 | `BuyExactIn(q_in)` | Fund | +∆ | +∆q_after_fee | `quote_protocol_fee += ∆`, `platform_fee += ∆` | — |
 | `SellExactIn(b_in)` | Fund | −∆ | −∆q_before_fee | (same) | — |
-| Buy that completes fundraising | → Migrate | +∆ | +∆q_after_fee | (same) | sets `vesting_schedule.start_time` |
-| `MigrateToCpswap` / legacy `MigrateToAmm` | → Trade | (frozen) | (frozen) | `migrate_fee` set | created; CPMM LP split into platform lock and burn |
+| Buy that completes fundraising | To Migrate | +∆ | +∆q_after_fee | (same) | sets `vesting_schedule.start_time` |
+| `MigrateToCpswap` / legacy `MigrateToAmm` | To Trade | (frozen) | (frozen) | `migrate_fee` set | created; CPMM LP split into platform lock and burn |
 | `CollectExcessLamports` | — | — | — | — | — |
 | `CollectFee` / `CollectMigrateFee` | any | — | — | counter zeroed | — |
 | `ClaimCreatorFee` / `ClaimPlatformFee*` | any | — | — | drains vault | — |

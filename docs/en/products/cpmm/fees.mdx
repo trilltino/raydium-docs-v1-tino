@@ -9,8 +9,8 @@ CPMM levies **two separately-rated fees** on every swap:
 
 1. **Trade fee** — charged at `AmmConfig.trade_fee_rate` and split between three destinations:
    - **LP share** — stays in the vault and grows `k`. Claimed implicitly by burning LP tokens.
-   - **Protocol share** — accrued to `PoolState.protocol_fees_token*`; collected by the `protocol_owner` or the program admin via `CollectProtocolFee`.
-   - **Fund share** — accrued to `PoolState.fund_fees_token*`; collected by the `fund_owner` or the program admin via `CollectFundFee`.
+   - **Protocol share.** It accrues to `PoolState.protocol_fees_token*`, and the `protocol_owner` or the program admin collects it with `CollectProtocolFee`.
+   - **Fund share.** It accrues to `PoolState.fund_fees_token*`, and the `fund_owner` or the program admin collects it with `CollectFundFee`.
 2. **Creator fee** (optional, per-pool) — charged at `AmmConfig.creator_fee_rate` **independently** of the trade fee and accrued to `PoolState.creator_fees_token*`. The creator can sweep it through `CollectCreatorFee`, or any payer can trigger the destination-constrained `CollectCreatorFeePermissionless` path. Active only when the pool was created with `enable_creator_fee = true`. **Since the 2026-09-19 upgrade the accrued creator fee is split once more at collection time**: a configurable share is moved into the pool's protocol bucket and only the remainder reaches the creator — see [Protocol share of the creator fee](#protocol-share-of-the-creator-fee).
 
 The creator fee is **not** a slice of the trade fee. The two rates are added together when the fee is taken on the swap input, but each remains its own bucket — the protocol and fund shares taken on a swap are always derived from `trade_fee` only, never from `creator_fee`. A pool with `creator_fee_rate = 1000` (0.10%) and `trade_fee_rate = 2500` (0.25%) charges a combined 0.35% of the input on a creator-fee-on-input swap, of which the creator bucket gets the 0.10% and the trade-fee bucket gets the 0.25%.
@@ -234,19 +234,19 @@ The `CreatorFeeShare` account is created and closed by the admin or a dedicated 
 | `amm_config.fund_owner` or the program admin | `CollectFundFee` | `fund_fees_token{0,1}` reduced by up to the requested amounts | Any token accounts the signer passes |
 | `pool_state.pool_creator` | `CollectCreatorFee` | `creator_fees_token{0,1}` zeroed; the protocol share is added to `protocol_fees_token{0,1}` | The creator's canonical ATAs |
 | Any payer; creator does not sign | `CollectCreatorFeePermissionless` | Same as above | The creator's canonical ATAs |
-| `admin` or the creator-fee-share authority | `CreateCreatorFeeShare` / `CloseCreatorFeeShare` | — (sets or clears the share rate for one `(creator, amm_config)` pair) | — |
+| `admin` or the creator-fee-share authority | `CreateCreatorFeeShare` / `CloseCreatorFeeShare` | None. It sets or clears the share rate for one `(creator, amm_config)` pair. | — |
 
 The live tiers store the fixed fee-owner keys listed under [CPMM fee-owner wallets](/docs/en/reference/program-addresses#cpmm-fee-owner-wallets); see [`security/admin-and-multisig`](/docs/en/security/admin-and-multisig) for who holds the admin key. On the original creator-only path, the creator signer is the account recorded in `PoolState`. On the permissionless path, the caller pays to create either missing creator ATA. The program constrains `creator` to `pool_state.pool_creator` and derives each destination from that creator plus the corresponding vault mint and token program, so the caller cannot redirect funds.
 
 ## Changing a fee tier
 
-Fee rates can be changed by the admin via `UpdateAmmConfig` (see [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions#updateammconfig)). Changes take effect on the **next swap** for every pool bound to that `AmmConfig` — there is no migration, because pools load the config each swap.
+The admin can change fee rates with `UpdateAmmConfig` (see [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions#updateammconfig)). A change takes effect on the **next swap** for every pool bound to that `AmmConfig`. No migration is needed, because pools load the config on each swap.
 
 What the admin cannot do:
 
 - Move a pool from one `AmmConfig` to another.
 - Change a pool's `enable_creator_fee` or `creator_fee_on`.
-- Reprice trade fees already booked to the protocol and fund counters. The protocol's share of accrued creator fees is the exception: it is read at collection time, so a new share rate applies to fees that accrued earlier.
+- Reprice trade fees already booked to the protocol and fund counters. The protocol's share of accrued creator fees is the exception. The program reads it at collection time, so a new share rate applies to fees that accrued earlier.
 
 The admin key can also sign `CollectProtocolFee` and `CollectFundFee` in place of the stored owners, pause any pool with `UpdatePoolStatus`, and stop new pools on a tier with `UpdateAmmConfig` param `6`.
 
@@ -326,5 +326,5 @@ See [`reference/fee-comparison`](/docs/en/reference/fee-comparison) for a side-b
 
 Sources:
 
-- [`raydium-io/raydium-cp-swap` — `states/config.rs`, `states/pool.rs`, `states/creator_fee_share.rs`, `curve/calculator.rs`, `curve/fees.rs`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src), checked at commit `3d69122`
+- [`states/config.rs`, `states/pool.rs`, `states/creator_fee_share.rs`, `curve/calculator.rs` and `curve/fees.rs` in `raydium-io/raydium-cp-swap`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src), checked at commit `3d69122`
 - [Raydium API — `GET /main/cpmm-config`](https://api-v3.raydium.io/main/cpmm-config)

@@ -9,7 +9,7 @@ description: "Corrections to the 2026-12-07 LaunchLab fee-vault migration entry 
 | **Draft title** | `docs(launchlab): correct the fee-vault migration notes and raise the SDK pin` |
 | **Scope** | The [2026-12-07 LaunchLab fee-vault migration](https://docs.raydium.io/reference/changelog/2026-12-07-launchlab-fee-vault-migration) changelog entry, the pages that repeat its claims, and the SDK version it requires |
 | **Changed files** | 18 proposed upstream. The SDK pin rows are applied in this checkout; the wording rows are proposals, because the entry and its sibling passages are not in this checkout yet. |
-| **Review status** | Recorded 7 Dec 2026. The SDK pin rows are committed in this checkout; the wording rows are proposed. The upstream pull request is not opened, awaiting approval. The draft is also on [PR drafts](/docs/en/resources/devrel-edits/pr-drafts). |
+| **Review status** | Recorded 7 December 2026. The SDK pin rows are committed in this checkout; the wording rows are proposed. The upstream pull request is not opened, awaiting approval. The draft is also on [PR drafts](/docs/en/resources/devrel-edits/pr-drafts). |
 | **Engineering-review dependency** | What a claim does between the 2026-12-21 upgrade and the admin's move of a legacy vault. Not yet raised with Raydium. |
 | **Deadline** | 2026-12-21 13:00 UTC, when the program starts rejecting legacy fee-vault addresses |
 
@@ -24,7 +24,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Pages that carry out its instructions:** [Rust CPI](/docs/en/sdk-api/rust-cpi), [Launch a token (LaunchLab)](/docs/en/user-flows/launch-token-launchlab)
 - **SDK pin:** [LaunchLab curve rules](/docs/en/products/launchlab/curve-rules), [LP fee distribution](/docs/en/products/launchlab/tips-and-gotchas/lp-fee-distribution), [TypeScript SDK](/docs/en/sdk-api/typescript-sdk), [Toolchain](/docs/en/solana-fundamentals/toolchain), [Quick start](/docs/en/quick-start), [Documentation home](/docs/en), [Farm / Staking code demos](/docs/en/products/farm-staking/code-demos), [Routing code demos](/docs/en/products/routing/code-demos), [Stable AMM code demos](/docs/en/products/stable/code-demos), [Rent and reclaimable rent](/docs/en/solana-fundamentals/rent-and-reclaimable-rent)
 
-## Before and after: the changelog entry
+## The changelog entry, before and after
 
 ### Opening paragraph
 
@@ -59,7 +59,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Was:** "During the transition they also include a legacy vault that still holds a balance, so a single call sweeps both."
 - **Now:** "Until 2026-12-21 they also include a legacy vault that still holds a balance, so one call sweeps both. From 2026-12-21 until the admin has moved that vault, the call fails."
 - **Why:** In `0.2.88-alpha`, `getClaimableFeeVaults` adds a claim for any legacy vault that holds tokens, on any date. It puts the legacy and current claims in one transaction. After step 2 the program rejects the legacy address, so the whole transaction fails, current-vault claim included. The multi-mint builders pack up to 12 claims per transaction, so one funded legacy vault also blocks the other mints in that transaction.
-- **Status:** Pending the engineering answer. The open question: will the SDK skip legacy vaults after step 2, or should the docs describe the failure?
+- **Status:** Pending the engineering answer. The open question is whether the SDK will skip legacy vaults after step 2, or whether the docs should describe the failure.
 
 ### Creators and platforms
 
@@ -89,7 +89,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Why:** On 2026-12-07 at 16:26 UTC the on-chain IDL had 28 instructions and 4 events, no `migrate_fee_vault`, and `pda` hints on both claim vaults. An Anchor client that resolves accounts from it builds legacy-address claims, which fail from step 2.
 - **Status:** Proposed. Also worth reporting to Raydium, so they can upload the new IDL on-chain.
 
-## Before and after: pages that repeat the entry
+## Pages that repeat the entry, before and after
 
 ### Changelog summary
 
@@ -124,7 +124,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Why:** The fee-vault change applies to every existing launch.
 - **Status:** Proposed.
 
-## Before and after: pages that carry out the entry
+## Pages that carry out the entry, before and after
 
 ### Rust CPI, LaunchLab buy
 
@@ -157,7 +157,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Why:** The entry tells creators to claim before 2026-12-21. The guide's snippet does not send the claim.
 - **Status:** Proposed.
 
-## Before and after: SDK pin
+## The SDK pin, before and after
 
 - **Was:** The SDK reference, toolchain table, quick start, homepage and the LaunchLab, Farm, routing, Stable AMM and rent demos pin `@raydium-io/raydium-sdk-v2@0.2.64-alpha`.
 - **Now:** They pin `0.2.88-alpha`. The SDK reference, the toolchain table and the LaunchLab banner add that it is the minimum version for LaunchLab from 2026-12-21. Each banner gives the 2026-12-07 type-check date separately from its earlier behaviour-verification date. The demo repository installs `0.2.87-alpha`, so the SDK reference tells you to raise it before you run the demo's LaunchLab scripts.
@@ -166,7 +166,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 
 ## Effect on open pull requests
 
-Applied on 7 Dec 2026 in each pull request's local worktree, uncommitted:
+Applied on 7 December 2026 in each pull request's local worktree, uncommitted:
 
 - **#41, #45, #46 and #47:** the SDK lines each one owns now name `0.2.88-alpha`, so this record and those pull requests don't edit the same lines. Lines that record a past check keep `0.2.87-alpha`: the 2026-10-30 changelog entry and the 26 November check dates.
 - **#48:** no content change from this record. It changes LaunchLab instructions, Rust CPI and the launch guide on different lines. Its four conflicts with upstream's LaunchLab release have recorded resolutions that keep the fee-vault sections; see [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates#merging-current-upstream).
@@ -195,19 +195,19 @@ The 2026-12-07 LaunchLab fee-vault migration entry is right about the new vault 
 
 - The entry says the migration interrupts nobody. Trades and fee-vault claims built with older SDK versions fail from the second upgrade.
 - It says fees are never lost. The same page says a Token-2022 transfer fee comes out of each moved balance.
-- It says the claim helpers sweep both vaults during the transition. The SDK keeps adding a funded legacy vault to the claim after the second upgrade, when the program rejects that address. The whole claim transaction is then expected to fail until the admin moves the vault.
+- It says the claim helpers sweep both vaults during the transition. The SDK keeps adding a funded legacy vault to the claim after the second upgrade, when the program rejects that address. The whole claim transaction then fails until the admin moves the vault.
 - It still describes the first upgrade, which shipped on 2026-12-07, as upcoming.
 - The LaunchLab code demos and the shared SDK pages pin an SDK version that the entry says stops working.
 - The Rust CPI buy example has no way to pass the fee vaults a trade needs. The creator-fee claim on Launch a token (LaunchLab) builds a transaction and never sends it.
 
 ## Changes made
 
-- 2026-12-07 LaunchLab fee-vault migration: removes "without interrupting anyone" and "never lost". Limits the upgrade warning to trades and fee-vault claims, and names the claims that keep working. Dates the two-vault sweep to the first step and describes the claim wait after the second. Tells indexers to track a legacy vault until it is closed, marks the first upgrade as shipped, and notes that the on-chain IDL account still holds the previous IDL.
-- Changelog, LaunchLab instructions, LaunchLab creator fees, and Versions and migration: the same corrections where these pages repeat the entry. Versions and migration adds that an upgrade can change how you call an existing launch.
-- LaunchLab code demos: the version banner names the SDK release the migration requires and says it is the minimum from 2026-12-21. The fee-vault note gets the same corrections as the entry.
-- Rust CPI: the LaunchLab buy example forwards its remaining accounts and lists their order and the current vault seeds.
-- Launch a token (LaunchLab): the creator-fee claim example sends the transaction.
-- LaunchLab curve rules, LP fee distribution, TypeScript SDK, Toolchain, Quick start, Raydium Documentation, Farm / Staking code demos, Routing code demos, Stable AMM code demos, and Rent and reclaimable rent: the SDK pin moves to the same release, so every code example names one version. TypeScript SDK and Toolchain add that it is the minimum for LaunchLab from 2026-12-21. TypeScript SDK also tells you to raise the SDK demo repository's version before you run its LaunchLab scripts.
+- **2026-12-07 LaunchLab fee-vault migration.** The entry drops "without interrupting anyone" and "never lost". It limits the upgrade warning to trades and fee-vault claims, and names the claims that keep working. It dates the two-vault sweep to the first step and describes the claim wait after the second. It tells indexers to track a legacy vault until it is closed, marks the first upgrade as shipped, and notes that the on-chain IDL account still holds the previous IDL.
+- **Changelog, LaunchLab instructions, LaunchLab creator fees, and Versions and migration.** These pages get the same corrections where they repeat the entry. Versions and migration adds that an upgrade can change how you call an existing launch.
+- **LaunchLab code demos.** The version banner names the SDK release the migration requires and says it is the minimum from 2026-12-21. The fee-vault note gets the same corrections as the entry.
+- **Rust CPI.** The LaunchLab buy example forwards its remaining accounts and lists their order and the current vault seeds.
+- **Launch a token (LaunchLab).** The creator-fee claim example sends the transaction.
+- **Other pages that pin the SDK.** These are LaunchLab curve rules, LP fee distribution, TypeScript SDK, Toolchain, Quick start, Raydium Documentation, Farm / Staking code demos, Routing code demos, Stable AMM code demos, and Rent and reclaimable rent. Their SDK pin moves to the same release, so every code example names one version. TypeScript SDK and Toolchain add that it is the minimum for LaunchLab from 2026-12-21. TypeScript SDK also tells you to raise the SDK demo repository's version before you run its LaunchLab scripts.
 
 ## Result
 
@@ -215,10 +215,10 @@ Creators, platforms and integrators can see which calls stop working on 2026-12-
 
 ## Verification
 
-- The claim helpers and the trade account order were read in the published SDK package. The TypeScript examples on the pages that pin the SDK type-check against it, except one on Routing code demos. That example already lacked an argument the SDK requires before this change, and is left for a separate fix.
+- The claim helpers and the trade account order come from the published SDK package. The TypeScript examples on the pages that pin the SDK type-check against it, except one on Routing code demos. That example already lacked a required SDK argument before this change. A separate fix will add it.
 - The deployed program contains the new vault seeds and the migration instruction. Its on-chain IDL account still held the previous IDL on 2026-12-07.
-- LaunchLab's program source is not public. Claim behaviour after the second upgrade is inferred from the SDK and the rollout, and is not live yet. The claim-wait wording will follow Raydium's answer on whether the SDK skips legacy vaults after that upgrade.
-- The Rust CPI example was not compiled, and no transaction was sent.
+- LaunchLab's program source is not public. Claim behaviour after the second upgrade is an inference from the SDK and the rollout, and is not live yet. The claim-wait wording will follow Raydium's answer on whether the SDK skips legacy vaults after that upgrade.
+- The Rust CPI example is not compiled yet, and no transaction has gone on chain.
 
 These changes should be made across all languages.
 ```

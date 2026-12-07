@@ -11,7 +11,7 @@ CLMM — **C**oncentrated **L**iquidity **M**arket **M**aker — is Raydium's Un
 
 The latest CLMM release ships three additions on top of the Uniswap-v3-style core, all backwards-compatible with existing pools and positions. Single-sided fees and the dynamic fee are chosen when a pool is created. Limit orders work on any pool whose `status` allows them:
 
-- **Limit orders.** Any wallet can park a single-tick order at a specific price and have the swap path fill it FIFO when the swap crosses that tick. Orders settle into the owner's ATA at the limit price; an off-chain keeper (`limit_order_admin`) can sweep filled orders without the owner being online. See [Instructions → OpenLimitOrder / SettleLimitOrder](/docs/en/products/clmm/instructions) and [Math → Limit-order matching during swap](/docs/en/products/clmm/math).
+- **Limit orders.** Any wallet can place a single-tick order at a specific price, and the swap path fills orders first in, first out when a swap crosses that tick. Orders settle into the owner's ATA at the limit price; an off-chain keeper (`limit_order_admin`) can sweep filled orders without the owner being online. See [OpenLimitOrder and SettleLimitOrder in Instructions](/docs/en/products/clmm/instructions) and [Limit-order matching during swap in Math](/docs/en/products/clmm/math).
 - **Single-sided fee (`CollectFeeOn`).** Pools can be configured to take swap fees from the input side (legacy behaviour, mode `0`), or always from `token_0` (`1`), or always from `token_1` (`2`). Useful when one side of the pair is the canonical accounting token (e.g., USDC). See [Fees → Single-sided fee](/docs/en/products/clmm/fees).
 - **Dynamic fee.** Pools can opt into a volatility-tracking fee surcharge that rises with rapid tick movement and decays over time. Calibrated by a per-tier `DynamicFeeConfig` and a per-pool `DynamicFeeInfo`. See [Fees → Dynamic fee](/docs/en/products/clmm/fees) and [Math → Dynamic fee derivation](/docs/en/products/clmm/math).
 
@@ -46,7 +46,7 @@ The 2026-08 release adds a **conditional position-freeze path for selected KYC-r
 | Curve | Constant product | Constant product | Concentrated (tick-based) |
 | LP share | Fungible LP mint | Fungible LP mint | Per-position NFT |
 | Liquidity lives… | Across all prices | Across all prices | In a user-chosen range |
-| Fee tiers | 0.25% by default; admin-settable per pool | Per `AmmConfig` (e.g., 0.25%, 1%) | Per `AmmConfig`, each with its own tick spacing |
+| Fee tiers | 0.25% by default; admin-settable per pool | Per `AmmConfig` (for example, 0.25% or 1%) | Per `AmmConfig`, each with its own tick spacing |
 | Active management | Not applicable | Not applicable | **Required** |
 | Fee accounting | Pool-level | Pool-level | Per-position |
 | Reward farms | Separate Farm program | Separate Farm program | Built-in (up to 3 rewards) |
@@ -107,7 +107,7 @@ Transferring an unfrozen position NFT transfers the position — the personal-po
 - [Accounts](/docs/en/products/clmm/accounts) — the pool, config, tick-array, and position account layouts.
 - [Ticks and positions](/docs/en/products/clmm/ticks-and-positions) — the tick map, tick-spacing, tick-array sizing, NFT-based positions.
 - [Math](/docs/en/products/clmm/math) — `sqrt_price_x64`, swap step-through, `fee_growth_inside` derivation.
-- [Instructions](/docs/en/products/clmm/instructions) — `OpenPosition`, `IncreaseLiquidity`, `DecreaseLiquidity`, `Swap`, the limit-order family, and `CreateCustomizablePool`. `DecreaseLiquidity` also collects outstanding position fees and rewards.
+- [Instructions](/docs/en/products/clmm/instructions) covers `OpenPosition`, `IncreaseLiquidity`, `DecreaseLiquidity`, `Swap`, the limit-order family, and `CreateCustomizablePool`. `DecreaseLiquidity` also collects outstanding position fees and rewards.
 - [Fees and rewards](/docs/en/products/clmm/fees) — the per-position fee model, single-sided fee modes, dynamic fee, and the three reward slots.
 - [Code demos](/docs/en/products/clmm/code-demos) — open / adjust / swap / collect / limit-order / customizable-pool walkthroughs in TypeScript.
 

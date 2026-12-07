@@ -188,7 +188,7 @@ Rules:
 
 - A position endpoint tick *t* must satisfy `t % tick_spacing == 0`. The program rejects off-spacing positions.
 - The tick's **array** is located at `floor(t / (TICK_ARRAY_SIZE * tick_spacing)) * (TICK_ARRAY_SIZE * tick_spacing)`.
-- A tick array is initialized lazily: the first `OpenPosition*` or `OpenLimitOrder` that needs an uninitialized array creates it, paying the rent. Swaps and `IncreaseLiquidity*` use existing arrays.
+- The program initializes a tick array lazily. The first `OpenPosition*` or `OpenLimitOrder` that needs an uninitialized array creates it and pays the rent. Swaps and `IncreaseLiquidity*` use existing arrays.
 - A tick array persists for the life of the pool, even after every tick inside it returns to `liquidity_gross == 0`. Later positions and swaps reuse it at no extra rent.
 
 ### `TickArrayBitmapExtension`
@@ -203,7 +203,7 @@ pub struct TickArrayBitmapExtension {
 }
 ```
 
-Every pool has one: `CreatePool` and both customizable-pool instructions create it. An instruction needs it only when a tick array it touches starts beyond the inline ±512 arrays. Whether a full-range position does depends on tick spacing: 512 arrays of 60 ticks reach `MAX_TICK = 443636` at a spacing of 15 or more, so smaller spacings need the extension. The SDK resolves it for you.
+Every pool has one, because `CreatePool` and both customizable-pool instructions create it. An instruction needs it only when a tick array it touches starts beyond the inline ±512 arrays. Whether a full-range position does depends on tick spacing: 512 arrays of 60 ticks reach `MAX_TICK = 443636` at a spacing of 15 or more, so smaller spacings need the extension. The SDK resolves it for you.
 
 ## Positions
 
@@ -354,7 +354,7 @@ Lifecycle:
 1. **Open** — user calls `open_limit_order`, deposits `total_amount` of the input token, the order is bound to a `TickState` cohort.
 2. **(optional) Increase / Decrease** — `increase_limit_order` adds to `total_amount`; `decrease_limit_order` returns unfilled tokens (and any settled output up to that point).
 3. **Settle** — when the cohort is fully or partially filled, the owner *or* the operational keeper calls `settle_limit_order` to push output tokens to the owner's ATA.
-4. **Close** — once `total_amount − filled_amount == 0`, the account is closeable. A filled order must be settled first, because only settle and decrease update `filled_amount`. Rent always returns to `owner`.
+4. **Close.** Once `total_amount − filled_amount == 0`, the account can be closed. A filled order must be settled first, because only settle and decrease update `filled_amount`. Rent always returns to `owner`.
 
 PDA seed: `[owner.as_ref(), limit_order_nonce.key().as_ref(), limit_order_nonce.order_nonce.to_be_bytes().as_ref()]`. The order PDA is therefore unique per `(owner, nonce_index, order_nonce)`.
 

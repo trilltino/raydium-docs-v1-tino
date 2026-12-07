@@ -28,7 +28,7 @@ A tick corresponds to a 0.01% price move, or ~1 basis point. The mapping is:
 
 A pool's `AmmConfig` fixes a **tick spacing** — the only ticks a position is allowed to use as endpoints. If `tick_spacing = 60`, only ticks `…, −120, −60, 0, 60, 120, …` are valid. An attempt to open a position with endpoint `31` reverts with `TickAndSpacingNotMatch`.
 
-Spacing belongs to the fee tier: one rate can exist at several spacings (see [Accounts → `AmmConfig`](/docs/en/products/clmm/accounts#ammconfig)). The price step between allowed endpoints at each spacing in use:
+Spacing belongs to the fee tier, and one rate can exist at several spacings (see [`AmmConfig` in Accounts](/docs/en/products/clmm/accounts#ammconfig)). The price step between allowed endpoints at each spacing in use:
 
 | Tick spacing | Price step between allowed endpoints |
 |--------------|--------------------------------------|
@@ -52,7 +52,7 @@ A position endpoint `t = 2040` at `tick_spacing = 60` lives in the tick array wi
 
 ### When an array is created
 
-A tick array is lazy: the **first** position or limit order that needs it initializes the array, paying the rent. `OpenPosition*` and `OpenLimitOrder` call `TickArrayState::get_or_create_tick_array` internally and allocate a missing array at the payer's expense, so you pass the tick-array PDA even when it is still uninitialized and system-owned. Swaps skip uninitialized arrays using the bitmap, and `IncreaseLiquidity*` uses the arrays that opening the position created.
+A tick array is lazy. The **first** position or limit order that needs it initializes the array and pays the rent. `OpenPosition*` and `OpenLimitOrder` call `TickArrayState::get_or_create_tick_array` internally and allocate a missing array at the payer's expense, so you pass the tick-array PDA even when it is still uninitialized and system-owned. Swaps skip uninitialized arrays using the bitmap, and `IncreaseLiquidity*` uses the arrays that opening the position created.
 
 ### Tick arrays are not closed
 

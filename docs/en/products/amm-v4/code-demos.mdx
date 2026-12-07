@@ -171,7 +171,7 @@ const { execute, transaction } = await raydium.liquidity.swap({
 });
 ```
 
-If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.88-alpha` adds no Compute Budget instruction: the transaction uses Solana's runtime default limit and pays no priority fee.
+If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.88-alpha` adds no Compute Budget instruction. The transaction then uses Solana's runtime default limit and pays no priority fee.
 
 A `TxVersion.V1` transaction carries its compute limit and priority fee in the V1 transaction configuration instead of Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit, so the transaction can still pay a priority fee. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).
 
@@ -331,11 +331,11 @@ pub fn proxy_swap_v2(
 }
 ```
 
-The program crate also exports plain-Rust builders that return an `Instruction`: `swap_base_in` and `swap_base_in_v2` (and the matching `swap_base_out` pair) in `program/src/instruction.rs`. To use them, depend on `raydium-amm/program` from git with the `no-entrypoint` feature. Your `solana-program` version must be compatible with the crate's pinned `=3.0.0`.
+The program crate also exports plain-Rust builders that return an `Instruction`: `swap_base_in`, `swap_base_in_v2` and the matching `swap_base_out` pair, all in `program/src/instruction.rs`. To use them, depend on `raydium-amm/program` from git with the `no-entrypoint` feature. Your `solana-program` version must be compatible with the crate's pinned `=3.0.0`.
 
 ## Pitfalls
 
-- **Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account (or 18-account) list — a mismatched *count* reverts with `WrongAccountsNumber`. Fill every slot, including the market accounts, whose contents the program ignores. The V2 entrypoints avoid this.
+- **Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account or 18-account list. A mismatched *count* reverts with `WrongAccountsNumber`. Fill every slot, including the market accounts, whose contents the program ignores. The V2 entrypoints avoid this.
 - **Quote from reserves.** Subtract accrued PnL (`need_take_pnl_*`) from the vault balances. The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.
 - **Calling removed instructions.** `MonitorStep`, `MigrateToOpenBook`, `WithdrawSrm`, `SimulateInfo`, `AdminCancelOrders`, and legacy `Initialize` / `PreInitialize` now revert. Use `Initialize2` for pool creation.
 - **Token-2022 mints.** AMM v4 supports classic SPL tokens only; put Token-2022 pairs on CPMM or CLMM.
@@ -346,7 +346,7 @@ The program crate also exports plain-Rust builders that return an `Instruction`:
 
 - [`products/amm-v4/instructions`](/docs/en/products/amm-v4/instructions) — the instruction-level surface behind these demos.
 - [`user-flows/migrate-amm-v4-to-cpmm`](/docs/en/user-flows/migrate-amm-v4-to-cpmm) — if you are an LP considering migration.
-- [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning) — priority-fee sizing for AMM v4 swaps.
+- [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning) covers priority-fee sizing for AMM v4 swaps.
 
 Sources:
 

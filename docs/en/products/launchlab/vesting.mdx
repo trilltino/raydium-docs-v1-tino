@@ -29,7 +29,7 @@ Vesting for a launch is described by three numbers, recorded once at `Initialize
 | `cliff_period` | `u64` (seconds) | Wait time after fundraising completes before any tokens unlock. |
 | `unlock_period` | `u64` (seconds) | Duration of the linear unlock window after the cliff. `0` means everything unlocks instantly at the end of the cliff. |
 
-These three values live on `PoolState.vesting_schedule` (a `VestingSchedule` struct) plus the on-chain `start_time`. Read `start_time` from the pool. In sampled mainnet launches it equals the completing buy's `block_time + cliff_period`, and `MigrateToCpswap` leaves it unchanged.
+`PoolState.vesting_schedule` is a `VestingSchedule` struct. It holds these three values and the on-chain `start_time`. Read `start_time` from the pool. In sampled mainnet launches it equals the completing buy's `block_time + cliff_period`, and `MigrateToCpswap` leaves it unchanged.
 
 ```rust
 // states/pool.rs

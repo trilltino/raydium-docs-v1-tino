@@ -55,7 +55,7 @@ This OpenBook PnL was **not** the same as the 0.03% protocol fee. OpenBook PnL i
 1. Transfers `need_take_pnl_coin` / `need_take_pnl_pc` from the pool vaults to the destination accounts.
 2. Zeroes the counters.
 
-If either counter exceeds its vault balance, the instruction returns `TakePnlError`. The operation does not move the curve — LPs should not see any price change across a `WithdrawPnl` call. The `WithdrawPnl` account layout changed in the 2026-07 upgrade (see [instructions](/docs/en/products/amm-v4/instructions#withdrawpnl)).
+If either counter exceeds its vault balance, the instruction returns `TakePnlError`. The operation does not move the curve, so LPs should not see any price change across a `WithdrawPnl` call. The `WithdrawPnl` account layout changed in the 2026-07 upgrade (see [instructions](/docs/en/products/amm-v4/instructions#withdrawpnl)).
 
 ## LP fee redemption
 
@@ -92,7 +92,7 @@ Full matrix in [`reference/fee-comparison`](/docs/en/reference/fee-comparison).
 - **Quoting.** Fetch `AmmInfo` via the SDK or `api-v3.raydium.io/pools/info/ids`. Quote against the vault balances minus `need_take_pnl_*`, which sits in the vault but is excluded from the curve.
 - **SDK fee parameter.** In SDK V2 `0.2.88-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use a fixed `25 / 10_000` swap fee, while the program reads each pool's `AmmInfo.fees`. For a pool whose fee differs from the default, calculate the quote from the on-chain fee values.
 - **Read fees from chain.** The admin can change any pool's fees with `SetParams`, so read `AmmInfo.fees` for each pool.
-- **Rewards.** AMM v4 pools earn rewards through ecosystem farms: Farm v6 is current, and Farm v3 / v5 are wind-down only — see [`products/farm-staking`](/docs/en/products/farm-staking).
+- **Rewards.** AMM v4 pools earn rewards through ecosystem farms. Farm v6 is current, and Farm v3 and v5 are wind-down only. See [`products/farm-staking`](/docs/en/products/farm-staking).
 
 ## Where to go next
 

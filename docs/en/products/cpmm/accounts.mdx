@@ -9,7 +9,7 @@ description: "Every PDA and shared account a CPMM pool touches: PoolState, AmmCo
 
 ## The six accounts of a CPMM pool
 
-Every CPMM pool is fully described by six addresses under the CPMM program, plus one shared `AmmConfig` account it references. Five are always program-derived addresses (PDAs). The pool state is a PDA unless the creator used a keypair (see below). Given the two mints and the fee tier's index, you can derive every address of a canonical pool without touching the network.
+Six addresses under the CPMM program describe every CPMM pool, plus the shared `AmmConfig` account it references. Five are always program-derived addresses (PDAs). The pool state is a PDA unless the creator used a keypair (see below). Given the two mints and the fee tier's index, you can derive every address of a canonical pool without touching the network.
 
 | Account | Seed(s) | Owner | Purpose |
 |---------|---------|-------|---------|
@@ -114,7 +114,7 @@ export function deriveCpmmAccounts(
 </Tip>
 
 <Note>
-  **Pool ID is the canonical PDA or a signer keypair.** `Initialize`, `InitializeV2` and `InitializeWithPermission` accept an arbitrary signer keypair as `pool_state` in addition to the PDA above. If the passed account does not match the canonical PDA, the program requires it to be a signer, so the creator passes a fresh keypair that they sign with. A creator can use this path when someone else already created the canonical pool for that pair and tier. The downstream PDAs (`lpMint`, `vault0`, `vault1`, `observation`) are still derived from `poolState.key()`, so they remain unique to whichever address was used. When you index pools, always discover the pool ID from the on-chain state (e.g., `PoolState` accounts under the CPMM program), not by deriving the canonical PDA — the latter will miss random-keypair pools.
+  **Pool ID is the canonical PDA or a signer keypair.** `Initialize`, `InitializeV2` and `InitializeWithPermission` accept an arbitrary signer keypair as `pool_state` in addition to the PDA above. If the passed account does not match the canonical PDA, the program requires it to be a signer, so the creator passes a fresh keypair that they sign with. A creator can use this path when someone else already created the canonical pool for that pair and tier. The program still derives the downstream PDAs (`lpMint`, `vault0`, `vault1`, `observation`) from `poolState.key()`, so they stay unique to whichever address the creator used. When you index pools, read each pool ID from on-chain state, for example the `PoolState` accounts under the CPMM program. Deriving the canonical PDA misses random-keypair pools.
 </Note>
 
 ## Account layouts
@@ -172,12 +172,12 @@ What to actually read:
 
 - **`lp_supply`** — the pool's internal LP total. It is **not** equal to the LP mint's supply: it is exactly 100 base units higher, because the 100 locked units are counted here but never minted. All LP-share math (deposit, withdraw) divides by `lp_supply`, so use this field and do not substitute the mint's on-chain supply.
 - **`protocol_fees_token{0,1}`**, **`fund_fees_token{0,1}`** — *accrued* fees not yet swept. These do not affect swap pricing; they sit in the vaults until `CollectProtocolFee` / `CollectFundFee` is called. `protocol_fees_token{0,1}` also receives the protocol's share of the creator fee when a creator fee is collected, so it grows outside of swaps — see [`products/cpmm/fees`](/docs/en/products/cpmm/fees#protocol-share-of-the-creator-fee).
-- **`status`** — a bitmask controlling whether `Swap`, `Deposit`, `Withdraw` are allowed. Updated by the admin via `UpdatePoolStatus`. Read it before you build a transaction; a paused operation fails on-chain with `NotApproved`.
+- **`status`** is a bitmask that controls whether `Swap`, `Deposit` and `Withdraw` are allowed. The admin updates it with `UpdatePoolStatus`. Read it before you build a transaction; a paused operation fails on-chain with `NotApproved`.
 - **`token0_program` / `token1_program`** — the token program to CPI into for each vault. One can be classic SPL Token and the other Token-2022; they are independent.
-- **`open_time`** — a Unix timestamp. Swaps before this time fail with `NotApproved`. Deposits and withdrawals are permitted before `open_time`.
-- **`pool_creator`** — the creator-fee recipient. `Initialize` and `InitializeV2` record the creator signer. `InitializeWithPermission` records its separately supplied creator account.
-- **`creator_fee_on` / `enable_creator_fee`** — together control whether the optional creator fee is active and which token it uses. `enable_creator_fee == false` zeroes the creator-fee path entirely. When enabled, `BothToken` (`0`) takes the fee from whichever token is the swap input. `OnlyToken0` (`1`) always uses token0: input on `token_0 → token_1` swaps and output on `token_1 → token_0` swaps. `OnlyToken1` (`2`) does the reverse. Set at pool creation: `Initialize` always stores it disabled, `InitializeV2` stores the creator's choice (added 2026-10-30), and `InitializeWithPermission` always stores it enabled with the caller's `creator_fee_on`. It is fixed at creation.
-- **`creator_fees_token_{0,1}`** — accrued creator fees, swept by `CollectCreatorFee` or `CollectCreatorFeePermissionless`. Both paths zero the full counters, but since the 2026-09-19 creator-fee-share upgrade only part of the balance leaves the pool: the protocol's share is **added to `protocol_fees_token_{0,1}`** and the remainder is transferred to the creator. The permissionless path fixes the recipients to `pool_creator`'s canonical ATAs.
+- **`open_time`** is a Unix timestamp. Swaps before this time fail with `NotApproved`. Deposits and withdrawals are permitted before `open_time`.
+- **`pool_creator`** is the creator-fee recipient. `Initialize` and `InitializeV2` record the creator signer. `InitializeWithPermission` records its separately supplied creator account.
+- **`creator_fee_on`** and **`enable_creator_fee`** together control whether the optional creator fee is active and which token it uses. `enable_creator_fee == false` turns the creator fee off. When enabled, `BothToken` (`0`) takes the fee from whichever token is the swap input. `OnlyToken0` (`1`) always uses token0: input on `token_0 → token_1` swaps and output on `token_1 → token_0` swaps. `OnlyToken1` (`2`) does the reverse. Pool creation sets it, and it is fixed after that. `Initialize` always stores it disabled. `InitializeV2`, added on 2026-10-30, stores the creator's choice. `InitializeWithPermission` always stores it enabled with the caller's `creator_fee_on`.
+- **`creator_fees_token_{0,1}`** hold accrued creator fees, which `CollectCreatorFee` or `CollectCreatorFeePermissionless` sweeps. Both paths zero the full counters. Since the 2026-09-19 creator-fee-share upgrade, only part of the balance leaves the pool. The program **adds the protocol's share to `protocol_fees_token_{0,1}`** and transfers the remainder to the creator. The permissionless path fixes the recipients to `pool_creator`'s canonical ATAs.
 
 ### `AmmConfig`
 
@@ -267,12 +267,12 @@ The split arithmetic it drives is in [`products/cpmm/fees`](/docs/en/products/cp
 
 CPMM enforces a strict **extension allow-list** at pool creation (`is_supported_mint` in `utils/token.rs`). A Token-2022 mint can be used in a CPMM pool only if **every** extension it carries is on this list:
 
-- **`TransferFeeConfig`.** Applied by the mint on every transfer. The pool is on the receiving side for swap inputs and deposits, and on the sending side for swap outputs and withdrawals. The program prices swaps on the **net** amount that lands in the vault, and checks the slippage bound against what the user actually receives. See [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees).
+- **`TransferFeeConfig`.** Applied by the mint on every transfer. The pool is on the receiving side for swap inputs and deposits, and on the sending side for swap outputs and withdrawals. The program prices swaps on the **net** amount that lands in the vault, and checks the slippage bound against the amount the user receives. See [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees).
 - **`MetadataPointer`** and **`TokenMetadata`.** Standard on-mint metadata. No effect on swap math.
 - **`InterestBearingConfig`.** The mint's UI amount accrues interest. The vault stores raw amounts; the curve operates on raw amounts only. UIs that show APR should call the Token-2022 helpers to render the UI amount.
 - **`ScaledUiAmount`.** UI-display scaling extension. Same treatment as `InterestBearingConfig` — the curve uses raw amounts.
 
-Any other extension — `PermanentDelegate`, `TransferHook`, `DefaultAccountState`, `NonTransferable`, `ConfidentialTransfer`, `Group`/`GroupMember`, `MintCloseAuthority`, etc. — makes pool creation fail with `NotSupportMint`. The one exception is a **per-mint registry**: if a `SupportMintAssociated` PDA exists at seed `[b"support_mint", mint]` **and** the creator passes it in the creation instruction's remaining accounts, the mint is admitted regardless of its extension set. The SDK appends existing PDAs when you pass `addSupportMintExt: true` to `createPool`. The PDA is created and removed by the admin (or a dedicated support-mint authority) through `CreateSupportMintAssociated` / `CloseSupportMintAssociated`, so onboarding a specific mint no longer needs a program upgrade.
+Any other extension makes pool creation fail with `NotSupportMint`. Examples include `PermanentDelegate`, `TransferHook`, `DefaultAccountState`, `NonTransferable`, `ConfidentialTransfer`, `Group`/`GroupMember` and `MintCloseAuthority`. The one exception is a **per-mint registry**. If a `SupportMintAssociated` PDA exists at seed `[b"support_mint", mint]` **and** the creator passes it in the creation instruction's remaining accounts, the program admits the mint whatever its extensions. The SDK appends existing PDAs when you pass `addSupportMintExt: true` to `createPool`. The admin, or a dedicated support-mint authority, creates and removes the PDA through `CreateSupportMintAssociated` / `CloseSupportMintAssociated`, so onboarding a specific mint no longer needs a program upgrade.
 
 <Note>
   **Changed in 2026-09.** CPMM previously also carried a hardcoded four-address `MINT_WHITELIST` that short-circuited the extension check. That array was **removed**; the registry PDA is now the only bypass. Any mint that relied on the hardcoded list needs a `SupportMintAssociated` PDA before a new pool can be created for it. The check runs only at pool creation, so existing pools keep working.
@@ -345,4 +345,4 @@ CPMM pools and their PDAs are **never closed**. `Permission`, `SupportMintAssoci
 
 Sources:
 
-- [`raydium-io/raydium-cp-swap` — `PoolState`, `AmmConfig`, `ObservationState`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states), checked at commit `3d69122`
+- [`PoolState`, `AmmConfig` and `ObservationState` in `raydium-io/raydium-cp-swap`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/states), checked at commit `3d69122`

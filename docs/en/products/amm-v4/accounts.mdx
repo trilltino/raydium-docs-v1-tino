@@ -14,11 +14,11 @@ Each pool's `AmmInfo` stores the `market` key supplied at creation. Since the Op
 | Category | Account | Owner | Role |
 |----------|---------|-------|------|
 | Program | `AmmConfig` | AMM v4 program | Program-wide config: `pnl_owner` and `create_pool_fee`. One per program. See [`AmmConfig`](#ammconfig). |
-| Program | `amm_authority` | — (address only) | PDA `["amm authority"]` that the program signs with for every pool. |
+| Program | `amm_authority` | None (address only) | PDA `["amm authority"]` that the program signs with for every pool. |
 | Pool | `AmmInfo` | AMM v4 program | Pool state: fees accrued, status, references to vaults (and, as legacy fields, the market). |
 | Pool | `amm_target_orders` | AMM v4 program | Holds `calc_pnl_x` / `calc_pnl_y`, the baseline the protocol fee is measured from. `Deposit`, `Withdraw` and `WithdrawPnl` read and rewrite it. Its order-grid fields are legacy. See [`TargetOrders`](#targetorders). |
-| Pool | `pool_coin_token_account` | SPL Token | Pool's coin-side vault: a PDA token account owned by `amm_authority`. See [Vaults](#vaults). |
-| Pool | `pool_pc_token_account` | SPL Token | Pool's pc-side vault, derived the same way. |
+| Pool | `pool_coin_token_account` | SPL Token | The pool's coin-side vault, a PDA token account owned by `amm_authority`. See [Vaults](#vaults). |
+| Pool | `pool_pc_token_account` | SPL Token | The pool's pc-side vault, derived the same way. |
 | Pool | `lp_mint` | SPL Token | Fungible LP mint. |
 | Legacy | `amm_open_orders` | OpenBook | Legacy `OpenOrders` reference. Never created or read by the current program, which writes `AmmInfo.open_orders = Pubkey::default()` on every new pool; only pools created before the OpenBook removal carry a real value. Still passed positionally on v1 layouts. |
 | Legacy | `market` | Any (an OpenBook market on older pools) | Seed for the pool's PDAs, stored as `AmmInfo.market`. On v1 layouts its slot is read and ignored. |
@@ -32,7 +32,7 @@ The program names these accounts with a `market` prefix: `AmmInfo.market` and `A
 
 ## `AmmInfo`
 
-The pool's root state account, exactly 752 bytes. It is a `#[repr(C, packed)]` struct with no discriminator, so every field sits at a fixed offset.
+The pool's root state account, 752 bytes long. It is a `#[repr(C, packed)]` struct with no discriminator, so every field sits at a fixed offset.
 
 ```rust program/src/state.rs
 pub struct AmmInfo {
@@ -110,13 +110,13 @@ Integrator-facing fields:
 
 - **`coin_vault`**, **`pc_vault`** — the pool's SPL Token vaults. `coin` is `token_0` by Serum/OpenBook convention (base), `pc` is `token_1` (quote).
 - **`coin_decimals`**, **`pc_decimals`** — matching the mints.
-- **`open_orders`**, **`market`** — legacy reference fields, kept on `AmmInfo` and passed positionally on the v1 instruction layouts. The program ignores their contents, and the V2 swap entrypoints omit them.
-- **`target_orders`** — live. That account holds the protocol-fee baseline, which every `Deposit`, `Withdraw` and `WithdrawPnl` reads and rewrites. See [`TargetOrders`](#targetorders).
+- **`open_orders`** and **`market`** are legacy reference fields. They stay on `AmmInfo`, and the v1 instruction layouts pass them by position. The program ignores their contents, and the V2 swap entrypoints omit them.
+- **`target_orders`** is live. It holds the protocol-fee baseline, which every `Deposit`, `Withdraw` and `WithdrawPnl` reads and rewrites. See [`TargetOrders`](#targetorders).
 - **`fees.swap_fee_numerator / swap_fee_denominator`** — the combined trade fee. Default `25 / 10_000 = 0.25%`.
 - **`status`** — a single enumerated `u64` state gating operations, **not** a bitmask. Admin-settable via `SetParams` with `param = 0` (`Status`). See [Status](#status) below.
-- **`lp_amount`** — the pool's internal LP total, exactly one whole LP token (`10^coin_decimals` base units) above `lp_mint.supply`, because that amount is counted at init but never minted. All pro-rata math uses `lp_amount`, so use it too.
+- **`lp_amount`** is the pool's internal LP total. It is one whole LP token (`10^coin_decimals` base units) above `lp_mint.supply`, because the program counts that amount at init but never mints it. All pro-rata math uses `lp_amount`, so use it too.
 - **`amm_owner`** — written at creation from the program's hardcoded admin key, not from the creator.
-- **`state_data.need_take_pnl_*`** — protocol fee owed. `WithdrawPnl` pays it out and resets it to zero.
+- **`state_data.need_take_pnl_*`** is the protocol fee owed. `WithdrawPnl` pays it out and resets it to zero.
 
 ## `TargetOrders`
 
@@ -126,7 +126,7 @@ Two fields are live: `calc_pnl_x` and `calc_pnl_y`. They hold the pool's pc and 
 
 ## `AmmConfig`
 
-AMM v4 has one program-wide config account: a 544-byte PDA at seed `["amm_config_account_seed"]`, created by the admin with `CreateConfigAccount` and changed with `UpdateConfigAccount`. Its mainnet address is in [`reference/program-addresses`](/docs/en/reference/program-addresses#program-level-config-accounts).
+AMM v4 has one program-wide config account, a 544-byte PDA at seed `["amm_config_account_seed"]`. The admin creates it with `CreateConfigAccount` and changes it with `UpdateConfigAccount`. Its mainnet address is in [`reference/program-addresses`](/docs/en/reference/program-addresses#program-level-config-accounts).
 
 ```rust program/src/state.rs
 pub struct AmmConfig {
@@ -178,11 +178,11 @@ AMM v4 supports classic SPL Token only. The program hardcodes SPL Token's progra
 
 A classic SPL Token mint whose authority is `amm_authority`. Total supply tracks LP ownership of the pool; burning LP returns tokens from both vaults pro-rata.
 
-`AmmInfo.lp_amount` mirrors it in state, exactly one whole LP token (`10^coin_decimals` base units) higher, because that amount is counted at init but never minted. Every pro-rata computation in the program divides by `lp_amount`, so use that field rather than the mint's on-chain supply.
+`AmmInfo.lp_amount` mirrors it in state, one whole LP token (`10^coin_decimals` base units) higher, because the program counts that amount at init but never mints it. Every pro-rata computation in the program divides by `lp_amount`, so use that field rather than the mint's on-chain supply.
 
 ## Status
 
-`AmmInfo.status` is a single enumerated `u64` state, **not** a bitmask. Test it for equality. A client that tests `status & 1`, as if bit 0 meant "enabled", mis-classifies every live pool: the normal trading state is `6` (`0b110`), whose bit 0 is clear.
+`AmmInfo.status` is a single enumerated `u64` state, **not** a bitmask. Test it for equality. A client that tests `status & 1`, as if bit 0 meant "enabled", misclassifies every live pool, because the normal trading state is `6` (`0b110`) and its bit 0 is clear.
 
 | Value | `AmmStatus` | Swap | Deposit | Withdraw |
 |-------|-------------|------|---------|----------|
@@ -197,7 +197,7 @@ A classic SPL Token mint whose authority is `amm_authority`. Total supply tracks
 
 `Initialize2` writes `7` when `open_time` is in the future and `6` otherwise; a pool at `7` flips itself to `6` on the first swap at or after `state_data.pool_open_time`. A value outside `0..=7` makes `AmmStatus::from_u64` panic.
 
-The Raydium multisig sets the state via `SetParams` with `param = 0` (`Status`); only values `1`–`7` are accepted.
+The Raydium multisig sets the state via `SetParams` with `param = 0` (`Status`). The program accepts only values `1` to `7`.
 
 ## Observation / oracle
 
@@ -226,7 +226,7 @@ const [ammId] = PublicKey.findProgramAddressSync(
 );
 ```
 
-The `market` key is the only variable seed, so one key maps to exactly one AMM v4 pool. The SDK computes these for you with its `getAssociatedPoolKeys` helper (`src/raydium/liquidity/utils.ts` in `raydium-sdk-v2`).
+The `market` key is the only variable seed, so each `market` key maps to one AMM v4 pool. The SDK computes these for you with its `getAssociatedPoolKeys` helper (`src/raydium/liquidity/utils.ts` in `raydium-sdk-v2`).
 
 Read the pool's full account set from `GET https://api-v3.raydium.io/pools/info/ids?ids=<POOL_ID>` or from the SDK.
 

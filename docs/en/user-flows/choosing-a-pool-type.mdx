@@ -64,11 +64,11 @@ Concentration changes both fee exposure and impermanent loss. CLMM returns depen
 
 CPMM and AMM v4 use fungible LP tokens. CLMM uses an NFT for each position and range. Check the token program and supported extensions before choosing a pool; each program accepts a specific set of Token-2022 extensions.
 
-Farm support is a separate check: farms stake fungible LP tokens from CPMM and AMM v4 pools.
+Farm support is a separate check. Farms stake fungible LP tokens from CPMM and AMM v4 pools.
 
 ### 3. Which fee configuration does the pool use?
 
-Read the selected `AmmConfig` rather than relying on a generic tier list. The Raydium CPMM UI currently exposes `0.25%`, `0.3%`, `0.5%`, `1%`, `1.5%`, `2%`, `2.5%`, and `4%` configurations. Other configuration accounts can exist, and the live API is the source for currently available values.
+Read the selected `AmmConfig` rather than relying on a generic tier list. The Raydium CPMM UI offers `0.25%`, `0.3%`, `0.5%`, `1%`, `1.5%`, `2%`, `2.5%`, and `4%` configurations. Other configuration accounts can exist, and the live API lists the available values.
 
 LP income depends on volume, active liquidity, time in range and the complete fee configuration, as well as the nominal fee.
 

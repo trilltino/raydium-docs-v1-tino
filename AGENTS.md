@@ -22,6 +22,10 @@
 ## Style preferences
 
 - Apply the style preferences in this file and the contribution standards in [CONTRIBUTION_STANDARDS.md](CONTRIBUTION_STANDARDS.md). Preserve technical meaning, code syntax, and the project conventions in this file.
+- Apply the writing rules in the [unslop skill](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md) to every page, DevRel record and PR draft you write or edit. Spell out arrows, abbreviations and short month names. Use a period or a comma where a dash would go, and use a colon only before a list or an example. These exceptions apply:
+  - Keep `—` placeholders in table cells, quoted **Was** text, code and the `docs(scope):` prefix of PR titles as they are.
+  - Change only the lines your change adds. Leave upstream lines alone, even when a list then mixes styles.
+  - Never change what a math statement means to fix its wording.
 - Use active voice and second person ("you").
 - Keep sentences concise — one idea per sentence.
 - Use sentence case for headings.

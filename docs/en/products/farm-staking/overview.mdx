@@ -50,7 +50,7 @@ if total_staked > 0:
 reward.last_update_time := now
 ```
 
-Lazy: no instruction is emitted "every second." The counter is refreshed every time anyone touches the farm (`Deposit`, `Withdraw`, including zero-amount claim calls, or an admin update). Farms with no activity accrue a growing gap that is closed on the next interaction.
+Accrual is lazy, and no instruction runs "every second." The counter refreshes every time anyone touches the farm (`Deposit`, `Withdraw`, including zero-amount claim calls, or an admin update). A farm with no activity builds up a gap, and the next interaction closes it.
 
 ## Staking mint vs reward mint
 
