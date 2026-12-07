@@ -131,8 +131,8 @@ npm install \
 |---------|---------|------|
 | `@solana/web3.js` | `^1.95` | واجهة برمجة التطبيقات 1.x. `2.x` / `3.x` هي سطح واجهة برمجة تطبيقات مختلف وغير متوافق؛ يستهدف Raydium SDK 1.x. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15 هو ما يكشف `createUnwrapLamportsInstruction` — انظر [الإيجار القابل للاسترجاع](/docs/i18n/ar/solana-fundamentals/rent-and-reclaimable-rent). |
-| `@anchor-lang/core` | `^1.0` (يتم حاليًا حله إلى `1.2.0`) | عميل Anchor 1.x TypeScript. تثبت مستودعات Raydium الخاصة بها بدقة `1.0.2`؛ لاستخدام جانب العميل أي 1.x يعمل، لكن ثبت `1.0.2` إذا كنت تريد مطابقة مجموعات الاختبار الخاصة بهم. |
-| `@raydium-io/raydium-sdk-v2` | `0.2.87-alpha` | التثبيت الذي يستخدمه كل عرض توضيحي للكود في هذه الوثائق. |
+| `@anchor-lang/core` | `^1.0` (يتم حاليًا حله إلى `1.2.2`) | عميل Anchor 1.x TypeScript. تثبت مستودعات Raydium الخاصة بها بدقة `1.0.2`؛ لاستخدام جانب العميل أي 1.x يعمل، لكن ثبت `1.0.2` إذا كنت تريد مطابقة مجموعات الاختبار الخاصة بهم. |
+| `@raydium-io/raydium-sdk-v2` | `0.2.88-alpha` | التثبيت الذي يستخدمه كل عرض توضيحي للكود في هذه الوثائق. |
 
 <Note>
   **`@coral-xyz/anchor` متجمد؛ الحزمة الآن `@anchor-lang/core`.** توقف `@coral-xyz/anchor` عند `0.32.1` عندما انتقل Anchor خارج Coral. ينشر Anchor 1.x باسم `@anchor-lang/core`، وحولت مستودعات برنامج Raydium الخاصة بها مجموعات الاختبار الخاصة بها إليه في ترقيات 2026-09-09 (CLMM في 2026-09-30). الواردات التي تستخدمها فعليًا لم تتغير — `import { Program, BN, AnchorProvider } from "@anchor-lang/core"` — لذا الترحيل هو إعادة تسمية الحزمة بالإضافة إلى تحديث ملف القفل.
@@ -330,14 +330,14 @@ my-raydium-app/
   "type": "module",
   "scripts": { "swap": "tsx src/swap.ts" },
   "dependencies": {
-    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
+    "@raydium-io/raydium-sdk-v2": "0.2.88-alpha",
     "@solana/web3.js": "^1.95",
     "@solana/spl-token": "^0.4.15"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^26",
     "tsx": "^4",
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }
 ```

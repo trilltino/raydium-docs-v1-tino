@@ -171,7 +171,7 @@ The first 19 accounts are identical to [`Initialize`](#initialize), in the same 
 `remaining_accounts` work the same way as on `Initialize`: append the `SupportMintAssociated` PDA for any Token-2022 mint that needs the registry bypass.
 
 <Note>
-  **SDK `0.2.87-alpha` builds this instruction.** To charge a creator fee, pass `creatorFeeOn` (`FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken`) to `raydium.cpmm.createPool`; the SDK then builds `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
+  **SDK `0.2.88-alpha` builds this instruction.** To charge a creator fee, pass `creatorFeeOn` (`FeeOn.OnlyTokenA`, `FeeOn.OnlyTokenB` or `FeeOn.BothToken`) to `raydium.cpmm.createPool`; the SDK then builds `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
 
   If you construct instructions directly, you can adapt an existing `Initialize` builder: change the discriminator, append the `creator_fee_on` bytes, and drop `rent`. If you leave `rent` in, Anchor passes it through as a `remaining_accounts` entry, and the support-mint scan skips it because it is not a CPMM-owned account. Drop it anyway to save the account slot.
 </Note>
@@ -543,7 +543,7 @@ The original `CollectCreatorFee` remains callable, so a creator who wants to sig
 **Effect** — identical to `CollectCreatorFee` above: the share is resolved from `creator_fee_share` or `amm_config`, the protocol's part is booked into `protocol_fees_token_{0,1}`, the creator's part is transferred to the creator ATAs, both creator counters are zeroed, and `recent_epoch` is updated. Returns `NoFeeCollect` when both counters are zero.
 
 <Note>
-  The TypeScript SDK's `collectCreatorFeesPermissionless` in `0.2.87-alpha` accepts an optional `poolCreator`; without it, the builder fetches and decodes `PoolState.poolCreator`. Its optional `feePayer` defaults to the SDK owner and is separate from the non-signing creator. The low-level `collectCreatorFeePermissionlessInInstruction` builder exposes the same accounts directly. See [Code demos](/docs/en/products/cpmm/code-demos).
+  The TypeScript SDK's `collectCreatorFeesPermissionless` in `0.2.88-alpha` accepts an optional `poolCreator`; without it, the builder fetches and decodes `PoolState.poolCreator`. Its optional `feePayer` defaults to the SDK owner and is separate from the non-signing creator. The low-level `collectCreatorFeePermissionlessInInstruction` builder exposes the same accounts directly. See [Code demos](/docs/en/products/cpmm/code-demos).
 </Note>
 
 ## `UpdatePoolStatus`
@@ -774,4 +774,4 @@ A mint not owned by Token-2022 fails the support-mint instructions with `NotAppr
 Sources:
 
 - [`raydium-io/raydium-cp-swap` — instructions](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions), checked at commit `3d69122`
-- [Raydium SDK v2 — `@raydium-io/raydium-sdk-v2`](https://github.com/raydium-io/raydium-sdk-V2), checked as the published `0.2.87-alpha` package
+- [Raydium SDK v2 — `@raydium-io/raydium-sdk-v2`](https://github.com/raydium-io/raydium-sdk-V2), checked as the published `0.2.88-alpha` package

@@ -10,7 +10,7 @@ description: "أمثلة TypeScript شاملة من البداية إلى الن
 </Info>
 
 <Info>
-  **بيان الإصدار.** تستهدف جميع أمثلة TypeScript الإصدار `@raydium-io/raydium-sdk-v2@0.2.87-alpha` على Solana mainnet-beta. نُفِّذت آخر مرة مقابل `0.2.42-alpha` (2026-04)، وأُعيد فحص توقيعات الاستدعاء مقابل الحزمة المنشورة `0.2.87-alpha` في 2026-11-26. يستهدف هيكل Rust CPI المستودع `raydium-cp-swap` على `master`، وAnchor `1.0.2`. تُسحب معرّفات البرامج عبر الثوابت من [`reference/program-addresses`](/docs/i18n/ar/reference/program-addresses).
+  **بيان الإصدار.** تستهدف جميع أمثلة TypeScript الإصدار `@raydium-io/raydium-sdk-v2@0.2.88-alpha` على Solana mainnet-beta. نُفِّذت آخر مرة مقابل `0.2.42-alpha` (2026-04)، وأُعيد فحص توقيعات الاستدعاء مقابل الحزمة المنشورة `0.2.87-alpha` في 2026-11-26. يستهدف هيكل Rust CPI المستودع `raydium-cp-swap` على `master`، وAnchor `1.0.2`. تُسحب معرّفات البرامج عبر الثوابت من [`reference/program-addresses`](/docs/i18n/ar/reference/program-addresses).
 </Info>
 
 ## المتطلبات الأساسية
@@ -130,7 +130,7 @@ const slippage   = 0.005;                                 // 0.5%
 
 const baseIn = inputMint === poolInfo.mintA.address;
 
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+// 2. Quote locally. In 0.2.88-alpha, computeSwapAmount matches the program's
 //    creator-fee enablement, fee side, and combined input-fee rounding.
 const { swapResult } = raydium.cpmm.computeSwapAmount({
   pool: computePoolInfo,
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 المصدر: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts)، [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-جمع البروتوكول والصندوق يبقى محميًا بالسلطة. رسوم المنشئ لها مساران: `CollectCreatorFee` الموقّع من المنشئ، و`CollectCreatorFeePermissionless` الإضافي، الذي يمكن لأي دافع أن يستدعيه لكنه يمكنه التحويل فقط إلى ATAs المنشئ الأساسية. يشحن الإصدار `0.2.87-alpha` منشئي مستوى الوحدة لكلا مسار المنشئ:
+جمع البروتوكول والصندوق يبقى محميًا بالسلطة. رسوم المنشئ لها مساران: `CollectCreatorFee` الموقّع من المنشئ، و`CollectCreatorFeePermissionless` الإضافي، الذي يمكن لأي دافع أن يستدعيه لكنه يمكنه التحويل فقط إلى ATAs المنشئ الأساسية. يشحن الإصدار `0.2.88-alpha` منشئي مستوى الوحدة لكلا مسار المنشئ:
 
 ```ts
 // موقّع من المنشئ
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **غيّرت تعليمتا المنشئ قائمتي حساباتهما في ترقية البرنامج بتاريخ 2026-09-19.** تأخذ كل منهما الآن PDA باسم `creator_fee_share` عند `["creator_fee_share", creator, ammConfig]`، وتأخذ التعليمة غير المقيّدة بالأذونات `amm_config` أيضًا. يُضاف الحسابان **بعد `system_program`** بدلًا من إدراجهما في الوسط، لذا تحتفظ الحسابات الموجودة بمواضعها. تضيف منشئات `0.2.87-alpha` الحسابين كليهما. أما `0.2.64-alpha` فتُنتج القائمة الأقصر، فيرفض البرنامج تلك المعاملة بسبب نقص الحسابات. حدّث IDL إذا كنت تولّد العملاء منه.
+  **غيّرت تعليمتا المنشئ قائمتي حساباتهما في ترقية البرنامج بتاريخ 2026-09-19.** تأخذ كل منهما الآن PDA باسم `creator_fee_share` عند `["creator_fee_share", creator, ammConfig]`، وتأخذ التعليمة غير المقيّدة بالأذونات `amm_config` أيضًا. يُضاف الحسابان **بعد `system_program`** بدلًا من إدراجهما في الوسط، لذا تحتفظ الحسابات الموجودة بمواضعها. تضيف منشئات `0.2.88-alpha` الحسابين كليهما. أما `0.2.64-alpha` فتُنتج القائمة الأقصر، فيرفض البرنامج تلك المعاملة بسبب نقص الحسابات. حدّث IDL إذا كنت تولّد العملاء منه.
 
   تمرير PDA إلزامي حتى عندما لم يتم إنشاؤه أبدًا — اشتقه ومرّره؛ البرنامج يعود إلى `AmmConfig.creator_fee_share_rate` عندما يكون الحساب فارغًا.
 </Warning>

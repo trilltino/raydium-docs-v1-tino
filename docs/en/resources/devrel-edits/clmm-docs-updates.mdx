@@ -8,7 +8,8 @@ description: "PR #47: CLMM accounts, tick-array and bitmap requirements, instruc
 | **Pull request** | [#47](https://github.com/raydium-io/raydium-docs-v1/pull/47) |
 | **Draft title** | `docs(clmm): update accounts, instructions and SDK guidance` |
 | **Changed files** | 38: 12 English, 13 locale `accounts.mdx`, 13 locale `api-v3.yaml` (also 38 on the remote head `6a1706e6`, a different set that includes the math page) |
-| **Review status** | Ready for review — not pushed |
+| **Review status** | Ready for review, not pushed. Updated 7 Dec 2026: SDK references moved to `0.2.88-alpha`, uncommitted. |
+| **Upstream merge** | Clean against current upstream `main` (`2d040c47`) |
 | **Engineering-review dependencies** | CLMM-002, 003 (fee-growth part), 004, 006, 007, 008 and the SDK `splitFee` / `computeDynamicFeeRate` discrepancies, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#clmm-mathematics) |
 
 **In short.** The CLMM pages described the structure correctly but got account and instruction details wrong. They named collection instructions that don't exist, said swaps create tick arrays, gave a fee-tier table that no longer matches, and used SDK parameters the SDK rejects. This PR corrects those. The swap-step, limit-order, dynamic-fee and reward math stays at its upstream wording until engineering decides.
@@ -44,7 +45,7 @@ description: "PR #47: CLMM accounts, tick-array and bitmap requirements, instruc
 
 ### SDK builders
 
-- **Now:** SDK `0.2.87-alpha`: `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint`, and `createCustomizablePoolV2` for an extra seed-indexed pool. Its seed-index fallback is [SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235). The `dynamicFeeConfig` parameter replaces the nonexistent `enableDynamicFee`, also in the API spec.
+- **Now:** SDK `0.2.88-alpha`: `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint`, and `createCustomizablePoolV2` for an extra seed-indexed pool. Its seed-index fallback is [SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235). The `dynamicFeeConfig` parameter replaces the nonexistent `enableDynamicFee`, also in the API spec.
 
 ## Moved to engineering review
 
@@ -56,6 +57,7 @@ description: "PR #47: CLMM accounts, tick-array and bitmap requirements, instruc
 ## Verification
 
 - `raydium-clmm` at `6d7a0f8`; SDK `0.2.87-alpha` package source; evidence in `public/tino-changes/evidence/clmm-2026-11-22/`, `clmm-dynamic-config-2026-11-22/`, `clmm-seed-index-2026-11-23/`.
+- 7 Dec 2026: the published `0.2.88-alpha` source differs from `0.2.87-alpha` only in the LaunchLab module, so the CLMM SDK statements carry over unchanged. The code-demo blocks were type-checked against `0.2.88-alpha`.
 - Locale changes mirror the retained English `owner` comment and API description only.
 - No tests were rerun for this refinement. `git diff --check` against `upstream/main` is clean.
 
@@ -66,16 +68,16 @@ docs(clmm): update accounts, instructions and SDK guidance
 
 ## Problem addressed
 
-The CLMM pages named fee- and reward-collection instructions the program doesn't have, said swaps and liquidity increases create tick arrays, gave an outdated fee-tier table, and used SDK parameters the current SDK doesn't take.
+The CLMM pages named fee- and reward-collection instructions the program doesn't have, and said swaps and liquidity increases create tick arrays. They also gave an outdated fee-tier table and used SDK parameters the current SDK doesn't take.
 
 ## Changes made
 
-- `products/clmm/accounts.mdx`, `products/clmm/ticks-and-positions.mdx`: `PoolState.owner` as the pool creator, the bitmap extension every pool creates, when tick arrays are created and who pays, position-NFT authority, limit-order fields and the account lifecycle.
-- `products/clmm/instructions.mdx`: `open_time`, remaining-account rules, fee and reward collection through `DecreaseLiquidity`, the limit-order instructions, reward signers, dynamic-fee config bounds, and requested-amount protocol and fund collection.
-- `products/clmm/fees.mdx`: tier selection, single-sided fee tokens, dynamic-fee parameter bounds, and reward and collection signers.
-- `products/clmm/code-demos.mdx`, `sdk-api/typescript-sdk.mdx`: SDK `0.2.87-alpha` builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint` and `dynamicFeeConfig`, and `createCustomizablePoolV2` with its seed-index behaviour.
-- `api-reference/openapi/api-v3.yaml`, `api-reference/api-v3/overview.mdx`: the dynamic-fee config endpoint names the SDK's `dynamicFeeConfig` parameter in place of `enableDynamicFee`.
-- `products/clmm/overview.mdx`, `algorithms/clmm-math.mdx`, `products/farm-staking/overview.mdx`, `reference/error-codes.mdx`: the same collection and tick-array corrections where those pages repeat them.
+- CLMM accounts, and Ticks and positions: `PoolState.owner` as the pool creator, the bitmap extension every pool creates, when tick arrays are created and who pays, position-NFT authority, limit-order fields and the account lifecycle.
+- CLMM instructions: `open_time`, remaining-account rules, fee and reward collection through `DecreaseLiquidity`, the limit-order instructions, reward signers, dynamic-fee config bounds, and requested-amount protocol and fund collection.
+- CLMM fees and rewards: tier selection, single-sided fee tokens, dynamic-fee parameter bounds, and reward and collection signers.
+- CLMM code demos and TypeScript SDK: the current SDK builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint` and `dynamicFeeConfig`, and `createCustomizablePoolV2` with its seed-index behaviour.
+- The API v3 specification and the Raydium API v3 page: the dynamic-fee config endpoint names the SDK's `dynamicFeeConfig` parameter in place of `enableDynamicFee`.
+- CLMM overview, Concentrated-liquidity math, Farm / Staking overview and Error codes: the same collection and tick-array corrections where those pages repeat them.
 
 ## Result
 
@@ -83,9 +85,9 @@ Integrators get account lists, instruction behaviour and SDK calls that match th
 
 ## Verification
 
-- Program: `raydium-clmm` at `6d7a0f8`. SDK: the published `0.2.87-alpha` package source. The TypeScript blocks on Code demos were type-checked against `0.2.87-alpha` on 26 November 2026.
-- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. Swap-step, limit-order settlement, dynamic-fee, fee-growth and reward-growth calculations keep their current wording in this PR.
-- Examples were not run on a cluster.
+- Checked against the public CLMM program source and the published SDK package. The TypeScript blocks on CLMM code demos were type-checked against the SDK.
+- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. Swap-step, limit-order settlement, dynamic-fee, fee-growth and reward-growth calculations keep their current wording.
+- The examples were not run on a cluster.
 
-These changes should be made across all languages. The `api-v3.yaml` description and the `PoolState.owner` comment in `products/clmm/accounts.mdx` are already updated in all 13 locales.
+These changes should be made across all languages.
 ```

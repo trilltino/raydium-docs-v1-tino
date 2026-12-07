@@ -129,7 +129,7 @@ Tx:       https://solscan.io/tx/5dQ...
 4. The **initial price** is set by the seed ratio: `price = AMOUNT_B / AMOUNT_A` after decimal adjustment. Pick this carefully — bots will arbitrage any mispricing within seconds of the pool opening.
 5. **`startTime: new BN(0)`** opens trading immediately. To stage liquidity before opening to the public, set a future Unix timestamp.
 
-To charge a creator fee, add `FeeOn` to the SDK import and pass `creatorFeeOn` to `createPool` (SDK `0.2.87-alpha`). The SDK then builds `InitializeV2`:
+To charge a creator fee, add `FeeOn` to the SDK import and pass `creatorFeeOn` to `createPool` (SDK `0.2.88-alpha`). The SDK then builds `InitializeV2`:
 
 ```diff
  import {

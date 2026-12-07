@@ -4,7 +4,7 @@ description: "TypeScript examples for swapping against and providing liquidity t
 ---
 
 <Info>
-  **Version banner.** All demos target `@raydium-io/raydium-sdk-v2@0.2.87-alpha` on Solana mainnet-beta. Builder names, parameter names, and parameter types were re-checked against the published package and [`raydium-sdk-V2-demo/src/amm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/amm) on **2026-11-26**. The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses).
+  **Version banner.** All demos target `@raydium-io/raydium-sdk-v2@0.2.88-alpha` on Solana mainnet-beta. Builder names, parameter names, and parameter types were compared with [`raydium-sdk-V2-demo/src/amm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/amm) on 2026-11-26 and type-checked against the published `0.2.88-alpha` package on **2026-12-07**. The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses).
 
   Two traps that bite most first integrations: `computeAmountOut`'s `slippage` is a plain **number** (`0.005` = 0.5%), not a `Percent`; and `liquidity.swap` **requires** `inputMint` as a base58 string.
 </Info>
@@ -171,7 +171,7 @@ const { execute, transaction } = await raydium.liquidity.swap({
 });
 ```
 
-If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.87-alpha` adds no Compute Budget instruction: the transaction uses Solana's runtime default limit and pays no priority fee.
+If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.88-alpha` adds no Compute Budget instruction: the transaction uses Solana's runtime default limit and pays no priority fee.
 
 A `TxVersion.V1` transaction carries its compute limit and priority fee in the V1 transaction configuration instead of Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit, so the transaction can still pay a priority fee. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).
 

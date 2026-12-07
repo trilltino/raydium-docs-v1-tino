@@ -92,6 +92,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ar/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ar/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -139,6 +144,11 @@
     {
       "source": "/docs/i18n/de/resources/devrel-edits/sdk-edits/create-pool",
       "destination": "/docs/en/resources/devrel-edits/sdk-edits/create-pool",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/de/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
       "permanent": false
     },
     {
@@ -192,6 +202,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/es/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/es/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -239,6 +254,11 @@
     {
       "source": "/docs/i18n/fr/resources/devrel-edits/sdk-edits/create-pool",
       "destination": "/docs/en/resources/devrel-edits/sdk-edits/create-pool",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/fr/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
       "permanent": false
     },
     {
@@ -292,6 +312,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/id/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/id/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -339,6 +364,11 @@
     {
       "source": "/docs/i18n/ja/resources/devrel-edits/sdk-edits/create-pool",
       "destination": "/docs/en/resources/devrel-edits/sdk-edits/create-pool",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/ja/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
       "permanent": false
     },
     {
@@ -392,6 +422,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ko/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ko/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -439,6 +474,11 @@
     {
       "source": "/docs/i18n/pt/resources/devrel-edits/sdk-edits/create-pool",
       "destination": "/docs/en/resources/devrel-edits/sdk-edits/create-pool",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/pt/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
       "permanent": false
     },
     {
@@ -492,6 +532,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/ru/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/ru/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -539,6 +584,11 @@
     {
       "source": "/docs/i18n/tr/resources/devrel-edits/sdk-edits/create-pool",
       "destination": "/docs/en/resources/devrel-edits/sdk-edits/create-pool",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/tr/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
       "permanent": false
     },
     {
@@ -592,6 +642,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/vi/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/vi/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -642,6 +697,11 @@
       "permanent": false
     },
     {
+      "source": "/docs/i18n/zh-Hant/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "permanent": false
+    },
+    {
       "source": "/docs/i18n/zh-Hant/resources/devrel-edits/transfer-hooks",
       "destination": "/docs/en/resources/devrel-edits/transfer-hooks",
       "permanent": false
@@ -689,6 +749,11 @@
     {
       "source": "/docs/i18n/zh/resources/devrel-edits/sdk-edits/create-pool",
       "destination": "/docs/en/resources/devrel-edits/sdk-edits/create-pool",
+      "permanent": false
+    },
+    {
+      "source": "/docs/i18n/zh/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
+      "destination": "/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration",
       "permanent": false
     },
     {
@@ -1227,7 +1292,8 @@
               {
                 "group": "SDK Edits",
                 "pages": [
-                  "docs/en/resources/devrel-edits/sdk-edits/create-pool"
+                  "docs/en/resources/devrel-edits/sdk-edits/create-pool",
+                  "docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration"
                 ]
               }
             ]

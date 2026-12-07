@@ -10,7 +10,7 @@ description: "Raydium のファーム v6 プログラムに対してファーム
 </Info>
 
 <Info>
-  **バージョン情報。** すべてのデモは Solana mainnet-beta に対して `@raydium-io/raydium-sdk-v2@0.2.87-alpha` をターゲットとしており、**2026-11-26 に検証済み** です。すべてのビルダー名、パラメータ名、パラメータ型は、そのリリースの `src/raydium/farm/` および [`raydium-sdk-V2-demo/src/farm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/farm) に対して確認されています。SDK は内部的にファームのプログラムオーナーに基づいて v3・v5・v6 をディスパッチします。以下の例は v6 ファームを想定しています。3 つのプログラム ID については [`reference/program-addresses`](/docs/i18n/ja/reference/program-addresses) を参照してください。
+  **バージョン情報。** すべてのデモは Solana mainnet-beta に対して `@raydium-io/raydium-sdk-v2@0.2.88-alpha` をターゲットとしており、**2026-11-26 に検証済み** です。すべてのビルダー名、パラメータ名、パラメータ型は、そのリリースの `src/raydium/farm/` および [`raydium-sdk-V2-demo/src/farm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/farm) に対して確認されています。SDK は内部的にファームのプログラムオーナーに基づいて v3・v5・v6 をディスパッチします。以下の例は v6 ファームを想定しています。3 つのプログラム ID については [`reference/program-addresses`](/docs/i18n/ja/reference/program-addresses) を参照してください。
 
   ファームモジュールのメソッド名は予想と異なります。`getFarmById` も `setRewards` も存在しません。フェッチは `raydium.api.fetchFarmInfoById` を通じて行われ、報酬編集ビルダーは `addNewRewardToken` / `addNewRewardsToken` および `restartReward` / `restartRewards` です。
 </Info>

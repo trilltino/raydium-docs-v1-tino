@@ -10,7 +10,7 @@ description: "Contoh TypeScript end-to-end untuk setiap operasi CPMM — buat po
 </Info>
 
 <Info>
-  **Banner versi.** Semua demo TypeScript menargetkan `@raydium-io/raydium-sdk-v2@0.2.87-alpha` di Solana mainnet-beta. Demo terakhir dijalankan dengan `0.2.42-alpha` (2026-04); tanda tangan pemanggilannya diperiksa ulang terhadap paket `0.2.87-alpha` yang telah dirilis pada 2026-11-26. Kerangka CPI Rust menargetkan `raydium-cp-swap` di `master`, Anchor `1.0.2`. ID program diambil melalui konstanta dari [`reference/program-addresses`](/docs/i18n/id/reference/program-addresses).
+  **Banner versi.** Semua demo TypeScript menargetkan `@raydium-io/raydium-sdk-v2@0.2.88-alpha` di Solana mainnet-beta. Demo terakhir dijalankan dengan `0.2.42-alpha` (2026-04); tanda tangan pemanggilannya diperiksa ulang terhadap paket `0.2.87-alpha` yang telah dirilis pada 2026-11-26. Kerangka CPI Rust menargetkan `raydium-cp-swap` di `master`, Anchor `1.0.2`. ID program diambil melalui konstanta dari [`reference/program-addresses`](/docs/i18n/id/reference/program-addresses).
 </Info>
 
 ## Prasyarat
@@ -130,7 +130,7 @@ const slippage   = 0.005;                                 // 0.5%
 
 const baseIn = inputMint === poolInfo.mintA.address;
 
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+// 2. Quote locally. In 0.2.88-alpha, computeSwapAmount matches the program's
 //    creator-fee enablement, fee side, and combined input-fee rounding.
 const { swapResult } = raydium.cpmm.computeSwapAmount({
   pool: computePoolInfo,
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Sumber: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-Pengumpulan protokol dan dana tetap dibatasi oleh otoritas. Biaya kreator memiliki dua jalur: `CollectCreatorFee` yang ditandatangani kreator, dan `CollectCreatorFeePermissionless` yang aditif, yang dapat dipanggil oleh pembayar mana pun tetapi hanya dapat mentransfer ke ATA kanonik kreator. `0.2.87-alpha` dilengkapi dengan builder tingkat modul untuk kedua jalur kreator:
+Pengumpulan protokol dan dana tetap dibatasi oleh otoritas. Biaya kreator memiliki dua jalur: `CollectCreatorFee` yang ditandatangani kreator, dan `CollectCreatorFeePermissionless` yang aditif, yang dapat dipanggil oleh pembayar mana pun tetapi hanya dapat mentransfer ke ATA kanonik kreator. `0.2.88-alpha` dilengkapi dengan builder tingkat modul untuk kedua jalur kreator:
 
 ```ts
 // creator-signed
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **Kedua instruksi kreator mengubah daftar akunnya dalam peningkatan program 2026-09-19.** Masing-masing kini menerima PDA `creator_fee_share` di `["creator_fee_share", creator, ammConfig]`, dan versi tanpa izin juga menerima `amm_config`. Kedua akun **ditambahkan setelah `system_program`**, bukan disisipkan, sehingga akun yang sudah ada tetap pada posisinya. Builder `0.2.87-alpha` menambahkan kedua akun tersebut. `0.2.64-alpha` menghasilkan daftar yang lebih pendek, dan program menolak transaksi itu karena akun yang hilang. Perbarui IDL jika Anda membuat klien darinya.
+  **Kedua instruksi kreator mengubah daftar akunnya dalam peningkatan program 2026-09-19.** Masing-masing kini menerima PDA `creator_fee_share` di `["creator_fee_share", creator, ammConfig]`, dan versi tanpa izin juga menerima `amm_config`. Kedua akun **ditambahkan setelah `system_program`**, bukan disisipkan, sehingga akun yang sudah ada tetap pada posisinya. Builder `0.2.88-alpha` menambahkan kedua akun tersebut. `0.2.64-alpha` menghasilkan daftar yang lebih pendek, dan program menolak transaksi itu karena akun yang hilang. Perbarui IDL jika Anda membuat klien darinya.
 
   Melewatkan PDA adalah wajib bahkan ketika belum pernah dibuat — turunkan dan lewatkan; program kembali ke `AmmConfig.creator_fee_share_rate` ketika akun kosong.
 </Warning>

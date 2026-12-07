@@ -10,7 +10,7 @@ description: "Exemplos TypeScript end-to-end para cada operação CPMM — criar
 </Info>
 
 <Info>
-  **Aviso de versão.** Todas as demos em TypeScript usam `@raydium-io/raydium-sdk-v2@0.2.87-alpha` na Solana mainnet-beta. Elas foram executadas pela última vez com `0.2.42-alpha` (2026-04); suas assinaturas de chamada foram reverificadas com o pacote publicado `0.2.87-alpha` em 2026-11-26. O esqueleto de CPI em Rust usa `raydium-cp-swap` em `master`, Anchor `1.0.2`. Os IDs de programa vêm das constantes de [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses).
+  **Aviso de versão.** Todas as demos em TypeScript usam `@raydium-io/raydium-sdk-v2@0.2.88-alpha` na Solana mainnet-beta. Elas foram executadas pela última vez com `0.2.42-alpha` (2026-04); suas assinaturas de chamada foram reverificadas com o pacote publicado `0.2.87-alpha` em 2026-11-26. O esqueleto de CPI em Rust usa `raydium-cp-swap` em `master`, Anchor `1.0.2`. Os IDs de programa vêm das constantes de [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses).
 </Info>
 
 ## Pré-requisitos
@@ -130,7 +130,7 @@ const slippage   = 0.005;                                 // 0.5%
 
 const baseIn = inputMint === poolInfo.mintA.address;
 
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+// 2. Quote locally. In 0.2.88-alpha, computeSwapAmount matches the program's
 //    creator-fee enablement, fee side, and combined input-fee rounding.
 const { swapResult } = raydium.cpmm.computeSwapAmount({
   pool: computePoolInfo,
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Fonte: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-A coleta de protocolo e fundo permanece controlada por autoridade. As taxas do criador têm dois caminhos: o `CollectCreatorFee` assinado pelo criador e o `CollectCreatorFeePermissionless` aditivo, que qualquer pagador pode invocar, mas que só pode transferir para as ATAs canônicas do criador. A versão `0.2.87-alpha` fornece construtores em nível de módulo para ambos os caminhos do criador:
+A coleta de protocolo e fundo permanece controlada por autoridade. As taxas do criador têm dois caminhos: o `CollectCreatorFee` assinado pelo criador e o `CollectCreatorFeePermissionless` aditivo, que qualquer pagador pode invocar, mas que só pode transferir para as ATAs canônicas do criador. A versão `0.2.88-alpha` fornece construtores em nível de módulo para ambos os caminhos do criador:
 
 ```ts
 // assinado pelo criador
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **As duas instruções do criador mudaram suas listas de contas na atualização do programa de 2026-09-19.** Cada uma agora recebe uma PDA `creator_fee_share` em `["creator_fee_share", creator, ammConfig]`, e a versão sem permissão também recebe `amm_config`. Ambas as contas são **adicionadas depois de `system_program`** em vez de inseridas, então as contas existentes mantêm suas posições. Os builders de `0.2.87-alpha` adicionam as duas contas. `0.2.64-alpha` gera a lista curta, e o programa rejeita essa transação por falta de contas. Atualize a IDL se você gera clientes a partir dela.
+  **As duas instruções do criador mudaram suas listas de contas na atualização do programa de 2026-09-19.** Cada uma agora recebe uma PDA `creator_fee_share` em `["creator_fee_share", creator, ammConfig]`, e a versão sem permissão também recebe `amm_config`. Ambas as contas são **adicionadas depois de `system_program`** em vez de inseridas, então as contas existentes mantêm suas posições. Os builders de `0.2.88-alpha` adicionam as duas contas. `0.2.64-alpha` gera a lista curta, e o programa rejeita essa transação por falta de contas. Atualize a IDL se você gera clientes a partir dela.
 
   Passar o PDA é obrigatório mesmo quando nunca foi criado — derive-o e passe-o; o programa volta para `AmmConfig.creator_fee_share_rate` quando a conta está vazia.
 </Warning>

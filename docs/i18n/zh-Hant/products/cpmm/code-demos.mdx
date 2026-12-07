@@ -10,7 +10,7 @@ description: "每個 CPMM 操作的端到端 TypeScript 範例 — 建立池、�
 </Info>
 
 <Info>
-  **版本說明。** 所有 TypeScript 範例針對 Solana mainnet-beta 上的 `@raydium-io/raydium-sdk-v2@0.2.87-alpha`。它們最後一次在 `0.2.42-alpha`（2026-04）上執行；其呼叫簽名已於 2026-11-26 針對已發布的 `0.2.87-alpha` 套件重新檢查。Rust CPI 框架針對 `master` 分支上的 `raydium-cp-swap`，Anchor `1.0.2`。程式 ID 透過 [`reference/program-addresses`](/docs/i18n/zh-Hant/reference/program-addresses) 中的常數取得。
+  **版本說明。** 所有 TypeScript 範例針對 Solana mainnet-beta 上的 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`。它們最後一次在 `0.2.42-alpha`（2026-04）上執行；其呼叫簽名已於 2026-11-26 針對已發布的 `0.2.87-alpha` 套件重新檢查。Rust CPI 框架針對 `master` 分支上的 `raydium-cp-swap`，Anchor `1.0.2`。程式 ID 透過 [`reference/program-addresses`](/docs/i18n/zh-Hant/reference/program-addresses) 中的常數取得。
 </Info>
 
 ## 前置需求
@@ -130,7 +130,7 @@ const slippage   = 0.005;                                 // 0.5%
 
 const baseIn = inputMint === poolInfo.mintA.address;
 
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+// 2. Quote locally. In 0.2.88-alpha, computeSwapAmount matches the program's
 //    creator-fee enablement, fee side, and combined input-fee rounding.
 const { swapResult } = raydium.cpmm.computeSwapAmount({
   pool: computePoolInfo,
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 來源：[`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts)、[`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-協議費用和基金費用的收集受權限控制。創作者費用有兩種路徑：由創作者簽署的 `CollectCreatorFee`，以及無需許可的 `CollectCreatorFeePermissionless`，任何支付者都可以調用，但只能轉帳到創作者的規範 ATA。`0.2.87-alpha` 為兩種創作者路徑提供了模組級別的建構器：
+協議費用和基金費用的收集受權限控制。創作者費用有兩種路徑：由創作者簽署的 `CollectCreatorFee`，以及無需許可的 `CollectCreatorFeePermissionless`，任何支付者都可以調用，但只能轉帳到創作者的規範 ATA。`0.2.88-alpha` 為兩種創作者路徑提供了模組級別的建構器：
 
 ```ts
 // 由創作者簽署
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **兩個創作者指令都在 2026-09-19 程式升級中更改了帳戶列表。** 現在每個指令都接收位於 `["creator_fee_share", creator, ammConfig]` 的 `creator_fee_share` PDA，無權限版本還額外接收 `amm_config`——兩者都**附加在 `system_program` 之後**而非插入，因此原有帳戶的位置保持不變。`0.2.87-alpha` 的建構器會附加這兩個帳戶。`0.2.64-alpha` 產生的是較短的列表，程式會因缺少帳戶而拒絕該交易。如果你從 IDL 產生客戶端，請重新整理 IDL。
+  **兩個創作者指令都在 2026-09-19 程式升級中更改了帳戶列表。** 現在每個指令都接收位於 `["creator_fee_share", creator, ammConfig]` 的 `creator_fee_share` PDA，無權限版本還額外接收 `amm_config`——兩者都**附加在 `system_program` 之後**而非插入，因此原有帳戶的位置保持不變。`0.2.88-alpha` 的建構器會附加這兩個帳戶。`0.2.64-alpha` 產生的是較短的列表，程式會因缺少帳戶而拒絕該交易。如果你從 IDL 產生客戶端，請重新整理 IDL。
 
   即使 PDA 從未被建立過，傳遞它也是強制性的 — 推導它並傳遞它；當帳戶為空時，程式會回退到 `AmmConfig.creator_fee_share_rate`。
 </Warning>

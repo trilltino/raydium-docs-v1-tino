@@ -10,7 +10,7 @@ description: "Các ví dụ TypeScript từ đầu đến cuối cho mọi hoạ
 </Info>
 
 <Info>
-  **Biểu ngữ phiên bản.** Tất cả các bản demo TypeScript nhắm tới `@raydium-io/raydium-sdk-v2@0.2.87-alpha` trên Solana mainnet-beta. Lần chạy gần nhất là trên `0.2.42-alpha` (2026-04); chữ ký lời gọi đã được kiểm tra lại với gói `0.2.87-alpha` đã phát hành vào 2026-11-26. Khung Rust CPI nhắm tới `raydium-cp-swap` trên `master`, Anchor `1.0.2`. ID chương trình được lấy qua các hằng số từ [`reference/program-addresses`](/docs/i18n/vi/reference/program-addresses).
+  **Biểu ngữ phiên bản.** Tất cả các bản demo TypeScript nhắm tới `@raydium-io/raydium-sdk-v2@0.2.88-alpha` trên Solana mainnet-beta. Lần chạy gần nhất là trên `0.2.42-alpha` (2026-04); chữ ký lời gọi đã được kiểm tra lại với gói `0.2.87-alpha` đã phát hành vào 2026-11-26. Khung Rust CPI nhắm tới `raydium-cp-swap` trên `master`, Anchor `1.0.2`. ID chương trình được lấy qua các hằng số từ [`reference/program-addresses`](/docs/i18n/vi/reference/program-addresses).
 </Info>
 
 ## Điều kiện tiên quyết
@@ -130,7 +130,7 @@ const slippage   = 0.005;                                 // 0.5%
 
 const baseIn = inputMint === poolInfo.mintA.address;
 
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+// 2. Quote locally. In 0.2.88-alpha, computeSwapAmount matches the program's
 //    creator-fee enablement, fee side, and combined input-fee rounding.
 const { swapResult } = raydium.cpmm.computeSwapAmount({
   pool: computePoolInfo,
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Nguồn: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-Thu thập protocol và fund vẫn được kiểm soát bởi quyền hạn. Phí creator có hai cách: `CollectCreatorFee` được ký bởi creator, và `CollectCreatorFeePermissionless` có thể được gọi bởi bất kỳ người trả phí nào nhưng chỉ có thể chuyển đến các ATA chính thức của creator. Phiên bản `0.2.87-alpha` cung cấp các builder ở cấp module cho cả hai cách của creator:
+Thu thập protocol và fund vẫn được kiểm soát bởi quyền hạn. Phí creator có hai cách: `CollectCreatorFee` được ký bởi creator, và `CollectCreatorFeePermissionless` có thể được gọi bởi bất kỳ người trả phí nào nhưng chỉ có thể chuyển đến các ATA chính thức của creator. Phiên bản `0.2.88-alpha` cung cấp các builder ở cấp module cho cả hai cách của creator:
 
 ```ts
 // creator-signed
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **Cả hai lệnh của người tạo pool đã thay đổi danh sách tài khoản trong bản nâng cấp chương trình ngày 2026-09-19.** Mỗi lệnh giờ nhận một PDA `creator_fee_share` tại `["creator_fee_share", creator, ammConfig]`, và phiên bản không cần quyền còn nhận thêm `amm_config`. Cả hai tài khoản đều được **nối sau `system_program`** thay vì chèn vào giữa, nên các tài khoản sẵn có giữ nguyên vị trí. Các builder của `0.2.87-alpha` nối thêm cả hai tài khoản. `0.2.64-alpha` tạo ra danh sách ngắn hơn và chương trình từ chối giao dịch đó vì thiếu tài khoản. Hãy làm mới IDL nếu bạn sinh client từ nó.
+  **Cả hai lệnh của người tạo pool đã thay đổi danh sách tài khoản trong bản nâng cấp chương trình ngày 2026-09-19.** Mỗi lệnh giờ nhận một PDA `creator_fee_share` tại `["creator_fee_share", creator, ammConfig]`, và phiên bản không cần quyền còn nhận thêm `amm_config`. Cả hai tài khoản đều được **nối sau `system_program`** thay vì chèn vào giữa, nên các tài khoản sẵn có giữ nguyên vị trí. Các builder của `0.2.88-alpha` nối thêm cả hai tài khoản. `0.2.64-alpha` tạo ra danh sách ngắn hơn và chương trình từ chối giao dịch đó vì thiếu tài khoản. Hãy làm mới IDL nếu bạn sinh client từ nó.
 
   Truyền PDA là bắt buộc ngay cả khi nó chưa bao giờ được tạo — hãy dẫn xuất nó và truyền nó; chương trình sẽ quay lại `AmmConfig.creator_fee_share_rate` khi tài khoản trống.
 </Warning>

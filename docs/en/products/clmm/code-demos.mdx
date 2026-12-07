@@ -4,7 +4,7 @@ description: "End-to-end TypeScript examples: create a CLMM pool, open a positio
 ---
 
 <Info>
-  **Version banner.** All TypeScript demos target `@raydium-io/raydium-sdk-v2@0.2.87-alpha` on Solana mainnet-beta. They were last executed against `0.2.42-alpha` (2026-04); on 2026-11-26 every TypeScript block on this page was type-checked against the published `0.2.87-alpha` package, and the program behavior was checked against `raydium-clmm` at `6d7a0f82`. The Rust CPI skeleton at the end targets `raydium-clmm` on `master`, Anchor `1.0.2`, the same pin as the CPMM page, so the two can live in one crate. Program IDs come from [`reference/program-addresses`](/docs/en/reference/program-addresses) via the SDK.
+  **Version banner.** All TypeScript demos target `@raydium-io/raydium-sdk-v2@0.2.88-alpha` on Solana mainnet-beta. They were last executed against `0.2.42-alpha` (2026-04). On 2026-12-07 every TypeScript block on this page was type-checked against the published `0.2.88-alpha` package. The program behavior was checked against `raydium-clmm` at `6d7a0f82` on 2026-11-26. The Rust CPI skeleton at the end targets `raydium-clmm` on `master`, Anchor `1.0.2`, the same pin as the CPMM page, so the two can live in one crate. Program IDs come from [`reference/program-addresses`](/docs/en/reference/program-addresses) via the SDK.
 </Info>
 
 ## Setup
@@ -219,7 +219,7 @@ To **collect fees and rewards only**, call `decreaseLiquidity` with `liquidity =
 To close the position entirely after zeroing liquidity and fees, pass `ownerInfo: { closePosition: true }` on the final `decreaseLiquidity` call. The SDK appends `ClosePosition` and burns the NFT.
 
 <Warning>
-  **Restricted-issuer positions require a compatible close builder.** These positions have a frozen NFT token account. `ClosePosition` must append the position's pool ID as the first remaining account so CLMM can thaw the account before burning it. SDK `0.2.87-alpha` does this on every close: `closePositionInstructions` passes `poolInfo.id` as that account. Older SDK releases may not.
+  **Restricted-issuer positions require a compatible close builder.** These positions have a frozen NFT token account. `ClosePosition` must append the position's pool ID as the first remaining account so CLMM can thaw the account before burning it. SDK `0.2.88-alpha` does this on every close: `closePositionInstructions` passes `poolInfo.id` as that account. Older SDK releases may not.
 </Warning>
 
 For a direct Anchor client, keep the declared accounts unchanged and append the pool:
@@ -381,7 +381,7 @@ console.log("Seed-indexed pool:", extInfoV2.address.id);   // base58 string
 ```
 
 <Warning>
-  **V2 derives a different pool address.** In SDK `0.2.87-alpha`, the V2 builder checks the first 100 nonzero seed indexes and selects the first available one; that limit is SDK behaviour, and the program accepts higher indexes. Use `createCustomizablePool` when you intend to create the canonical pool.
+  **V2 derives a different pool address.** In SDK `0.2.88-alpha`, the V2 builder checks the first 100 nonzero seed indexes and selects the first available one; that limit is SDK behaviour, and the program accepts higher indexes. Use `createCustomizablePool` when you intend to create the canonical pool.
 
   The builder takes no seed-index parameter. In two cases it builds a transaction that fails, because a pool already exists at the index it picks ([SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235)):
 

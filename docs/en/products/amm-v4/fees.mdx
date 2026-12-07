@@ -90,7 +90,7 @@ Full matrix in [`reference/fee-comparison`](/docs/en/reference/fee-comparison).
 ## Integrator notes
 
 - **Quoting.** Fetch `AmmInfo` via the SDK or `api-v3.raydium.io/pools/info/ids`. Quote against the vault balances minus `need_take_pnl_*`, which sits in the vault but is excluded from the curve.
-- **SDK fee parameter.** In SDK V2 `0.2.87-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use a fixed `25 / 10_000` swap fee, while the program reads each pool's `AmmInfo.fees`. For a pool whose fee differs from the default, calculate the quote from the on-chain fee values.
+- **SDK fee parameter.** In SDK V2 `0.2.88-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use a fixed `25 / 10_000` swap fee, while the program reads each pool's `AmmInfo.fees`. For a pool whose fee differs from the default, calculate the quote from the on-chain fee values.
 - **Read fees from chain.** The admin can change any pool's fees with `SetParams`, so read `AmmInfo.fees` for each pool.
 - **Rewards.** AMM v4 pools earn rewards through ecosystem farms: Farm v6 is current, and Farm v3 / v5 are wind-down only — see [`products/farm-staking`](/docs/en/products/farm-staking).
 

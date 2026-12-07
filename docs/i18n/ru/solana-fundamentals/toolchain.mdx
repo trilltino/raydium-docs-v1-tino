@@ -129,8 +129,8 @@ npm install \
 |---------|---------|------|
 | `@solana/web3.js` | `^1.95` | API 1.x. `2.x` / `3.x` — это другая, несовместимая поверхность API; SDK Raydium нацелен на 1.x. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15 — это то, что предоставляет `createUnwrapLamportsInstruction` — см. [возвратная аренда](/docs/i18n/ru/solana-fundamentals/rent-and-reclaimable-rent). |
-| `@anchor-lang/core` | `^1.0` (в настоящее время разрешается в `1.2.0`) | Клиент Anchor 1.x для TypeScript. Собственные репозитории Raydium закрепляют точно `1.0.2`; для использования на клиентской стороне подходит любой 1.x, но закрепите `1.0.2`, если хотите совпадать с их тестовыми наборами. |
-| `@raydium-io/raydium-sdk-v2` | `0.2.87-alpha` | Закрепление, которое использует каждая демонстрация кода в этой документации. |
+| `@anchor-lang/core` | `^1.0` (в настоящее время разрешается в `1.2.2`) | Клиент Anchor 1.x для TypeScript. Собственные репозитории Raydium закрепляют точно `1.0.2`; для использования на клиентской стороне подходит любой 1.x, но закрепите `1.0.2`, если хотите совпадать с их тестовыми наборами. |
+| `@raydium-io/raydium-sdk-v2` | `0.2.88-alpha` | Закрепление, которое использует каждая демонстрация кода в этой документации. |
 
 <Note>
   **`@coral-xyz/anchor` заморожен; пакет теперь `@anchor-lang/core`.** `@coral-xyz/anchor` остановился на `0.32.1`, когда Anchor вышел из Coral. Anchor 1.x публикуется как `@anchor-lang/core`, и собственные репозитории программ Raydium переключили свои тестовые наборы на него в обновлениях 2026-09-09 (CLMM на 2026-09-30). Импорты, которые вы фактически используете, не изменились — `import { Program, BN, AnchorProvider } from "@anchor-lang/core"` — поэтому миграция — это переименование пакета плюс обновление lockfile.
@@ -328,14 +328,14 @@ my-raydium-app/
   "type": "module",
   "scripts": { "swap": "tsx src/swap.ts" },
   "dependencies": {
-    "@raydium-io/raydium-sdk-v2": "0.2.87-alpha",
+    "@raydium-io/raydium-sdk-v2": "0.2.88-alpha",
     "@solana/web3.js": "^1.95",
     "@solana/spl-token": "^0.4.15"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^26",
     "tsx": "^4",
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }
 ```

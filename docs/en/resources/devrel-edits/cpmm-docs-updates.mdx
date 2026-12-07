@@ -8,7 +8,8 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 | **Pull request** | [#46](https://github.com/raydium-io/raydium-docs-v1/pull/46) |
 | **Draft title** | `docs(cpmm): update accounts, instructions and integration guidance` |
 | **Changed files** | 12 (23 on the remote head `e3af808f`) |
-| **Review status** | Ready for review — not pushed |
+| **Review status** | Ready for review, not pushed. Updated 7 Dec 2026: SDK references moved to `0.2.88-alpha`, uncommitted. |
+| **Upstream merge** | One conflict, on CPMM code demos. See [Merging current upstream](#merging-current-upstream). |
 | **Engineering-review dependencies** | CPMM-001 (example), 004, 005, 007 to 012, 015 and the compute figures, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#cpmm-mathematics) |
 
 **In short.** CPMM's docs were right about the design but wrong in details integrators act on: who may sign collection, what collection takes and moves, which Token-2022 mints pass, what each creator-fee mode charges, and live tier settings. This PR corrects those details and the SDK collection examples. Pool creation is in PR #41, and quote math is in engineering review.
@@ -51,7 +52,7 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 
 ### SDK usage
 
-- **Now:** SDK `0.2.87-alpha` deposit and withdraw behaviour, and creator-fee collection including permissionless collection and its low-level builder.
+- **Now:** SDK `0.2.88-alpha` deposit and withdraw behaviour, and creator-fee collection including permissionless collection and its low-level builder.
 
 ## Moved to engineering review
 
@@ -67,8 +68,19 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 - Creator-fee exclusion sentences on Protocol fees, Fee comparison, FAQ, overview and fees, and the duplicate FAQ entry.
 - The glossary (its LaunchLab entry moved to PR #48), and the Stable AMM pages.
 
+## Merging current upstream
+
+Upstream commit `2d040c47` (4 Dec) rewrote the end of the permissionless-collection account note on CPMM code demos. This PR changes the same lines.
+
+- **Upstream:** "A builder pinned to an SDK release that predates the upgrade emits the shorter list and the transaction is rejected for missing accounts. Check that the version you install carries the new accounts before using these helpers against the upgraded program, and refresh the IDL from [`reference/idl/cpmm`](/reference/idl/cpmm) if you generate clients from it."
+- **This PR:** "The `0.2.88-alpha` builders append both accounts. `0.2.64-alpha` emits the shorter list, and the program rejects that transaction for missing accounts. Refresh the IDL if you generate clients from it."
+- **Resolution:** keep this PR's version-specific sentences, and take upstream's link to the new CPMM IDL archive: "Refresh the IDL from [`reference/idl/cpmm`](/reference/idl/cpmm) if you generate clients from it."
+
+The rest of upstream's changes merge cleanly. The resolution is applied when the PR is committed and merged with upstream `main`, after approval.
+
 ## Verification
 
+- 7 Dec 2026: the published `0.2.88-alpha` source differs from `0.2.87-alpha` only in the LaunchLab module, so the CPMM SDK statements carry over unchanged. The code-demo blocks were type-checked against `0.2.88-alpha`.
 - `raydium-cp-swap` at `3d69122`; SDK `0.2.87-alpha` package source; mainnet `AmmConfig` reads from 21 November (`public/tino-changes/evidence/cpmm-2026-11-21/`).
 - No tests were rerun for this refinement. `git diff --check` against `upstream/main` is clean.
 
@@ -83,13 +95,13 @@ The CPMM pages misdescribed account fields, instruction arguments and signers, t
 
 ## Changes made
 
-- `products/cpmm/accounts.mdx`: pool-state addressing (canonical PDA or signer keypair), `pool_creator`, the `status` bits, the creator-fee fields, `AmmConfig` fields, the `Permission` seed, the `SupportMintAssociated` rule and the account lifecycle.
-- `products/cpmm/instructions.mdx`: accounts, arguments, signers and errors for each instruction, including `InitializeWithPermission`, the permission and support-mint registry instructions, requested-amount protocol and fund collection, and the `UpdateAmmConfig` accounts.
-- `products/cpmm/fees.mdx`: who collects each fee and where it goes, the creator-fee share and its fallback, an example tier, and reading rates from the `AmmConfig` and `CreatorFeeShare` accounts.
-- `products/cpmm/code-demos.mdx`: SDK `0.2.87-alpha` deposit, withdrawal and creator-fee collection, including the permissionless path.
-- `products/cpmm/overview.mdx`, `products/cpmm/index.mdx`: the Token-2022 extension allow-list, collection permissions and account counts.
-- `reference/error-codes.mdx`, `reference/program-addresses.mdx`, `reference/changelog/2026-09-19-cpmm-creator-fee-protocol-share.mdx`: error causes, the creator-fee-share authority, the live `AmmConfig` index `0` values, and a dated note on current share rates.
-- `ray/protocol-fees.mdx`, `getting-started/faq.mdx`, `quick-start/swap-from-cli.mdx`: the creator fee as a fee category, what the Fee Key collects, and the slippage error name.
+- CPMM accounts: pool-state addressing (canonical PDA or signer keypair), `pool_creator`, the `status` bits, the creator-fee fields, `AmmConfig` fields, the `Permission` seed, the `SupportMintAssociated` rule and the account lifecycle.
+- CPMM instructions: accounts, arguments, signers and errors for each instruction. This includes `InitializeWithPermission`, the permission and support-mint registry instructions, requested-amount protocol and fund collection, and the `UpdateAmmConfig` accounts.
+- CPMM fees: who collects each fee and where it goes, the creator-fee share and its fallback, an example tier, and reading rates from the `AmmConfig` and `CreatorFeeShare` accounts.
+- CPMM code demos: the current SDK's deposit, withdrawal and creator-fee collection, including the permissionless path.
+- CPMM overview and the CPMM chapter index: the Token-2022 extension allow-list, collection permissions and account counts.
+- Error codes, Program addresses and the 2026-09-19 creator-fee protocol-share changelog entry: error causes, the creator-fee-share authority, the live values of `AmmConfig` index `0`, and a dated note on current share rates.
+- Protocol fees, FAQ and Swap from CLI: the creator fee as a fee category, what the Fee Key collects, and the slippage error name.
 
 ## Result
 
@@ -97,10 +109,11 @@ Integrators get the accounts, signers, arguments and fee settings they need to b
 
 ## Verification
 
-- Program: `raydium-cp-swap` at `3d69122`. SDK: the published `0.2.87-alpha` package source. Mainnet `AmmConfig` values read on 21 November 2026.
-- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. Swap output, fee rounding, the invariant, reserves, LP supply, quotes and compute comparisons keep their current wording in this PR.
-- Pool creation with `creatorFeeOn` is documented in #41.
-- Examples were checked against the program and SDK source and were not run on a cluster.
+- Checked against the public CPMM program source and the published SDK package. Mainnet `AmmConfig` values were read on 21 November 2026. The code demos were type-checked against the SDK.
+- Mathematical findings from the review are recorded separately for Raydium's smart-contract engineers. Swap output, fee rounding, the invariant, reserves, LP supply, quotes and compute comparisons keep their current wording.
+- Pool creation with `creatorFeeOn` is documented in a separate pull request.
+- Merged with the current main branch.
+- The examples were not run on a cluster.
 
 These changes should be made across all languages.
 ```

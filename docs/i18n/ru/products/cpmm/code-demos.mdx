@@ -10,7 +10,7 @@ description: "Полные примеры на TypeScript для каждой о
 </Info>
 
 <Info>
-  **Версия.** Все демо на TypeScript рассчитаны на `@raydium-io/raydium-sdk-v2@0.2.87-alpha` в Solana mainnet-beta. В последний раз они запускались на `0.2.42-alpha` (2026-04); сигнатуры вызовов повторно проверены по опубликованному пакету `0.2.87-alpha` 2026-11-26. Каркас Rust CPI рассчитан на `raydium-cp-swap` в ветке `master`, Anchor `1.0.2`. Идентификаторы программ берутся из констант в [`reference/program-addresses`](/docs/i18n/ru/reference/program-addresses).
+  **Версия.** Все демо на TypeScript рассчитаны на `@raydium-io/raydium-sdk-v2@0.2.88-alpha` в Solana mainnet-beta. В последний раз они запускались на `0.2.42-alpha` (2026-04); сигнатуры вызовов повторно проверены по опубликованному пакету `0.2.87-alpha` 2026-11-26. Каркас Rust CPI рассчитан на `raydium-cp-swap` в ветке `master`, Anchor `1.0.2`. Идентификаторы программ берутся из констант в [`reference/program-addresses`](/docs/i18n/ru/reference/program-addresses).
 </Info>
 
 ## Предварительные требования
@@ -130,7 +130,7 @@ const slippage   = 0.005;                                 // 0.5%
 
 const baseIn = inputMint === poolInfo.mintA.address;
 
-// 2. Quote locally. In 0.2.87-alpha, computeSwapAmount matches the program's
+// 2. Quote locally. In 0.2.88-alpha, computeSwapAmount matches the program's
 //    creator-fee enablement, fee side, and combined input-fee rounding.
 const { swapResult } = raydium.cpmm.computeSwapAmount({
   pool: computePoolInfo,
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Источник: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-Сбор комиссий протокола и фонда остаётся под контролем прав доступа. Комиссии создателя имеют два пути: подписанная создателем инструкция `CollectCreatorFee` и дополнительная `CollectCreatorFeePermissionless`, которую может вызвать любой плательщик, но которая может переводить средства только на канонические ATA создателя. В версии `0.2.87-alpha` добавлены построители уровня модуля для обоих путей создателя:
+Сбор комиссий протокола и фонда остаётся под контролем прав доступа. Комиссии создателя имеют два пути: подписанная создателем инструкция `CollectCreatorFee` и дополнительная `CollectCreatorFeePermissionless`, которую может вызвать любой плательщик, но которая может переводить средства только на канонические ATA создателя. В версии `0.2.88-alpha` добавлены построители уровня модуля для обоих путей создателя:
 
 ```ts
 // подписано создателем
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **Обе инструкции создателя изменили списки аккаунтов в обновлении программы 2026-09-19.** Теперь каждая принимает PDA `creator_fee_share` по адресу `["creator_fee_share", creator, ammConfig]`, а беспрепятственная (permissionless) версия дополнительно принимает `amm_config`. Оба аккаунта **добавлены после `system_program`**, а не вставлены, поэтому прежние аккаунты сохраняют свои позиции. Билдеры `0.2.87-alpha` добавляют оба аккаунта. `0.2.64-alpha` формирует укороченный список, и программа отклоняет такую транзакцию из-за недостающих аккаунтов. Если вы генерируете клиенты из IDL, обновите IDL.
+  **Обе инструкции создателя изменили списки аккаунтов в обновлении программы 2026-09-19.** Теперь каждая принимает PDA `creator_fee_share` по адресу `["creator_fee_share", creator, ammConfig]`, а беспрепятственная (permissionless) версия дополнительно принимает `amm_config`. Оба аккаунта **добавлены после `system_program`**, а не вставлены, поэтому прежние аккаунты сохраняют свои позиции. Билдеры `0.2.88-alpha` добавляют оба аккаунта. `0.2.64-alpha` формирует укороченный список, и программа отклоняет такую транзакцию из-за недостающих аккаунтов. Если вы генерируете клиенты из IDL, обновите IDL.
 
   Передача PDA обязательна даже когда он никогда не был создан — выведите его и передайте; программа использует `AmmConfig.creator_fee_share_rate` когда аккаунт пуст.
 </Warning>

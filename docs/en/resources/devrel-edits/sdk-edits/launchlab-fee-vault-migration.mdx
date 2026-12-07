@@ -1,0 +1,222 @@
+---
+title: "LaunchLab fee-vault migration"
+description: "Corrections to the 2026-12-07 LaunchLab fee-vault migration entry and the pages that repeat it, plus the SDK pin it requires. Not opened as a pull request yet."
+---
+
+| | |
+|---|---|
+| **Pull request** | Not opened |
+| **Draft title** | `docs(launchlab): correct the fee-vault migration notes and raise the SDK pin` |
+| **Scope** | The [2026-12-07 LaunchLab fee-vault migration](https://docs.raydium.io/reference/changelog/2026-12-07-launchlab-fee-vault-migration) changelog entry, the pages that repeat its claims, and the SDK version it requires |
+| **Changed files** | 18 proposed upstream. The SDK pin rows are applied in this checkout; the wording rows are proposals, because the entry and its sibling passages are not in this checkout yet. |
+| **Review status** | Recorded 7 Dec 2026. Not committed, not pushed, awaiting approval. |
+| **Engineering-review dependency** | What a claim does between the 2026-12-21 upgrade and the admin's move of a legacy vault. Not yet raised with Stendhal. |
+| **Deadline** | 2026-12-21 13:00 UTC, when the program starts rejecting legacy fee-vault addresses |
+
+**In short.** The entry is right about the seeds, the rollout dates and the SDK floor. Several sentences promise more than the program and the SDK deliver. Upgraded apps can still hit a claim failure after the 2026-12-21 upgrade, "never lost" ignores the Token-2022 transfer fee that the same page describes, and the entry still calls a live upgrade "upcoming". The pages around it pin an SDK version that the entry says stops working. This record lists each sentence as it reads on the live site and what it should say.
+
+The live site and upstream `main` carry identical wording for every **Was** quoted below. Each row's **Status** is one of: applied in this checkout, proposed, or pending an engineering answer.
+
+## Pages changed
+
+- **The entry and its summary:** [2026-12-07 changelog entry](https://docs.raydium.io/reference/changelog/2026-12-07-launchlab-fee-vault-migration), [Changelog](/docs/en/reference/changelog)
+- **LaunchLab pages that repeat it:** [LaunchLab code demos](/docs/en/products/launchlab/code-demos), [LaunchLab instructions](/docs/en/products/launchlab/instructions), [LaunchLab creator fees](/docs/en/products/launchlab/creator-fees), [Versions and migration](/docs/en/protocol-overview/versions-and-migration)
+- **Pages that carry out its instructions:** [Rust CPI](/docs/en/sdk-api/rust-cpi), [Launch a token (LaunchLab)](/docs/en/user-flows/launch-token-launchlab)
+- **SDK pin:** [LaunchLab curve rules](/docs/en/products/launchlab/curve-rules), [LP fee distribution](/docs/en/products/launchlab/tips-and-gotchas/lp-fee-distribution), [TypeScript SDK](/docs/en/sdk-api/typescript-sdk), [Toolchain](/docs/en/solana-fundamentals/toolchain), [Quick start](/docs/en/quick-start), [Documentation home](/docs/en), [Farm / Staking code demos](/docs/en/products/farm-staking/code-demos), [Routing code demos](/docs/en/products/routing/code-demos), [Stable AMM code demos](/docs/en/products/stable/code-demos), [Rent and reclaimable rent](/docs/en/solana-fundamentals/rent-and-reclaimable-rent)
+
+## Before and after: the changelog entry
+
+### Opening paragraph
+
+- **Was:** "Moving live balances without interrupting anyone takes three program upgrades. Everyone keeps trading and claiming throughout."
+- **Now:** "Moving live balances takes three program upgrades. Apps that upgrade the SDK keep trading throughout. Older SDK versions stop working at the second upgrade."
+- **Why:** The warning on the same page says older versions fail from step 2. The claim window below also interrupts some claims.
+- **Status:** Proposed.
+
+### Status note
+
+- **Was:** "This entry covers an upcoming LaunchLab program update. It was verified against the release branch (`04fa7f5`) and `@raydium-io/raydium-sdk-v2@0.2.88-alpha` before deployment."
+- **Now:** "The first upgrade shipped on 2026-12-07. This entry was verified against the release branch (`04fa7f5`) and `@raydium-io/raydium-sdk-v2@0.2.88-alpha` before deployment." The sentence about recording the later steps stays.
+- **Why:** The program was redeployed at 12:54:51 UTC on 2026-12-07. The deployed binary contains the `creator_fee_vault_seed` and `platform_fee_vault_seed` prefixes and the `MigrateFeeVault` instruction.
+- **Status:** Proposed. The deployment is verified on-chain.
+
+### Rollout, step 2
+
+- **Was:** "What you do: Nothing, if you upgraded in step 1."
+- **Now:** "Nothing for trades, if you upgraded in step 1. A claim that finds a funded legacy vault fails until the admin has moved it, so claim before this step."
+- **Why:** See [Claim helpers after step 2](#claim-helpers-after-step-2).
+- **Status:** Pending the engineering answer.
+
+### Upgrade warning
+
+- **Was:** "Versions before `0.2.88-alpha` pass the legacy vault addresses. They keep working during step 1 and **fail for every trade and fee claim** from step 2 on."
+- **Now:** "Versions before `0.2.88-alpha` pass the legacy vault addresses. They keep working during step 1. From step 2 on, **every trade and every fee-vault claim fails**: `claimCreatorFee`, `claimVaultPlatformFee` and their multi-mint versions. `claimPlatformFee`, `claimAllPlatformFee` and vesting claims do not use a fee vault and keep working."
+- **Why:** "Every fee claim" reads as every claim. The pool-level platform-fee claim and the vesting claim take no fee-vault account, so the upgrade does not touch them.
+- **Status:** Proposed.
+
+### Claim helpers after step 2
+
+- **Was:** "During the transition they also include a legacy vault that still holds a balance, so a single call sweeps both."
+- **Now:** "Until 2026-12-21 they also include a legacy vault that still holds a balance, so one call sweeps both. From 2026-12-21 until the admin has moved that vault, the call fails."
+- **Why:** In `0.2.88-alpha`, `getClaimableFeeVaults` adds a claim for any legacy vault that holds tokens, on any date. It puts the legacy and current claims in one transaction. After step 2 the program rejects the legacy address, so the whole transaction fails, current-vault claim included. The multi-mint builders pack up to 12 claims per transaction, so one funded legacy vault also blocks the other mints in that transaction.
+- **Status:** Pending the engineering answer. The question for Stendhal: will the SDK skip legacy vaults after step 2, or should the docs describe the failure?
+
+### Creators and platforms
+
+- **Was:** "Claim your accrued fees promptly after 2026-12-07. Fees are never lost."
+- **Now:** "Claim your accrued fees after 2026-12-07, and again shortly before 2026-12-21 13:00 UTC. Trades from apps that have not upgraded keep paying into your legacy vault until then. Fees are not forfeited. The admin moves whatever is still in a legacy vault at 2026-12-21 to your new vault, less any Token-2022 transfer fee, and you claim it from there as usual."
+- **Why:** "Never lost" contradicts the transfer-fee bullet on the same page. In step 1 a trade creates and pays the vault at whichever address it passes, so an early claim does not empty the legacy vault for good.
+- **Status:** Proposed.
+
+### Claim window
+
+- **Was:** "The legacy balance is unavailable for the short window between the 2026-12-21 upgrade and the admin's migration of your vault."
+- **Now:** "Between the 2026-12-21 upgrade and the admin's migration of your legacy vault, an SDK claim in that quote mint fails. Your current-vault balance, and any other mint claimed in the same transaction, wait with it."
+- **Why:** The same SDK behaviour as [Claim helpers after step 2](#claim-helpers-after-step-2). The current balance is blocked too, not only the legacy one.
+- **Status:** Pending the engineering answer.
+
+### Indexers
+
+- **Was:** "Track both addresses per owner until 2026-12-21."
+- **Now:** "Track both addresses per owner until `MigrateFeeVault` closes the legacy account."
+- **Why:** Legacy balances stay in place after 2026-12-21 until the admin moves them, and that move is itself a transfer to index.
+- **Status:** Proposed.
+
+### IDL files
+
+- **Was:** The section links the archived IDLs and does not mention the on-chain IDL account.
+- **Now:** Add: "The program's on-chain IDL account still holds the 2026-09-09 IDL. `anchor idl fetch` returns that version, and its `pda` hints derive the legacy vault addresses. Use the archived 2026-12-07 file." Remove the sentence once Raydium uploads the new IDL on-chain.
+- **Why:** On 2026-12-07 at 16:26 UTC the on-chain IDL had 28 instructions and 4 events, no `migrate_fee_vault`, and `pda` hints on both claim vaults. An Anchor client that resolves accounts from it builds legacy-address claims, which fail from step 2.
+- **Status:** Proposed. Also worth reporting to Raydium, so they can upload the new IDL on-chain.
+
+## Before and after: pages that repeat the entry
+
+### Changelog summary
+
+- **Was:** "Older versions fail for trades and claims from that date. Creators and platforms should claim accrued fees promptly."
+- **Now:** "Older versions fail for trades and fee-vault claims from that date. Creators and platforms should claim accrued fees before 2026-12-21."
+- **Status:** Proposed.
+
+### LaunchLab code demos
+
+- **Was:** The version banner pins `@raydium-io/raydium-sdk-v2@0.2.64-alpha`. The fee-vault note further down says to use `0.2.88-alpha` or later, and ends: "during the transition it also sweeps a legacy vault that still holds a balance. Older SDK versions stop working for trades and claims at the 2026-12-21 upgrade."
+- **Now:** The banner pins `0.2.88-alpha`. It separates the 2026-12-07 type-check from the 2026-09-09 behaviour check, and adds: "`0.2.88-alpha` is the minimum version for LaunchLab from 2026-12-21 13:00 UTC. From then the program rejects the legacy fee-vault addresses that older versions pass. Trades and fee-vault claims built with an older version fail." The note reads "Until 2026-12-21 it also sweeps a legacy vault that still holds a balance. Older SDK versions stop working for trades and fee-vault claims at the 2026-12-21 upgrade."
+- **Why:** The page pinned a version that its own note says stops working.
+- **Status:** Banner applied in this checkout. The note is proposed.
+
+### LaunchLab instructions, fee-vault addresses
+
+- **Was:** "During the transition their claim helpers also sweep a legacy vault that still holds a balance. Upgrade the package; no code change is needed."
+- **Now:** "Until 2026-12-21 their claim helpers also sweep a legacy vault that still holds a balance. Upgrade the package. No code change is needed."
+- **Status:** Proposed. The final sentence of this passage may change with the engineering answer.
+
+### LaunchLab creator fees
+
+- **Was:** "Balances in the old vault are moved to the new one by the admin at the 2026-12-21 upgrade, so nothing is lost. Claiming before 2026-12-21 avoids any wait during that step."
+- **Now:** "The admin moves balances from the old vault to the new one after the 2026-12-21 upgrade. If the quote mint charges a Token-2022 transfer fee, that fee is taken from the moved balance. Claim before 2026-12-21 13:00 UTC to avoid waiting for the move."
+- **Why:** The move happens after the upgrade, one vault at a time. "Nothing is lost" has the same transfer-fee exception as the entry.
+- **Status:** Proposed.
+
+### Versions and migration
+
+- **Was:** "Existing LaunchLab launches are not affected by upgrades — once a launch is initialized, its parameters are frozen until graduation."
+- **Now:** "Once a launch is initialized, its parameters are frozen until graduation. Upgrades can still change how you call an existing launch. For example, from 2026-12-21 every trade must pass the current fee-vault addresses. See the 2026-12-07 changelog entry." The last sentence links to the entry.
+- **Why:** The fee-vault change applies to every existing launch.
+- **Status:** Proposed.
+
+## Before and after: pages that carry out the entry
+
+### Rust CPI, LaunchLab buy
+
+- **Was:** `my_proxy_buy` passes the 15 fixed `buy_exact_in` accounts and no remaining accounts.
+- **Now:** The proxy forwards its remaining accounts, and the text names their order and the current vault seeds:
+
+  ```rust lib.rs
+  pub fn my_proxy_buy<'info>(
+      ctx: Context<'_, '_, '_, 'info, MyProxyBuy<'info>>,
+      amount_in: u64,
+      minimum_amount_out: u64,
+      share_fee_rate: u64,
+  ) -> Result<()> {
+      let cpi_accounts = BuyExactIn { /* the 15 fixed accounts, unchanged */ };
+      let cpi_ctx = CpiContext::new(*ctx.accounts.program.key, cpi_accounts)
+          .with_remaining_accounts(ctx.remaining_accounts.to_vec());
+      cpi::buy_exact_in(cpi_ctx, amount_in, minimum_amount_out, share_fee_rate)?;
+      Ok(())
+  }
+  ```
+
+  Order: `share_fee_receiver` (only when `share_fee_rate > 0`), `system_program`, `platform_fee_vault` (writable), `creator_fee_vault` (writable). The vaults are `[b"platform_fee_vault_seed", platform_config, quote_mint]` and `[b"creator_fee_vault_seed", creator, quote_mint]`.
+- **Why:** A trade takes its fee vaults as remaining accounts, and from 2026-12-21 they must be the current addresses. The example gives a caller no way to pass them.
+- **Status:** Proposed. Not compiled.
+
+### Launch a token (LaunchLab), collect creator fees
+
+- **Was:** `await raydium.launchpad.claimCreatorFee({ programId, mintB: NATIVE_MINT, txVersion: TxVersion.V0 });` The builder returns a transaction that is never sent.
+- **Now:** `const { execute } = await raydium.launchpad.claimCreatorFee({ ... });` followed by `await execute({ sendAndConfirm: true });`, the same pattern as the LaunchLab code demos.
+- **Why:** The entry tells creators to claim before 2026-12-21. The guide's snippet does not send the claim.
+- **Status:** Proposed.
+
+## Before and after: SDK pin
+
+- **Was:** The SDK reference, toolchain table, quick start, homepage and the LaunchLab, Farm, routing, Stable AMM and rent demos pin `@raydium-io/raydium-sdk-v2@0.2.64-alpha`.
+- **Now:** They pin `0.2.88-alpha`. The SDK reference, the toolchain table and the LaunchLab banner add that it is the minimum version for LaunchLab from 2026-12-21. Each banner gives the 2026-12-07 type-check date separately from its earlier behaviour-verification date. The demo repository installs `0.2.87-alpha`, so the SDK reference tells you to raise it before you run the demo's LaunchLab scripts.
+- **Why:** The entry sets `0.2.88-alpha` as the LaunchLab floor, and the project rule keeps every code demo on one pin. `0.2.88-alpha` changes only the LaunchLab module.
+- **Status:** Applied in this checkout. The version string is updated in English and all 13 locales. The new minimum-version sentences are in English only and still need translating. On the Toolchain page only the SDK row and the SDK line of the starter `package.json` belong to this record.
+
+## Effect on open pull requests
+
+Applied on 7 Dec 2026 in each pull request's local worktree, uncommitted:
+
+- **#41, #45, #46 and #47:** the SDK lines each one owns now name `0.2.88-alpha`, so this record and those pull requests don't edit the same lines. Lines that record a past check keep `0.2.87-alpha`: the 2026-10-30 changelog entry and the 26 November check dates.
+- **#48:** no content change from this record. It changes LaunchLab instructions, Rust CPI and the launch guide on different lines. Its four conflicts with upstream's LaunchLab release have recorded resolutions that keep the fee-vault sections; see [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates#merging-current-upstream).
+- **#49:** the CLMM math page's SDK reference moved to `0.2.88-alpha`.
+- Each still needs its own approval before it is committed and pushed.
+
+## Verification
+
+- **Verified:** In the published `0.2.88-alpha` package, `getClaimableFeeVaults` checks the current and legacy vaults for token-program owner, authority and a non-zero balance, with no date check. The claim builders put both claims in one transaction, and the multi-mint builders pack up to 12 claims per transaction.
+- **Verified:** The trade remaining-account order in the SDK's instruction builder matches the entry's "What did not change" list.
+- **Verified:** Every TypeScript block on the pin pages type-checks against the published `0.2.88-alpha` package, except the routing demo. That demo omits `blockTimestamp`, which `getAllRouteComputeAmountOut` already required in `0.2.64-alpha`, so the gap predates this record and is left out of it. The SDK, `@solana/web3.js` and `@solana/spl-token` installed and ran together.
+- **Verified on-chain, 2026-12-07:** The program was redeployed at 12:54:51 UTC. The deployed binary contains both new seed prefixes and `MigrateFeeVault`. The on-chain IDL account still held the previous IDL at 16:26 UTC. Both archived IDL links return the files.
+- **Unverified:** Claim behaviour after step 2, which is not live yet. The failure is inferred from the SDK code and the entry's step-2 rule.
+- **Source unavailable:** LaunchLab's program source is closed. The pool-level platform-fee and vesting claims are judged from their IDL account lists.
+- **Not run:** No mainnet transaction was sent. The Rust CPI example was not compiled.
+- **Checks:** `mint validate` passes. `mint broken-links` flags nearly every link on every page, so it is failing as a tool; the links on this page were checked against the files instead.
+
+## Draft PR description
+
+```markdown
+docs(launchlab): correct the fee-vault migration notes and raise the SDK pin
+
+## Problem addressed
+
+The 2026-12-07 LaunchLab changelog entry and the pages that repeat it promise more than the program and the SDK deliver:
+
+- They say nobody is interrupted, but older SDK versions stop working at the second upgrade.
+- They say fees are never lost, but a Token-2022 transfer fee comes out of moved balances.
+- They say the claim helpers sweep both vaults during the transition. After the second upgrade, a funded legacy vault makes the whole claim transaction fail until the admin moves it.
+- The entry still describes the first upgrade as upcoming.
+- The LaunchLab code demos and the shared SDK pages pin a version that the entry says stops working.
+- The Rust CPI example cannot pass the fee vaults a trade needs, and the launch guide's claim example never sends the transaction.
+
+## Changes made
+
+- LaunchLab fee-vault changelog entry: removes "without interrupting anyone" and "never lost"; limits the failure warning to trades and fee-vault claims; dates the double-vault sweep to step 1; describes the claim wait after step 2; keeps indexers tracking legacy vaults until they are closed; marks the first upgrade as shipped; notes that the on-chain IDL account still holds the previous IDL.
+- Changelog, LaunchLab code demos, LaunchLab instructions, LaunchLab creator fees, and Versions and migration: the same corrections where they repeat the entry, and the minimum SDK version on the code demos banner.
+- Rust CPI: the LaunchLab buy example forwards its remaining accounts, with their order and the current vault seeds.
+- Launch a token (LaunchLab): the creator-fee claim example sends the transaction.
+- LaunchLab curve rules, LP fee distribution, TypeScript SDK, Toolchain, Quick start, the home page, and the Farm, Routing, Stable AMM and rent code demos: the SDK pin moves to the release the migration requires.
+
+## Result
+
+Creators, platforms and integrators know which calls stop working on 2026-12-21, what a claim does during the admin's move, and which SDK version to install. Every code demo names that version.
+
+## Verification
+
+- The SDK claim behaviour and the trade account order were read from the published SDK package. The LaunchLab code demos were type-checked against it.
+- The deployed program contains the new vault seeds and the migration instruction. The on-chain IDL account still holds the previous IDL.
+- LaunchLab's program source is not public. Claim behaviour after the second upgrade is inferred from the SDK and the rollout, and is not yet live.
+
+These changes should be made across all languages.
+```

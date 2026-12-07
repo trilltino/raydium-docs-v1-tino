@@ -4,7 +4,7 @@ description: "End-to-end TypeScript examples for the user-facing CPMM operations
 ---
 
 <Info>
-  **Version banner.** All TypeScript demos target `@raydium-io/raydium-sdk-v2@0.2.87-alpha` on Solana mainnet-beta. They were last executed against `0.2.42-alpha` (2026-04). Their call signatures and the SDK behaviour described below were re-checked against the published `0.2.87-alpha` package source on 2026-11-26; they were not re-executed. The Rust CPI skeleton targets `raydium-cp-swap` at commit `3d69122` (Anchor `1.0.2`). Program IDs are pulled via constants from [`reference/program-addresses`](/docs/en/reference/program-addresses).
+  **Version banner.** All TypeScript demos target `@raydium-io/raydium-sdk-v2@0.2.88-alpha` on Solana mainnet-beta. They were last executed against `0.2.42-alpha` (2026-04). Their call signatures and the SDK behaviour described below were re-checked against the published `0.2.87-alpha` package source on 2026-11-26. `0.2.88-alpha` changes only the LaunchLab module, and every TypeScript block on this page was type-checked against it on 2026-12-07. They were not re-executed. The Rust CPI skeleton targets `raydium-cp-swap` at commit `3d69122` (Anchor `1.0.2`). Program IDs are pulled via constants from [`reference/program-addresses`](/docs/en/reference/program-addresses).
 </Info>
 
 ## Prerequisites
@@ -87,7 +87,7 @@ A few things the SDK quietly takes care of:
 - Choosing the right token program (SPL Token vs Token-2022) per side.
 
 <Note>
-  **To charge a creator fee, add `creatorFeeOn` to `createPool`.** With SDK `0.2.87-alpha`, the SDK then builds `InitializeV2`.
+  **To charge a creator fee, add `creatorFeeOn` to `createPool`.** With SDK `0.2.88-alpha`, the SDK then builds `InitializeV2`.
 </Note>
 
 ```diff
@@ -253,7 +253,7 @@ The SDK re-reads the pool and sets each `minimum_*` argument to `(1 − slippage
 
 Source: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-Protocol and fund collection remain authority-gated. Creator fees have two paths: the creator-signed `CollectCreatorFee`, and the additive `CollectCreatorFeePermissionless`, which any payer can invoke but which can transfer only to the creator's canonical ATAs. `0.2.87-alpha` ships module-level builders for both creator paths. Creator-signed collection requires the SDK owner to be the pool's recorded creator; permissionless collection does not:
+Protocol and fund collection remain authority-gated. Creator fees have two paths: the creator-signed `CollectCreatorFee`, and the additive `CollectCreatorFeePermissionless`, which any payer can invoke but which can transfer only to the creator's canonical ATAs. `0.2.88-alpha` ships module-level builders for both creator paths. Creator-signed collection requires the SDK owner to be the pool's recorded creator; permissionless collection does not:
 
 ```ts
 // creator-signed: the SDK owner must be the pool's creator
@@ -328,7 +328,7 @@ The program creates either creator ATA if it is missing, at the payer's expense.
   **Both creator instructions changed their account lists in the 2026-09-19 program upgrade.** Each
   now takes a `creator_fee_share` PDA at `["creator_fee_share", creator, ammConfig]`, and the
   permissionless one takes `amm_config` as well — both **appended after `system_program`** rather
-  than inserted, so the accounts that were already there keep their positions. The `0.2.87-alpha`
+  than inserted, so the accounts that were already there keep their positions. The `0.2.88-alpha`
   builders append both accounts. `0.2.64-alpha` emits the shorter list, and the program rejects that
   transaction for missing accounts. Refresh the IDL if you generate clients from it.
 
