@@ -15,7 +15,7 @@ description: "Mathematical discrepancies found in the AMM v4, CPMM and CLMM docu
 | **Pull request** | [#49](https://github.com/raydium-io/raydium-docs-v1/pull/49) (draft) |
 | **Draft title** | `docs: AMM mathematics discrepancies for engineering review` |
 | **Changed files** | 4, down from a cumulative 95 |
-| **Review status** | Ready for review, not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. The maths awaits Raydium's smart-contract engineers. Updated 7 December 2026: the CLMM math page's SDK reference moved to `0.2.88-alpha`, uncommitted. |
+| **Review status** | Ready for review, not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. The maths awaits Raydium's smart-contract engineers. Updated 7 December 2026: the CLMM math page's SDK reference moved to `0.2.88-alpha`, uncommitted. On 8 December four sentences were reworded to follow the writing rules, with no change to the math. |
 | **Upstream merge** | The narrowed branch is clean against current upstream `main` (`2d040c47`). GitHub marks the remote head as conflicting; pushing the narrowed commit replaces those files. |
 | **Recommendation** | Keep #49 as a narrow draft. It shows engineers the proposed math pages in context, while the rest of the findings stay on this page until engineering decides. |
 
@@ -26,9 +26,15 @@ The draft changes only the four pages that are mathematical throughout:
 - [`products/cpmm/math`](/docs/en/products/cpmm/math): swap formulas, the invariant, rounding and the observation rule.
 - [`products/clmm/math`](/docs/en/products/clmm/math): step fees, limit-order matching, the dynamic fee and rewards.
 
-The rendered pages above show the current upstream wording. The proposed wording is in the #49 diff and in the tables below.
+The rendered pages above show the current upstream wording. This page sets every change in #49 beside the text it replaces.
 
-Findings that appear on fee, instruction, account or code-demo pages are listed here with their proposed wording. Those pages keep their upstream wording for these points until engineering decides.
+## How to read this page
+
+- Each product section opens with a table of its findings. The table gives the evidence, how far each finding was checked and the decision engineering needs to make.
+- The changes follow in page order. **Was** quotes the upstream page as it reads today. **Now** quotes the text #49 proposes. **Why** gives the reason.
+- Lines a change leaves alone are left out of both quotes, and links are shown as plain text.
+- Some changes have no catalogue entry. They were made while the pages were rewritten, and the evidence report has no test for them. Each one says so.
+- Findings that belong on fee or instruction pages come last in each product section. #49 doesn't change those pages, so their **Now** text is a proposal on this page only. It follows the wider version of #49 that preceded the narrowed draft. Those pages keep their upstream wording until engineering decides.
 
 ## How the findings were checked
 
@@ -42,42 +48,1345 @@ On 7 December 2026 the published `0.2.88-alpha` source was compared with `0.2.87
 
 ## AMM v4 mathematics
 
-| Finding | Upstream statement | Discrepancy and proposed correction | Evidence | Checked | Engineering decision |
-|---|---|---|---|---|---|
-| <span id="math-ammv4-001" />[AMMV4-001](/docs/en/products/amm-v4/math) | The 0.03% protocol share accrues on each swap, and `TakePnl` does not move the curve. | Swaps book nothing. Settlement later takes 12% of each reserve's growth since the last baseline, which lowers `k`: 12% of the growth in `√k`, and slightly more of `k`. | `ammv4_001_*` tests; `processor.rs` `calc_take_pnl` | Tested | Confirm the settlement model and the wording of the fee convention. |
-| <span id="math-ammv4-002" />[AMMV4-002](/docs/en/products/amm-v4/fees) | Each swap splits 0.25% into 0.22% LP and 0.03% protocol; a few legacy pools use other fees. | 0.22% and 0.03% are first-order equivalents of the 12% settlement, not per-swap splits. No evidence showed non-default pools, but `SetParams` can change any pool. | `Fees::initialize` defaults asserted | Tested | Choose how to present the 0.22% / 0.03% figures. |
-| <span id="math-ammv4-003" />[AMMV4-003](/docs/en/products/amm-v4/fees) | Each swap adds its PnL portion to `need_take_pnl_coin` or `need_take_pnl_pc`, by input side. | Settlement books both counters together, from reserve growth. | `ammv4_001_*`, `ammv4_004` | Tested | Confirm. |
-| <span id="math-ammv4-004" />[AMMV4-004](/docs/en/products/amm-v4/math) | The worked swap's 0.03% (300,000 coin) goes to the protocol. | The swap books nothing; settlement later books 299,401 pc and 150,000 coin. | fee 2,500,000; out 1,993,011,970 | Tested | Approve the replacement example. |
-| <span id="math-ammv4-005" />[AMMV4-005](/docs/en/products/amm-v4/fees) | The value of an LP token grows monotonically. | Reserves per LP token fall at each settlement, by the protocol's share. | `ammv4_004` | Tested | Confirm. |
-| <span id="math-ammv4-006" />[AMMV4-006](/docs/en/products/amm-v4/fees) | `WithdrawPnl` does not move the curve; `total_pnl_*` were OpenBook fill profits. | `WithdrawPnl` settles first, which lowers `k`; only the transfer after it leaves the curve unchanged. `total_pnl_*` recorded total growth. | `processor.rs` L1495 to L1536 | Source | Confirm; settlement part executed, transfer part read only. |
-| <span id="math-ammv4-007" />[AMMV4-007](/docs/en/products/amm-v4/math) | No deposit or withdraw formulas. | The paired deposit side rounds up; minted LP and withdrawn amounts round down; all use the reserves after settlement. | `InvariantToken` / `InvariantPool` cases | Tested | Approve the formulas. |
-| <span id="math-ammv4-008" />[AMMV4-008](/docs/en/products/amm-v4/math) | Every swap checks `k' ≥ k`; the exact-output intermediate is `amount_in_after_fee`. | No swap checks `k`; `k' ≥ k` follows from the rounding. Exact output rounds both divisions up, and its first result is the input before the fee. | 2,000-case rounding test | Tested | Confirm. |
-| <span id="math-ammv4-009" />[AMMV4-009](/docs/en/products/amm-v4/math) | Order-book grid levels stepped by `1.0001^k`. | The removed grid used Fibonacci steps. The report rates this as unnecessary, and a one-line note that OpenBook is not used would do. | `Calculator::fibonacci(7)` | Tested | Decide whether to keep the historical section. |
-| <span id="math-ammv4-010" />[AMMV4-010](/docs/en/products/amm-v4/fees) | Compare AMM v4 with CLMM `index=2`. | Compare with the CLMM 0.25% tier, not a config index; at a 12% / 4% split LPs get 0.21%. | API read 2026-11-28 | Partial | Confirm the tier comparison; index mapping is from the API. |
+#49 changes [AMM v4 math](/docs/en/products/amm-v4/math). The proposals for [AMM v4 fees](/docs/en/products/amm-v4/fees) come last.
+
+| Finding | Where | Checked | Evidence | Engineering decision |
+|---|---|---|---|---|
+| <span id="math-ammv4-001" />AMMV4-001 | [Fee convention](#amm-v4-fee-convention), [settlement step](#amm-v4-settlement-step), [shared page](#constant-product-amm-v4-convention) | Tested | `ammv4_001_*` tests; `processor.rs` `calc_take_pnl` | Confirm the settlement model and the wording of the fee convention. |
+| <span id="math-ammv4-002" />AMMV4-002 | [Fee convention](#amm-v4-fee-convention), [fees page](#proposed-for-amm-v4-fees) | Tested | `Fees::initialize` defaults asserted | Choose how to present the 0.22% and 0.03% figures. |
+| <span id="math-ammv4-003" />AMMV4-003 | [Fees page](#proposed-for-amm-v4-fees) | Tested | `ammv4_001_*`, `ammv4_004` | Confirm. |
+| <span id="math-ammv4-004" />AMMV4-004 | [Worked example](#amm-v4-worked-example) | Tested | fee 2,500,000; out 1,993,011,970 | Approve the replacement example. |
+| <span id="math-ammv4-005" />AMMV4-005 | [Fees page](#proposed-for-amm-v4-fees) | Tested | `ammv4_004` | Confirm. |
+| <span id="math-ammv4-006" />AMMV4-006 | [Settlement step](#amm-v4-settlement-step), [fees page](#proposed-for-amm-v4-fees) | Source | `processor.rs` lines 1495 to 1536 | Confirm. The settlement part was run, and the transfer part was read only. |
+| <span id="math-ammv4-007" />AMMV4-007 | [Deposit and withdraw](#amm-v4-deposit-and-withdraw), [precision rules](#amm-v4-precision-rules) | Tested | `InvariantToken` and `InvariantPool` cases | Approve the formulas. |
+| <span id="math-ammv4-008" />AMMV4-008 | [Invariant](#amm-v4-invariant), [swap math](#amm-v4-swap-math), [precision rules](#amm-v4-precision-rules) | Tested | 2,000-case rounding test | Confirm. |
+| <span id="math-ammv4-009" />AMMV4-009 | [Order book](#amm-v4-order-book) | Tested | `Calculator::fibonacci(7)` | Decide whether to keep the historical section. |
+| <span id="math-ammv4-010" />AMMV4-010 | [Fees page](#proposed-for-amm-v4-fees) | Partial | API read 2026-11-28 | Confirm the tier comparison. The index mapping comes from the API. |
+
+AMMV4-011 is an SDK finding, listed under [SDK arithmetic discrepancies](#sdk-arithmetic-discrepancies).
+
+### AMM v4 invariant
+
+#### Reserves
+
+Finding [AMMV4-001](#math-ammv4-001), for the word "booked".
+
+**Was**
+
+> 1. Reserves are now **vault-only**. The historical open-order term (tokens the pool had escrowed as OpenBook limit orders) has been dropped — it was zero in practice long before the removal. You can compute `k` directly from the on-chain vault balances.
+> 2. The PnL accrual (`need_take_pnl_*`) is subtracted so the curve is conserved when the admin sweeps fees. Same principle as CPMM's `protocol_fees_*` exclusion.
+>
+> The program computes this via `calc_total_without_take_pnl_no_orderbook` (the old orderbook-aware variant is gone).
+
+**Now**
+
+> 1. Reserves are **vault-only**, so you can compute `k` directly from the vault balances.
+> 2. Booked protocol PnL (`need_take_pnl_*`) is subtracted, so sweeping it leaves the curve unchanged.
+>
+> The program computes the reserves with `calc_total_without_take_pnl_no_orderbook`.
+
+**Why.** The meaning is the same in fewer words. The counters hold only PnL that settlement has already booked, so the text says "booked".
+
+#### The `k` check
+
+Finding [AMMV4-008](#math-ammv4-008).
+
+**Was**
+
+> Every `Swap*` operation enforces `k' ≥ k` after adding the LP's fee share back into the reserves.
+
+**Now**
+
+> The swap calculation keeps `k' ≥ k`. It computes the output from the after-fee input, rounds the output down, and deposits the full input into the vault. The swap handlers have no separate `k` check.
+
+**Why.** No swap handler compares `k`. The inequality holds because of the rounding, and a 2,000-case test confirmed it.
+
+### AMM v4 fee convention
+
+#### The `Fees` struct comments
+
+Finding [AMMV4-001](#math-ammv4-001).
+
+**Was**
+
+```
+  trade_fee_denominator:    10_000,    // 25/10_000 = 0.25% — used for OpenBook limit-order pricing
+  pnl_denominator:          100,       // 12/100   = 12%   — protocol's share OF the swap fee
+```
+
+**Now**
+
+```
+  trade_fee_denominator:    10_000,    // 25/10_000 = 0.25% — legacy (set the OpenBook grid's prices)
+  pnl_denominator:          100,       // 12/100 = 12% of growth calculated by calc_take_pnl
+```
+
+**Why.** The 12% applies to reserve growth at settlement, not to each swap's fee. `trade_fee` no longer prices anything.
+
+#### Protocol and LP shares
+
+Findings [AMMV4-001](#math-ammv4-001) and [AMMV4-002](#math-ammv4-002).
+
+**Was**
+
+> - **Protocol share:** `pnl_numerator / pnl_denominator = 12 / 100 = 12%` **of the swap fee**, which works out to `0.25% × 12% = 0.03%` of volume. This share accrues to the PnL counters and is swept by `WithdrawPnl`.
+> - **LP share:** the remaining `88%` of the swap fee, which works out to `0.25% × 88% = 0.22%` of volume. Stays in the pool and inflates `k`.
+>
+> Note that `pnl_numerator / pnl_denominator` is a fraction **of the fee**, not of trade volume — a common misreading of these field names.
+
+**Now**
+
+> - **Protocol share:** `pnl_numerator / pnl_denominator = 12 / 100` by default, applied to the pool growth that `calc_take_pnl` calculates. The whole fee stays in the reserves and raises `k` until PnL is next realised (see Settlement step). The commonly quoted `0.03%` of volume is an economic fee equivalent, not a per-swap deduction.
+> - **LP share:** LPs keep the growth left after PnL settlement, an economic equivalent of about `0.22%` of volume under the default parameters.
+
+**Why.** Swaps book nothing. Settlement later takes 12% of each reserve's growth, so 0.03% and 0.22% are first-order equivalents, not per-swap splits. #49 removes the **Note that** paragraph, which repeated the per-swap reading.
+
+#### Pools with other fees
+
+Finding [AMMV4-002](#math-ammv4-002).
+
+**Was**
+
+> Deviations from these defaults are rare but do exist on a handful of legacy pools; always read the fees from `AmmInfo.fees` before quoting.
+
+**Now**
+
+> The admin can change these values per pool with `SetParams`; always read the fees from `AmmInfo.fees` before quoting.
+
+**Why.** The checks found no pool with non-default fees. `SetParams` can still change any pool's fees.
+
+### AMM v4 swap math
+
+#### What a swap trades against
+
+No catalogue entry.
+
+**Was**
+
+> The simplest case: user swaps against the pool's vaults without interacting with OpenBook. The pool's internal reserves (including on-book allocations) are the denominator.
+
+**Now**
+
+> A swap trades against the pool's reserves, which are each vault balance minus its `need_take_pnl_*`.
+
+**Why.** The page already says the reserves are vault-only. This sentence still counted tokens on OpenBook.
+
+#### Exact input
+
+Finding [AMMV4-008](#math-ammv4-008).
+
+**Was**
+
+```
+amount_after_fee = amount_in − ceil(amount_in × swap_fee_numerator / swap_fee_denominator)
+amount_out = amount_after_fee × out_reserve
+           / (in_reserve + amount_after_fee)
+require(amount_out >= minimum_amount_out)
+```
+
+> The reserves used here are the vault balances (minus accrued PnL). Historically the formula also added the tokens the AMM had locked into OpenBook orders; **that term has been removed** — the effective reserves now equal the raw vault balances less pending PnL. The `MonitorStep` / implicit-settle path that used to refresh the OpenBook side has been removed.
+
+**Now**
+
+```
+swap_fee         = ceil(amount_in × swap_fee_numerator / swap_fee_denominator)
+amount_after_fee = amount_in − swap_fee
+amount_out       = floor(amount_after_fee × out_reserve / (in_reserve + amount_after_fee))
+require(amount_out >= minimum_amount_out)   // else ExceededSlippage
+require(amount_out > 0)                     // else InvalidInput
+require(amount_out < out_reserve)           // else InsufficientFunds
+```
+
+> The full `amount_in`, fee included, moves into the input vault.
+
+**Why.** The formula now shows where the program rounds and every check it makes, with the error each one returns. The OpenBook history moves out, because the order-book section covers it.
+
+#### Exact output
+
+Finding [AMMV4-008](#math-ammv4-008).
+
+**Was**
+
+```
+amount_in_after_fee = ceil(in_reserve × amount_out / (out_reserve − amount_out))
+amount_in_gross     = ceil(amount_in_after_fee × swap_fee_denominator
+                            / (swap_fee_denominator − swap_fee_numerator))
+require(amount_in_gross <= maximum_amount_in)
+```
+
+**Now**
+
+```
+amount_in_before_fee = ceil(in_reserve × amount_out / (out_reserve − amount_out))
+amount_in            = ceil(amount_in_before_fee × swap_fee_denominator
+                             / (swap_fee_denominator − swap_fee_numerator))
+require(amount_in <= max_amount_in)         // else ExceededSlippage
+```
+
+> The first line is the curve's price for `amount_out` before any fee. The second grosses it up so that the amount left after the fee equals it.
+
+**Why.** The first result is the curve input before the fee is added, and the new name says so. Both divisions round up. The limit takes the instruction's field name, `max_amount_in`.
+
+### AMM v4 order book
+
+Finding [AMMV4-009](#math-ammv4-009).
+
+**Was**
+
+> **Removed.** The grid construction described in this section reflects how AMM v4 *originally* mirrored the curve onto an OpenBook market. The OpenBook integration — including the `MonitorStep` crank and the `build_orders` grid logic — has been **removed from the program** (2026-07 upgrade). The math below is preserved purely as historical context for what the on-chain `target_orders` / `amm_open_orders` accounts were once sized for.
+>
+> Separately from user swaps, AMM v4 historically placed a **grid** of limit orders on the OpenBook market. The grid was computed from `AmmInfo` parameters:
+>
+> - **`depth`** — number of price levels per side.
+> - **`amount_wave`** — base unit of size per level.
+> - **`min_size`**, **`coin_lot_size`**, **`pc_lot_size`** — OpenBook market constraints.
+> - **`state_data.swap_acc_coin_fee`**, **`swap_acc_pc_fee`** — cumulative fee counters since last `TakePnl`.
+>
+> The program derives per-level prices by walking out from the current curve price in constant-ratio steps:
+
+```
+price_level(k) = curve_price × (1.0001 ^ k)       # conceptually
+size_level(k)  = amount_wave × f(depth, k)        # tapered by depth
+```
+
+> The exact prices and sizes are determined by `target_orders` computed in `build_orders` and compared with `amm_open_orders` each `MonitorStep`. Any divergence results in cancellations + new posts. Freshly filled orders on OpenBook settle into the pool vaults on the next operation that refreshes the OpenBook side.
+>
+> Integrators rarely need to compute the grid — the Raydium keeper maintains it — but it is useful to know that:
+>
+> - A pool with significant **on-book** liquidity has that liquidity contributing to `k`, not sitting idle.
+> - A stale OpenBook market (event queue full, cranks blocked) prevents grid updates; the AMM can then quote prices that diverge from the visible order book until the next crank.
+
+**Now**
+
+> AMM v4 swaps against its own vaults. `MonitorStep` returns `InvalidInstruction`. `TargetOrders` holds the settlement baseline (`calc_pnl_x`, `calc_pnl_y`).
+
+**Why.** The removed grid stepped its prices by Fibonacci numbers, not by `1.0001^k`. The report rates the history as unnecessary, so three sentences on today's behavior replace it. Engineering can keep the historical section instead.
+
+### AMM v4 settlement step
+
+Findings [AMMV4-001](#math-ammv4-001) and [AMMV4-006](#math-ammv4-006).
+
+**Was**
+
+> The 0.03% protocol share accrues into `state_data.need_take_pnl_coin` and `state_data.need_take_pnl_pc`. `TakePnl` moves these amounts out of the vaults to the admin-specified destination, then zeroes the counters.
+>
+> Crucial property: reserves in the invariant are always computed **minus** accrued PnL, so `TakePnl` does not move the curve. This matches the CPMM convention.
+
+**Now**
+
+> The whole swap fee stays in the reserves and raises `k`. `calc_take_pnl` realises the protocol's share later; `Deposit`, `Withdraw` and `WithdrawPnl` call it before doing anything else (`Withdraw` skips it while the pool is `WithdrawOnly`). It compares the reserves with the baseline stored in `TargetOrders` (`calc_pnl_x`, `calc_pnl_y`; see accounts):
+
+```
+// x = pc reserve, y = coin reserve, both normalized to sys_decimal_value = 10^max(pc_decimals, coin_decimals)
+last_k   = calc_pnl_x × calc_pnl_y
+x2       = isqrt(floor(last_k × x / y))   // the reserves at today's price if k had not grown
+y2       = floor(x2 × y / x)
+pnl_pc   = floor(restore_pc(x − x2)   × pnl_numerator / pnl_denominator)
+pnl_coin = floor(restore_coin(y − y2) × pnl_numerator / pnl_denominator)
+// restore_*(v) = floor(v × 10^decimals / sys_decimal_value), back to the mint's own units
+```
+
+> If both amounts are non-zero, they are added to `need_take_pnl_pc` / `need_take_pnl_coin` and so leave the curve's reserves. If either rounds to zero, nothing is booked. If `x · y` is below the baseline, the call fails with `CalcPnlError`. The instruction then rewrites the baseline to the reserves it leaves behind, so growth that rounded to nothing stays with LPs.
+>
+> `WithdrawPnl` runs this step first, then transfers the full `need_take_pnl_*` to the destination accounts and zeroes the counters. Booking takes tokens out of the reserves, so **`k` falls at each settlement**. The step takes `pnl_numerator / pnl_denominator` (12% by default) of each reserve's growth since the baseline. That is the same fraction of the growth in `√k`, and slightly more of the growth in `k`: 12.03% of 1% growth, 15.52% of 300%. The price moves only by rounding. The sweep leaves `k` and the price unchanged, because the reserves already exclude `need_take_pnl_*`.
+
+**Why.** Swaps book nothing. Settlement takes 12% of each reserve's growth since the last baseline, which lowers `k`. Only the transfer that follows leaves the curve unchanged. #49 names the sweep `WithdrawPnl` throughout, as the fees page does.
+
+### AMM v4 deposit and withdraw
+
+Finding [AMMV4-007](#math-ammv4-007).
+
+**Was**
+
+Not on the page.
+
+**Now**
+
+> Both run the settlement step first. `Withdraw` skips it while the pool's status is `WithdrawOnly`.
+>
+> **Deposit** (`base_side = 0` fixes the coin side; `1` is the mirror image with pc fixed):
+
+```
+deduct_coin = max_coin_amount
+deduct_pc   = ceil(max_coin_amount × pc_reserve / coin_reserve)
+require(deduct_pc <= max_pc_amount)              // else ExceededSlippage
+require(deduct_pc >= other_amount_min, if set)   // else ExceededSlippage
+mint_lp     = floor(deduct_coin × lp_amount / coin_reserve)
+```
+
+> The paired side rounds up, so the depositor never underpays, and the minted LP rounds down. Deposits into a pool whose `lp_amount` is `0` fail with `NotAllowZeroLP`.
+>
+> **Withdraw** (burning `amount` LP):
+
+```
+coin_out = floor(amount × coin_reserve / lp_amount)
+pc_out   = floor(amount × pc_reserve / lp_amount)
+require(coin_out >= min_coin_amount && pc_out >= min_pc_amount, if both set)   // else ExceededSlippage
+```
+
+> `amount` must be below `lp_amount` (`NotAllowZeroLP` otherwise). Both outputs must be non-zero (`InvalidInput`) and below the raw vault balances (`TakePnlError`).
+
+**Why.** The page had no deposit or withdraw formulas. Both use the reserves after settlement. The paired deposit side rounds up, and minted LP and withdrawn amounts round down.
+
+### AMM v4 worked example
+
+Finding [AMMV4-004](#math-ammv4-004).
+
+**Was**
+
+> - Fees: default `swap_fee = 25/10_000` (0.25% of volume) and `pnl = 12/100` — the stored `Fees` ratio is 12/100, i.e. 12% *of the swap fee*, which works out to 0.03% of volume.
+
+```
+// Of the 2_500_000 swap fee:
+pnl_share = 2_500_000 * 12 / 100 = 300_000    (goes to protocol via need_take_pnl_coin)
+lp_share  = 2_500_000 − 300_000  = 2_200_000  (stays in coin_reserve)
+
+new coin_reserve = 1_000_000_000_000 + 1_000_000_000                 = 1_001_000_000_000
+                   (of which 300_000 is accrued PnL)
+  curve coin_reserve = 1_001_000_000_000 − 300_000 = 1_000_999_700_000
+new pc_reserve   = 2_000_000_000_000 − 1_993_011_970                 = 1_998_006_988_030
+
+k' = curve_coin_reserve * new_pc_reserve
+   ≈ 2.000_004_396E24
+k  = 1_000_000_000_000 * 2_000_000_000_000
+   = 2.0E24
+k' > k   ✓
+```
+
+> The LP share (`2_200_000`) is not broken out anywhere — it is simply the residual that raises `k'`.
+
+**Now**
+
+> - Fees: default `swap_fee = 25/10_000` (0.25% of volume) and `pnl = 12/100`, applied to the growth calculated at settlement.
+
+```
+// The swap books no PnL: the whole input, fee included, enters the coin vault.
+new coin_reserve = 1_000_000_000_000 + 1_000_000_000 = 1_001_000_000_000
+new pc_reserve   = 2_000_000_000_000 − 1_993_011_970 = 1_998_006_988_030
+
+k' = new_coin_reserve * new_pc_reserve
+   ≈ 2.000_004_995E24
+k  = 1_000_000_000_000 * 2_000_000_000_000
+   = 2.0E24
+```
+
+> The whole `2_500_000` fee is in the reserves. The protocol's share is booked only when the next `Deposit`, `Withdraw` or `WithdrawPnl` runs the settlement step. With 6-decimal mints `sys_decimal_value` is `10^6`, so normalization changes nothing:
+
+```
+x2       = sqrt(2.0E24 * 1_998_006_988_030 / 1_001_000_000_000) = 1_998_004_493_014
+y2       = x2 * 1_001_000_000_000 / 1_998_006_988_030          = 1_000_998_749_998
+pnl_pc   = (1_998_006_988_030 − 1_998_004_493_014) * 12 / 100  = 299_401
+pnl_coin = (1_001_000_000_000 − 1_000_998_749_998) * 12 / 100  = 150_000
+
+k after realisation ≈ 2.000_004_396E24
+```
+
+> In this example, the protocol's economic fee equivalent is about 0.6 pc. Settlement takes it in both tokens, not as `300_000` coin. Integer rounding makes the realised amount differ from an exact 0.03% per-swap deduction. LPs keep the rest of the growth.
+
+**Why.** The swap books nothing. Settlement later books 299,401 pc and 150,000 coin, not 300,000 coin. The fee and output lines above this block are unchanged.
+
+### AMM v4 precision rules
+
+Findings [AMMV4-007](#math-ammv4-007) and [AMMV4-008](#math-ammv4-008).
+
+**Was**
+
+> - Reserve multiplications use `u128`; final divisions round toward zero.
+> - `swap_fee` rounds up (so the pool does not undercharge).
+> - `amount_in` for `SwapBaseOut` rounds up (so the user does not underpay).
+> - Pools with extreme reserve ratios can hit `ZeroTradingTokens` on very small inputs; same convention as CPMM.
+
+**Now**
+
+> - Reserve multiplications use 128-bit integers.
+> - Swap outputs, minted LP and withdrawn amounts round down.
+> - `swap_fee` rounds up (so the pool does not undercharge).
+> - `amount_in` for `SwapBaseOut` rounds up (so the user does not underpay).
+> - The paired side of a `Deposit` rounds up (so the depositor does not underpay).
+> - A swap whose input or output rounds to zero fails with `InvalidInput`. See `reference/error-codes`.
+
+**Why.** The rules now cover deposits and withdrawals. AMM v4 reports a zero swap amount as `InvalidInput`.
+
+### AMM v4 limitations
+
+No catalogue entry.
+
+**Was**
+
+> - AMM v4's reserves are now vault-only, so you **can** quote directly from the vault balances (minus `need_take_pnl_*`) — the previous requirement to add the `open_orders.free` / `open_orders.locked` amounts no longer applies. The SDK / API quote remains the simplest option.
+> - AMM v4 does not expose a structured on-chain TWAP. External consumers that want an AMM-v4-backed price must compute it themselves from trade logs.
+
+**Now**
+
+> - You can quote directly from the vault balances minus `need_take_pnl_*`. The SDK or API quote is the simplest option.
+> - AMM v4 has no on-chain time-weighted average price (TWAP). To build a price series, decode the `ray_log: <base64>` line that swaps, deposits and withdrawals emit. The payload is bincode. It starts with a `log_type` byte (`0` init, `1` deposit, `2` withdraw, `3` SwapBaseIn, `4` SwapBaseOut) followed by little-endian integer fields. A `SwapBaseIn` log carries `amount_in`, `minimum_out`, `direction` (`1` for pc to coin, `2` for coin to pc), `user_source`, `pool_coin`, `pool_pc` and `out_amount`, with the reserves taken before the swap. The V2 swaps emit the same records.
+
+**Why.** The first bullet keeps its meaning in fewer words. The second says how to read the trade logs the old text pointed to.
+
+### AMM v4 wording changes
+
+No catalogue entry. These change no formula.
+
+| Where | Was | Now |
+|---|---|---|
+| Page description | "Constant-product invariant with AMM v4's fee convention, reserve-to-orderbook price conversion, target-order grid construction, and the PnL settlement step." | "Constant-product invariant with AMM v4's fee convention, swap, deposit and withdraw formulas, protocol-fee settlement, and current OpenBook behavior." |
+| `Fees::initialize` link | Points at the `master` branch. | Points at commit `9c54069`, which the findings were checked against. |
+| Where to go next | "`products/amm-v4/fees` — full fee mechanics, `TakePnl` details." | "`products/amm-v4/fees` covers the fee mechanics and `WithdrawPnl`." |
+
+### Proposed for AMM v4 fees
+
+#49 doesn't change [AMM v4 fees](/docs/en/products/amm-v4/fees). These are the changes the findings call for there.
+
+#### The PnL fraction
+
+Finding [AMMV4-002](#math-ammv4-002).
+
+**Was**
+
+| On-chain field | Default | Meaning |
+|----------------|---------|---------|
+| `pnl_numerator / pnl_denominator` | `12 / 100` | **Protocol's share of the swap fee: 12%** — i.e. `0.25% × 12% = 0.03%` of volume. Accrues to `need_take_pnl_*` counters. |
+
+> A small number of early pools were created with different numerators; always read `AmmInfo.fees` before quoting.
+
+**Now**
+
+| On-chain field | Default | Meaning |
+|----------------|---------|---------|
+| `pnl_numerator / pnl_denominator` | `12 / 100` | **Protocol's settlement fraction: 12% of the growth calculated by `calc_take_pnl`.** The commonly quoted `0.03%` of volume is an economic fee equivalent, not an exact per-swap deduction. |
+
+> Always read `AmmInfo.fees` before quoting, because the admin can change these values with `SetParams`.
+
+**Why.** The 12% applies to growth at settlement. No pool with other fees was found, but `SetParams` can change any pool.
+
+#### How the split happens
+
+Finding [AMMV4-003](#math-ammv4-003).
+
+**Was**
+
+```
+gross_fee   = ceil(amount_in * swap_fee_numerator / swap_fee_denominator)        // 0.25% of amount_in
+pnl_portion = gross_fee * pnl_numerator / pnl_denominator                        // 12% of gross_fee
+lp_portion  = gross_fee − pnl_portion                                            // 88% of gross_fee
+```
+
+> - `lp_portion` is left in the vault and contributes to the next `k`. LPs capture it by redeeming LP tokens later.
+> - `pnl_portion` increments `AmmInfo.state_data.need_take_pnl_coin` or `need_take_pnl_pc` depending on which side is the swap input.
+
+**Now**
+
+```
+gross_fee = ceil(amount_in * swap_fee_numerator / swap_fee_denominator)   // 0.25% of amount_in
+```
+
+> The fee raises `k`. The split happens later, when `Deposit`, `Withdraw` or `WithdrawPnl` runs `calc_take_pnl`. With the default parameters, that step books 12% of each reserve's growth since the stored baseline into `need_take_pnl_coin` **and** `need_take_pnl_pc`, and leaves the other 88% in the pool for LPs. If either amount rounds to zero, it books nothing.
+
+**Why.** Settlement books both counters together, from reserve growth. A swap books neither.
+
+#### LP token value
+
+Finding [AMMV4-005](#math-ammv4-005).
+
+**Was**
+
+> There is no dedicated "collect LP fees" instruction. LP fees accumulate in the vaults and inflate `k` over time; LPs realize them by burning LP tokens via `Withdraw`. The value of an LP token grows monotonically as `(coin_reserve_effective, pc_reserve_effective)` grow.
+
+**Now**
+
+> There is no dedicated "collect LP fees" instruction. LP fees stay in the vaults and raise the reserves behind each LP token. LPs collect them by burning LP tokens via `Withdraw`. Each PnL booking takes the protocol's share of that growth back out, so the reserves behind an LP token fall at each settlement.
+
+**Why.** Reserves per LP token fall at each settlement, by the protocol's share.
+
+#### Collection and the old counters
+
+Finding [AMMV4-006](#math-ammv4-006).
+
+**Was**
+
+> There is no longer an OpenBook-settle step. If the vault balance is insufficient to cover the accrued PnL, the instruction now returns `TakePnlError` directly. The operation does not move the curve — LPs should not see any price change across a `WithdrawPnl` call.
+
+> **Removed.** The OpenBook integration has been removed from the program, so the *second* PnL stream described in this section is no longer generated. The `total_pnl_{coin,pc}` counters are now deprecated fields — they carry frozen historical values and are never updated. The 0.03% protocol-fee path (above) is unaffected and still active.
+
+**Now**
+
+> `WithdrawPnl` runs `calc_take_pnl` first, which books the protocol's share of the growth since the last baseline. It then transfers the full `need_take_pnl_coin` and `need_take_pnl_pc` to the destination accounts, zeroes the counters and resets the baseline. If either counter exceeds its vault balance, the call fails with `TakePnlError`.
+>
+> When the first step books new PnL, it takes those tokens out of the curve's reserves, so **`k` shrinks**. Both sides shrink in proportion, so the price moves only by integer rounding. Paying out PnL booked earlier leaves `k` unchanged, because the curve already excludes it.
+
+> **Frozen.** The 2026-07 upgrade stopped updating `state_data.total_pnl_{coin,pc}`. They hold historical totals of reserve growth before the 12% share. Current accounting uses `need_take_pnl_*`.
+
+**Why.** `WithdrawPnl` settles first, which lowers `k`. Only the transfer after it leaves the curve unchanged. The `total_pnl_*` counters recorded total growth, not profit from OpenBook fills.
+
+#### Comparison with the other pool types
+
+Finding [AMMV4-010](#math-ammv4-010).
+
+**Was**
+
+| | AMM v4 | CPMM `index=0` | CLMM `index=2` |
+|---|---|---|---|
+| LP | 0.22% | 0.21% | Varies by emissions |
+| Protocol | 0.03% | 0.03% | Per tier |
+| Fund | N/A | 0.01% | Per tier |
+
+**Now**
+
+| | AMM v4 default | CPMM 0.25% tier | CLMM 0.25% tier |
+|---|---|---|---|
+| LP | ≈0.22% economic equivalent | 0.21% | 0.21% (84% of the trade fee) |
+| Protocol | ≈0.03% economic equivalent | 0.03% | 0.03% (12%) |
+| Fund | N/A | 0.01% | 0.01% (4%) |
+
+**Why.** Tiers compare by rate, not by config index. At a 12% and 4% split, CLMM LPs get 0.21%. The rates come from Raydium's API on 28 November, not from on-chain accounts.
 
 ## CPMM mathematics
 
-| Finding | Upstream statement | Discrepancy and proposed correction | Evidence | Checked | Engineering decision |
-|---|---|---|---|---|---|
-| <span id="math-cpmm-001" />[CPMM-001](/docs/en/products/cpmm/fees) (example) | \$1,000 example with a 0.10% creator fee, \$3.50 total. | Rounded once on the combined rate: \$0.50 creator fee on the 0.05% tier, \$3.00 total, \$0.025 protocol share at collection. The fee-side part of CPMM-001 is in PR #46. | example 2.5M / 0.5M / 25k / 475k | Partial | Approve the worked example. |
-| <span id="math-cpmm-004" />[CPMM-004](/docs/en/products/cpmm/math) | `out = y − floor(x·y / (x + Δx))`. | `out = floor(Δx·y / (x + Δx))`; the old form pays 1 unit too many whenever the division is inexact. | out 1,993,011,970 against 1,993,011,971 | Tested | Approve the formula. |
-| <span id="math-cpmm-005" />[CPMM-005](/docs/en/products/cpmm/math) | `k` grows monotonically; the swap check counts the LP fee. | The check is `(x + Δx_net)(y − Δy) ≥ x·y` on vaults net of booked fees; the LP fee joins `x` after the swap. | `vault_amount_without_fee`; 4,000-case property test | Tested | Confirm; the same rule is behind the fees-page `curve_x` sentence. |
-| <span id="math-cpmm-010" />[CPMM-010](/docs/en/products/cpmm/instructions) | `lp_mint.supply == lp_supply − 100` for the life of the pool. | Burns made directly through the token program widen the gap; `lp_supply` never sees them. The initial `lp_supply` uses vault balances after transfer fees. | `initialize.rs` expression, `U128` | Tested | Approve the LP-supply wording on accounts, instructions and overview. |
-| <span id="math-cpmm-011" />[CPMM-011](/docs/en/products/cpmm/math) | Division rounds toward zero, except the exact-output input. | A deposit amount rounds up only when its rounded-down value is above 0; withdrawals round down. | program side native; SDK slippage source only | Partial | Confirm. |
-| <span id="math-cpmm-012" />[CPMM-012](/docs/en/products/cpmm/math) | Observations are rate-limited; back-to-back swaps may share one. | Each swap records the pre-swap price. Within 15 s of the newest entry it accumulates in place; otherwise the next slot is written. Cumulatives wrap modulo 2¹²⁸. | observation tests | Tested | Approve the rule on math, accounts and overview. |
-| CPMM-009 (program part) | The SDK quoter accounts for Token-2022 transfer fees. | On exact output, the program adds the output transfer fee, then the creator gross-up, then inverts the curve. | `TransferFeeConfig` cases | Tested | Confirm; the SDK part is under [SDK arithmetic](#sdk-arithmetic-discrepancies). |
+#49 changes [CPMM math](/docs/en/products/cpmm/math). The proposals for [CPMM fees](/docs/en/products/cpmm/fees) and [CPMM instructions](/docs/en/products/cpmm/instructions) come last.
+
+| Finding | Where | Checked | Evidence | Engineering decision |
+|---|---|---|---|---|
+| <span id="math-cpmm-001" />CPMM-001 | [Fee model](#cpmm-fee-model), [fees page](#proposed-for-cpmm-fees-and-instructions) | Partial | example 2.5M / 0.5M / 25k / 475k | Approve the worked example. The fee-side part is in PR #46. |
+| <span id="math-cpmm-004" />CPMM-004 | [SwapBaseInput](#cpmm-swapbaseinput), [worked example](#cpmm-worked-example) | Tested | out 1,993,011,970 against 1,993,011,971 | Approve the formula. |
+| <span id="math-cpmm-005" />CPMM-005 | [Invariant](#cpmm-invariant), [fee model](#cpmm-fee-model), [worked example](#cpmm-worked-example) | Tested | `vault_amount_without_fee`; 4,000-case property test | Confirm. The same rule is behind the fees-page `curve_x` sentence. |
+| <span id="math-cpmm-007" />CPMM-007 | [SwapBaseOutput](#cpmm-swapbaseoutput), [worked example](#cpmm-worked-example), [shared page](#constant-product-cpmm-convention) | Tested | program 3 against 4 when rounded separately; 4,000-case gap | Confirm the combined-fee rounding. The SDK part is under [SDK arithmetic](#sdk-arithmetic-discrepancies). |
+| <span id="math-cpmm-009" />CPMM-009 | [Fee model](#cpmm-fee-model), [Token-2022 and slippage](#cpmm-token-2022-and-slippage), [SwapBaseOutput](#cpmm-swapbaseoutput) | Tested | `TransferFeeConfig` cases | Confirm the program part. The SDK part is under [SDK arithmetic](#sdk-arithmetic-discrepancies). |
+| <span id="math-cpmm-010" />CPMM-010 | [Invariant](#cpmm-invariant), [instructions page](#proposed-for-cpmm-fees-and-instructions) | Tested | `initialize.rs` expression, `U128` | Approve the LP-supply wording on accounts, instructions and overview. |
+| <span id="math-cpmm-011" />CPMM-011 | [Invariant](#cpmm-invariant), [precision](#cpmm-precision-and-overflow) | Partial | program side run; SDK slippage read only | Confirm. |
+| <span id="math-cpmm-012" />CPMM-012 | [Observation rule](#cpmm-observation-update-rule) | Tested | observation tests | Approve the rule on math, accounts and overview. |
+
+### CPMM invariant
+
+#### Which balances form the curve
+
+Findings [CPMM-005](#math-cpmm-005) and [CPMM-009](#math-cpmm-009).
+
+**Was**
+
+> where `x` is the vault0 balance **after** any Token-2022 transfer fees on receipt, and similarly for `y`. Every swap must leave `k' ≥ k` after accounting for trade fees credited to the LP (the protocol, fund, and creator buckets are *not* counted toward `k` — they sit in the vault but are excluded from the curve view, see Fees on the curve below). `k` therefore grows monotonically over time as LPs accrue fees.
+
+**Now**
+
+> where `x` is the vault0 balance minus the protocol, fund and creator fees still owed in token0, and similarly for `y`. Because the vault balance is what arrived, Token-2022 transfer fees are already excluded. These owed fees sit in the vault but are excluded from the curve; see Fees on the curve below.
+>
+> Every swap checks `(x + Δx_net) · (y − Δy) ≥ x · y`, where `Δx_net` is the input after **all** input-side fees and `Δy` is the curve's output before any output-side creator fee. The LP share of the trade fee is left out of that check. It stays in the vault and joins `x` for the next swap, so `k` grows over time as LPs accrue fees.
+
+**Why.** The check runs on vaults net of booked fees and leaves the LP fee out. The LP fee joins `x` after the swap.
+
+#### Burning LP tokens
+
+Findings [CPMM-010](#math-cpmm-010) and [CPMM-011](#math-cpmm-011).
+
+**Was**
+
+> Burning `ΔLP` LP tokens returns exactly `ΔLP × x / lpSupply` of token0 and `ΔLP × y / lpSupply` of token1. Neither the curve nor `k` moves on deposit or withdrawal — only swaps change the price.
+
+**Now**
+
+> Burning `ΔLP` LP tokens returns `floor(ΔLP × x / lpSupply)` of token0 and `floor(ΔLP × y / lpSupply)` of token1, where `lpSupply` is `PoolState.lp_supply`, not the LP mint's supply. A deposit pays the same ratio rounded up. Neither changes the price; only swaps do.
+
+**Why.** Withdrawals round down and deposits round up. `lp_supply` is the pool's own counter, which can differ from the mint's supply. Deposits and withdrawals do change `k`, so the text no longer says they don't.
+
+### CPMM fee model
+
+#### The trade fee and the rates
+
+Findings [CPMM-001](#math-cpmm-001) and [CPMM-005](#math-cpmm-005).
+
+**Was**
+
+> - The **trade fee** is taken on the input side, charged at `AmmConfig.trade_fee_rate`. It is then split into LP, protocol, and fund shares (the LP share stays in the vault and grows `k`; the protocol and fund shares are extracted from vault accounting).
+
+> - `trade_fee_rate` — from `AmmConfig`, e.g., `2500` = 0.25% of the relevant volume side
+> - `creator_fee_rate` — from `AmmConfig`, e.g., `1000` = 0.10% of the relevant volume side
+
+**Now**
+
+> - The **trade fee** is always taken on the input side, charged at `AmmConfig.trade_fee_rate`. It is then split into LP, protocol, and fund shares. The LP share stays in the vault and grows `k`. The protocol and fund shares are booked to counters in the input token and excluded from the curve.
+
+> - `trade_fee_rate` comes from `AmmConfig`. For example, `2500` means 0.25% of the swap input.
+> - `creator_fee_rate` comes from `AmmConfig`. For example, `1000` means 0.10% of the input or the output, depending on the side.
+
+**Why.** The trade fee is always on the input. Only the creator fee can fall on the output.
+
+#### The amount fees are charged on
+
+Finding [CPMM-009](#math-cpmm-009).
+
+**Was**
+
+Not on the page.
+
+**Now**
+
+> In these formulas, `amount_in` is what reached the vault, which is the user's amount minus any Token-2022 transfer fee on the input mint.
+
+**Why.** The program charges its fees on the amount that arrived, after the mint's transfer fee.
+
+#### Where the fees are booked
+
+Finding [CPMM-005](#math-cpmm-005).
+
+**Was**
+
+> The `protocol_fee + fund_fee + creator_fee` amount is held in the vaults but tracked separately on the pool state (`protocol_fees_token*`, `fund_fees_token*`, `creator_fees_token*`). When the constant-product invariant checks `k' ≥ k`, it uses vault balances **minus** all three accrued-but-unswept fees — so LPs capture only `lp_fee`.
+
+**Now**
+
+> The `protocol_fee + fund_fee + creator_fee` amount is held in the vaults but tracked separately on the pool state (`protocol_fees_token*`, `fund_fees_token*`, `creator_fees_token*`). Protocol and fund fees are always booked in the input token. The creator fee is booked in whichever token it was taken from. The program prices every swap from the vault balances **minus** all three counters, so LPs capture only `lp_fee`.
+
+**Why.** The program prices swaps from the net vaults. The `k` check itself is the one under [CPMM invariant](#cpmm-invariant). The text also says which token each fee is booked in.
+
+### CPMM SwapBaseInput
+
+Findings [CPMM-004](#math-cpmm-004) and [CPMM-005](#math-cpmm-005).
+
+**Was**
+
+> Ignoring Token-2022 for a moment:
+
+```
+amount_in_after_trade_fee = amount_in - trade_fee
+amount_out                = y − (x * y) / (x + amount_in_after_trade_fee)
+```
+
+> By algebra:
+
+$$
+\text{amount\_out} = \frac{y \cdot \Delta x_{\text{net}}}{x + \Delta x_{\text{net}}}
+$$
+
+> where `Δx_net = amount_in_after_trade_fee`.
+>
+> The program then updates the vault accounting such that the portion of `trade_fee` owed to protocol/fund/creator sits in "accrued" buckets (not included in the curve's next `x`), while the LP share does join `x` for the next swap.
+
+**Now**
+
+> Ignoring Token-2022 and the creator fee for a moment:
+
+```
+Δx_net     = amount_in − trade_fee
+amount_out = floor(Δx_net * y / (x + Δx_net))
+```
+
+> In real numbers this is `y − x·y / (x + Δx_net)`:
+
+$$
+\text{amount\_out} = \left\lfloor \frac{y \cdot \Delta x_{\text{net}}}{x + \Delta x_{\text{net}}} \right\rfloor
+$$
+
+> Compute it in this form. In integers, `y − floor(x·y / (x + Δx_net))` rounds the output up and quotes one unit more than the program pays.
+>
+> The program then books the protocol and fund shares of `trade_fee`, and any creator fee, to their counters, which the curve's next `x` and `y` exclude. The LP share does join `x` for the next swap.
+
+**Why.** In integers the subtraction form pays one unit too many whenever the division is inexact. The [worked example](#cpmm-worked-example) shows that unit.
+
+### CPMM Token-2022 and slippage
+
+#### Output transfer fee
+
+Finding [CPMM-009](#math-cpmm-009).
+
+**Was**
+
+> If the output mint has a transfer fee, the pool sends `amount_out` from its vault to the user. The **mint** will then skim its fee on the way out, so the user receives `amount_out − transfer_fee_out(amount_out)`. The program computes `amount_out` from the curve as usual, but it is the integrator's responsibility to convert the pool's "vault send" number into a "user receive" number when showing quotes.
+
+**Now**
+
+> If the output mint has a transfer fee, the pool sends `amount_out` from its vault to the user. The **mint** withholds its fee on the way out, so the user receives `amount_out − transfer_fee_out(amount_out)`. The program computes `amount_out` from the curve as usual. Your quote must apply the output transfer fee to show what the user receives.
+
+**Why.** The meaning is the same, addressed to the reader.
+
+#### Slippage check
+
+Finding [CPMM-009](#math-cpmm-009).
+
+**Was**
+
+> After computing `amount_out`:
+
+```
+require(amount_out >= minimum_amount_out, "AmountSpecifiedLessThanMinimum")
+```
+
+> If the output mint charges a transfer fee, the SDK applies the transfer fee *before* setting `minimum_amount_out` so the slippage constant is denominated in what the user will actually receive, not in what the vault sends.
+
+**Now**
+
+> After computing `amount_out`, the program subtracts the output mint's transfer fee and checks what the user will receive:
+
+```
+amount_received = amount_out − transfer_fee_out(amount_out)
+require(amount_received > 0)                                   // Anchor RequireGtViolated (2505)
+require(amount_received >= minimum_amount_out, ExceededSlippage) // 6005
+```
+
+> So `minimum_amount_out` is denominated in what the user receives, not in what the vault sends. On a transfer-fee output mint, subtract the transfer fee from the `outputAmount` of SDK `CurveCalculator` or `computeSwapAmount` before you set the minimum.
+
+**Why.** The program checks the minimum after the output transfer fee. The SDK's quotes apply no transfer fee, so the integrator has to subtract it. That is the SDK part of CPMM-009. The error names are the program's.
+
+### CPMM SwapBaseOutput
+
+Findings [CPMM-009](#math-cpmm-009) and [CPMM-007](#math-cpmm-007).
+
+**Was**
+
+> "The user will receive exactly `amount_out` of the output mint and is willing to pay up to `maximum_amount_in` of the input mint."
+>
+> Inverting the curve for `Δx_net`:
+
+```
+gross_needed = ceil(Δx_net * D / (D − trade_fee_rate))
+```
+
+```
+require(gross_needed_before_mint_fee <= maximum_amount_in, "AmountSpecifiedExceedsMaximum")
+```
+
+**Now**
+
+> "The user will receive exactly `amount_out` of the output mint and is willing to pay up to `max_amount_in` of the input mint."
+>
+> The program first works out how much must leave the vault. It adds the output mint's transfer fee to `amount_out`. If the creator fee is on the output side, it then grosses that up for the creator fee: `ceil(amount × D / (D − creator_fee_rate))`. Call the result `Δy`; this is what the curve must deliver.
+>
+> Inverting the curve for `Δx_net`, with `amount_out` meaning `Δy`:
+
+```
+gross_needed = ceil(Δx_net * D / (D − trade_fee_rate))
+// When the creator fee is on the input side, use (trade_fee_rate + creator_fee_rate)
+// in place of trade_fee_rate, then split the difference with the same floor rule as
+// SwapBaseInput: creator_fee = floor(total_fee * creator_fee_rate / (trade_fee_rate + creator_fee_rate)).
+```
+
+```
+require(gross_needed_before_mint_fee <= max_amount_in, ExceededSlippage) // 6005
+```
+
+> Asking for `amount_out = 0` fails with Anchor's `RequireGtViolated` (`2505`). Asking for as much as the output reserve, or more, makes the curve arithmetic fail.
+
+**Why.** The program adds the output transfer fee, then the creator gross-up, and only then inverts the curve. An input-side creator fee uses the combined rate, rounded once, as CPMM-007 found. The limit and error names are the program's.
+
+### CPMM worked example
+
+Findings [CPMM-004](#math-cpmm-004), [CPMM-005](#math-cpmm-005) and [CPMM-007](#math-cpmm-007).
+
+**Was**
+
+```
+amount_out = y − (x * y) / (x + Δx_net)
+           = 2_000_000_000_000
+             − (1_000_000_000_000 * 2_000_000_000_000)
+               / (1_000_000_000_000 + 997_500_000)
+           = 1_993_011_971
+
+new_vault0_raw   = x + amount_in                                        = 1_001_000_000_000
+new_vault1       = y − amount_out                                       = 1_998_006_988_029
+
+// Of the 1_000_000_000 received in vault0, 400_000 is "accrued fee"
+// (protocol + fund) that the curve should exclude:
+curve_x          = new_vault0_raw − (protocol_fees_token0 + fund_fees_token0)
+                 = 1_001_000_000_000 − 400_000
+                 = 1_000_999_600_000
+
+k' = curve_x * new_vault1 ≈ 2.000_004_196_E24  ≥  k = 2.0E24   ✓
+```
+
+> If the same pool had `enable_creator_fee = true` with `creator_fee_rate = 1000` (0.10%) on the input side, the program would charge `total_input_fee = ceil(1_000_000_000 * 3500 / 1_000_000) = 3_500_000`, then split it as `creator_fee = 1_000_000` and `trade_fee = 2_500_000`. The protocol/fund/LP arithmetic on `trade_fee` is unchanged from the example above — the creator fee is its own bucket, accrued to `creator_fees_token0` and excluded from `curve_x` along with the protocol and fund buckets.
+>
+> If the input mint has a 1% Token-2022 transfer fee, the vault receives `990_000_000` tokens instead of `1_000_000_000`, and every subsequent calculation uses that net amount.
+
+**Now**
+
+```
+amount_out = floor(Δx_net * y / (x + Δx_net))
+           = floor(997_500_000 * 2_000_000_000_000
+                   / (1_000_000_000_000 + 997_500_000))
+           = 1_993_011_970
+
+// The swap's own check leaves the whole trade fee out of x:
+(x + Δx_net) * (y − amount_out) ≈ 2.000_000_000_000_56E24  ≥  k = 2.0E24   ✓
+
+new_vault0_raw   = x + amount_in                                        = 1_001_000_000_000
+new_vault1       = y − amount_out                                       = 1_998_006_988_030
+
+// Of the 1_000_000_000 received in vault0, 400_000 is "accrued fee"
+// (protocol + fund) that the curve excludes from now on:
+curve_x          = new_vault0_raw − (protocol_fees_token0 + fund_fees_token0)
+                 = 1_001_000_000_000 − 400_000
+                 = 1_000_999_600_000
+
+// The LP fee (2_100_000) is part of curve_x, so the next swap sees a larger k:
+k_next = curve_x * new_vault1 ≈ 2.000_004_196E24
+```
+
+> If the same pool had `enable_creator_fee = true` with `creator_fee_rate = 1000` (0.10%) on the input side, the program would charge `total_input_fee = ceil(1_000_000_000 * 3500 / 1_000_000) = 3_500_000`, then split it as `creator_fee = floor(3_500_000 * 1000 / 3500) = 1_000_000` and `trade_fee = 2_500_000`. The protocol/fund/LP arithmetic on `trade_fee` is unchanged from the example above. The creator fee is its own bucket, accrued to `creator_fees_token0` and excluded from `curve_x` along with the protocol and fund buckets. `Δx_net` becomes `996_500_000`.
+>
+> If the input mint has a 1% Token-2022 transfer fee and its maximum fee doesn't cap it, the vault receives `990_000_000` tokens instead of `1_000_000_000`, and every subsequent calculation uses that net amount.
+
+**Why.** The output is 1,993,011,970, one unit less. The swap's `k` check uses `Δx_net`, not the vault after the LP fee. The creator example shows the floor that splits the combined fee, and a transfer fee can hit its mint's maximum.
+
+### CPMM observation update rule
+
+Finding [CPMM-012](#math-cpmm-012).
+
+**Was**
+
+> On every swap, the program evaluates whether to push a new observation into the ring buffer:
+
+```
+let since_last = now − observations[head].block_timestamp;
+if since_last >= MIN_OBSERVATION_INTERVAL {
+    let price0 = (vault1 << 32) / vault0;            // Q32.32-ish
+    let price1 = (vault0 << 32) / vault1;
+    let head' = (head + 1) % OBSERVATION_NUM;
+    observations[head'] = Observation {
+        block_timestamp: now,
+        cumulative_token0_price_x32:
+            observations[head].cumulative_token0_price_x32 + price0 * since_last,
+        cumulative_token1_price_x32:
+            observations[head].cumulative_token1_price_x32 + price1 * since_last,
+    };
+    head = head';
+}
+```
+
+> Two properties:
+>
+> - **Cumulative price, not spot price.** A single observation is not a price. To get a TWAP from time `t0` to `t1`, read the observations closest to each end and compute `(cumulative(t1) − cumulative(t0)) / (t1 − t0)`.
+> - **Samples are rate-limited.** Back-to-back swaps in the same slot may share one observation. Reading an observation immediately after a swap can therefore look stale by one slot — this is normal.
+>
+> More in `products/clmm/accounts`.
+
+**Now**
+
+> Every swap calls the observation update after its transfers. It passes the prices from **before** the swap, computed from the fee-excluded reserves, so each update records the price that held since the previous update:
+
+```
+// x, y = fee-excluded reserves before this swap
+price0 = y * 2^32 / x                     // token0 priced in token1, Q32.32
+price1 = x * 2^32 / y                     // token1 priced in token0, Q32.32
+
+if !initialized:                          // first swap after pool creation
+    observations[0].block_timestamp = now // cumulatives stay 0
+    last_update_timestamp = now
+    return
+
+newest     = observations[observation_index]
+since_obs  = now − newest.block_timestamp
+since_upd  = now − last_update_timestamp
+if since_obs == 0 or since_upd == 0: return
+
+// cumulative_0 / cumulative_1 = cumulative_token_0_price_x32 / cumulative_token_1_price_x32
+delta0 = price0 * since_upd
+delta1 = price1 * since_upd
+if since_obs < 15:                        // OBSERVATION_UPDATE_DURATION_DEFAULT
+    newest.cumulative_0 = newest.cumulative_0 wrapping_add delta0
+    newest.cumulative_1 = newest.cumulative_1 wrapping_add delta1
+else:
+    next = (observation_index + 1) % 100
+    observations[next] = { block_timestamp: now,
+                           cumulative_0: newest.cumulative_0 wrapping_add delta0,
+                           cumulative_1: newest.cumulative_1 wrapping_add delta1 }
+    observation_index = next
+last_update_timestamp = now
+```
+
+> Only swaps update the observation account.
+>
+> Three properties:
+>
+> - **Cumulative price, not spot price.** A single observation is not a price. To get a time-weighted average price (TWAP) from time `t0` to `t1`, read the observations closest to each end and compute `(cumulative(t1) − cumulative(t0)) / (t1 − t0) / 2^32`, subtracting modulo 2^128.
+> - **Entries are at least 15 seconds apart.** Swaps within 15 seconds of the newest entry add to that entry instead of starting a new one. Its cumulative can therefore run up to 15 seconds ahead of its `block_timestamp`. For the newest entry, use `last_update_timestamp` as its time.
+> - **Accumulation starts at the first swap.** The first update only sets the starting timestamp.
+>
+> CLMM's oracle stores a cumulative tick, so it uses its own TWAP math.
+
+**Why.** Each swap records the price from before the swap. Within 15 seconds of the newest entry it adds to that entry, and otherwise it writes the next slot. The cumulatives wrap modulo 2^128. The old pointer led to CLMM's accounts, which describe a different oracle.
+
+### CPMM fees on the curve
+
+No catalogue entry.
+
+**Was**
+
+> This is the subtle part and worth calling out. The curve arithmetic works against the **net** vault balances — i.e., raw SPL balance minus accrued protocol, fund, and creator fees (all three are independent buckets — see `products/cpmm/fees`). A concrete picture:
+
+> - **Do not quote from raw balances.** Subtract the accrued-fee fields first, or call `SwapBaseInput` as a simulation and take its return.
+> - **`CollectProtocolFee` moves tokens out of the vault.** After collection, `raw_vault_balance` drops but `curve_balance` is unchanged; the pool's price does not move. This is deliberate.
+
+**Now**
+
+> The curve arithmetic works against the **net** vault balances, which are the raw SPL balance minus accrued protocol, fund and creator fees. The three fees are independent buckets (see `products/cpmm/fees`). A concrete picture:
+
+> - **Quote from curve balances.** Subtract the accrued-fee fields from the raw balances first, or simulate `SwapBaseInput` and decode the `SwapEvent` it emits. The instruction itself returns no value.
+> - **`CollectProtocolFee` moves tokens out of the vault.** It lowers `raw_vault_balance` and the protocol counter by the same amount, so `curve_balance` and the pool's price stay unchanged.
+
+**Why.** `SwapBaseInput` returns no value, so a simulation has to read the event it emits. The rest keeps its meaning.
+
+### CPMM precision and overflow
+
+Finding [CPMM-011](#math-cpmm-011).
+
+**Was**
+
+> - Division rounds toward zero except for `SwapBaseOutput`'s `Δx_net`, which rounds up, and fee computation, which rounds up on the `trade_fee` and down on the sub-splits. These rounding directions are chosen so the invariant never decreases due to integer truncation.
+> - Pools with extreme vault ratios (billions : 1) may hit precision floors on small trades; the program returns `ZeroTradingTokens` in that case. See `reference/error-codes`.
+
+**Now**
+
+> - Swap outputs, the protocol, fund and creator-share splits, the creator-fee split of a combined input fee, and withdrawal amounts round down. The combined input fee, output-side creator fees, `SwapBaseOutput`'s `Δx_net` and gross input, and the amounts a deposit pays round up, but only when the rounded-down amount is above zero. These directions keep the pool from paying out more than the curve allows.
+> - A deposit or withdrawal where either side rounds to zero fails with `ZeroTradingTokens` (`6006`). A swap whose output, after the output transfer fee, rounds to zero fails with Anchor's `RequireGtViolated` (`2505`), not `ZeroTradingTokens`. See `reference/error-codes`.
+
+**Why.** A deposit amount rounds up only when its rounded-down value is above zero, and withdrawals round down. `ZeroTradingTokens` comes from deposits and withdrawals, not swaps.
+
+### CPMM wording changes
+
+No catalogue entry. These change no formula.
+
+| Where | Was | Now |
+|---|---|---|
+| Sources | "`raydium-io/raydium-cp-swap` — swap math in `states/curve.rs`" | "`raydium-io/raydium-cp-swap`, with swap math in `curve/calculator.rs`, `curve/constant_product.rs` and `curve/fees.rs` and the oracle in `states/oracle.rs`", linked at commit `3d69122` |
+
+### Proposed for CPMM fees and instructions
+
+#49 doesn't change [CPMM fees](/docs/en/products/cpmm/fees) or [CPMM instructions](/docs/en/products/cpmm/instructions). These are the changes the findings call for there.
+
+#### The creator-fee example
+
+Finding [CPMM-001](#math-cpmm-001).
+
+**Was**
+
+> If the same pool had `enable_creator_fee = true` and `creator_fee_rate = 1000` (0.10%), the user pays an additional \$1.00 to the creator bucket — taken on the same side of the trade configured by `creator_fee_on` — for \$3.50 of total fees. The trade-fee bucket and its protocol/fund splits are unchanged.
+
+**Now**
+
+> If the pool was created with `enable_creator_fee = true` on a tier with `creator_fee_rate = 500` (0.05%), the trader pays an additional \$0.50 to the creator bucket, for \$3.00 of total fees, rounded up once on the combined rate. The creator fee is taken on the side set by `creator_fee_on`. The trade-fee bucket and its protocol and fund splits are unchanged. With a 5% `creator_fee_share_rate`, \$0.025 of that \$0.50 moves to the protocol bucket at collection, and the creator receives \$0.475.
+
+**Why.** The example uses the creator rate and share rate seen on the tier on 21 November, and adds the protocol's share at collection. Those tier values were not read again.
+
+#### LP supply at creation
+
+Finding [CPMM-010](#math-cpmm-010).
+
+**Was**
+
+> - `pool_state.lp_supply = sqrt(init_amount_0 * init_amount_1)` — the **full** square root. The creator is minted `lp_supply − 100`; the 100 locked base units are counted in `lp_supply` but never minted.
+> - So `lp_mint.supply == pool_state.lp_supply − 100` for the life of the pool. All LP-share math (deposit, withdraw) divides by `lp_supply`, so use that field and do not substitute the mint's on-chain supply. Reverts with `InitLpAmountTooLess` if `sqrt(...) < 100`.
+
+**Now**
+
+> - `pool_state.lp_supply = floor(sqrt(vault_0 * vault_1))`, using the vault balances after the deposit. For a Token-2022 mint with a transfer fee, the vault holds `init_amount` minus that fee, so `lp_supply` is lower than `sqrt(init_amount_0 * init_amount_1)`. The creator is minted `lp_supply − 100`; the 100 locked base units are counted in `lp_supply` but never minted.
+> - So at creation `lp_mint.supply == pool_state.lp_supply − 100`. The gap grows if anyone later burns LP tokens directly through the token program. All LP-share math (deposit, withdraw) divides by `lp_supply`, so use that field, not the mint's on-chain supply. Reverts with `InitLpAmountTooLess` if `sqrt(...) < 100`.
+
+**Why.** The initial `lp_supply` uses the vault balances after transfer fees. Burns made directly through the token program widen the gap, because `lp_supply` never sees them.
 
 ## CLMM mathematics
 
-| Finding | Upstream statement | Discrepancy and proposed correction | Evidence | Checked | Engineering decision |
-|---|---|---|---|---|---|
-| <span id="math-clmm-002" />[CLMM-002](/docs/en/products/clmm/math) | Every step's fee is `ceil(input × rate)`; the example uses `L = 1_000_000 × 2^64`. | The fee rule differs by exact input or output and by fee side; on a partial exact-input step the fee is the remaining input. The example works only with `L = 1_000_000`. | all branches; 999 / 1 / 998 | Tested | Approve the step-fee rules and example. |
-| <span id="math-clmm-003" />[CLMM-003](/docs/en/products/clmm/fees) (fee-growth part) | Fees accrue in the input token. | With no active liquidity, the LP share goes to the protocol counter. The fee-token part (single-sided pools) is in PR #47. | 120 / 40 / 841; `L = 0` gives 961 protocol | Tested | Confirm the zero-liquidity rule. |
-| <span id="math-clmm-004" />[CLMM-004](/docs/en/products/clmm/math) | Cross the tick first, then fill the limit orders; the order portion is fee-free. | Orders at the tick fill first and pay the swap fee; the tick is crossed once they are used up. | 71 limit-order tests; `swap.rs` L672 to L725 | Tested | Confirm on math and instructions. |
-| <span id="math-clmm-006" />[CLMM-006](/docs/en/products/clmm/math) | `filled = total × (1 − tick_ratio / order_ratio)`. | The remaining amount rounds down, and one unit is held back when the division is inexact; full settlement pays it. | 333 remaining / 666 paid | Tested | Approve. |
-| <span id="math-clmm-007" />[CLMM-007](/docs/en/products/clmm/math) | Decay is `vol_acc × reduction_factor / 10,000`, real-valued, every step. | Decay rounds down; the surcharge rounds up and is capped at 10%; the reference updates once per swap. | 0 / 63 / 24,999 / 1 / cap | Tested | Approve on math and fees. |
-| <span id="math-clmm-008" />[CLMM-008](/docs/en/products/clmm/math) | Out-of-range positions still accrue rewards. | Out-of-range positions earn neither fees nor rewards; with no liquidity in range, emissions go to no one. | `pool.rs` `update_reward_infos` | Source | Confirm on math, ticks-and-positions and the user guides. |
-| CLMM-012 (math-page part) | A swap past either price bound reverts with `SqrtPriceLimitOverflow`. | A swap that reaches its price limit stops and fills partly. The instruction-page part is in PR #47. | `swap.rs` L519 to L525 and L571 | Source | Approve the math-page wording to match. |
+#49 changes [CLMM math](/docs/en/products/clmm/math). The proposal for [CLMM fees](/docs/en/products/clmm/fees) comes last.
+
+| Finding | Where | Checked | Evidence | Engineering decision |
+|---|---|---|---|---|
+| <span id="math-clmm-002" />CLMM-002 | [Swap step](#clmm-swap-step), [step fees](#clmm-step-fees), [worked example](#clmm-worked-example) | Tested | all branches; 999 / 1 / 998 and 3,005 | Approve the step-fee rules and example. |
+| <span id="math-clmm-003" />CLMM-003, fee-growth part | [Step fees](#clmm-step-fees), [fees page](#proposed-for-clmm-fees) | Tested | 120 / 40 / 841; `L = 0` gives 961 protocol | Confirm the zero-liquidity rule. The fee-token part is in PR #47. |
+| <span id="math-clmm-004" />CLMM-004 | [Limit orders](#clmm-limit-orders) | Tested | 71 limit-order tests; `swap.rs` lines 672 to 725 | Confirm on math and instructions. |
+| <span id="math-clmm-006" />CLMM-006 | [Limit orders](#clmm-limit-orders) | Tested | 333 remaining, 666 paid | Approve. |
+| <span id="math-clmm-007" />CLMM-007 | [Dynamic fee](#clmm-dynamic-fee) | Tested | 0 / 63 / 24,999 / 1 / cap | Approve on math and fees. |
+| <span id="math-clmm-008" />CLMM-008 | [Rewards](#clmm-rewards) | Source | `pool.rs` `update_reward_infos` | Confirm on math, ticks-and-positions and the user guides. |
+| <span id="math-clmm-012" />CLMM-012, math-page part | [Numerical robustness](#clmm-numerical-robustness) | Source | `swap.rs` lines 519 to 525 and 571 | Approve the math-page wording to match. The instruction-page part is in PR #47. |
+
+### CLMM swap step
+
+#### Direction of the price move
+
+No catalogue entry.
+
+**Was**
+
+> For the opposite direction (`token1 → token0`, price going down), the formulas have `sqrt_c` and `sqrt_t` swapped and the inversion in the other slot.
+
+**Now**
+
+> For the opposite direction (`token1 → token0`, price going up), the formulas have `sqrt_c` and `sqrt_t` swapped and the inversion in the other slot.
+
+**Why.** A token1-in swap raises the price of token0. The page's first case, a token0-in swap, is the one that moves the price down.
+
+#### Match with Uniswap v3
+
+Finding [CLMM-002](#math-clmm-002).
+
+**Was**
+
+> The full Rust implementation lives in `raydium-clmm/programs/amm/src/libraries/swap_math.rs`. The logic there matches Uniswap v3's `SwapMath.computeSwapStep` one-for-one.
+
+**Now**
+
+> The full Rust implementation lives in `raydium-clmm/programs/amm/src/libraries/swap_math.rs`. It follows Uniswap v3's `SwapMath.computeSwapStep` for input-side fees and adds an output-side fee mode for single-sided-fee pools.
+
+**Why.** Single-sided-fee pools take the fee from the output in one direction, which Uniswap v3 never does.
+
+### CLMM step fees
+
+Findings [CLMM-002](#math-clmm-002) and [CLMM-003](#math-clmm-003).
+
+**Was**
+
+> Trade fees are taken off the **input** amount in each step, same convention as CPMM:
+
+```
+step_fee_amount  = ceil(step_input * trade_fee_rate / 1_000_000)
+step_net_input   = step_input - step_fee_amount
+protocol_portion = floor(step_fee_amount * protocol_fee_rate / 1_000_000)
+fund_portion     = floor(step_fee_amount * fund_fee_rate     / 1_000_000)
+lp_portion       = step_fee_amount - protocol_portion - fund_portion
+```
+
+> The LP portion is split across the currently-in-range liquidity by updating the global fee-growth accumulator:
+
+**Now**
+
+> Which side pays the fee depends on the pool's `fee_on` and the swap direction (`is_fee_on_input`). For a `FromInput` pool, and for the input side of a single-sided pool, the step fee is the Uniswap v3 one. On the output side of a single-sided pool it comes off the gross output:
+
+```
+// fee on input, exact-input step
+if the step stops short of the next tick:  fee = amount_remaining − amount_in
+else:                                       fee = ceil(amount_in * fee_rate / (1_000_000 − fee_rate))
+// fee on input, exact-output step
+fee        = ceil(amount_in * fee_rate / (1_000_000 − fee_rate))
+// fee on output (single-sided pools, one direction)
+fee        = ceil(gross_out * fee_rate / 1_000_000)
+amount_out = gross_out − fee
+// fee on output, exact-input step that stops short of the next tick:
+//   the step charges the whole amount_remaining as input; the sub-unit excess stays in the pool
+// fee on output, exact-output step: the price math targets ceil(amount_remaining * 1_000_000 / (1_000_000 − fee_rate));
+//   if gross_out − fee would exceed the request, fee = gross_out − amount_remaining
+
+protocol_portion = floor(fee * protocol_fee_rate / 1_000_000)
+fund_portion     = floor(fee * fund_fee_rate     / 1_000_000)
+lp_portion       = fee − protocol_portion − fund_portion
+```
+
+> Here `amount_in` is the step's input net of the fee, and `fee_rate` is the tier's rate plus any dynamic surcharge. The LP portion is split across the liquidity in range at that step by updating the global fee-growth accumulator of the token the fee was taken in. If no liquidity is in range when a fee is charged, for example on a limit-order fill in an empty part of the curve, the LP portion is added to the protocol counter instead:
+
+**Why.** The fee rule depends on exact input or output and on the fee side. On a partial exact-input step the fee is whatever input remains. With no liquidity in range, the LP share goes to the protocol counter, which is CLMM-003.
+
+### CLMM fee collection
+
+No catalogue entry.
+
+**Was**
+
+> Tokens actually move out of the vaults only on `CollectFees` / `DecreaseLiquidity`, against `tokens_fees_owed`.
+
+**Now**
+
+> Tokens move out of the vaults through `DecreaseLiquidity` / `DecreaseLiquidityV2`, which transfers outstanding position fees even when the liquidity argument is zero.
+
+**Why.** Positions collect their fees by calling `DecreaseLiquidity`, with zero liquidity if needed. The page no longer names a separate fee-collection instruction.
+
+### CLMM rewards
+
+Finding [CLMM-008](#math-clmm-008).
+
+**Was**
+
+> — emissions scale inversely with active liquidity, so a denser pool pays each position proportionally less per second, but over more positions total. The per-position reward owed is
+
+> and is paid out by `DecreaseLiquidity` / `DecreaseLiquidityV2` — there is no standalone collect-reward instruction. See `products/clmm/fees`.
+
+**Now**
+
+> Emissions scale inversely with active liquidity, so a denser pool pays each position proportionally less per second, but over more positions in total. While `L = 0`, the clock advances but the program emits nothing. Those tokens stay in the vault, and the funder can recover them with `CollectRemainingRewards` after `end_time`. The per-position reward owed is
+
+> and is paid out by `DecreaseLiquidity` / `DecreaseLiquidityV2`. See `products/clmm/fees`.
+
+**Why.** With no liquidity in range, emissions go to no one and stay in the vault. The page now names `CollectRemainingRewards`, so it no longer says that no collect-reward instruction exists.
+
+### CLMM worked example
+
+Finding [CLMM-002](#math-clmm-002).
+
+**Was**
+
+> - Active liquidity `L = 1_000_000 × 2^{64}`.
+
+```
+trade_fee       = ceil(1000 * 500 / 1_000_000)  = 1
+step_net_input  = 999
+```
+
+> `999 < 3004.4`, so the entire input fits without crossing the tick.
+
+**Now**
+
+> - Active liquidity `L = 1_000_000`. `PoolState.liquidity` is a plain `u128`; only the sqrt prices are Q64.64.
+
+```
+step_net_input  = floor(1000 * (1_000_000 − 500) / 1_000_000)  = 999
+trade_fee       = 1000 − 999                                   = 1   // the step stops short of the tick
+```
+
+> `999 < 3004.4`, so the entire input fits without crossing the tick. The program rounds the input needed to reach the tick up, to 3,005.
+
+**Why.** Liquidity is a plain integer, and the example's numbers hold only with `L = 1_000_000`. On a step that stops short of the tick, the fee is the input left after the net amount.
+
+### CLMM limit orders
+
+#### When orders fill
+
+Finding [CLMM-004](#math-clmm-004).
+
+**Was**
+
+> When a swap step crosses a tick that holds open limit orders, those orders consume swap input **before** the LP curve does, at the tick's exact price. The matching is FIFO within the tick by `order_phase` cohort.
+
+> Newly-opened orders join `orders_amount` and inherit the next `order_phase`; they cannot fill until the previous cohort is fully consumed.
+
+**Now**
+
+> When a swap step reaches a tick that holds open limit orders, those orders are filled at the tick's exact price **before** the swap crosses the tick. The matching is FIFO within the tick by `order_phase` cohort.
+
+> Newly opened orders join `orders_amount` and inherit the next `order_phase`. They fill after the whole previous cohort has filled.
+
+**Why.** Orders at the tick fill before the swap crosses it. The cohort sentence keeps its meaning, stated positively.
+
+#### Settlement
+
+Finding [CLMM-006](#math-clmm-006).
+
+**Was**
+
+> Output tokens going to the limit-order owners are **not** transferred per swap. They sit virtually in the pool's output vault until the order owner calls `SettleLimitOrder` (or `DecreaseLimitOrder`). The pool simply tracks how much of the cohort is now filled via `unfilled_ratio_x64`. Each `LimitOrderState` stores its own `(order_phase, unfilled_ratio_x64)` snapshot at open time, so settlement reduces to:
+
+```
+filled_amount  = total_amount × (1 − tick_now.unfilled_ratio_x64 / order.unfilled_ratio_x64)
+                if tick_now.order_phase > order.order_phase
+                else 0
+output_amount  = price_at(tick_index) × filled_amount   # adjusted for direction
+```
+
+> This O(1) settlement is the whole point of the cohort design — a tick can fill arbitrarily many orders without per-order gas.
+
+**Now**
+
+> Output owed to limit-order owners stays in the pool's output vault until the owner calls `SettleLimitOrder` or `DecreaseLimitOrder`. The pool tracks how much of the cohort is now filled via `unfilled_ratio_x64`. Each `LimitOrderState` stores its own `(order_phase, unfilled_ratio_x64)` snapshot and a `settle_base`, so settlement in `settle_filled_order` reduces to:
+
+```
+if tick.order_phase == order.order_phase:        filled = 0                      # cohort not reached yet
+elif tick.order_phase == order.order_phase + 1:  # cohort partly filled
+    remaining = floor(settle_base × tick.unfilled_ratio_x64 / order.unfilled_ratio_x64)
+    filled    = settle_base − remaining − (1 if the division was inexact else 0)
+else:                                            filled = settle_base             # cohort fully filled
+payout = output_at_tick(filled, tick, direction) − order.settled_output
+```
+
+> This keeps settlement O(1). A tick can fill any number of orders without per-order compute.
+
+**Why.** The remaining amount rounds down, and one unit is held back when the division is inexact. A full settlement pays that unit.
+
+#### Order of matching and fees
+
+Finding [CLMM-004](#math-clmm-004).
+
+**Was**
+
+> 1. Cross tick `t_cross` (apply LP `liquidity_net` change first, since this is how Uniswap-V3 does it).
+> 2. Fill any limit orders sitting at `t_cross`.
+> 3. Continue along the LP curve to the next initialized tick or to `swap_input` exhaustion.
+>
+> Limit orders thus give traders *more* effective liquidity at exactly the order's tick price (a price-improvement effect), at the cost of LPs not earning fees on that portion of the swap volume — the limit-order portion of the trade is fee-free for the swapper, since the limit-order placer is acting as a maker. The dynamic-fee surcharge (if enabled) still applies to the LP portion of the same swap.
+
+**Now**
+
+> 1. Move along the LP curve to the tick `t`.
+> 2. Fill the limit orders sitting at `t`. If the swap's remaining amount runs out here, the price stays at `t`.
+> 3. Only then cross `t` (apply `liquidity_net`) and continue to the next initialized tick or until the input is exhausted.
+>
+> Limit orders give traders more liquidity at the order's tick price. The swapper pays the pool's current fee rate, base plus any dynamic surcharge, on the limit-order portion too (`amm_fee_amount`). That fee is split between LPs, protocol and fund like any other swap fee.
+
+**Why.** Orders at the tick fill first, and the swap crosses the tick only once they are used up. The limit-order portion pays the swap fee.
+
+### CLMM dynamic fee
+
+#### The cap
+
+Finding [CLMM-007](#math-clmm-007).
+
+**Was**
+
+> The result is clamped at $100{,}000 / 10^6 = 10\%$.
+
+**Now**
+
+> The surcharge is rounded up, and both it and the total are clamped at $100{,}000 / 10^6 = 10\%$.
+
+> **Warning.** SDK `0.2.88-alpha`'s `SwapState.computeDynamicFeeRate` squares a JavaScript number before constructing a `BN`. It can throw when `volatility_accumulator × tick_spacing > 94_906_265`, where the program returns the capped rate. Use arbitrary-precision integers for off-chain calculations beyond that boundary.
+
+**Why.** The surcharge rounds up and has its own cap. The warning is the SDK part of CLMM-007, listed under [SDK arithmetic](#sdk-arithmetic-discrepancies).
+
+#### Decay of the reference
+
+Finding [CLMM-007](#math-clmm-007).
+
+**Was**
+
+> Two rules are applied each swap, in order:
+>
+> **Decay.** The reference floor decays based on time since last update:
+
+$$
+\text{vol\_ref} = \begin{cases}
+0 & \text{if } \Delta t > \text{decay\_period} \\
+\text{vol\_acc}_{\text{prev}} \cdot \dfrac{\text{reduction\_factor}}{10{,}000} & \text{if } \text{filter\_period} < \Delta t \le \text{decay\_period} \\
+\text{vol\_ref}_{\text{prev}} & \text{if } \Delta t \le \text{filter\_period}
+\end{cases}
+$$
+
+**Now**
+
+> The reference is updated once per swap, before the first step; the accumulator is updated as the swap moves through tick-spacing groups.
+>
+> **Decay.** The reference floor decays based on the time since `last_update_timestamp`:
+
+$$
+\text{vol\_ref} = \begin{cases}
+\text{vol\_ref}_{\text{prev}} & \text{if } \Delta t < \text{filter\_period} \\
+\left\lfloor \dfrac{\text{vol\_acc}_{\text{prev}} \cdot \text{reduction\_factor}}{10{,}000} \right\rfloor & \text{if } \text{filter\_period} \le \Delta t < \text{decay\_period} \\
+0 & \text{if } \Delta t \ge \text{decay\_period}
+\end{cases}
+$$
+
+> In the last two cases the program also resets $t_{\text{ref}}$ to the current tick-spacing index and sets `last_update_timestamp` to now; in the first, nothing changes.
+
+**Why.** Decay rounds down, and the reference updates once per swap. The edges of the two windows also move. At exactly `filter_period` the reference now decays, and at exactly `decay_period` it resets to zero.
+
+#### Why the fee is parabolic
+
+No catalogue entry.
+
+**Was**
+
+> Squaring the accumulator means the fee rises as the *square* of how far price has walked away from its reference point. Empirically this matches the variance scaling of price under random-walk pressure: a 2× tick excursion implies 4× the implied volatility, so charges 4× the surcharge. The `dynamic_fee_control` parameter calibrates the absolute level.
+>
+> The `filter_period` window prevents tiny sub-second oscillations (e.g., MEV bots sandwiching) from inflating the accumulator. The `decay_period` window prevents a single past spike from charging fees indefinitely after the market has calmed.
+
+**Now**
+
+> Squaring the accumulator makes the fee rise with the *square* of how far the price has moved from its reference point: a 2× tick excursion charges 4× the surcharge. `dynamic_fee_control` calibrates the absolute level.
+>
+> `filter_period` holds the reference through short oscillations, such as sandwich attacks. `decay_period` returns the fee to base after a quiet window.
+
+**Why.** #49 drops the empirical claim about variance scaling, which the evidence report does not test. It also says what each window does to the reference.
+
+### CLMM numerical robustness
+
+Finding [CLMM-012](#math-clmm-012).
+
+**Was**
+
+> - Tick crossings that drop `PoolState.liquidity` to zero are allowed (the price can traverse a "liquidity hole") but the swap simply advances to the next initialized tick without consuming input, charging no fee.
+> - Overflow guard: `sqrt_price_x64` is kept in the inclusive range `[MIN_SQRT_PRICE_X64, MAX_SQRT_PRICE_X64]` corresponding to `[MIN_TICK, MAX_TICK]`. A swap that would push past either bound reverts with `SqrtPriceLimitOverflow`.
+
+**Now**
+
+> - A tick crossing can drop `PoolState.liquidity` to zero. The swap then advances to the next initialized tick without consuming curve input or charging a curve fee.
+> - With a price limit, the swap loop runs until the amount is used up or the price reaches `sqrt_price_limit_x64`, and stops there, filling partly. `0` means no limit, and the swap uses the bound just inside `MIN_SQRT_PRICE_X64` or `MAX_SQRT_PRICE_X64`. `SqrtPriceLimitOverflow` rejects a limit on the wrong side of the current price or outside those bounds. A failed slippage check then returns `TooLittleOutputReceived` or `TooMuchInputPaid`.
+
+**Why.** A swap that reaches its price limit stops there and fills partly. `SqrtPriceLimitOverflow` rejects only a bad limit. The first bullet now speaks of curve input and curve fees, because a limit-order fill at the tick still pays a fee.
+
+### Proposed for CLMM fees
+
+#49 doesn't change [CLMM fees](/docs/en/products/clmm/fees). This is the change CLMM-003 calls for there.
+
+Finding [CLMM-003](#math-clmm-003), fee-growth part.
+
+**Was**
+
+> - `step_lp` flows into `fee_growth_global_{input_side}_x64` scaled by current active liquidity: `fee_growth_global += step_lp × 2^64 / pool.liquidity`.
+
+**Now**
+
+> - `step_lp` flows into `fee_growth_global_{input_side}_x64` scaled by current active liquidity: `fee_growth_global += step_lp × 2^64 / pool.liquidity`. If `pool.liquidity` is 0 at that moment, for example on a limit-order fill in an empty stretch of the curve, `step_lp` is added to the protocol counter instead.
+
+**Why.** With no liquidity in range, the LP share goes to the protocol counter.
+
+## Constant-product page
+
+#49 also changes the fee-accounting section of [Constant-product AMM](/docs/en/algorithms/constant-product), the page every product's math links back to.
+
+### Constant-product CPMM convention
+
+Findings [CPMM-007](#math-cpmm-007) and [CPMM-001](#math-cpmm-001).
+
+**Was**
+
+> Fees are `u64` basis-point-like rates on a `1_000_000` denominator. The trade fee is split into `trade_fee_rate` (total) and then subdivided via `protocol_fee_rate`, `fund_fee_rate`, `creator_fee_rate`. On each swap:
+
+```
+trade_fee     = ceil(Δx · trade_fee_rate   / 1_000_000)
+creator_fee   = ceil(Δx · creator_fee_rate / 1_000_000)   // its own rate on volume,
+                                                          // NOT a slice of trade_fee
+protocol_fee  = floor(trade_fee · protocol_fee_rate / 1_000_000)
+fund_fee      = floor(trade_fee · fund_fee_rate     / 1_000_000)
+lp_fee        = trade_fee − protocol_fee − fund_fee
+```
+
+> The three non-LP shares accrue into separate counters (`protocol_fees_*`, `fund_fees_*`, `creator_fees_*`) that are **excluded** from the reserves used in the invariant. This is how fees can be swept without moving the curve. See `products/cpmm/fees`.
+
+**Now**
+
+> Fees are `u64` rates on a `1_000_000` denominator. `protocol_fee_rate` and `fund_fee_rate` subdivide the **trade fee**. `creator_fee_rate` is a separate rate on swap volume, accounted for in its own bucket.
+>
+> When both fees are taken from input, the program rounds their combined deduction once, then splits it by rate:
+
+```
+total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
+creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
+trade_fee      = total_fee − creator_fee
+protocol_fee   = floor(trade_fee · protocol_fee_rate / 1_000_000)
+fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
+lp_fee         = trade_fee − protocol_fee − fund_fee
+```
+
+> When `creator_fee_on` selects the output token, only the trade fee is deducted from input. The creator fee is instead `ceil(Δy · creator_fee_rate / 1_000_000)`, deducted from the curve output. See `products/cpmm/fees`.
+>
+> The three non-LP buckets accrue separately and are excluded from the reserves used in the invariant. When creator fees are collected, a configurable protocol share moves from the creator bucket into the protocol bucket; only the remainder goes to the creator.
+
+**Why.** The program rounds the combined input fee once, which can charge one unit less than rounding each fee on its own. The creator fee can also come off the output.
+
+### Constant-product AMM v4 convention
+
+Finding [AMMV4-001](#math-ammv4-001).
+
+**Was**
+
+> Fees are `numerator / denominator` ratios on a `10_000` denominator. The split is fixed at pool creation and stored on `AmmInfo.fees`:
+
+```
+swap_fee  = ceil(Δx · swap_fee_numerator / swap_fee_denominator)    // e.g. 0.25%
+pnl_share = swap_fee · pnl_numerator / pnl_denominator               // 12 / 100 = 12% of swap_fee
+lp_share  = swap_fee − pnl_share                                     // 0.22% of volume
+```
+
+> `pnl_share` accrues into `state_data.need_take_pnl_*` and is excluded from reserves; `lp_share` stays in the vault. See `products/amm-v4/fees`.
+>
+> Both conventions preserve the invariant the same way — the difference is cosmetic (denominator + number of sub-categories).
+
+**Now**
+
+> The gross swap fee uses `swap_fee_numerator / swap_fee_denominator`, normally `25 / 10_000`:
+
+```
+gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
+```
+
+> The whole fee stays in the reserves and raises `k`. Later, `calc_take_pnl` measures growth against the `TargetOrders` baseline, derives token-side PnL amounts, and applies `pnl_numerator / pnl_denominator` to that growth: `12 / 100` under the defaults. The commonly quoted 0.03% of volume is an economic fee equivalent, not a per-swap deduction. The program books PnL only when both token-side amounts are non-zero after integer rounding.
+>
+> Booked PnL accrues into `state_data.need_take_pnl_*` and is excluded from reserves. LPs retain the remaining growth. See `products/amm-v4/math`.
+>
+> Both programs exclude booked non-LP fees from curve reserves, but their settlement timing and accounting differ.
+
+**Why.** AMM v4 books no share on a swap. Settlement takes 12% of reserve growth later, so the two conventions differ in more than notation. `SetParams` can also change the split after creation.
 
 ## SDK arithmetic discrepancies
 
