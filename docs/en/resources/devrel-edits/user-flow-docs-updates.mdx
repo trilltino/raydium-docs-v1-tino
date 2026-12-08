@@ -88,9 +88,9 @@ The liquidity-provider and LaunchLab guides mixed current behaviour with retired
 ## Changes made
 
 - **LaunchLab product pages.** These are LaunchLab, LaunchLab overview, LaunchLab accounts, LaunchLab instructions, LaunchLab platforms and LaunchLab vesting. They describe the constant-product bonding curve. Curve trading closes at the funding threshold, and the authorized migration wallet creates the CPMM pool. New launches migrate to CPMM, and the vesting clock starts when fundraising completes. The pages cover platform fee, Fee Key and creator-of-record settings, and use the program's pool status names.
-- **LaunchLab user guides.** These are LaunchLab overview, Buying a LaunchLab token, Creating a LaunchLab token, How creator fees work, Earn referral fees, LaunchLab platforms, Launch a token, Referrals & Blinks and User Flows. They cover JustSendIt and Advanced modes with current UI limits, launch status, fee components, the 1% UI referral rate, Fee Key ownership after the 2026-08-17 upgrade, and vesting records.
-- **Liquidity guides.** These are Add or remove liquidity, Claim rewards, Burn & Earn, Pool Creation and Migrate AMM v4 to CPMM. They cover harvest and collection from the UI, partial CPMM locks, current AMM v4 behaviour and pool selection.
-- **Farm and shared pages.** These are Farm / Staking instructions, Farm / Staking overview, CPI from a custom program, Rust CPI, the documentation home, Glossary and What is Raydium. They cover farm claims with a zero-amount `Withdraw` on every version, the Farm v6 claim accounts, and the LaunchLab migration model.
+- **LaunchLab user guides.** These are LaunchLab overview, Buying a LaunchLab token, Creating a LaunchLab token, How creator fees work, Earn referral fees (LaunchLab), LaunchLab platforms, Launch a token (LaunchLab), Referrals & Blinks and User Flows. They cover JustSendIt and Advanced modes with current UI limits, launch status, fee components, the 1% UI referral rate, Fee Key ownership after the 2026-08-17 upgrade, and vesting records.
+- **Liquidity guides.** These are Add or remove liquidity, Claim rewards, Burn & Earn (permanent liquidity lock), Pool Creation and Migrate AMM v4 to CPMM. They cover harvest and collection from the UI, partial CPMM locks, current AMM v4 behaviour and pool selection.
+- **Farm and shared pages.** These are Farm / Staking instructions, Farm / Staking overview, CPI from a custom program, Rust CPI, Raydium Documentation, Glossary and What is Raydium. They cover farm claims with a zero-amount `Withdraw` on every version, the Farm v6 claim accounts, and the LaunchLab migration model.
 
 ## Result
 
@@ -100,7 +100,7 @@ Users get guides that match what Raydium does today, and integrators find the ma
 
 - LaunchLab, LP-Lock and Farm implementation source is not public. The changes follow the published IDL and SDK, the official LP-Lock CPI interface, configuration reads, the production UI, and sampled mainnet farm-claim and vesting transactions.
 - The branch includes the current main branch. The LaunchLab pages keep the 2026-12-07 fee-vault migration, `MigrateFeeVault`, Token-2022 dust and vesting-bound content.
-- A separate record holds the review's mathematical findings for Raydium's smart-contract engineers, including the fee-APR example and the fee-formula examples.
+- The fee-APR example, the AMM v4 fee-equivalence comparisons, the LaunchLab fee formulas and rounding notes, and out-of-range reward accrual keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - The pages describe released functionality.
 
 These changes should be made across all languages.

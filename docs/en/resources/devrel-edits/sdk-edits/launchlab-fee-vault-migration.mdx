@@ -177,7 +177,7 @@ Applied on 7 December 2026 in each pull request's local worktree, uncommitted:
 
 - **Verified:** In the published `0.2.88-alpha` package, `getClaimableFeeVaults` checks the current and legacy vaults for token-program owner, authority and a non-zero balance, with no date check. The claim builders put both claims in one transaction, and the multi-mint builders pack up to 12 claims per transaction.
 - **Verified:** The trade remaining-account order in the SDK's instruction builder matches the entry's "What did not change" list.
-- **Verified:** Every TypeScript block on the pin pages type-checks against the published `0.2.88-alpha` package, except the routing demo. That demo omits `blockTimestamp`, which `getAllRouteComputeAmountOut` already required in `0.2.64-alpha`, so the gap predates this record and is left out of it. The SDK, `@solana/web3.js` and `@solana/spl-token` installed and ran together.
+- **Verified:** The complete TypeScript examples on LaunchLab code demos and Farm / Staking code demos type-check against the published `0.2.88-alpha` package. Two complete examples on other pinned pages fail for reasons that predate this record, so it leaves them out. The routing demo omits `blockTimestamp`, which `getAllRouteComputeAmountOut` already required in `0.2.64-alpha`. The pool lookup on Stable AMM code demos reads `version` from the API's pool union, which CLMM pools don't have. The other pinned pages carry snippets that leave out keys or values by design. The SDK, `@solana/web3.js` and `@solana/spl-token` installed and ran together.
 - **Verified on-chain, 2026-12-07:** The program was redeployed at 12:54:51 UTC. The deployed binary contains both new seed prefixes and `MigrateFeeVault`. The on-chain IDL account still held the previous IDL at 16:26 UTC. Both archived IDL links return the files.
 - **Unverified:** Claim behaviour after step 2, which is not live yet. The failure is inferred from the SDK code and the entry's step-2 rule.
 - **Source unavailable:** LaunchLab's program source is closed. The pool-level platform-fee and vesting claims are judged from their IDL account lists.
@@ -202,7 +202,7 @@ The 2026-12-07 LaunchLab fee-vault migration entry is right about the new vault 
 
 ## Changes made
 
-- **2026-12-07 LaunchLab fee-vault migration.** The entry drops "without interrupting anyone" and "never lost". It limits the upgrade warning to trades and fee-vault claims, and names the claims that keep working. It dates the two-vault sweep to the first step and describes the claim wait after the second. It tells indexers to track a legacy vault until it is closed, marks the first upgrade as shipped, and notes that the on-chain IDL account still holds the previous IDL.
+- **The 2026-12-07 LaunchLab changelog entry.** The entry drops "without interrupting anyone" and "never lost". It limits the upgrade warning to trades and fee-vault claims, and names the claims that keep working. It dates the two-vault sweep to the first step and describes the claim wait after the second. It tells indexers to track a legacy vault until it is closed, marks the first upgrade as shipped, and notes that the on-chain IDL account still holds the previous IDL.
 - **Changelog, LaunchLab instructions, LaunchLab creator fees, and Versions and migration.** These pages get the same corrections where they repeat the entry. Versions and migration adds that an upgrade can change how you call an existing launch.
 - **LaunchLab code demos.** The version banner names the SDK release the migration requires and says it is the minimum from 2026-12-21. The fee-vault note gets the same corrections as the entry.
 - **Rust CPI.** The LaunchLab buy example forwards its remaining accounts and lists their order and the current vault seeds.
@@ -211,11 +211,11 @@ The 2026-12-07 LaunchLab fee-vault migration entry is right about the new vault 
 
 ## Result
 
-Creators, platforms and integrators can see which calls stop working on 2026-12-21, what happens to a claim while the admin moves legacy balances, and which SDK version to install. Every code example names that version.
+Creators, platforms and integrators can see which calls stop working on 2026-12-21, what happens to a claim while the admin moves legacy balances, and which SDK version to install.
 
 ## Verification
 
-- The claim helpers and the trade account order come from the published SDK package. The TypeScript examples on the pages that pin the SDK type-check against it, except one on Routing code demos. That example already lacked a required SDK argument before this change. A separate fix will add it.
+- The claim helpers and the trade account order come from the published SDK package. The TypeScript examples on LaunchLab code demos and Farm / Staking code demos type-check against the new release. One example on Routing code demos and one on Stable AMM code demos already failed to compile before this change, and stay outside it.
 - The deployed program contains the new vault seeds and the migration instruction. Its on-chain IDL account still held the previous IDL on 2026-12-07.
 - LaunchLab's program source is not public. Claim behaviour after the second upgrade is an inference from the SDK and the rollout, and is not live yet. The claim-wait wording will follow Raydium's answer on whether the SDK skips legacy vaults after that upgrade.
 - The Rust CPI example is not compiled yet, and no transaction has gone on chain.

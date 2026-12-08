@@ -75,7 +75,7 @@ The CLMM pages named fee- and reward-collection instructions the program doesn't
 - **CLMM accounts, and Ticks and positions.** These pages cover `PoolState.owner` as the pool creator, the bitmap extension every pool creates, when tick arrays are created and who pays, position-NFT authority, limit-order fields and the account lifecycle.
 - **CLMM instructions.** The page covers `open_time`, remaining-account rules, fee and reward collection through `DecreaseLiquidity`, the limit-order instructions, reward signers, dynamic-fee config bounds, and requested-amount protocol and fund collection.
 - **CLMM fees and rewards.** The page covers tier selection, single-sided fee tokens, dynamic-fee parameter bounds, and reward and collection signers.
-- **CLMM code demos and TypeScript SDK.** These pages use the current SDK builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint` and `dynamicFeeConfig`, and `createCustomizablePoolV2` with its seed-index behaviour.
+- **CLMM code demos and TypeScript SDK.** These pages use the current SDK builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint` and `dynamicFeeConfig`, and `createCustomizablePoolV2` with its seed-index behaviour. The CLMM code demos banner names the current SDK release.
 - **The API v3 specification and the Raydium API v3 page.** The dynamic-fee config endpoint names the SDK's `dynamicFeeConfig` parameter in place of `enableDynamicFee`.
 - **CLMM overview, Concentrated-liquidity math, Farm / Staking overview and Error codes.** These pages get the same collection and tick-array corrections where they repeat them.
 
@@ -85,8 +85,8 @@ Integrators get account lists, instruction behaviour and SDK calls that match th
 
 ## Verification
 
-- The changes match the public CLMM program source and the published SDK package. The TypeScript blocks on CLMM code demos type-check against the SDK.
-- A separate record holds the review's mathematical findings for Raydium's smart-contract engineers. Swap-step, limit-order settlement, dynamic-fee, fee-growth and reward-growth calculations keep their current wording.
+- The changes match the public CLMM program source and the published SDK package. The TypeScript examples on CLMM code demos and CLMM fees and rewards type-check against the release they name.
+- Swap-step, limit-order settlement, dynamic-fee, fee-growth, reward-growth and out-of-range reward calculations keep their current wording, and the SDK's fee-split and dynamic-fee warnings are left out. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - The examples have not run on a cluster.
 
 These changes should be made across all languages.

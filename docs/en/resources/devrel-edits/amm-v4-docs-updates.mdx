@@ -75,7 +75,7 @@ The rest of upstream's changes merge cleanly. The resolution is applied when the
 ## Verification
 
 - `raydium-amm` at `9c54069`; SDK `0.2.87-alpha` package source and `raydium-sdk-V2-demo`.
-- 7 December 2026: the published `0.2.88-alpha` source differs from `0.2.87-alpha` only in the LaunchLab module, so the AMM v4 SDK statements carry over unchanged. The code-demo blocks were type-checked against `0.2.88-alpha`.
+- 7 December 2026: the published `0.2.88-alpha` source differs from `0.2.87-alpha` only in the LaunchLab module, so the AMM v4 SDK statements carry over unchanged. The code-demo blocks were type-checked against `0.2.88-alpha`. All pass except the compute-budget snippet, which leaves out the swap parameters by design.
 - The existing evidence is in `public/tino-changes/evidence/amm-v4-2026-11-20/`. No test ran again for this refinement.
 - `git diff --check` against `upstream/main` is clean.
 
@@ -92,9 +92,9 @@ The AMM v4 chapter described parts of the retired OpenBook hybrid as current. It
 
 - **AMM v4 accounts.** The page adds the program-wide `AmmConfig` and the `amm_authority` PDA, and describes the `TargetOrders` protocol-fee baseline. It corrects vault derivation, the `status` values, the legacy market fields and the account lifecycle.
 - **AMM v4 instructions.** The page gives accounts, arguments, signers, checks and errors for `Initialize2`, `Deposit`, `Withdraw`, the v1 and V2 swaps, `WithdrawPnl`, `SetParams`, `CreateConfigAccount`, `UpdateConfigAccount` and `WithdrawExcessLamports`.
-- **AMM v4 code demos.** The page shows the current SDK builders, the keyed `poolKeys` object, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders.
+- **AMM v4 code demos.** The page shows the current SDK builders, the keyed `poolKeys` object, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders. Its version banner names the current SDK release.
 - **AMM v4 fees.** The page covers per-pool fees and `SetParams`, `WithdrawPnl` signers and destinations, and the SDK's fixed-fee quote.
-- **AMM v4 overview, the AMM v4 chapter index, the documentation home, Swap, and SPL Token and Token-2022.** These pages describe AMM v4 as the current constant-product pool for classic SPL tokens. Swaps reach it through the v1 and V2 swap entrypoints.
+- **AMM v4 overview, AMM v4, Raydium Documentation, Swap, and SPL Token and Token-2022.** These pages describe AMM v4 as the current constant-product pool for classic SPL tokens. Swaps reach it through the v1 and V2 swap entrypoints.
 
 ## Result
 
@@ -102,8 +102,8 @@ Integrators can build, parse and sign current AMM v4 instructions from the docs,
 
 ## Verification
 
-- The changes match the public AMM v4 program source, the published SDK package and the SDK demo repository. The code demos type-check against the SDK.
-- A separate record holds the review's mathematical findings for Raydium's smart-contract engineers. The swap, deposit, withdrawal and PnL-settlement formulas, the worked examples and the compute figures keep their current wording.
+- The changes match the public AMM v4 program source, the published SDK package and the SDK demo repository. The TypeScript examples on AMM v4 code demos type-check against the release they name. The compute-budget snippet is the exception, because it leaves out the swap parameters by design.
+- The swap, deposit, withdrawal, fee-split and PnL-settlement math, LP value, the worked examples, the SDK `computeAmountIn` rounding note and the compute figures keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - The branch includes the current main branch.
 - The examples have not run on a cluster.
 

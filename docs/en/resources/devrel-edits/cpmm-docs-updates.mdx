@@ -98,8 +98,8 @@ The CPMM pages misdescribed account fields, instruction arguments and signers, t
 - **CPMM accounts.** The page covers pool-state addressing by canonical PDA or signer keypair, `pool_creator`, the `status` bits, the creator-fee fields, `AmmConfig` fields, the `Permission` seed, the `SupportMintAssociated` rule and the account lifecycle.
 - **CPMM instructions.** The page gives accounts, arguments, signers and errors for each instruction. This includes `InitializeWithPermission`, the permission and support-mint registry instructions, requested-amount protocol and fund collection, and the `UpdateAmmConfig` accounts.
 - **CPMM fees.** The page covers who collects each fee and where it goes, the creator-fee share and its fallback, an example tier, and reading rates from the `AmmConfig` and `CreatorFeeShare` accounts.
-- **CPMM code demos.** The page shows the current SDK's deposit, withdrawal and creator-fee collection, including the permissionless path.
-- **CPMM overview and the CPMM chapter index.** These pages cover the Token-2022 extension allow-list, collection permissions and account counts.
+- **CPMM code demos.** The page shows the current SDK's deposit, withdrawal and creator-fee collection, including the permissionless path. Its version banner names the current SDK release.
+- **CPMM overview and CPMM (Standard AMM).** These pages cover the Token-2022 extension allow-list, collection permissions and account counts.
 - **Error codes, Program addresses and the 2026-09-19 creator-fee protocol-share changelog entry.** These pages cover error causes, the creator-fee-share authority, the live values of `AmmConfig` index `0`, and a dated note on current share rates.
 - **Protocol fees, FAQ and Swap from CLI.** These pages cover the creator fee as a fee category, what the Fee Key collects, and the slippage error name.
 
@@ -109,8 +109,8 @@ Integrators get the accounts, signers, arguments and fee settings they need to b
 
 ## Verification
 
-- The changes match the public CPMM program source and the published SDK package. The mainnet `AmmConfig` values come from a read on 21 November 2026. The code demos type-check against the SDK.
-- A separate record holds the review's mathematical findings for Raydium's smart-contract engineers. Swap output, fee rounding, the invariant, reserves, LP supply, quotes and compute comparisons keep their current wording.
+- The changes match the public CPMM program source and the published SDK package. The mainnet `AmmConfig` values come from a read on 21 November 2026. The TypeScript examples on CPMM code demos, CPMM fees and Swap from CLI type-check against the release the pages name.
+- The combined-rounding example, the `curve_x` pricing sentence, deposit rounding, exact-output transfer-fee ordering, LP supply, the observation update rule, the SDK quote examples and the compute figures keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - A separate pull request documents pool creation with `creatorFeeOn`.
 - The branch includes the current main branch.
 - The examples have not run on a cluster.

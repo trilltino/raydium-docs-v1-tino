@@ -85,20 +85,21 @@ The CPMM pool-creation pages told SDK users to encode `InitializeV2` from the ID
 
 ## Changes made
 
-- **CPMM code demos.** The create-pool example stays, and a new note covers charging a creator fee. Import `FeeOn` and pass `creatorFeeOn`, and the SDK builds `InitializeV2`. The note explains what each `FeeOn` value charges and that the rate comes from the fee tier in `AmmConfig`.
+- **CPMM code demos.** The create-pool example stays, and a new note shows the optional creator fee. Passing `creatorFeeOn` with a `FeeOn` value makes the SDK build `InitializeV2`. The note explains what each `FeeOn` value charges and that the rate comes from `AmmConfig`.
 - **CPMM instructions.** The `InitializeV2` note names the SDK path and keeps the guidance for adapting an `Initialize` builder in a custom client.
-- **Deploy a CPMM pool.** The script stays. A new two-line change charges a creator fee and links to the instruction reference.
+- **Deploy a CPMM pool.** The script stays. An optional two-line change adds a creator fee and links to the instruction reference.
 - **The 2026-10-30 InitializeV2 changelog entry.** The entry gains a dated note on SDK support. Its summary and migration notes point SDK users to `createPool`.
 - **TypeScript SDK.** The page notes the optional `creatorFeeOn` parameter on `raydium.cpmm.createPool`.
 - **Create a CPMM pool.** A short "Creator fee" section links to the SDK example.
 
 ## Result
 
-SDK users can create a CPMM pool that charges a creator fee with `createPool`. Custom-client authors keep the instruction-level details.
+SDK users who want a creator fee can add one through `createPool`. Custom-client authors keep the instruction-level details.
 
 ## Verification
 
 - The published SDK package and the SDK demo's pool-creation example show that `createPool` builds `InitializeV2` when you set `creatorFeeOn`. When it sorts the mints, it keeps `OnlyTokenA` and `OnlyTokenB` on the mint you name.
+- The notes name the SDK release these docs pin. The create-pool examples on CPMM code demos and Deploy a CPMM pool type-check against it, with and without `creatorFeeOn`.
 - The `InitializeV2` details match the public CPMM program source.
 - This change covers pool creation only. Separate pull requests cover creator-fee collection and fee math.
 - The examples have not run on a cluster.
