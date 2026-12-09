@@ -41,7 +41,10 @@ description: "AmmInfo, ModelDataInfo, DataElement, Fees и структура х
 
 Корневой счет состояния. Макет почти идентичен AMM v4 — параметры пула, десятичные разряды, комиссии, ссылки на хранилища и минты — с одним дополнением: поле `model_data_key`, указывающее на таблицу поиска.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ pub struct OutPutData {
 ## `ModelDataInfo`
 
 Таблица поиска. Большой разреженный массив точек цены и количества.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

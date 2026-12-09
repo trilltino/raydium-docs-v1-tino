@@ -26,7 +26,10 @@ Nothing else changed. No account grew or shrank, no instruction gained or lost a
 
 ## What changed
 
-```rust states/platform_config.rs
+
+<span className="updiff-codetitle" />
+
+```rust states/platform_config.rs highlight={1}
 // — PlatformParams::check(), run by CreatePlatformConfig
 - require!(self.fee_rate <= 10000, ErrorCode::InvalidInput);
 + require!(self.fee_rate <= 50000, ErrorCode::InvalidInput);

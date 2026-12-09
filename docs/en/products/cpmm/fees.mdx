@@ -9,8 +9,8 @@ CPMM levies **two separately-rated fees** on every swap:
 
 1. **Trade fee** — charged at `AmmConfig.trade_fee_rate` and split between three destinations:
    - **LP share** — stays in the vault and grows `k`. Claimed implicitly by burning LP tokens.
-   - **Protocol share.** It accrues to `PoolState.protocol_fees_token*`, and the `protocol_owner` or the program admin collects it with `CollectProtocolFee`.
-   - **Fund share.** It accrues to `PoolState.fund_fees_token*`, and the `fund_owner` or the program admin collects it with `CollectFundFee`.
+   - <span className="updiff">**Protocol share.** It accrues to `PoolState.protocol_fees_token*`, and the `protocol_owner` or the program admin collects it with `CollectProtocolFee`.</span>
+   - <span className="updiff">**Fund share.** It accrues to `PoolState.fund_fees_token*`, and the `fund_owner` or the program admin collects it with `CollectFundFee`.</span>
 2. **Creator fee** (optional, per-pool) — charged at `AmmConfig.creator_fee_rate` **independently** of the trade fee and accrued to `PoolState.creator_fees_token*`. The creator can sweep it through `CollectCreatorFee`, or any payer can trigger the destination-constrained `CollectCreatorFeePermissionless` path. Active only when the pool was created with `enable_creator_fee = true`. **Since the 2026-09-19 upgrade the accrued creator fee is split once more at collection time**: a configurable share is moved into the pool's protocol bucket and only the remainder reaches the creator — see [Protocol share of the creator fee](#protocol-share-of-the-creator-fee).
 
 The creator fee is **not** a slice of the trade fee. The two rates are added together when the fee is taken on the swap input, but each remains its own bucket — the protocol and fund shares taken on a swap are always derived from `trade_fee` only, never from `creator_fee`. A pool with `creator_fee_rate = 1000` (0.10%) and `trade_fee_rate = 2500` (0.25%) charges a combined 0.35% of the input on a creator-fee-on-input swap, of which the creator bucket gets the 0.10% and the trade-fee bucket gets the 0.25%.
@@ -23,28 +23,28 @@ The trade-fee rates (`trade_fee_rate`, `protocol_fee_rate`, `fund_fee_rate`), th
 
 All rates are `u64`s denominated in units of `1 / FEE_RATE_DENOMINATOR` where `FEE_RATE_DENOMINATOR = 1_000_000`.
 
-- **`trade_fee_rate`** is a fraction of **swap volume**, always taken from the swap **input**. `2500` ⇒ 0.25% of the input. Only the creator fee can land on the output side; see "Which side of the trade the fees are taken from" below.
-- **`creator_fee_rate`** is a fraction of **swap volume**, taken **separately** from the trade fee. `1000` ⇒ 0.10% of the input or of the output, depending on the side.
+- <span className="updiff">**`trade_fee_rate`** is a fraction of **swap volume**, always taken from the swap **input**. `2500` ⇒ 0.25% of the input. Only the creator fee can land on the output side; see "Which side of the trade the fees are taken from" below.</span>
+- <span className="updiff">**`creator_fee_rate`** is a fraction of **swap volume**, taken **separately** from the trade fee. `1000` ⇒ 0.10% of the input or of the output, depending on the side.</span>
 - **`protocol_fee_rate`** and **`fund_fee_rate`** are fractions of the **trade fee**, not of volume. `120_000` ⇒ 12% of the trade fee.
-- **`creator_fee_share_rate`** is a fraction of the **accrued creator fee**, not of volume and not of the trade fee. `50_000` ⇒ 5% of whatever sits in `creator_fees_token*` at the moment it is collected. A newly created config starts at `0`, which leaves the whole creator fee with the creator.
+- <span className="updiff">**`creator_fee_share_rate`** is a fraction of the **accrued creator fee**, not of volume and not of the trade fee. `50_000` ⇒ 5% of whatever sits in `creator_fees_token*` at the moment it is collected. A newly created config starts at `0`, which leaves the whole creator fee with the creator.</span>
 
-Example tier (read your pool's `AmmConfig` for its rates):
+<span className="updiff">Example tier (read your pool's `AmmConfig` for its rates):</span>
 
 | Field | Value | Effective percent |
 |-------|-------|-------------------|
 | `trade_fee_rate` | `2500` | 0.25% of volume (trade-fee bucket) |
 | `protocol_fee_rate` | `120000` | 12% of trade fee ≈ **0.030% of volume** |
 | `fund_fee_rate` | `40000` | 4% of trade fee ≈ **0.010% of volume** |
-| `creator_fee_rate` | `500` | 0.05% of volume, charged only by pools created with the creator fee enabled (separate bucket) |
-| `creator_fee_share_rate` | `50000` | 5% of the creator bucket goes to the protocol at collection |
-| `create_pool_fee` | per tier | Lamports, paid once per new pool |
+| `creator_fee_rate` | <span className="updiff">`500`</span> | <span className="updiff">0.05% of volume, charged only by pools created with the creator fee enabled (separate bucket)</span> |
+| `creator_fee_share_rate` | <span className="updiff">`50000`</span> | <span className="updiff">5% of the creator bucket goes to the protocol at collection</span> |
+| <span className="updiff">`create_pool_fee`</span> | <span className="updiff">per tier</span> | <span className="updiff">Lamports, paid once per new pool</span> |
 | → LP share effective | | **0.210% of volume** |
 
-So on a \$1,000 swap against this tier with `enable_creator_fee = false`: \$2.50 total trade fee, of which \$2.10 stays with LPs, \$0.30 goes to protocol, \$0.10 to the fund. The creator bucket is 0 because creator fee is disabled.
+<span className="updiff">So on a \$1,000 swap against this tier with `enable_creator_fee = false`: \$2.50 total trade fee, of which \$2.10 stays with LPs, \$0.30 goes to protocol, \$0.10 to the fund. The creator bucket is 0 because creator fee is disabled.</span>
 
 If the same pool had `enable_creator_fee = true` and `creator_fee_rate = 1000` (0.10%), the user pays an additional \$1.00 to the creator bucket — taken on the same side of the trade configured by `creator_fee_on` — for \$3.50 of total fees. The trade-fee bucket and its protocol/fund splits are unchanged.
 
-Rates are admin-mutable, so read them rather than hardcoding them. Read the `AmmConfig` account for every tier and for `creator_fee_share_rate`; see [Reading fees from a running pool](#reading-fees-from-a-running-pool).
+<span className="updiff">Rates are admin-mutable, so read them rather than hardcoding them. Read the `AmmConfig` account for every tier and for `creator_fee_share_rate`; see [Reading fees from a running pool](#reading-fees-from-a-running-pool).</span>
 
 ## The split, in code
 
@@ -149,9 +149,9 @@ The program uses `curve_x` (and the analogous `curve_y`) when enforcing `k' ≥ 
 
 Consequences you should design around:
 
-- **Quote from curve balances.** A quoter built on `getTokenAccountBalance` overstates the price the pool will honor. Subtract accrued fees, or simulate `SwapBaseInput` and read the `SwapEvent` it emits.
-- **`CollectProtocolFee` leaves the price unchanged.** It moves tokens out of the vault *and* lowers the `protocol_fees_token*` counters by the same amount, so `curve_x` and `curve_y` are unchanged.
-- **LP fees stay in the vault balance.** LPs claim them by burning LP tokens with `Withdraw`.
+- <span className="updiff">**Quote from curve balances.** A quoter built on `getTokenAccountBalance` overstates the price the pool will honor. Subtract accrued fees, or simulate `SwapBaseInput` and read the `SwapEvent` it emits.</span>
+- <span className="updiff">**`CollectProtocolFee` leaves the price unchanged.** It moves tokens out of the vault *and* lowers the `protocol_fees_token*` counters by the same amount, so `curve_x` and `curve_y` are unchanged.</span>
+- <span className="updiff">**LP fees stay in the vault balance.** LPs claim them by burning LP tokens with `Withdraw`.</span>
 
 ## Interaction with Token-2022 transfer fees
 
@@ -174,14 +174,14 @@ The creator fee is optional and per-pool. The **rate** lives on `AmmConfig.creat
 - **Enabled at pool creation.** Three creation paths set it differently:
   - `Initialize` always stores `enable_creator_fee = false`.
   - `InitializeV2` (added 2026-10-30) lets any creator choose. Pass `creator_fee_on = Some(BothToken | OnlyToken0 | OnlyToken1)` to enable the fee on that side, or `None` to leave it off.
-  - `InitializeWithPermission` (used by LaunchLab migrations and other gated paths) always stores `enable_creator_fee = true` with the caller's `creator_fee_on`. It needs a `Permission` PDA.
+  - <span className="updiff">`InitializeWithPermission` (used by LaunchLab migrations and other gated paths) always stores `enable_creator_fee = true` with the caller's `creator_fee_on`. It needs a `Permission` PDA.</span>
 - **Rate is shared with the fee tier.** The rate itself is `AmmConfig.creator_fee_rate`, the same value across every pool bound to that config. Each pool then decides whether to charge it (`enable_creator_fee`) and which side of the swap to charge it on (`creator_fee_on`). When `enable_creator_fee = false`, the pool's effective creator-fee rate is zero regardless of the config value (see `PoolState::adjust_creator_fee_rate` in the source).
 - **Independent of trade fee.** The creator fee never reduces the LP / protocol / fund shares — it is its own rate, applied separately, accrued in its own counters.
 - **Swept via `CollectCreatorFee` or `CollectCreatorFeePermissionless`.** The original path requires `PoolState.pool_creator` to sign. The permissionless path lets any payer trigger collection but fixes both destinations to the creator's canonical ATAs. Both paths settle the protocol's share first — see the next section.
-- **Fixed at creation.** `enable_creator_fee` and `creator_fee_on` keep the values set when the pool was created.
-- **The tier sets the rate.** A pool created with the fee enabled charges its tier's `creator_fee_rate`. Check the config before you create the pool.
+- <span className="updiff">**Fixed at creation.** `enable_creator_fee` and `creator_fee_on` keep the values set when the pool was created.</span>
+- <span className="updiff">**The tier sets the rate.** A pool created with the fee enabled charges its tier's `creator_fee_rate`. Check the config before you create the pool.</span>
 
-Burn & Earn locks an LP position under the [LP Lock](/docs/en/reference/program-addresses) program and routes that position's LP fees to the Fee Key holder.
+<span className="updiff">Burn & Earn locks an LP position under the [LP Lock](/docs/en/reference/program-addresses) program and routes that position's LP fees to the Fee Key holder.</span>
 
 
 ## Protocol share of the creator fee
@@ -208,51 +208,51 @@ creator_amount = creator_fee - shared_amount;                   // to the creato
 Applied independently to `creator_fees_token_0` and `creator_fees_token_1`, then:
 
 - `creator_amount_{0,1}` is transferred out of the vaults to the creator's token accounts.
-- `shared_amount_{0,1}` is **added to `protocol_fees_token_{0,1}`** and stays in the vault until the protocol owner sweeps it with `CollectProtocolFee`.
+- <span className="updiff">`shared_amount_{0,1}` is **added to `protocol_fees_token_{0,1}`** and stays in the vault until the protocol owner sweeps it with `CollectProtocolFee`.</span>
 - `creator_fees_token_{0,1}` are zeroed, exactly as before.
 
 Three properties worth relying on:
 
 - **Rounding favours the creator.** The protocol share floors, so dust stays with the creator — the same direction as `protocol_fee` and `fund_fee`, which also carve a share out of an already-accrued fee.
 - **Value is conserved.** `creator_amount + shared_amount == creator_fee` for every rate and every fee, including `u64::MAX`.
-- **`share_rate = 0` is a no-op.** A resolved rate of `0` leaves the whole creator fee with the creator, which is the pre-upgrade behaviour. Without a `CreatorFeeShare` PDA, the tier's `creator_fee_share_rate` applies.
+- <span className="updiff">**`share_rate = 0` is a no-op.** A resolved rate of `0` leaves the whole creator fee with the creator, which is the pre-upgrade behaviour. Without a `CreatorFeeShare` PDA, the tier's `creator_fee_share_rate` applies.</span>
 
 ### What it means for integrators
 
-- **LPs and quoting are unaffected.** The shared amount moves between two counters that are *both* already excluded from the curve's view of the vault (`vault_amount_without_fee`), so `curve_x`, `curve_y` and `k` stay unchanged across a collection.
+- <span className="updiff">**LPs and quoting are unaffected.** The shared amount moves between two counters that are *both* already excluded from the curve's view of the vault (`vault_amount_without_fee`), so `curve_x`, `curve_y` and `k` stay unchanged across a collection.</span>
 - **A creator-fee estimator that reads `creator_fees_token*` now overstates the payout.** Multiply by `(1 − share_rate / 1_000_000)` using the rate that actually applies to that `(creator, amm_config)` pair, not the config default.
-- **`protocol_fees_token*` grows outside of swaps.** A monitor that reconciles protocol accrual against swap volume will see jumps at each creator-fee collection. Protocol accrual is `trade_fee × protocol_fee_rate` plus the creator-fee shares.
+- <span className="updiff">**`protocol_fees_token*` grows outside of swaps.** A monitor that reconciles protocol accrual against swap volume will see jumps at each creator-fee collection. Protocol accrual is `trade_fee × protocol_fee_rate` plus the creator-fee shares.</span>
 - **The rate can change between accrual and collection.** It is read at collection time, so fees that accrued under one rate settle at whatever rate is in force when someone calls `Collect*`.
 
 The `CreatorFeeShare` account is created and closed by the admin or a dedicated creator-fee-share authority through [`CreateCreatorFeeShare` / `CloseCreatorFeeShare`](/docs/en/products/cpmm/instructions#createcreatorfeeshare); closing it returns the pair to `AmmConfig.creator_fee_share_rate`. Account layout in [`products/cpmm/accounts`](/docs/en/products/cpmm/accounts#creatorfeeshare), addresses in [`reference/program-addresses`](/docs/en/reference/program-addresses#cpmm-creator-fee-share-authority).
 
 ## Collection operational flow
 
-| Signer | Instruction | Effect on the counters | Destination |
+| Signer | Instruction | <span className="updiff">Effect on the counters</span> | <span className="updiff">Destination</span> |
 |--------|-------------|------------------------|-------------|
-| `amm_config.protocol_owner` or the program admin | `CollectProtocolFee` | `protocol_fees_token{0,1}` reduced by up to the requested amounts | Any token accounts the signer passes |
-| `amm_config.fund_owner` or the program admin | `CollectFundFee` | `fund_fees_token{0,1}` reduced by up to the requested amounts | Any token accounts the signer passes |
-| `pool_state.pool_creator` | `CollectCreatorFee` | `creator_fees_token{0,1}` zeroed; the protocol share is added to `protocol_fees_token{0,1}` | The creator's canonical ATAs |
-| Any payer; creator does not sign | `CollectCreatorFeePermissionless` | Same as above | The creator's canonical ATAs |
-| `admin` or the creator-fee-share authority | `CreateCreatorFeeShare` / `CloseCreatorFeeShare` | None. It sets or clears the share rate for one `(creator, amm_config)` pair. | — |
+| <span className="updiff">`amm_config.protocol_owner` or the program admin</span> | `CollectProtocolFee` | <span className="updiff">`protocol_fees_token{0,1}` reduced by up to the requested amounts</span> | <span className="updiff">Any token accounts the signer passes</span> |
+| <span className="updiff">`amm_config.fund_owner` or the program admin</span> | `CollectFundFee` | <span className="updiff">`fund_fees_token{0,1}` reduced by up to the requested amounts</span> | <span className="updiff">Any token accounts the signer passes</span> |
+| `pool_state.pool_creator` | `CollectCreatorFee` | <span className="updiff">`creator_fees_token{0,1}` zeroed; the protocol share is added to `protocol_fees_token{0,1}`</span> | <span className="updiff">The creator's canonical ATAs</span> |
+| Any payer; creator does not sign | `CollectCreatorFeePermissionless` | <span className="updiff">Same as above</span> | <span className="updiff">The creator's canonical ATAs</span> |
+| `admin` or the creator-fee-share authority | `CreateCreatorFeeShare` / `CloseCreatorFeeShare` | <span className="updiff">None. It sets or clears the share rate for one `(creator, amm_config)` pair.</span> | <span className="updiff">—</span> |
 
-The live tiers store the fixed fee-owner keys listed under [CPMM fee-owner wallets](/docs/en/reference/program-addresses#cpmm-fee-owner-wallets); see [`security/admin-and-multisig`](/docs/en/security/admin-and-multisig) for who holds the admin key. On the original creator-only path, the creator signer is the account recorded in `PoolState`. On the permissionless path, the caller pays to create either missing creator ATA. The program constrains `creator` to `pool_state.pool_creator` and derives each destination from that creator plus the corresponding vault mint and token program, so the caller cannot redirect funds.
+<span className="updiff">The live tiers store the fixed fee-owner keys listed under [CPMM fee-owner wallets](/docs/en/reference/program-addresses#cpmm-fee-owner-wallets); see [`security/admin-and-multisig`](/docs/en/security/admin-and-multisig) for who holds the admin key. On the original creator-only path, the creator signer is the account recorded in `PoolState`. On the permissionless path, the caller pays to create either missing creator ATA. The program constrains `creator` to `pool_state.pool_creator` and derives each destination from that creator plus the corresponding vault mint and token program, so the caller cannot redirect funds.</span>
 
 ## Changing a fee tier
 
-The admin can change fee rates with `UpdateAmmConfig` (see [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions#updateammconfig)). A change takes effect on the **next swap** for every pool bound to that `AmmConfig`. No migration is needed, because pools load the config on each swap.
+<span className="updiff">The admin can change fee rates with `UpdateAmmConfig` (see [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions#updateammconfig)). A change takes effect on the **next swap** for every pool bound to that `AmmConfig`. No migration is needed, because pools load the config on each swap.</span>
 
 What the admin cannot do:
 
 - Move a pool from one `AmmConfig` to another.
-- Change a pool's `enable_creator_fee` or `creator_fee_on`.
-- Reprice trade fees already booked to the protocol and fund counters. The protocol's share of accrued creator fees is the exception. The program reads it at collection time, so a new share rate applies to fees that accrued earlier.
+- <span className="updiff">Change a pool's `enable_creator_fee` or `creator_fee_on`.</span>
+- <span className="updiff">Reprice trade fees already booked to the protocol and fund counters. The protocol's share of accrued creator fees is the exception. The program reads it at collection time, so a new share rate applies to fees that accrued earlier.</span>
 
-The admin key can also sign `CollectProtocolFee` and `CollectFundFee` in place of the stored owners, pause any pool with `UpdatePoolStatus`, and stop new pools on a tier with `UpdateAmmConfig` param `6`.
+<span className="updiff">The admin key can also sign `CollectProtocolFee` and `CollectFundFee` in place of the stored owners, pause any pool with `UpdatePoolStatus`, and stop new pools on a tier with `UpdateAmmConfig` param `6`.</span>
 
 ## Reading fees from a running pool
 
-```ts
+```ts highlight={1-10,12-17,19-24,26-33,35-38,46-47,50-52}
 // Off-chain: accrued fees, and the rates that apply to them, read from the accounts.
 // The SDK exports layouts, not classes. The pool's fee fields are named
 // ...MintA / ...MintB (token0 / token1); there are no ...Token0 / ...Token1 fields.
@@ -308,15 +308,15 @@ console.log("Protocol share of the creator fee:", ((shareRate.toNumber() / D) * 
 ```
 
 <Note>
-  **Resolve the share rate on-chain.** Read `creator_fee_share_rate` from the `AmmConfig` account. Then check whether a `CreatorFeeShare` PDA exists at `["creator_fee_share", creator, ammConfig]` before quoting a creator their payout. An absent PDA is the common case and means the config default applies.
+  <span className="updiff">**Resolve the share rate on-chain.** Read `creator_fee_share_rate` from the `AmmConfig` account. Then check whether a `CreatorFeeShare` PDA exists at `["creator_fee_share", creator, ammConfig]` before quoting a creator their payout. An absent PDA is the common case and means the config default applies.</span>
 </Note>
 
 ## Comparison with CLMM and AMM v4
 
 See [`reference/fee-comparison`](/docs/en/reference/fee-comparison) for a side-by-side matrix. Summary:
 
-- **AMM v4** defaults to a 0.25% trade fee with a different LP/protocol model and no fund fee. The admin can change pool fees with `SetParams`.
-- **CLMM** fees depend on the selected fee tier, accrue per position, and are collected through `DecreaseLiquidity` or `DecreaseLiquidityV2`.
+- <span className="updiff">**AMM v4** defaults to a 0.25% trade fee with a different LP/protocol model and no fund fee. The admin can change pool fees with `SetParams`.</span>
+- <span className="updiff">**CLMM** fees depend on the selected fee tier, accrue per position, and are collected through `DecreaseLiquidity` or `DecreaseLiquidityV2`.</span>
 
 ## Where to go next
 
@@ -326,5 +326,5 @@ See [`reference/fee-comparison`](/docs/en/reference/fee-comparison) for a side-b
 
 Sources:
 
-- [`states/config.rs`, `states/pool.rs`, `states/creator_fee_share.rs`, `curve/calculator.rs` and `curve/fees.rs` in `raydium-io/raydium-cp-swap`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src), checked at commit `3d69122`
+- <span className="updiff">[`states/config.rs`, `states/pool.rs`, `states/creator_fee_share.rs`, `curve/calculator.rs` and `curve/fees.rs` in `raydium-io/raydium-cp-swap`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src), checked at commit `3d69122`</span>
 - [Raydium API — `GET /main/cpmm-config`](https://api-v3.raydium.io/main/cpmm-config)

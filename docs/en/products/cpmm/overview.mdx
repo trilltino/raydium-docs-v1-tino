@@ -5,7 +5,7 @@ description: "What Raydium's CPMM (Standard AMM) is, what makes it different fro
 
 ## One-paragraph summary
 
-CPMM, the **C**onstant **P**roduct **M**arket **M**aker, is a native Solana implementation of the classic `x · y = k` AMM. Raydium's UI calls it the "Standard AMM". It has no OpenBook order book and no dependencies beyond SPL Token and Token-2022. Every pool is a triple of (two token vaults, one LP mint) governed by a program-owned authority PDA, priced by the product of the vault balances. It is the AMM Raydium recommends for new constant-product pools.
+<span className="updiff">CPMM, the **C**onstant **P**roduct **M**arket **M**aker, is a native Solana implementation of the classic `x · y = k` AMM. Raydium's UI calls it the "Standard AMM". It has no OpenBook order book and no dependencies beyond SPL Token and Token-2022. Every pool is a triple of (two token vaults, one LP mint) governed by a program-owned authority PDA, priced by the product of the vault balances. It is the AMM Raydium recommends for new constant-product pools.</span>
 
 ## What CPMM gives you
 
@@ -15,26 +15,26 @@ CPMM, the **C**onstant **P**roduct **M**arket **M**aker, is a native Solana impl
   **Creator fee open to every pool creator (2026-10-30).** The new `InitializeV2` lets any creator enable the creator fee and choose its side at creation, without a permission grant. `Initialize` is unchanged. See [Instructions](/docs/en/products/cpmm/instructions#initializev2).
 </Info>
 
-- **Token-2022 with an extension allow-list.** CPMM accepts Token-2022 mints whose extensions are all on its allow-list, enforced at pool creation: `TransferFeeConfig`, `MetadataPointer`, `TokenMetadata`, `InterestBearingConfig`, and `ScaledUiAmount`. Any other extension on the mint makes pool creation fail with `NotSupportMint`, unless an admin has registered the mint through its `SupportMintAssociated` PDA and the creator passes that PDA in the creation instruction's remaining accounts. That registry is the only bypass since the 2026-09 upgrade removed the hardcoded mint whitelist. Transfer fees affect swap math, and the program applies them on the correct side of the trade. See [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees).
+- <span className="updiff">**Token-2022 with an extension allow-list.** CPMM accepts Token-2022 mints whose extensions are all on its allow-list, enforced at pool creation: `TransferFeeConfig`, `MetadataPointer`, `TokenMetadata`, `InterestBearingConfig`, and `ScaledUiAmount`. Any other extension on the mint makes pool creation fail with `NotSupportMint`, unless an admin has registered the mint through its `SupportMintAssociated` PDA and the creator passes that PDA in the creation instruction's remaining accounts. That registry is the only bypass since the 2026-09 upgrade removed the hardcoded mint whitelist. Transfer fees affect swap math, and the program applies them on the correct side of the trade. See [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees).</span>
 - **Predictable fees.** Each pool references an `AmmConfig` selected at creation. The config carries a trade-fee rate (split between LPs, protocol, and fund) and a separate, independent creator-fee rate. The creator fee is its own bucket — never a slice of the trade fee. Pools opt into charging it at creation, through `InitializeV2` or the permissioned `InitializeWithPermission`. The protocol can retain a share **of the creator bucket**, set per fee tier or per creator and applied when the creator fee is collected, which leaves swap pricing untouched. Defaults and the full split math are in [`products/cpmm/fees`](/docs/en/products/cpmm/fees).
 - **On-chain TWAP via an observation ring buffer.** Every swap updates an `observation` account. External contracts can read a cumulative-price observation to compute a TWAP without a custom oracle.
-- **Flat account layout.** Six addresses describe a pool: the authority, pool state, LP mint, two vaults and observation. A pool has no per-market OpenBook account, event queue or request queue. Transactions are cheaper in compute than on AMM v4.
-- **Burn-and-earn compatible.** LP tokens can be locked under the [LP Lock](/docs/en/reference/program-addresses) program. The holder of the resulting Fee Key can keep claiming the locked position's LP fees while the liquidity stays locked. Used for "permanent" liquidity launches.
+- <span className="updiff">**Flat account layout.** Six addresses describe a pool: the authority, pool state, LP mint, two vaults and observation. A pool has no per-market OpenBook account, event queue or request queue. Transactions are cheaper in compute than on AMM v4.</span>
+- <span className="updiff">**Burn-and-earn compatible.** LP tokens can be locked under the [LP Lock](/docs/en/reference/program-addresses) program. The holder of the resulting Fee Key can keep claiming the locked position's LP fees while the liquidity stays locked. Used for "permanent" liquidity launches.</span>
 
 ## What CPMM is not
 
 - **Not concentrated.** Liquidity is spread evenly across the whole price range, like Uniswap v2. If you need capital-efficient market making — i.e., concentrating liquidity near the current price — use [CLMM](/docs/en/products/clmm).
-- **Pure AMM.** CPMM pools trade only against their vaults. Multi-hop trades reach CPMM pools through Raydium's [AMM Routing](/docs/en/reference/program-addresses) program and third-party aggregators.
-- **Not launchable for arbitrary curves.** The curve is hard-coded to constant product. If you want a bonding curve for a token launch, use [LaunchLab](/docs/en/products/launchlab). Its authorized migration moves a completed launch into a CPMM pool.
+- <span className="updiff">**Pure AMM.** CPMM pools trade only against their vaults. Multi-hop trades reach CPMM pools through Raydium's [AMM Routing](/docs/en/reference/program-addresses) program and third-party aggregators.</span>
+- <span className="updiff">**Not launchable for arbitrary curves.** The curve is hard-coded to constant product. If you want a bonding curve for a token launch, use [LaunchLab](/docs/en/products/launchlab). Its authorized migration moves a completed launch into a CPMM pool.</span>
 
 ## How CPMM differs from AMM v4
 
 | Dimension | AMM v4 | CPMM |
 |-----------|--------|------|
 | Curve | Constant product | Constant product |
-| OpenBook dependency | Removed in the 2026-07 upgrade | No |
+| OpenBook dependency | <span className="updiff">Removed in the 2026-07 upgrade</span> | No |
 | Token-2022 support | No (SPL Token only) | **Yes** (including transfer fees) |
-| Accounts per swap | 8 (`SwapBaseInV2`, `SwapBaseOutV2`) | 13 (`SwapBaseInput`, `SwapBaseOutput`) |
+| <span className="updiff">Accounts per swap</span> | <span className="updiff">8 (`SwapBaseInV2`, `SwapBaseOutV2`)</span> | <span className="updiff">13 (`SwapBaseInput`, `SwapBaseOutput`)</span> |
 | Compute units per swap | ~80k–120k (V2 path) | ~60k–100k |
 | TWAP oracle | No native oracle account | `observation` ring buffer |
 | New pool creation today | Not the default (program still accepts it) | Default |
@@ -52,7 +52,7 @@ Every user-facing operation collapses to a well-defined state transition:
 - **Withdraw:** burn LP from user, transfer token0 and token1 out in the pool's current ratio, no change to price.
 - **Swap:** transfer one token in, transfer the other out; the ratio moves along the `x · y = k` curve (minus fees); the observation account samples the new price.
 
-Fee collection is a separate transaction. Protocol and fund collection require their respective owner key or the program admin. The creator can collect creator fees with a signed instruction, or any caller can collect them through a destination-constrained permissionless path. Either way, the program moves the protocol's configured share of the accrued creator fee into the pool's protocol bucket instead of paying it out. [`products/cpmm/math`](/docs/en/products/cpmm/math) gives the math, and [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions) gives the instructions.
+<span className="updiff">Fee collection is a separate transaction. Protocol and fund collection require their respective owner key or the program admin. The creator can collect creator fees with a signed instruction, or any caller can collect them through a destination-constrained permissionless path. Either way, the program moves the protocol's configured share of the accrued creator fee into the pool's protocol bucket instead of paying it out. [`products/cpmm/math`](/docs/en/products/cpmm/math) gives the math, and [`products/cpmm/instructions`](/docs/en/products/cpmm/instructions) gives the instructions.</span>
 
 ## When to choose CPMM
 
@@ -82,5 +82,5 @@ Prefer [AMM v4](/docs/en/products/amm-v4) when:
 
 Sources:
 
-- [The `raydium-io/raydium-cp-swap` source](https://github.com/raydium-io/raydium-cp-swap), checked at commit [`3d69122`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c)
+- <span className="updiff">[The `raydium-io/raydium-cp-swap` source](https://github.com/raydium-io/raydium-cp-swap), checked at commit [`3d69122`](https://github.com/raydium-io/raydium-cp-swap/tree/3d69122790e97cd6aff24e8ba95940793773f58c)</span>
 - [`reference/program-addresses`](/docs/en/reference/program-addresses) for canonical program IDs

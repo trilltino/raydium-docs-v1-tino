@@ -37,6 +37,9 @@ Le déblocage progressif d'un lancement est décrit par trois nombres, enregistr
 
 Ces trois valeurs vivent sur `PoolState.vesting_schedule` (une structure `VestingSchedule`) plus le `start_time` en chaîne, que le programme enregistre comme `block_time + cliff_period` au moment où la levée de fonds se termine avec succès (lorsque les conditions de graduation sont d'abord respectées).
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = LaunchLab program
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

@@ -204,7 +204,7 @@ await execute({ sendAndConfirm: true });
 
 بالنسبة إلى عميل Anchor مباشر، أبقِ الحسابات المعلنة دون تغيير، وأضف الـ pool في النهاية:
 
-CLMM program: see [reference/program-addresses](/docs/en/reference/program-addresses); source `ecb1577`; Solana `mainnet-beta`; last verified 2026-08-13.
+<span className="updiff">CLMM program: see [reference/program-addresses](/docs/en/reference/program-addresses); source `ecb1577`; Solana `mainnet-beta`; last verified 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -311,11 +311,11 @@ await execute({ sendAndConfirm: true });
 
 ## إنشاء مجمّع CLMM قابل للتخصيص
 
-توفّر منشئات المجمعات القابلة للتخصيص الرسوم الديناميكية وتحصيل الرسوم من جانب واحد. استخدم `createCustomizablePool` للمجمع القياسي لثلاثية `(config, mint0, mint1)`. واستخدم `createCustomizablePoolV2` لمجمع إضافي يتضمن الـ PDA الخاص به قيمة `seed_index` غير صفرية.
+<span className="updiff">توفّر منشئات المجمعات القابلة للتخصيص الرسوم الديناميكية وتحصيل الرسوم من جانب واحد. استخدم `createCustomizablePool` للمجمع القياسي لثلاثية `(config, mint0, mint1)`. واستخدم `createCustomizablePoolV2` لمجمع إضافي يتضمن الـ PDA الخاص به قيمة `seed_index` غير صفرية.</span>
 
-يطابق هذا المثال العرض التوضيحي المحدَّث وينشئ مجمع V2 إضافيًا:
+<span className="updiff">يطابق هذا المثال العرض التوضيحي المحدَّث وينشئ مجمع V2 إضافيًا:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -336,15 +336,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-يجب أن تكون `collectFeeOnMint` أحد الـ mints الاثنين في المجمع. يرتّب SDK الـ mints ويربط اختيارك بوضع `Token0Only` أو `Token1Only` على السلسلة. احذفها لاستخدام `FromInput`. المعامل القديم `collectFeeOn` في SDK مُهمل ويُرفض؛ أما التعداد `CollectFeeOn` على السلسلة فما زال موجودًا.
+<span className="updiff">يجب أن تكون `collectFeeOnMint` أحد الـ mints الاثنين في المجمع. يرتّب SDK الـ mints ويربط اختيارك بوضع `Token0Only` أو `Token1Only` على السلسلة. احذفها لاستخدام `FromInput`. المعامل القديم `collectFeeOn` في SDK مُهمل ويُرفض؛ أما التعداد `CollectFeeOn` على السلسلة فما زال موجودًا.</span>
 
 <Warning>
-  **يغيّر V2 طريقة اشتقاق عنوان المجمع، لا معامل الرسوم فحسب.** يفحص SDK أول 100 قيمة غير صفرية لـ seed index ويختار أول قيمة متاحة. لا تستخدم V2 إذا كنت تنوي إنشاء المجمع القياسي. لهذا المسار، استدعِ `createCustomizablePool` بالمعاملين نفسيهما `collectFeeOnMint` و`dynamicFeeConfig`.
+  <span className="updiff">**يغيّر V2 طريقة اشتقاق عنوان المجمع، لا معامل الرسوم فحسب.** يفحص SDK أول 100 قيمة غير صفرية لـ seed index ويختار أول قيمة متاحة. لا تستخدم V2 إذا كنت تنوي إنشاء المجمع القياسي. لهذا المسار، استدعِ `createCustomizablePool` بالمعاملين نفسيهما `collectFeeOnMint` و`dynamicFeeConfig`.</span>
 
-  لا توجد معاملات باسم `enableDynamicFee` أو `dynamicFeeConfigId` أو `startTime`. **تمرير `dynamicFeeConfig` هو ما يفعّل الرسوم الديناميكية.** احذفه لإنشاء مجمع برسوم ثابتة.
+  <span className="updiff">لا توجد معاملات باسم `enableDynamicFee` أو `dynamicFeeConfigId` أو `startTime`. **تمرير `dynamicFeeConfig` هو ما يفعّل الرسوم الديناميكية.** احذفه لإنشاء مجمع برسوم ثابتة.</span>
 </Warning>
 
-ما زالت `createPool` العادية تعمل للمجمعات ذات الرسوم الافتراضية. راجع [`products/clmm/instructions`](/docs/i18n/ar/products/clmm/instructions) لقوائم الحسابات المختلفة للتعليمتين `CreateCustomizablePool` و`CreateCustomizablePoolV2` على السلسلة.
+<span className="updiff">ما زالت `createPool` العادية تعمل للمجمعات ذات الرسوم الافتراضية. راجع [`products/clmm/instructions`](/docs/i18n/ar/products/clmm/instructions) لقوائم الحسابات المختلفة للتعليمتين `CreateCustomizablePool` و`CreateCustomizablePoolV2` على السلسلة.</span>
 
 ## أوامر الحدّ (Limit orders)
 

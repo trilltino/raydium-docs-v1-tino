@@ -10,7 +10,7 @@ description: "Exemples TypeScript complets pour chaque opération CPMM — crée
 </Info>
 
 <Info>
-  **Bannière de version.** Toutes les démos TypeScript ciblent `@raydium-io/raydium-sdk-v2@0.2.88-alpha` sur Solana mainnet-beta. Elles ont été exécutées pour la dernière fois avec `0.2.42-alpha` (2026-04) ; leurs signatures d'appel ont été revérifiées le 2026-11-26 par rapport au paquet publié `0.2.87-alpha`. Le squelette CPI Rust cible `raydium-cp-swap` sur `master`, Anchor `1.0.2`. Les ID de programme proviennent des constantes de [`reference/program-addresses`](/docs/i18n/fr/reference/program-addresses).
+  <span className="updiff">**Bannière de version.** Toutes les démos TypeScript ciblent `@raydium-io/raydium-sdk-v2@0.2.88-alpha` sur Solana mainnet-beta. Elles ont été exécutées pour la dernière fois avec `0.2.42-alpha` (2026-04) ; leurs signatures d'appel ont été revérifiées le 2026-11-26 par rapport au paquet publié `0.2.87-alpha`. Le squelette CPI Rust cible `raydium-cp-swap` sur `master`, Anchor `1.0.2`. Les ID de programme proviennent des constantes de [`reference/program-addresses`](/docs/i18n/fr/reference/program-addresses).</span>
 </Info>
 
 ## Prérequis
@@ -46,7 +46,7 @@ L'instance `Raydium` est la façade du SDK — chaque démonstration ci-dessous 
 
 Source : [`src/cpmm/createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/createCpmmPool.ts)
 
-```ts
+```ts highlight={3-7,11-12,32}
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
 import {
@@ -97,12 +97,12 @@ Quelques éléments que le SDK gère silencieusement :
 - Choix du bon programme de tokens (SPL Token vs Token-2022) par côté.
 
 <Note>
-  **Définir `creatorFeeOn` fait construire `InitializeV2` par `createPool`.** Omettez-le pour construire l'instruction `Initialize` d'origine, frais créateur désactivés. `FeeOn.OnlyTokenA`, `OnlyTokenB` et `BothToken` sélectionnent le ou les tokens des frais ; ils ne fixent ni le taux ni le destinataire. Le SDK conserve votre choix A/B lorsqu'il trie les mints.
+  <span className="updiff">**Définir `creatorFeeOn` fait construire `InitializeV2` par `createPool`.** Omettez-le pour construire l'instruction `Initialize` d'origine, frais créateur désactivés. `FeeOn.OnlyTokenA`, `OnlyTokenB` et `BothToken` sélectionnent le ou les tokens des frais ; ils ne fixent ni le taux ni le destinataire. Le SDK conserve votre choix A/B lorsqu'il trie les mints.</span>
 </Note>
 
-Le portefeuille configuré comme owner du SDK signe en tant que créateur et est enregistré dans `PoolState.pool_creator`. Il paie aussi le rent du pool, les frais de création du pool et la liquidité initiale. Un `feePayer` de transaction distinct ne change pas le créateur enregistré et ne redirige pas les frais créateur. La collecte normale exige la signature du créateur enregistré ; la collecte sans permission peut être déclenchée par un autre payeur, mais n'envoie la part du créateur qu'aux ATA canoniques de ce créateur.
+<span className="updiff">Le portefeuille configuré comme owner du SDK signe en tant que créateur et est enregistré dans `PoolState.pool_creator`. Il paie aussi le rent du pool, les frais de création du pool et la liquidité initiale. Un `feePayer` de transaction distinct ne change pas le créateur enregistré et ne redirige pas les frais créateur. La collecte normale exige la signature du créateur enregistré ; la collecte sans permission peut être déclenchée par un autre payeur, mais n'envoie la part du créateur qu'aux ATA canoniques de ce créateur.</span>
 
-Le taux provient de `AmmConfig.creator_fee_rate`. S'il vaut zéro, activer le chemin des frais créateur n'accumule rien. Lors de la collecte, le programme déplace la part configurée du protocole dans le bucket du protocole et verse le reste au créateur. Voir [`products/cpmm/fees`](/docs/i18n/fr/products/cpmm/fees) et [`products/cpmm/instructions`](/docs/i18n/fr/products/cpmm/instructions#initializev2).
+<span className="updiff">Le taux provient de `AmmConfig.creator_fee_rate`. S'il vaut zéro, activer le chemin des frais créateur n'accumule rien. Lors de la collecte, le programme déplace la part configurée du protocole dans le bucket du protocole et verse le reste au créateur. Voir [`products/cpmm/fees`](/docs/i18n/fr/products/cpmm/fees) et [`products/cpmm/instructions`](/docs/i18n/fr/products/cpmm/instructions#initializev2).</span>
 
 Après confirmation, vous pouvez récupérer l'état du pool en direct avec :
 
@@ -117,7 +117,7 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 
 Source : [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
-```ts
+```ts highlight={1,3-4,6-9,11,13-16,18-21,23,25-28,40}
 const POOL_ID = "<POOL_ID>";   // base58 string
 
 // 1. Load current pool state directly from an RPC (not from the API).
@@ -166,7 +166,7 @@ Remarque : le SDK **récupère toujours** l'état du pool depuis un RPC à l'int
 
 Source : [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
-```ts
+```ts highlight={1,4-15,20,22}
 const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Source : [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-La collecte des frais de protocole et de fonds reste soumise à une autorité. Les frais de créateur suivent deux chemins : le `CollectCreatorFee` signé par le créateur, et le `CollectCreatorFeePermissionless` additif, que n'importe quel payeur peut invoquer mais qui ne peut transférer que vers les ATAs canoniques du créateur. La version `0.2.88-alpha` fournit des builders au niveau du module pour les deux chemins du créateur :
+<span className="updiff">La collecte des frais de protocole et de fonds reste soumise à une autorité. Les frais de créateur suivent deux chemins : le `CollectCreatorFee` signé par le créateur, et le `CollectCreatorFeePermissionless` additif, que n'importe quel payeur peut invoquer mais qui ne peut transférer que vers les ATAs canoniques du créateur. La version `0.2.88-alpha` fournit des builders au niveau du module pour les deux chemins du créateur :</span>
 
 ```ts
 // signé par le créateur
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **Les deux instructions créateur ont modifié leurs listes de comptes lors de la mise à niveau du programme du 2026-09-19.** Chacune prend désormais une PDA `creator_fee_share` à `["creator_fee_share", creator, ammConfig]`, et la version sans permission prend aussi `amm_config`. Les deux comptes sont **ajoutés après `system_program`** au lieu d'être insérés, donc les comptes existants gardent leur position. Les builders de `0.2.88-alpha` ajoutent les deux comptes. `0.2.64-alpha` produit la liste courte, et le programme rejette cette transaction pour comptes manquants. Rafraîchissez l'IDL si vous générez des clients à partir de celle-ci.
+  <span className="updiff">**Les deux instructions créateur ont modifié leurs listes de comptes lors de la mise à niveau du programme du 2026-09-19.** Chacune prend désormais une PDA `creator_fee_share` à `["creator_fee_share", creator, ammConfig]`, et la version sans permission prend aussi `amm_config`. Les deux comptes sont **ajoutés après `system_program`** au lieu d'être insérés, donc les comptes existants gardent leur position. Les builders de `0.2.88-alpha` ajoutent les deux comptes. `0.2.64-alpha` produit la liste courte, et le programme rejette cette transaction pour comptes manquants. Rafraîchissez l'IDL si vous générez des clients à partir de celle-ci.</span>
 
   Passer la PDA est obligatoire même quand elle n'a jamais été créée — dérivez-la et passez-la ; le programme revient à `AmmConfig.creator_fee_share_rate` quand le compte est vide.
 </Warning>

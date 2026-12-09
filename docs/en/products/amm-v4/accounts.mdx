@@ -2,6 +2,8 @@
 title: "AMM v4 accounts"
 description: "The full account inventory of AMM v4: the program-wide AmmConfig and authority, each pool's AmmInfo, TargetOrders, vaults and LP mint, and the legacy OpenBook accounts the program now ignores."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
   As of the 2026-07 upgrade, AMM v4's OpenBook / Serum dependency has been **removed** — no instruction reads or writes OpenBook state anymore. The market accounts below are retained only as positional placeholders on the legacy v1 instruction layouts (accepted but ignored) and as reference fields on `AmmInfo`. Use the V2 swap entrypoints, which omit them entirely. This page still groups the accounts into "pool-owned" and "OpenBook (legacy)" sections for reading older transactions.
@@ -9,32 +11,35 @@ description: "The full account inventory of AMM v4: the program-wide AmmConfig a
 
 ## Inventory
 
-Each pool's `AmmInfo` stores the `market` key supplied at creation. Since the OpenBook removal, the program uses that key only as a seed for the pool's addresses.
+<span className="updiff">Each pool's `AmmInfo` stores the `market` key supplied at creation. Since the OpenBook removal, the program uses that key only as a seed for the pool's addresses.</span>
 
 | Category | Account | Owner | Role |
 |----------|---------|-------|------|
-| Program | `AmmConfig` | AMM v4 program | Program-wide config: `pnl_owner` and `create_pool_fee`. One per program. See [`AmmConfig`](#ammconfig). |
-| Program | `amm_authority` | None (address only) | PDA `["amm authority"]` that the program signs with for every pool. |
+| <span className="updiff">Program</span> | <span className="updiff">`AmmConfig`</span> | <span className="updiff">AMM v4 program</span> | <span className="updiff">Program-wide config: `pnl_owner` and `create_pool_fee`. One per program. See [`AmmConfig`](#ammconfig).</span> |
+| <span className="updiff">Program</span> | <span className="updiff">`amm_authority`</span> | <span className="updiff">None (address only)</span> | <span className="updiff">PDA `["amm authority"]` that the program signs with for every pool.</span> |
 | Pool | `AmmInfo` | AMM v4 program | Pool state: fees accrued, status, references to vaults (and, as legacy fields, the market). |
-| Pool | `amm_target_orders` | AMM v4 program | Holds `calc_pnl_x` / `calc_pnl_y`, the baseline the protocol fee is measured from. `Deposit`, `Withdraw` and `WithdrawPnl` read and rewrite it. Its order-grid fields are legacy. See [`TargetOrders`](#targetorders). |
-| Pool | `pool_coin_token_account` | SPL Token | The pool's coin-side vault, a PDA token account owned by `amm_authority`. See [Vaults](#vaults). |
-| Pool | `pool_pc_token_account` | SPL Token | The pool's pc-side vault, derived the same way. |
+| Pool | <span className="updiff">`amm_target_orders`</span> | AMM v4 program | <span className="updiff">Holds `calc_pnl_x` / `calc_pnl_y`, the baseline the protocol fee is measured from. `Deposit`, `Withdraw` and `WithdrawPnl` read and rewrite it. Its order-grid fields are legacy. See [`TargetOrders`](#targetorders).</span> |
+| Pool | <span className="updiff">`pool_coin_token_account`</span> | <span className="updiff">SPL Token</span> | <span className="updiff">The pool's coin-side vault, a PDA token account owned by `amm_authority`. See [Vaults](#vaults).</span> |
+| Pool | <span className="updiff">`pool_pc_token_account`</span> | <span className="updiff">SPL Token</span> | <span className="updiff">The pool's pc-side vault, derived the same way.</span> |
 | Pool | `lp_mint` | SPL Token | Fungible LP mint. |
-| Legacy | `amm_open_orders` | OpenBook | Legacy `OpenOrders` reference. Never created or read by the current program, which writes `AmmInfo.open_orders = Pubkey::default()` on every new pool; only pools created before the OpenBook removal carry a real value. Still passed positionally on v1 layouts. |
-| Legacy | `market` | Any (an OpenBook market on older pools) | Seed for the pool's PDAs, stored as `AmmInfo.market`. On v1 layouts its slot is read and ignored. |
-| Legacy | `market_program` | — | The OpenBook program ID. Read and ignored on v1 layouts; new pools store `Pubkey::default()` in `AmmInfo.market_program`. |
-| Legacy | `market_bids`, `market_asks` | OpenBook | Bid/ask queues. Ignored. |
-| Legacy | `market_event_queue` | OpenBook | Pending events. Ignored. |
-| Legacy | `market_coin_vault`, `market_pc_vault` | SPL Token | Market-level vaults. Ignored. |
-| Legacy | `market_vault_signer` | OpenBook | Market-level PDA. Ignored. |
+| <span className="updiff">Legacy</span> | <span className="updiff">`amm_open_orders`</span> | OpenBook | <span className="updiff">Legacy `OpenOrders` reference. Never created or read by the current program, which writes `AmmInfo.open_orders = Pubkey::default()` on every new pool; only pools created before the OpenBook removal carry a real value. Still passed positionally on v1 layouts.</span> |
+| Legacy | <span className="updiff">`market`</span> | <span className="updiff">Any (an OpenBook market on older pools)</span> | <span className="updiff">Seed for the pool's PDAs, stored as `AmmInfo.market`. On v1 layouts its slot is read and ignored.</span> |
+| Legacy | <span className="updiff">`market_program`</span> | <span className="updiff">—</span> | <span className="updiff">The OpenBook program ID. Read and ignored on v1 layouts; new pools store `Pubkey::default()` in `AmmInfo.market_program`.</span> |
+| Legacy | <span className="updiff">`market_bids`, `market_asks`</span> | <span className="updiff">OpenBook</span> | <span className="updiff">Bid/ask queues. Ignored.</span> |
+| Legacy | <span className="updiff">`market_event_queue`</span> | OpenBook | <span className="updiff">Pending events. Ignored.</span> |
+| <span className="updiff">Legacy</span> | <span className="updiff">`market_coin_vault`, `market_pc_vault`</span> | <span className="updiff">SPL Token</span> | <span className="updiff">Market-level vaults. Ignored.</span> |
+| <span className="updiff">Legacy</span> | <span className="updiff">`market_vault_signer`</span> | <span className="updiff">OpenBook</span> | <span className="updiff">Market-level PDA. Ignored.</span> |
 
-The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs in [`raydium-idl`](https://github.com/raydium-io/raydium-idl) cover CLMM, CPMM and LaunchLab.
+<span className="updiff">The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs in [`raydium-idl`](https://github.com/raydium-io/raydium-idl) cover CLMM, CPMM and LaunchLab.</span>
 
 ## `AmmInfo`
 
-The pool's root state account, 752 bytes long. It is a `#[repr(C, packed)]` struct with no discriminator, so every field sits at a fixed offset.
+<span className="updiff">The pool's root state account, 752 bytes long. It is a `#[repr(C, packed)]` struct with no discriminator, so every field sits at a fixed offset.</span>
 
-```rust program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust program/src/state.rs highlight={2,19,28-31,43}
 pub struct AmmInfo {
     pub status: u64,           // AmmStatus value, not a bitmask; see Status below
     pub nonce:  u64,           // bump used to derive amm_authority
@@ -103,32 +108,32 @@ pub struct StateData {
 ```
 
 <Note>
-  The struct **layout is unchanged**, so existing deserializers keep working. The program maintains `need_take_pnl_*` and `pool_open_time`; the fields marked `DEPRECATED` hold their last values. For volume analytics, use the swap logs.
+  <span className="updiff">The struct **layout is unchanged**, so existing deserializers keep working. The program maintains `need_take_pnl_*` and `pool_open_time`; the fields marked `DEPRECATED` hold their last values. For volume analytics, use the swap logs.</span>
 </Note>
 
 Integrator-facing fields:
 
 - **`coin_vault`**, **`pc_vault`** — the pool's SPL Token vaults. `coin` is `token_0` by Serum/OpenBook convention (base), `pc` is `token_1` (quote).
 - **`coin_decimals`**, **`pc_decimals`** — matching the mints.
-- **`open_orders`** and **`market`** are legacy reference fields. They stay on `AmmInfo`, and the v1 instruction layouts pass them by position. The program ignores their contents, and the V2 swap entrypoints omit them.
-- **`target_orders`** is live. It holds the protocol-fee baseline, which every `Deposit`, `Withdraw` and `WithdrawPnl` reads and rewrites. See [`TargetOrders`](#targetorders).
+- <span className="updiff">**`open_orders`** and **`market`** are legacy reference fields. They stay on `AmmInfo`, and the v1 instruction layouts pass them by position. The program ignores their contents, and the V2 swap entrypoints omit them.</span>
+- <span className="updiff">**`target_orders`** is live. It holds the protocol-fee baseline, which every `Deposit`, `Withdraw` and `WithdrawPnl` reads and rewrites. See [`TargetOrders`](#targetorders).</span>
 - **`fees.swap_fee_numerator / swap_fee_denominator`** — the combined trade fee. Default `25 / 10_000 = 0.25%`.
 - **`status`** — a single enumerated `u64` state gating operations, **not** a bitmask. Admin-settable via `SetParams` with `param = 0` (`Status`). See [Status](#status) below.
-- **`lp_amount`** is the pool's internal LP total. It is one whole LP token (`10^coin_decimals` base units) above `lp_mint.supply`, because the program counts that amount at init but never mints it. All pro-rata math uses `lp_amount`, so use it too.
+- <span className="updiff">**`lp_amount`** is the pool's internal LP total. It is one whole LP token (`10^coin_decimals` base units) above `lp_mint.supply`, because the program counts that amount at init but never mints it. All pro-rata math uses `lp_amount`, so use it too.</span>
 - **`amm_owner`** — written at creation from the program's hardcoded admin key, not from the creator.
-- **`state_data.need_take_pnl_*`** is the protocol fee owed. `WithdrawPnl` pays it out and resets it to zero.
+- <span className="updiff">**`state_data.need_take_pnl_*`** is the protocol fee owed. `WithdrawPnl` pays it out and resets it to zero.</span>
 
-## `TargetOrders`
+## <span className="updiff">`TargetOrders`</span>
 
-Each pool has one `TargetOrders` account (`amm_target_orders`), owned by the program and created at `Initialize2`. Most of it is the old order grid (`buy_orders`, `sell_orders`, `target_x` / `target_y`, `plan_*`, `placed_*`), which keeps its last values.
+<span className="updiff">Each pool has one `TargetOrders` account (`amm_target_orders`), owned by the program and created at `Initialize2`. Most of it is the old order grid (`buy_orders`, `sell_orders`, `target_x` / `target_y`, `plan_*`, `placed_*`), which keeps its last values.</span>
 
-Two fields are live: `calc_pnl_x` and `calc_pnl_y`. They hold the pool's pc and coin reserves, in normalized units, at the last protocol-fee settlement. `Initialize2` sets them to the opening reserves. `Deposit`, `Withdraw` and `WithdrawPnl` settle the protocol fee against them through `calc_take_pnl`, then rewrite them to the reserves they leave behind.
+<span className="updiff">Two fields are live: `calc_pnl_x` and `calc_pnl_y`. They hold the pool's pc and coin reserves, in normalized units, at the last protocol-fee settlement. `Initialize2` sets them to the opening reserves. `Deposit`, `Withdraw` and `WithdrawPnl` settle the protocol fee against them through `calc_take_pnl`, then rewrite them to the reserves they leave behind.</span>
 
-## `AmmConfig`
+## <span className="updiff">`AmmConfig`</span>
 
-AMM v4 has one program-wide config account, a 544-byte PDA at seed `["amm_config_account_seed"]`. The admin creates it with `CreateConfigAccount` and changes it with `UpdateConfigAccount`. Its mainnet address is in [`reference/program-addresses`](/docs/en/reference/program-addresses#program-level-config-accounts).
+<span className="updiff">AMM v4 has one program-wide config account, a 544-byte PDA at seed `["amm_config_account_seed"]`. The admin creates it with `CreateConfigAccount` and changes it with `UpdateConfigAccount`. Its mainnet address is in [`reference/program-addresses`](/docs/en/reference/program-addresses#program-level-config-accounts).</span>
 
-```rust program/src/state.rs
+```rust program/src/state.rs highlight={1-7}
 pub struct AmmConfig {
     pub pnl_owner: Pubkey,     // may sign WithdrawPnl, besides the admin
     pub cancel_owner: Pubkey,  // legacy; signed the removed AdminCancelOrders
@@ -138,7 +143,7 @@ pub struct AmmConfig {
 }
 ```
 
-`Initialize2` reads it to charge `create_pool_fee`, and `WithdrawPnl` reads it to check the signer. Trading fees live on each pool's `AmmInfo.fees`.
+<span className="updiff">`Initialize2` reads it to charge `create_pool_fee`, and `WithdrawPnl` reads it to check the signer. Trading fees live on each pool's `AmmInfo.fees`.</span>
 
 ## The OpenBook wiring
 
@@ -146,17 +151,17 @@ pub struct AmmConfig {
   **Removed.** The OpenBook / Serum dependency has been deleted from the program (2026-07 upgrade). The accounts described in this section are no longer validated or used. They remain as reference fields on `AmmInfo` and as positional placeholders on the legacy v1 instruction layouts. Use the **V2 swap entrypoints** ([`SwapBaseInV2` / `SwapBaseOutV2`](/docs/en/products/amm-v4/instructions)) which skip these accounts entirely.
 </Note>
 
-When you call a legacy **v1** `SwapBaseIn` / `SwapBaseOut`, `Deposit`, or `Withdraw` instruction, the account **count** must still match the old layout, with the market accounts in their historical positions; the program ignores their contents. New code should use the V2 swap variants, which omit them.
+<span className="updiff">When you call a legacy **v1** `SwapBaseIn` / `SwapBaseOut`, `Deposit`, or `Withdraw` instruction, the account **count** must still match the old layout, with the market accounts in their historical positions; the program ignores their contents. New code should use the V2 swap variants, which omit them.</span>
 
-Pass the keys recorded for the pool, which `raydium.liquidity.getAmmPoolKeys(poolId)` returns. The program reads these slots into unused `_`-prefixed variables, so there is nothing to decode.
+<span className="updiff">Pass the keys recorded for the pool, which `raydium.liquidity.getAmmPoolKeys(poolId)` returns. The program reads these slots into unused `_`-prefixed variables, so there is nothing to decode.</span>
 
-Before the removal, `amm_open_orders` was the OpenBook account holding the pool's limit orders on its market, and `amm_target_orders` held the AMM's intended order grid. The `MonitorStep` crank compared the two and placed or cancelled the difference. That crank is gone. `amm_target_orders` survives only as the protocol-fee baseline described in [`TargetOrders`](#targetorders).
+<span className="updiff">Before the removal, `amm_open_orders` was the OpenBook account holding the pool's limit orders on its market, and `amm_target_orders` held the AMM's intended order grid. The `MonitorStep` crank compared the two and placed or cancelled the difference. That crank is gone. `amm_target_orders` survives only as the protocol-fee baseline described in [`TargetOrders`](#targetorders).</span>
 
 ## Authority PDAs
 
 There is exactly one `amm_authority` PDA for the entire AMM v4 program. Its seed is trivial (`["amm authority"]`) and its bump is stored on every `AmmInfo`. This authority signs all token moves for all AMM v4 pools.
 
-```ts
+```ts highlight={2}
 const AMM_V4_PROGRAM_ID = new PublicKey(
   "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8", // see reference/program-addresses
 );
@@ -170,19 +175,19 @@ There is no second, pool-scoped authority: this one PDA covers everything the pr
 
 ## Vaults
 
-The pool's SPL Token vaults are standard token accounts whose `owner` is `amm_authority`. Their addresses are PDAs derived at `Initialize2` from `[AMM_V4_PROGRAM_ID, market, "coin_vault_associated_seed"]` and `[AMM_V4_PROGRAM_ID, market, "pc_vault_associated_seed"]`, and are stored on `AmmInfo`.
+<span className="updiff">The pool's SPL Token vaults are standard token accounts whose `owner` is `amm_authority`. Their addresses are PDAs derived at `Initialize2` from `[AMM_V4_PROGRAM_ID, market, "coin_vault_associated_seed"]` and `[AMM_V4_PROGRAM_ID, market, "pc_vault_associated_seed"]`, and are stored on `AmmInfo`.</span>
 
-AMM v4 supports classic SPL Token only. The program hardcodes SPL Token's program ID for all vault moves, so `Initialize2` with a Token-2022 mint fails with `InvalidSplTokenProgram`.
+<span className="updiff">AMM v4 supports classic SPL Token only. The program hardcodes SPL Token's program ID for all vault moves, so `Initialize2` with a Token-2022 mint fails with `InvalidSplTokenProgram`.</span>
 
 ## LP mint
 
 A classic SPL Token mint whose authority is `amm_authority`. Total supply tracks LP ownership of the pool; burning LP returns tokens from both vaults pro-rata.
 
-`AmmInfo.lp_amount` mirrors it in state, one whole LP token (`10^coin_decimals` base units) higher, because the program counts that amount at init but never mints it. Every pro-rata computation in the program divides by `lp_amount`, so use that field rather than the mint's on-chain supply.
+<span className="updiff">`AmmInfo.lp_amount` mirrors it in state, one whole LP token (`10^coin_decimals` base units) higher, because the program counts that amount at init but never mints it. Every pro-rata computation in the program divides by `lp_amount`, so use that field rather than the mint's on-chain supply.</span>
 
 ## Status
 
-`AmmInfo.status` is a single enumerated `u64` state, **not** a bitmask. Test it for equality. A client that tests `status & 1`, as if bit 0 meant "enabled", misclassifies every live pool, because the normal trading state is `6` (`0b110`) and its bit 0 is clear.
+<span className="updiff">`AmmInfo.status` is a single enumerated `u64` state, **not** a bitmask. Test it for equality. A client that tests `status & 1`, as if bit 0 meant "enabled", misclassifies every live pool, because the normal trading state is `6` (`0b110`) and its bit 0 is clear.</span>
 
 | Value | `AmmStatus` | Swap | Deposit | Withdraw |
 |-------|-------------|------|---------|----------|
@@ -197,15 +202,15 @@ A classic SPL Token mint whose authority is `amm_authority`. Total supply tracks
 
 `Initialize2` writes `7` when `open_time` is in the future and `6` otherwise; a pool at `7` flips itself to `6` on the first swap at or after `state_data.pool_open_time`. A value outside `0..=7` makes `AmmStatus::from_u64` panic.
 
-The Raydium multisig sets the state via `SetParams` with `param = 0` (`Status`). The program accepts only values `1` to `7`.
+<span className="updiff">The Raydium multisig sets the state via `SetParams` with `param = 0` (`Status`). The program accepts only values `1` to `7`.</span>
 
 ## Observation / oracle
 
-AMM v4 keeps no observation account. For a TWAP with program support, use CPMM or CLMM, which maintain an `ObservationState` ring buffer. For AMM v4, index the swap logs off-chain.
+<span className="updiff">AMM v4 keeps no observation account. For a TWAP with program support, use CPMM or CLMM, which maintain an `ObservationState` ring buffer. For AMM v4, index the swap logs off-chain.</span>
 
 ## Deriving a pool's accounts from scratch
 
-AMM v4's pool accounts are plain PDAs keyed on the pool's `market` key. Every one of them uses the same three-seed shape `[AMM_V4_PROGRAM_ID, market, <label>]` under `AMM_V4_PROGRAM_ID`:
+<span className="updiff">AMM v4's pool accounts are plain PDAs keyed on the pool's `market` key. Every one of them uses the same three-seed shape `[AMM_V4_PROGRAM_ID, market, <label>]` under `AMM_V4_PROGRAM_ID`:</span>
 
 | Account | `<label>` |
 |---------|-----------|
@@ -226,21 +231,21 @@ const [ammId] = PublicKey.findProgramAddressSync(
 );
 ```
 
-The `market` key is the only variable seed, so each `market` key maps to one AMM v4 pool. The SDK computes these for you with its `getAssociatedPoolKeys` helper (`src/raydium/liquidity/utils.ts` in `raydium-sdk-v2`).
+<span className="updiff">The `market` key is the only variable seed, so each `market` key maps to one AMM v4 pool. The SDK computes these for you with its `getAssociatedPoolKeys` helper (`src/raydium/liquidity/utils.ts` in `raydium-sdk-v2`).</span>
 
-Read the pool's full account set from `GET https://api-v3.raydium.io/pools/info/ids?ids=<POOL_ID>` or from the SDK.
+<span className="updiff">Read the pool's full account set from `GET https://api-v3.raydium.io/pools/info/ids?ids=<POOL_ID>` or from the SDK.</span>
 
 ## Lifecycle quick reference
 
 | Event | Accounts created | Accounts destroyed |
 |-------|------------------|---------------------|
 | `Initialize2` | `amm_info`, `amm_target_orders`, both vaults, `lp_mint`, and the creator's LP ATA | — |
-| `Deposit` | — | — |
+| `Deposit` | <span className="updiff">—</span> | — |
 | `Withdraw` | — | — |
-| `SwapBaseIn` / `SwapBaseOut` (v1 / V2) | — | — |
+| `SwapBaseIn` / `SwapBaseOut` (v1 / V2) | <span className="updiff">—</span> | — |
 | `WithdrawPnl` | — | — |
 
-`Initialize2` is the only instruction that creates a token account for the user. `Deposit` and the swaps expect the user's token accounts to exist already. The SDK adds the ATA-creation instructions to the transaction when one is missing, for example in `addLiquidity`.
+<span className="updiff">`Initialize2` is the only instruction that creates a token account for the user. `Deposit` and the swaps expect the user's token accounts to exist already. The SDK adds the ATA-creation instructions to the transaction when one is missing, for example in `addLiquidity`.</span>
 
 Pools and their accounts persist indefinitely. Even if liquidity is fully withdrawn, `AmmInfo` stays.
 

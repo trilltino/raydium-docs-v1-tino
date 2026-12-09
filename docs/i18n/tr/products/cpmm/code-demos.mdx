@@ -10,7 +10,7 @@ description: "Her CPMM işlemi için uçtan uca TypeScript örnekleri — havuz 
 </Info>
 
 <Info>
-  **Sürüm bilgisi.** Tüm TypeScript demoları Solana mainnet-beta üzerinde `@raydium-io/raydium-sdk-v2@0.2.88-alpha` sürümünü hedefler. En son `0.2.42-alpha` (2026-04) ile çalıştırıldılar; çağrı imzaları 2026-11-26 tarihinde yayımlanmış `0.2.87-alpha` paketine göre yeniden kontrol edildi. Rust CPI iskeleti `master` dalındaki `raydium-cp-swap` ve Anchor `1.0.2` sürümünü hedefler. Program kimlikleri [`reference/program-addresses`](/docs/i18n/tr/reference/program-addresses) içindeki sabitlerden alınır.
+  <span className="updiff">**Sürüm bilgisi.** Tüm TypeScript demoları Solana mainnet-beta üzerinde `@raydium-io/raydium-sdk-v2@0.2.88-alpha` sürümünü hedefler. En son `0.2.42-alpha` (2026-04) ile çalıştırıldılar; çağrı imzaları 2026-11-26 tarihinde yayımlanmış `0.2.87-alpha` paketine göre yeniden kontrol edildi. Rust CPI iskeleti `master` dalındaki `raydium-cp-swap` ve Anchor `1.0.2` sürümünü hedefler. Program kimlikleri [`reference/program-addresses`](/docs/i18n/tr/reference/program-addresses) içindeki sabitlerden alınır.</span>
 </Info>
 
 ## Ön koşullar
@@ -46,7 +46,7 @@ const raydium = await Raydium.load({
 
 Kaynak: [`src/cpmm/createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/createCpmmPool.ts)
 
-```ts
+```ts highlight={3-7,11-12,32}
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
 import {
@@ -97,12 +97,12 @@ SDK'nın sessizce hallettiği birkaç şey:
 - Her bir taraf için doğru token programını (SPL Token vs Token-2022) seçmek.
 
 <Note>
-  **`creatorFeeOn` tanımlandığında `createPool`, `InitializeV2` oluşturur.** Atlanırsa yaratıcı ücreti devre dışı olarak orijinal `Initialize` talimatı oluşturulur. `FeeOn.OnlyTokenA`, `OnlyTokenB` ve `BothToken` ücretin alınacağı token'ı veya token'ları seçer; oranı ya da alıcıyı belirlemez. SDK, mint'leri sıralarken A/B seçiminizi korur.
+  <span className="updiff">**`creatorFeeOn` tanımlandığında `createPool`, `InitializeV2` oluşturur.** Atlanırsa yaratıcı ücreti devre dışı olarak orijinal `Initialize` talimatı oluşturulur. `FeeOn.OnlyTokenA`, `OnlyTokenB` ve `BothToken` ücretin alınacağı token'ı veya token'ları seçer; oranı ya da alıcıyı belirlemez. SDK, mint'leri sıralarken A/B seçiminizi korur.</span>
 </Note>
 
-SDK owner olarak yapılandırılan cüzdan yaratıcı olarak imzalar ve `PoolState.pool_creator` alanına kaydedilir. Bu cüzdan havuzun kirasını, havuz oluşturma ücretini ve başlangıç likiditesini de öder. Ayrı bir işlem `feePayer` değeri kayıtlı yaratıcıyı değiştirmez ve yaratıcı ücretlerini başka yere yönlendirmez. Normal tahsilat kayıtlı yaratıcının imzasını gerektirir; izinsiz tahsilatı başka bir ödeyici tetikleyebilir, ancak yaratıcı payı yalnızca o yaratıcının kanonik ATA'larına gönderilir.
+<span className="updiff">SDK owner olarak yapılandırılan cüzdan yaratıcı olarak imzalar ve `PoolState.pool_creator` alanına kaydedilir. Bu cüzdan havuzun kirasını, havuz oluşturma ücretini ve başlangıç likiditesini de öder. Ayrı bir işlem `feePayer` değeri kayıtlı yaratıcıyı değiştirmez ve yaratıcı ücretlerini başka yere yönlendirmez. Normal tahsilat kayıtlı yaratıcının imzasını gerektirir; izinsiz tahsilatı başka bir ödeyici tetikleyebilir, ancak yaratıcı payı yalnızca o yaratıcının kanonik ATA'larına gönderilir.</span>
 
-Oran `AmmConfig.creator_fee_rate` değerinden gelir. Bu değer sıfırsa yaratıcı ücreti yolunu etkinleştirmek hiçbir şey biriktirmez. Tahsilat sırasında program yapılandırılmış protokol payını protokol kovasına aktarır ve kalanını yaratıcıya öder. Bkz. [`products/cpmm/fees`](/docs/i18n/tr/products/cpmm/fees) ve [`products/cpmm/instructions`](/docs/i18n/tr/products/cpmm/instructions#initializev2).
+<span className="updiff">Oran `AmmConfig.creator_fee_rate` değerinden gelir. Bu değer sıfırsa yaratıcı ücreti yolunu etkinleştirmek hiçbir şey biriktirmez. Tahsilat sırasında program yapılandırılmış protokol payını protokol kovasına aktarır ve kalanını yaratıcıya öder. Bkz. [`products/cpmm/fees`](/docs/i18n/tr/products/cpmm/fees) ve [`products/cpmm/instructions`](/docs/i18n/tr/products/cpmm/instructions#initializev2).</span>
 
 Onaydan sonra canlı havuz durumunu şu şekilde getirebilirsiniz:
 
@@ -117,7 +117,7 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 
 Kaynak: [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
-```ts
+```ts highlight={1,3-4,6-9,11,13-16,18-23,25-28,40}
 const POOL_ID = "<POOL_ID>";   // base58 string
 
 // 1. Load current pool state directly from an RPC (not from the API).
@@ -166,7 +166,7 @@ Not: SDK **her zaman** `getPoolInfoFromRpc` içinde havuz durumunu RPC'den yenid
 
 Kaynak: [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
-```ts
+```ts highlight={1,4-15,20,22}
 const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 Kaynak: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-Protokol ve fon tahsili yetki ile sınırlıdır. Yaratıcı ücretlerinin iki yolu vardır: yaratıcı tarafından imzalanan `CollectCreatorFee` ve herhangi bir ödeyicinin çağırabileceği ancak yalnızca yaratıcının kanonik ATA'larına transfer yapabilen `CollectCreatorFeePermissionless`. `0.2.88-alpha` her iki yaratıcı yolu için modül düzeyinde oluşturucular içerir:
+<span className="updiff">Protokol ve fon tahsili yetki ile sınırlıdır. Yaratıcı ücretlerinin iki yolu vardır: yaratıcı tarafından imzalanan `CollectCreatorFee` ve herhangi bir ödeyicinin çağırabileceği ancak yalnızca yaratıcının kanonik ATA'larına transfer yapabilen `CollectCreatorFeePermissionless`. `0.2.88-alpha` her iki yaratıcı yolu için modül düzeyinde oluşturucular içerir:</span>
 
 ```ts
 // creator-signed
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **Her iki yaratıcı talimatı da 2026-09-19 program yükseltmesinde hesap listelerini değiştirdi.** Her biri artık `["creator_fee_share", creator, ammConfig]` adresindeki `creator_fee_share` PDA'sını alır; izinsiz sürüm ayrıca `amm_config` da alır. Her iki hesap araya eklenmek yerine **`system_program` sonrasına eklenir**, bu nedenle mevcut hesaplar konumlarını korur. `0.2.88-alpha` oluşturucuları her iki hesabı da ekler. `0.2.64-alpha` daha kısa listeyi üretir ve program bu işlemi eksik hesaplar nedeniyle reddeder. İstemcileri IDL'den üretiyorsanız IDL'yi yenileyin.
+  <span className="updiff">**Her iki yaratıcı talimatı da 2026-09-19 program yükseltmesinde hesap listelerini değiştirdi.** Her biri artık `["creator_fee_share", creator, ammConfig]` adresindeki `creator_fee_share` PDA'sını alır; izinsiz sürüm ayrıca `amm_config` da alır. Her iki hesap araya eklenmek yerine **`system_program` sonrasına eklenir**, bu nedenle mevcut hesaplar konumlarını korur. `0.2.88-alpha` oluşturucuları her iki hesabı da ekler. `0.2.64-alpha` daha kısa listeyi üretir ve program bu işlemi eksik hesaplar nedeniyle reddeder. İstemcileri IDL'den üretiyorsanız IDL'yi yenileyin.</span>
 
   PDA'yı hiç oluşturulmamış olsa bile geçmek zorunludur — türetin ve geçin; program hesap boş olduğunda `AmmConfig.creator_fee_share_rate`'e geri döner.
 </Warning>

@@ -204,7 +204,7 @@ await execute({ sendAndConfirm: true });
 
 Для прямого Anchor-клиента оставьте объявленные аккаунты без изменений и добавьте пул в конец:
 
-Программа CLMM: см. [reference/program-addresses](/docs/en/reference/program-addresses); источник `ecb1577`; Solana `mainnet-beta`; последняя проверка 2026-08-13.
+<span className="updiff">Программа CLMM: см. [reference/program-addresses](/docs/en/reference/program-addresses); источник `ecb1577`; Solana `mainnet-beta`; последняя проверка 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -311,11 +311,11 @@ await execute({ sendAndConfirm: true });
 
 ## Создание кастомизируемого пула CLMM
 
-Билдеры настраиваемых пулов поддерживают динамические комиссии и одностороннее взимание комиссии. Используйте `createCustomizablePool` для канонического пула тройки `(config, mint0, mint1)`. Используйте `createCustomizablePoolV2` для дополнительного пула, PDA которого включает ненулевой `seed_index`.
+<span className="updiff">Билдеры настраиваемых пулов поддерживают динамические комиссии и одностороннее взимание комиссии. Используйте `createCustomizablePool` для канонического пула тройки `(config, mint0, mint1)`. Используйте `createCustomizablePoolV2` для дополнительного пула, PDA которого включает ненулевой `seed_index`.</span>
 
-Этот пример повторяет обновлённое демо и создаёт дополнительный пул V2:
+<span className="updiff">Этот пример повторяет обновлённое демо и создаёт дополнительный пул V2:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -336,15 +336,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint` должен быть одним из двух минтов пула. SDK сортирует минты и сопоставляет ваш выбор с ончейн-режимом `Token0Only` или `Token1Only`. Если параметр опустить, используется `FromInput`. Старый параметр SDK `collectFeeOn` устарел и отклоняется; ончейн-перечисление `CollectFeeOn` по-прежнему существует.
+<span className="updiff">`collectFeeOnMint` должен быть одним из двух минтов пула. SDK сортирует минты и сопоставляет ваш выбор с ончейн-режимом `Token0Only` или `Token1Only`. Если параметр опустить, используется `FromInput`. Старый параметр SDK `collectFeeOn` устарел и отклоняется; ончейн-перечисление `CollectFeeOn` по-прежнему существует.</span>
 
 <Warning>
-  **V2 меняет способ вывода адреса пула, а не только параметр комиссии.** SDK проверяет первые 100 ненулевых seed index и выбирает первый свободный. Не используйте V2, если хотите создать канонический пул. Для этого вызовите `createCustomizablePool` с теми же параметрами `collectFeeOnMint` и `dynamicFeeConfig`.
+  <span className="updiff">**V2 меняет способ вывода адреса пула, а не только параметр комиссии.** SDK проверяет первые 100 ненулевых seed index и выбирает первый свободный. Не используйте V2, если хотите создать канонический пул. Для этого вызовите `createCustomizablePool` с теми же параметрами `collectFeeOnMint` и `dynamicFeeConfig`.</span>
 
-  Параметров `enableDynamicFee`, `dynamicFeeConfigId` и `startTime` не существует. **Передача `dynamicFeeConfig` включает динамические комиссии.** Без него создаётся пул со статической комиссией.
+  <span className="updiff">Параметров `enableDynamicFee`, `dynamicFeeConfigId` и `startTime` не существует. **Передача `dynamicFeeConfig` включает динамические комиссии.** Без него создаётся пул со статической комиссией.</span>
 </Warning>
 
-Обычный `createPool` по-прежнему подходит для пулов с комиссией по умолчанию. Отдельные списки аккаунтов ончейн-инструкций `CreateCustomizablePool` и `CreateCustomizablePoolV2` см. в [`products/clmm/instructions`](/docs/i18n/ru/products/clmm/instructions).
+<span className="updiff">Обычный `createPool` по-прежнему подходит для пулов с комиссией по умолчанию. Отдельные списки аккаунтов ончейн-инструкций `CreateCustomizablePool` и `CreateCustomizablePoolV2` см. в [`products/clmm/instructions`](/docs/i18n/ru/products/clmm/instructions).</span>
 
 ## Лимитные ордера
 

@@ -41,7 +41,10 @@ description: "AmmInfo、ModelDataInfo、DataElement、Fees、およびボルト�
 
 ルート状態アカウント。レイアウトは AMM v4 とほぼ同一です。プールパラメータ、デシマル、フィー、ボルト/ミント参照に加えて、ルックアップテーブルを指す `model_data_key` フィールドが 1 つ追加されています。
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ pub struct OutPutData {
 ## `ModelDataInfo`
 
 ルックアップテーブル。価格/数量ポイントの大規模なスパース配列。
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

@@ -10,7 +10,7 @@ description: "أمثلة TypeScript شاملة من البداية إلى الن
 </Info>
 
 <Info>
-  **بيان الإصدار.** تستهدف جميع أمثلة TypeScript الإصدار `@raydium-io/raydium-sdk-v2@0.2.88-alpha` على Solana mainnet-beta. نُفِّذت آخر مرة مقابل `0.2.42-alpha` (2026-04)، وأُعيد فحص توقيعات الاستدعاء مقابل الحزمة المنشورة `0.2.87-alpha` في 2026-11-26. يستهدف هيكل Rust CPI المستودع `raydium-cp-swap` على `master`، وAnchor `1.0.2`. تُسحب معرّفات البرامج عبر الثوابت من [`reference/program-addresses`](/docs/i18n/ar/reference/program-addresses).
+  <span className="updiff">**بيان الإصدار.** تستهدف جميع أمثلة TypeScript الإصدار `@raydium-io/raydium-sdk-v2@0.2.88-alpha` على Solana mainnet-beta. نُفِّذت آخر مرة مقابل `0.2.42-alpha` (2026-04)، وأُعيد فحص توقيعات الاستدعاء مقابل الحزمة المنشورة `0.2.87-alpha` في 2026-11-26. يستهدف هيكل Rust CPI المستودع `raydium-cp-swap` على `master`، وAnchor `1.0.2`. تُسحب معرّفات البرامج عبر الثوابت من [`reference/program-addresses`](/docs/i18n/ar/reference/program-addresses).</span>
 </Info>
 
 ## المتطلبات الأساسية
@@ -46,7 +46,7 @@ const raydium = await Raydium.load({
 
 المصدر: [`src/cpmm/createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/createCpmmPool.ts)
 
-```ts
+```ts highlight={3-7,11-12,32}
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
 import {
@@ -97,12 +97,12 @@ console.log("Tx:", txId);
 - اختيار برنامج الرمز الصحيح (SPL Token مقابل Token-2022) لكل جانب.
 
 <Note>
-  **عند تحديد `creatorFeeOn` تبني `createPool` التعليمة `InitializeV2`.** احذفه لبناء تعليمة `Initialize` الأصلية مع تعطيل رسوم المنشئ. تختار `FeeOn.OnlyTokenA` و`OnlyTokenB` و`BothToken` الرمز أو الرموز التي يُؤخذ منها الرسم؛ ولا تحدد المعدل ولا المستلم. يحافظ SDK على اختيارك للجانب A/B عندما يرتب الـ mints.
+  <span className="updiff">**عند تحديد `creatorFeeOn` تبني `createPool` التعليمة `InitializeV2`.** احذفه لبناء تعليمة `Initialize` الأصلية مع تعطيل رسوم المنشئ. تختار `FeeOn.OnlyTokenA` و`OnlyTokenB` و`BothToken` الرمز أو الرموز التي يُؤخذ منها الرسم؛ ولا تحدد المعدل ولا المستلم. يحافظ SDK على اختيارك للجانب A/B عندما يرتب الـ mints.</span>
 </Note>
 
-توقّع المحفظة المضبوطة بوصفها owner في SDK بصفتها المنشئ، وتُسجَّل في `PoolState.pool_creator`. وتدفع هذه المحفظة أيضًا إيجار المجمع ورسم إنشاء المجمع والسيولة الأولية. لا يغيّر تعيين `feePayer` منفصل للمعاملة المنشئَ المسجَّل ولا يعيد توجيه رسوم المنشئ. يتطلب الجمع العادي توقيع المنشئ المسجَّل؛ أما الجمع غير المقيّد بالأذونات فيمكن لدافع آخر تشغيله، لكنه يرسل حصة المنشئ فقط إلى حسابات ATA القياسية الخاصة بذلك المنشئ.
+<span className="updiff">توقّع المحفظة المضبوطة بوصفها owner في SDK بصفتها المنشئ، وتُسجَّل في `PoolState.pool_creator`. وتدفع هذه المحفظة أيضًا إيجار المجمع ورسم إنشاء المجمع والسيولة الأولية. لا يغيّر تعيين `feePayer` منفصل للمعاملة المنشئَ المسجَّل ولا يعيد توجيه رسوم المنشئ. يتطلب الجمع العادي توقيع المنشئ المسجَّل؛ أما الجمع غير المقيّد بالأذونات فيمكن لدافع آخر تشغيله، لكنه يرسل حصة المنشئ فقط إلى حسابات ATA القياسية الخاصة بذلك المنشئ.</span>
 
-يأتي المعدل من `AmmConfig.creator_fee_rate`. إذا كان صفرًا، فلن يتراكم شيء حتى مع تفعيل مسار رسم المنشئ. عند الجمع، ينقل البرنامج حصة البروتوكول المضبوطة إلى حاوية البروتوكول ويدفع الباقي إلى المنشئ. انظر [`products/cpmm/fees`](/docs/i18n/ar/products/cpmm/fees) و[`products/cpmm/instructions`](/docs/i18n/ar/products/cpmm/instructions#initializev2).
+<span className="updiff">يأتي المعدل من `AmmConfig.creator_fee_rate`. إذا كان صفرًا، فلن يتراكم شيء حتى مع تفعيل مسار رسم المنشئ. عند الجمع، ينقل البرنامج حصة البروتوكول المضبوطة إلى حاوية البروتوكول ويدفع الباقي إلى المنشئ. انظر [`products/cpmm/fees`](/docs/i18n/ar/products/cpmm/fees) و[`products/cpmm/instructions`](/docs/i18n/ar/products/cpmm/instructions#initializev2).</span>
 
 بعد التأكيد، يمكنك جلب حالة المجمع المباشرة باستخدام:
 
@@ -117,7 +117,7 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 
 المصدر: [`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
-```ts
+```ts highlight={1,3-4,6-7,13-16,18-21,23,25-28,40}
 const POOL_ID = "<POOL_ID>";   // base58 string
 
 // 1. Load current pool state directly from an RPC (not from the API).
@@ -166,7 +166,7 @@ console.log("Swap tx:", txId);
 
 المصدر: [`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
-```ts
+```ts highlight={1,4-15,20,22}
 const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 المصدر: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts)، [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-جمع البروتوكول والصندوق يبقى محميًا بالسلطة. رسوم المنشئ لها مساران: `CollectCreatorFee` الموقّع من المنشئ، و`CollectCreatorFeePermissionless` الإضافي، الذي يمكن لأي دافع أن يستدعيه لكنه يمكنه التحويل فقط إلى ATAs المنشئ الأساسية. يشحن الإصدار `0.2.88-alpha` منشئي مستوى الوحدة لكلا مسار المنشئ:
+<span className="updiff">جمع البروتوكول والصندوق يبقى محميًا بالسلطة. رسوم المنشئ لها مساران: `CollectCreatorFee` الموقّع من المنشئ، و`CollectCreatorFeePermissionless` الإضافي، الذي يمكن لأي دافع أن يستدعيه لكنه يمكنه التحويل فقط إلى ATAs المنشئ الأساسية. يشحن الإصدار `0.2.88-alpha` منشئي مستوى الوحدة لكلا مسار المنشئ:</span>
 
 ```ts
 // موقّع من المنشئ
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **غيّرت تعليمتا المنشئ قائمتي حساباتهما في ترقية البرنامج بتاريخ 2026-09-19.** تأخذ كل منهما الآن PDA باسم `creator_fee_share` عند `["creator_fee_share", creator, ammConfig]`، وتأخذ التعليمة غير المقيّدة بالأذونات `amm_config` أيضًا. يُضاف الحسابان **بعد `system_program`** بدلًا من إدراجهما في الوسط، لذا تحتفظ الحسابات الموجودة بمواضعها. تضيف منشئات `0.2.88-alpha` الحسابين كليهما. أما `0.2.64-alpha` فتُنتج القائمة الأقصر، فيرفض البرنامج تلك المعاملة بسبب نقص الحسابات. حدّث IDL إذا كنت تولّد العملاء منه.
+  <span className="updiff">**غيّرت تعليمتا المنشئ قائمتي حساباتهما في ترقية البرنامج بتاريخ 2026-09-19.** تأخذ كل منهما الآن PDA باسم `creator_fee_share` عند `["creator_fee_share", creator, ammConfig]`، وتأخذ التعليمة غير المقيّدة بالأذونات `amm_config` أيضًا. يُضاف الحسابان **بعد `system_program`** بدلًا من إدراجهما في الوسط، لذا تحتفظ الحسابات الموجودة بمواضعها. تضيف منشئات `0.2.88-alpha` الحسابين كليهما. أما `0.2.64-alpha` فتُنتج القائمة الأقصر، فيرفض البرنامج تلك المعاملة بسبب نقص الحسابات. حدّث IDL إذا كنت تولّد العملاء منه.</span>
 
   تمرير PDA إلزامي حتى عندما لم يتم إنشاؤه أبدًا — اشتقه ومرّره؛ البرنامج يعود إلى `AmmConfig.creator_fee_share_rate` عندما يكون الحساب فارغًا.
 </Warning>

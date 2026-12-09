@@ -23,7 +23,10 @@ The SDK returns the display-level view on `raydium.api.fetchFarmInfoById({ ids }
 
 v6 is the current version. Its account structure is the most general.
 
-```rust programs/farm_v6/src/state/farm.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/farm_v6/src/state/farm.rs highlight={1}
 // (abridged)
 pub struct FarmState {
     pub state: u64,                // bitfield: 0 = live, 1 = paused, ...
@@ -158,7 +161,7 @@ The per-stream debt is the accounting offset described in the overview:
 pending_for_stream_i = deposited × reward_per_share_x64[i] / 2^64  − reward_debts[i]
 ```
 
-After each `Deposit` or `Withdraw`, including a zero-amount claim-only call, the debt is reset to the current `deposited × reward_per_share_x64[i] / 2^64`.
+<span className="updiff">After each `Deposit` or `Withdraw`, including a zero-amount claim-only call, the debt is reset to the current `deposited × reward_per_share_x64[i] / 2^64`.</span>
 
 ## Authority PDAs
 

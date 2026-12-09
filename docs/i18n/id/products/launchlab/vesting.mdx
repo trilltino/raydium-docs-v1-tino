@@ -37,6 +37,9 @@ Vesting untuk peluncuran dijelaskan dengan tiga angka, dicatat sekali pada waktu
 
 Ketiga nilai ini berada di `PoolState.vesting_schedule` (struct `VestingSchedule`) ditambah `start_time` on-chain, yang program catat sebagai `block_time + cliff_period` pada saat penggalangan dana berhasil berakhir (ketika kondisi graduation pertama kali terpenuhi).
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = program LaunchLab
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

@@ -41,7 +41,10 @@ Das aktive Inventar ist nun vollständig Pool-seitig:
 
 Root-State-Konto. Das Layout ist fast identisch mit AMM v4 — Pool-Parameter, Dezimalstellen, Gebühren, Vault-/Mint-Verweise — mit einer Ergänzung: ein `model_data_key`-Feld, das auf die Nachschlagetabelle verweist.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ Wichtige Felder für Integratoren:
 ## `ModelDataInfo`
 
 Die Nachschlagetabelle. Ein großes spärliches Array von Preis-/Mengen-Punkten.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

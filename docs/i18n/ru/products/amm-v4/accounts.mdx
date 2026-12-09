@@ -38,7 +38,10 @@ description: "Полный реестр аккаунтов пула AMM v4 — A
 
 Корневой аккаунт состояния пула. Большой (≈ 752 байта), так как содержит ссылки на пул и OpenBook встроенными.
 
-```rust programs/amm/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/amm/src/state.rs highlight={1}
 // (сокращённо; порядок полей / имена следуют IDL)
 pub struct AmmInfo {
     pub status: u64,           // битовая маска: swap/deposit/withdraw/crank включены

@@ -110,11 +110,11 @@ Kiểm tra bất biến giả định phí LP ở lại trong dự trữ. Các s
 
 ### Quy ước CPMM
 
-Phí là các mức `u64` trên mẫu số `1_000_000`. `protocol_fee_rate` và `fund_fee_rate` chia nhỏ **phí giao dịch**. `creator_fee_rate` thì độc lập: nó áp dụng trên khối lượng swap và không bao giờ làm giảm các phần của phí giao dịch.
+<span className="updiff">Phí là các mức `u64` trên mẫu số `1_000_000`. `protocol_fee_rate` và `fund_fee_rate` chia nhỏ **phí giao dịch**. `creator_fee_rate` thì độc lập: nó áp dụng trên khối lượng swap và không bao giờ làm giảm các phần của phí giao dịch.</span>
 
-Khi cả hai loại phí đều lấy từ đầu vào, chương trình làm tròn tổng khoản khấu trừ một lần rồi chia theo tỷ lệ:
+<span className="updiff">Khi cả hai loại phí đều lấy từ đầu vào, chương trình làm tròn tổng khoản khấu trừ một lần rồi chia theo tỷ lệ:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-Khi `creator_fee_on` chọn token đầu ra, chỉ phí giao dịch bị trừ từ đầu vào. Khi đó phí người tạo pool là `ceil(Δy · creator_fee_rate / 1_000_000)` và bị trừ từ đầu ra của đường cong. Xem [`products/cpmm/fees`](/docs/i18n/vi/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">Khi `creator_fee_on` chọn token đầu ra, chỉ phí giao dịch bị trừ từ đầu vào. Khi đó phí người tạo pool là `ceil(Δy · creator_fee_rate / 1_000_000)` và bị trừ từ đầu ra của đường cong. Xem [`products/cpmm/fees`](/docs/i18n/vi/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-Ba bucket không thuộc LP được tích lũy riêng và không được tính vào dự trữ dùng trong bất biến. Khi thu phí người tạo pool, một phần giao thức có thể cấu hình được chuyển từ bucket người tạo pool sang bucket giao thức; chỉ phần còn lại thuộc về người tạo pool.
+<span className="updiff">Ba bucket không thuộc LP được tích lũy riêng và không được tính vào dự trữ dùng trong bất biến. Khi thu phí người tạo pool, một phần giao thức có thể cấu hình được chuyển từ bucket người tạo pool sang bucket giao thức; chỉ phần còn lại thuộc về người tạo pool.</span>
 
 ### Quy ước AMM v4
 
-Phí swap gộp dùng `swap_fee_numerator / swap_fee_denominator`, thường là `25 / 10_000`:
+<span className="updiff">Phí swap gộp dùng `swap_fee_numerator / swap_fee_denominator`, thường là `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-Chương trình **không** tính `pnl_numerator / pnl_denominator × gross_fee` ở mỗi swap. Toàn bộ phí ban đầu nằm lại trong dự trữ và làm tăng `k`. Sau đó, `calc_take_pnl` đo mức tăng so với mốc `TargetOrders`, suy ra số PnL cho từng phía token, rồi áp dụng `pnl_numerator / pnl_denominator` lên mức tăng đó. Với giá trị mặc định, tỷ lệ này là `12 / 100`; con số 0,03% khối lượng thường được nhắc tới là giá trị phí tương đương về kinh tế, không phải khoản khấu trừ chính xác cho mỗi swap. Phép làm tròn số nguyên làm thay đổi kết quả, và chương trình chỉ ghi nhận PnL khi cả hai số tiền ở hai phía token đều khác 0.
+<span className="updiff">Chương trình **không** tính `pnl_numerator / pnl_denominator × gross_fee` ở mỗi swap. Toàn bộ phí ban đầu nằm lại trong dự trữ và làm tăng `k`. Sau đó, `calc_take_pnl` đo mức tăng so với mốc `TargetOrders`, suy ra số PnL cho từng phía token, rồi áp dụng `pnl_numerator / pnl_denominator` lên mức tăng đó. Với giá trị mặc định, tỷ lệ này là `12 / 100`; con số 0,03% khối lượng thường được nhắc tới là giá trị phí tương đương về kinh tế, không phải khoản khấu trừ chính xác cho mỗi swap. Phép làm tròn số nguyên làm thay đổi kết quả, và chương trình chỉ ghi nhận PnL khi cả hai số tiền ở hai phía token đều khác 0.</span>
 
-PnL đã ghi nhận được tích lũy vào `state_data.need_take_pnl_*` và không được tính vào dự trữ. LP giữ phần tăng trưởng còn lại. Xem [`products/amm-v4/math`](/docs/i18n/vi/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">PnL đã ghi nhận được tích lũy vào `state_data.need_take_pnl_*` và không được tính vào dự trữ. LP giữ phần tăng trưởng còn lại. Xem [`products/amm-v4/math`](/docs/i18n/vi/products/amm-v4/math#settlement-step-pnl).</span>
 
-Cả hai chương trình đều loại các khoản phí không thuộc LP đã ghi nhận ra khỏi dự trữ của đường cong, nhưng thời điểm thanh toán và cách hạch toán khác nhau.
+<span className="updiff">Cả hai chương trình đều loại các khoản phí không thuộc LP đã ghi nhận ra khỏi dự trữ của đường cong, nhưng thời điểm thanh toán và cách hạch toán khác nhau.</span>
 
 ## Quy tắc làm tròn
 

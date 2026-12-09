@@ -110,11 +110,11 @@ A verificação invariante assume que a taxa do LP permanece nas reservas. Difer
 
 ### Convenção CPMM
 
-As taxas são alíquotas `u64` sobre um denominador de `1_000_000`. `protocol_fee_rate` e `fund_fee_rate` subdividem a **taxa de negociação**. `creator_fee_rate` é independente: aplica-se ao volume do swap e nunca reduz as partes da taxa de negociação.
+<span className="updiff">As taxas são alíquotas `u64` sobre um denominador de `1_000_000`. `protocol_fee_rate` e `fund_fee_rate` subdividem a **taxa de negociação**. `creator_fee_rate` é independente: aplica-se ao volume do swap e nunca reduz as partes da taxa de negociação.</span>
 
-Quando as duas taxas são cobradas da entrada, o programa arredonda a dedução combinada uma única vez e depois a divide de acordo com as alíquotas:
+<span className="updiff">Quando as duas taxas são cobradas da entrada, o programa arredonda a dedução combinada uma única vez e depois a divide de acordo com as alíquotas:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-Quando `creator_fee_on` seleciona o token de saída, apenas a taxa de negociação é deduzida da entrada. A taxa do criador passa a ser `ceil(Δy · creator_fee_rate / 1_000_000)`, deduzida da saída da curva. Veja [`products/cpmm/fees`](/docs/i18n/pt/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">Quando `creator_fee_on` seleciona o token de saída, apenas a taxa de negociação é deduzida da entrada. A taxa do criador passa a ser `ceil(Δy · creator_fee_rate / 1_000_000)`, deduzida da saída da curva. Veja [`products/cpmm/fees`](/docs/i18n/pt/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-Os três buckets que não são de LP se acumulam separadamente e ficam fora das reservas usadas no invariante. Quando as taxas do criador são coletadas, uma parte configurável do protocolo passa do bucket do criador para o bucket do protocolo; apenas o restante vai para o criador.
+<span className="updiff">Os três buckets que não são de LP se acumulam separadamente e ficam fora das reservas usadas no invariante. Quando as taxas do criador são coletadas, uma parte configurável do protocolo passa do bucket do criador para o bucket do protocolo; apenas o restante vai para o criador.</span>
 
 ### Convenção AMM v4
 
-A taxa bruta de swap usa `swap_fee_numerator / swap_fee_denominator`, normalmente `25 / 10_000`:
+<span className="updiff">A taxa bruta de swap usa `swap_fee_numerator / swap_fee_denominator`, normalmente `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-O programa **não** calcula `pnl_numerator / pnl_denominator × gross_fee` a cada swap. A taxa inteira fica inicialmente nas reservas e eleva `k`. Depois, `calc_take_pnl` mede o crescimento em relação à base `TargetOrders`, deriva os valores de PnL de cada lado de token e aplica `pnl_numerator / pnl_denominator` a esse crescimento. Com os valores padrão, essa fração é `12 / 100`; os 0,03% do volume frequentemente citados são um equivalente econômico da taxa, não uma dedução exata por swap. O arredondamento inteiro altera o resultado, e o programa só registra PnL quando os valores dos dois lados de token são diferentes de zero.
+<span className="updiff">O programa **não** calcula `pnl_numerator / pnl_denominator × gross_fee` a cada swap. A taxa inteira fica inicialmente nas reservas e eleva `k`. Depois, `calc_take_pnl` mede o crescimento em relação à base `TargetOrders`, deriva os valores de PnL de cada lado de token e aplica `pnl_numerator / pnl_denominator` a esse crescimento. Com os valores padrão, essa fração é `12 / 100`; os 0,03% do volume frequentemente citados são um equivalente econômico da taxa, não uma dedução exata por swap. O arredondamento inteiro altera o resultado, e o programa só registra PnL quando os valores dos dois lados de token são diferentes de zero.</span>
 
-O PnL registrado se acumula em `state_data.need_take_pnl_*` e fica fora das reservas. Os LPs retêm o restante do crescimento. Veja [`products/amm-v4/math`](/docs/i18n/pt/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">O PnL registrado se acumula em `state_data.need_take_pnl_*` e fica fora das reservas. Os LPs retêm o restante do crescimento. Veja [`products/amm-v4/math`](/docs/i18n/pt/products/amm-v4/math#settlement-step-pnl).</span>
 
-Os dois programas excluem das reservas da curva as taxas registradas que não são de LP, mas diferem no momento da liquidação e na contabilidade.
+<span className="updiff">Os dois programas excluem das reservas da curva as taxas registradas que não são de LP, mas diferem no momento da liquidação e na contabilidade.</span>
 
 ## Regras de arredondamento
 

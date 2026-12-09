@@ -29,7 +29,10 @@ Das SDK gibt die Anzeige-Ansicht über `raydium.api.fetchFarmInfoById({ ids })` 
 
 v6 ist die aktuelle Version. Ihre Kontostruktur ist die allgemeinste.
 
-```rust programs/farm_v6/src/state/farm.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/farm_v6/src/state/farm.rs highlight={1}
 // (abridged)
 pub struct FarmState {
     pub state: u64,                // bitfield: 0 = live, 1 = paused, ...

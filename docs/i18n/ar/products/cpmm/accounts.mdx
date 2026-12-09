@@ -129,7 +129,10 @@ export function deriveCpmmAccounts(
 
 ### `PoolState`
 
-```rust programs/cp-swap/src/states/pool.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/cp-swap/src/states/pool.rs highlight={3}
 pub struct PoolState {
     pub amm_config: Pubkey,               // binds this pool to an AmmConfig
     pub pool_creator: Pubkey,             // creator-fee recipient; normally the initialize signer
@@ -177,8 +180,8 @@ pub struct PoolState {
 - **`status`** — قناع بت يتحكم في ما إذا كان `Swap`، `Deposit`، `Withdraw` مسموحًا. يتم تحديثه بواسطة المسؤول عبر `UpdatePoolStatus`. يتحقق SDK من هذا قبل بناء معاملة؛ إذا كنت تقوم بـ CPI مباشرة، تحقق منه بنفسك.
 - **`token0_program` / `token1_program`** — برنامج الرمز المراد CPI عليه لكل خزينة. يمكن أن يكون أحدهما SPL Token الكلاسيكي والآخر Token-2022؛ هما مستقلان.
 - **`open_time`** — طابع زمني Unix. تفشل المبادلات قبل هذا الوقت. يُسمح بالودائع قبل `open_time` حتى يمكن بذر المجمع.
-- **`pool_creator`** — مستلم رسم المنشئ. تسجّل `Initialize` و`InitializeV2` الموقّع بصفته المنشئ. وتسجّل `InitializeWithPermission` حساب المنشئ المُمرَّر إليها بشكل منفصل. دفع رسم المعاملة لا يغيّر هذا الحقل ولا يعيد توجيه رسوم المنشئ.
-- **`creator_fee_on` / `enable_creator_fee`** — يحددان معًا ما إذا كان رسم المنشئ الاختياري مفعّلًا وأي رمز يستخدم. تؤدي `enable_creator_fee == false` إلى تعطيل مسار رسم المنشئ بالكامل. عند التفعيل، يأخذ `BothToken` (`0`) الرسم من الرمز الذي يمثل مُدخل المبادلة. يستخدم `OnlyToken0` (`1`) الرمز token0 دائمًا: من المُدخل في مبادلات `token_0 → token_1` ومن المُخرج في مبادلات `token_1 → token_0`. ويفعل `OnlyToken1` (`2`) العكس. يُضبط عند إنشاء المجمع: تخزّنه `Initialize` معطّلًا دائمًا، وتخزّن `InitializeV2` اختيار المنشئ (أُضيفت في 2026-10-30)، وتخزّنه `InitializeWithPermission` مفعّلًا دائمًا مع قيمة `creator_fee_on` الخاصة بالمستدعي. لا يمكن تغييره لاحقًا.
+- <span className="updiff">**`pool_creator`** — مستلم رسم المنشئ. تسجّل `Initialize` و`InitializeV2` الموقّع بصفته المنشئ. وتسجّل `InitializeWithPermission` حساب المنشئ المُمرَّر إليها بشكل منفصل. دفع رسم المعاملة لا يغيّر هذا الحقل ولا يعيد توجيه رسوم المنشئ.</span>
+- <span className="updiff">**`creator_fee_on` / `enable_creator_fee`** — يحددان معًا ما إذا كان رسم المنشئ الاختياري مفعّلًا وأي رمز يستخدم. تؤدي `enable_creator_fee == false` إلى تعطيل مسار رسم المنشئ بالكامل. عند التفعيل، يأخذ `BothToken` (`0`) الرسم من الرمز الذي يمثل مُدخل المبادلة. يستخدم `OnlyToken0` (`1`) الرمز token0 دائمًا: من المُدخل في مبادلات `token_0 → token_1` ومن المُخرج في مبادلات `token_1 → token_0`. ويفعل `OnlyToken1` (`2`) العكس. يُضبط عند إنشاء المجمع: تخزّنه `Initialize` معطّلًا دائمًا، وتخزّن `InitializeV2` اختيار المنشئ (أُضيفت في 2026-10-30)، وتخزّنه `InitializeWithPermission` مفعّلًا دائمًا مع قيمة `creator_fee_on` الخاصة بالمستدعي. لا يمكن تغييره لاحقًا.</span>
 - **`creator_fees_token_{0,1}`** — رسوم المنشئ المتراكمة، يتم كنسها بواسطة `CollectCreatorFee` أو `CollectCreatorFeePermissionless`. كلا المسارين يصفران العدادات الكاملة، لكن منذ ترقية creator-fee-share في 2026-09-19 فقط جزء من الرصيد يترك المجمع: يتم **إضافة** حصة البروتوكول إلى `protocol_fees_token_{0,1}` والباقي يتم تحويله إلى المنشئ. يصلح المسار بدون إذن المستقبلات إلى ATAs القانونية لـ `pool_creator`. لم يتغير `PoolState` نفسه — لا يوجد عداد منفصل للمبلغ المشترك.
 
 ### `AmmConfig`
@@ -226,6 +229,9 @@ pub struct Permission {
 ### `CreatorFeeShare`
 
 حساب اختياري يتجاوز حصة البروتوكول من رسوم المنشئ لزوج `(pool creator, AmmConfig)` واحد. تمت إضافته بواسطة ترقية creator-fee-share في 2026-09-19.
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 pub const CREATOR_FEE_SHARE_SEED: &str = "creator_fee_share";

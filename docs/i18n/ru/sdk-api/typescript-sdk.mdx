@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 полный цикл — устано�
 </Info>
 
 <Info>
-  **Баннер версии.** На этой странице документируется `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, версия, которую используют все примеры кода на этом сайте. SDK находится в статусе pre-1.0, и поверхность типов менялась между релизами — зафиксируйте вашу версию.
+  <span className="updiff">**Баннер версии.** На этой странице документируется `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, версия, которую используют все примеры кода на этом сайте. SDK находится в статусе pre-1.0, и поверхность типов менялась между релизами — зафиксируйте вашу версию.</span>
 
-  Закреплённая версия обновлена с `0.2.87-alpha` 2026-12-07. Репозиторий [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) устанавливает `0.2.87-alpha` в коммите, который используют обновлённые примеры создания пулов. В последний раз демо **запускались** на `0.2.42-alpha` (2026-04). Сигнатуры публичных билдеров повторно проверены по опубликованному пакету `0.2.88-alpha` 2026-12-07. Любое расхождение считайте ошибкой документации и [создайте issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  <span className="updiff">Закреплённая версия обновлена с `0.2.87-alpha` 2026-12-07. Репозиторий [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) устанавливает `0.2.87-alpha` в коммите, который используют обновлённые примеры создания пулов. В последний раз демо **запускались** на `0.2.42-alpha` (2026-04). Сигнатуры публичных билдеров повторно проверены по опубликованному пакету `0.2.88-alpha` 2026-12-07. Любое расхождение считайте ошибкой документации и [создайте issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).</span>
 </Info>
 
 ## Установка
@@ -51,7 +51,7 @@ const raydium = await Raydium.load({
 
 После загрузки объект `raydium` предоставляет десять модульных фасадов плюс клиент API:
 
-```ts
+```ts highlight={1-4}
 raydium.cpmm       // CPMM pools: createPool with optional creatorFeeOn / InitializeV2,
                    //             addLiquidity, withdrawLiquidity, swap, ...
 raydium.clmm       // CLMM pools: createPool, customizable pool and V2 builders,
@@ -109,13 +109,13 @@ const { execute, builder, transaction, instructionTypes, signers, extInfo } =
 
 Почти каждый построитель внутри загружает состояние в цепи: информацию о пуле (для котировок), владение программой токена (для маршрутизации Token-2022 vs SPL), освобождение от аренды аккаунта (для создания ATA) и т. д. SDK агрессивно кэширует, но первый вызов для нового пула включает RPC round-trips. Держите долгоживущий экземпляр `raydium`, чтобы избежать повторной загрузки.
 
-## Настраиваемые пулы и лимитные ордера CLMM
+## <span className="updiff">Настраиваемые пулы и лимитные ордера CLMM</span>
 
-Фасад CLMM предоставляет динамические комиссии, одностороннюю комиссию и лимитные ордера:
+<span className="updiff">Фасад CLMM предоставляет динамические комиссии, одностороннюю комиссию и лимитные ордера:</span>
 
-- **`raydium.clmm.createCustomizablePool`** — создаёт канонический настраиваемый пул и принимает `collectFeeOnMint` и `dynamicFeeConfig`. Минт для взимания комиссии должен быть одним из минтов пула; если его опустить, комиссия берётся со входа свопа. Старый параметр `collectFeeOn` устарел и отклоняется.
-- **`raydium.clmm.createCustomizablePoolV2`** — создаёт дополнительный пул на PDA с ненулевым `seed_index`. SDK проверяет первые 100 seed index и выбирает первый свободный. Принимает те же параметры `collectFeeOnMint` и `dynamicFeeConfig`. Если нужен исходный PDA пула, используйте канонический метод.
-- **Динамические комиссии** — включаются передачей `dynamicFeeConfig`. Отдельного флага `enableDynamicFee` или параметра `dynamicFeeConfigId` нет. Классический `createPool` по-прежнему подходит для пулов с комиссией по умолчанию.
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** — создаёт канонический настраиваемый пул и принимает `collectFeeOnMint` и `dynamicFeeConfig`. Минт для взимания комиссии должен быть одним из минтов пула; если его опустить, комиссия берётся со входа свопа. Старый параметр `collectFeeOn` устарел и отклоняется.</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** — создаёт дополнительный пул на PDA с ненулевым `seed_index`. SDK проверяет первые 100 seed index и выбирает первый свободный. Принимает те же параметры `collectFeeOnMint` и `dynamicFeeConfig`. Если нужен исходный PDA пула, используйте канонический метод.</span>
+- <span className="updiff">**Динамические комиссии** — включаются передачей `dynamicFeeConfig`. Отдельного флага `enableDynamicFee` или параметра `dynamicFeeConfigId` нет. Классический `createPool` по-прежнему подходит для пулов с комиссией по умолчанию.</span>
 - **`raydium.clmm.openLimitOrder`** — открыть лимитный ордер на одном тике. Принимает `poolInfo`, `baseIn` (направление), `orderTick`, `amount`, а также опционально `tickArrayBitmap`, `noneIndex`, `ownerInfo`. Используйте экспортируемый помощник `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` для квантования тика.
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — отрегулировать незаполненную часть существующего ордера. Оба принимают `{ poolInfo, limitOrder, amount }`; `decreaseLimitOrder` добавляет опциональный `slippage`. Уменьшение откатывается на полностью заполненном ордере с `InvalidOrderPhase`.
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — собрать заполненный выход в ATA владельца. `settleLimitOrder` принимает только `{ limitOrder }` — без `poolInfo`. Вызвать может либо владелец ордера, либо хранитель `limit_order_admin` программы.
@@ -144,7 +144,7 @@ const { execute, builder, transaction, instructionTypes, signers, extInfo } =
 
 SDK не добавляет цены за вычислительные единицы по умолчанию. В периоды высокого объёма (запуски новых пулов, события мем-монет) это означает, что ваша транзакция конкурирует со многими другими и может не попасть. Предоставьте явный `computeBudgetConfig`:
 
-```ts
+```ts highlight={5}
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in

@@ -10,7 +10,7 @@ description: "TypeScript 예제로 CLMM 풀 생성, 원하는 가격 범위에 �
 </Info>
 
 <Info>
-  **버전 안내.** 모든 TypeScript 데모는 Solana mainnet-beta의 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`를 대상으로 합니다. 마지막 실행은 `0.2.42-alpha`(2026-04)에서 이루어졌고, 호출 시그니처는 2026-11-26에 게시된 `0.2.87-alpha` 패키지 기준으로 다시 확인했습니다. 마지막의 Rust CPI 스켈레톤은 `master`의 `raydium-clmm`, Anchor `1.0.2`를 대상으로 하며, CPMM 페이지와 같은 버전이므로 두 코드를 한 크레이트에 함께 둘 수 있습니다. 프로그램 ID는 SDK를 통해 [`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses)에서 가져옵니다.
+  <span className="updiff">**버전 안내.** 모든 TypeScript 데모는 Solana mainnet-beta의 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`를 대상으로 합니다. 마지막 실행은 `0.2.42-alpha`(2026-04)에서 이루어졌고, 호출 시그니처는 2026-11-26에 게시된 `0.2.87-alpha` 패키지 기준으로 다시 확인했습니다. 마지막의 Rust CPI 스켈레톤은 `master`의 `raydium-clmm`, Anchor `1.0.2`를 대상으로 하며, CPMM 페이지와 같은 버전이므로 두 코드를 한 크레이트에 함께 둘 수 있습니다. 프로그램 ID는 SDK를 통해 [`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses)에서 가져옵니다.</span>
 </Info>
 
 ## 설정
@@ -208,7 +208,7 @@ await execute({ sendAndConfirm: true });
 
 Anchor 클라이언트를 직접 사용한다면 선언된 계정은 그대로 두고 풀 계정을 추가합니다.
 
-CLMM 프로그램: [reference/program-addresses](/docs/en/reference/program-addresses) 참조; 소스 `ecb1577`; Solana `mainnet-beta`; 2026-08-13에 마지막으로 확인됨.
+<span className="updiff">CLMM 프로그램: [reference/program-addresses](/docs/en/reference/program-addresses) 참조; 소스 `ecb1577`; Solana `mainnet-beta`; 2026-08-13에 마지막으로 확인됨.</span>
 
 ```ts
 await program.methods
@@ -315,11 +315,11 @@ await execute({ sendAndConfirm: true });
 
 ## 커스터마이즈 가능한 CLMM 풀 생성
 
-커스터마이즈 가능한 풀 빌더는 동적 수수료와 단방향 수수료 징수를 제공합니다. `(config, mint0, mint1)` 조합의 표준 풀에는 `createCustomizablePool`을 사용하세요. PDA에 0이 아닌 `seed_index`가 포함된 추가 풀에는 `createCustomizablePoolV2`를 사용하세요.
+<span className="updiff">커스터마이즈 가능한 풀 빌더는 동적 수수료와 단방향 수수료 징수를 제공합니다. `(config, mint0, mint1)` 조합의 표준 풀에는 `createCustomizablePool`을 사용하세요. PDA에 0이 아닌 `seed_index`가 포함된 추가 풀에는 `createCustomizablePoolV2`를 사용하세요.</span>
 
-이 예제는 업데이트된 데모와 같으며 추가 V2 풀을 생성합니다.
+<span className="updiff">이 예제는 업데이트된 데모와 같으며 추가 V2 풀을 생성합니다.</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -340,15 +340,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint`는 풀의 두 민트 중 하나여야 합니다. SDK는 민트를 정렬하고 선택을 온체인 `Token0Only` 또는 `Token1Only` 모드에 매핑합니다. 생략하면 `FromInput`을 사용합니다. 이전 SDK 매개변수 `collectFeeOn`은 더 이상 사용되지 않으며 거부됩니다. 온체인 `CollectFeeOn` 열거형은 그대로 존재합니다.
+<span className="updiff">`collectFeeOnMint`는 풀의 두 민트 중 하나여야 합니다. SDK는 민트를 정렬하고 선택을 온체인 `Token0Only` 또는 `Token1Only` 모드에 매핑합니다. 생략하면 `FromInput`을 사용합니다. 이전 SDK 매개변수 `collectFeeOn`은 더 이상 사용되지 않으며 거부됩니다. 온체인 `CollectFeeOn` 열거형은 그대로 존재합니다.</span>
 
 <Warning>
-  **V2는 수수료 매개변수만이 아니라 풀 주소 도출 방식 자체를 바꿉니다.** SDK는 0이 아닌 처음 100개의 seed index를 확인하고 처음으로 사용 가능한 값을 선택합니다. 표준 풀을 만들려면 V2를 사용하지 마세요. 그 경우에는 같은 `collectFeeOnMint`와 `dynamicFeeConfig` 매개변수로 `createCustomizablePool`을 호출하세요.
+  <span className="updiff">**V2는 수수료 매개변수만이 아니라 풀 주소 도출 방식 자체를 바꿉니다.** SDK는 0이 아닌 처음 100개의 seed index를 확인하고 처음으로 사용 가능한 값을 선택합니다. 표준 풀을 만들려면 V2를 사용하지 마세요. 그 경우에는 같은 `collectFeeOnMint`와 `dynamicFeeConfig` 매개변수로 `createCustomizablePool`을 호출하세요.</span>
 
-  `enableDynamicFee`, `dynamicFeeConfigId`, `startTime` 매개변수는 없습니다. **`dynamicFeeConfig`를 전달하면 동적 수수료가 활성화됩니다.** 생략하면 고정 수수료 풀이 됩니다.
+  <span className="updiff">`enableDynamicFee`, `dynamicFeeConfigId`, `startTime` 매개변수는 없습니다. **`dynamicFeeConfig`를 전달하면 동적 수수료가 활성화됩니다.** 생략하면 고정 수수료 풀이 됩니다.</span>
 </Warning>
 
-일반 `createPool`은 기본 수수료 풀에 계속 사용할 수 있습니다. 온체인 `CreateCustomizablePool`과 `CreateCustomizablePoolV2`의 서로 다른 계정 목록은 [`products/clmm/instructions`](/docs/i18n/ko/products/clmm/instructions)를 참고하세요.
+<span className="updiff">일반 `createPool`은 기본 수수료 풀에 계속 사용할 수 있습니다. 온체인 `CreateCustomizablePool`과 `CreateCustomizablePoolV2`의 서로 다른 계정 목록은 [`products/clmm/instructions`](/docs/i18n/ko/products/clmm/instructions)를 참고하세요.</span>
 
 ## 지정가 주문
 

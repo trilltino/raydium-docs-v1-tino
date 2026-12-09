@@ -2,9 +2,11 @@
 title: "How creator fees work"
 description: "How LaunchLab creator fees accrue on the bonding curve and after CPMM migration, separately from platform-owned Fee Keys and referral fees."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
-  Creator fees have two separate phases. Locked-LP Fee Keys are a third mechanism. Before the 2026-08-17 upgrade, the creator scale produced a creator Fee Key. Migrations executed after the upgrade assign that locked-LP share to the platform.
+  <span className="updiff">Creator fees have two separate phases. Locked-LP Fee Keys are a third mechanism. Before the 2026-08-17 upgrade, the creator scale produced a creator Fee Key. Migrations executed after the upgrade assign that locked-LP share to the platform.</span>
 </Info>
 
 <Warning>
@@ -15,21 +17,21 @@ description: "How LaunchLab creator fees accrue on the bonding curve and after C
 
 While your token trades on the bonding curve, the platform can charge a creator-fee component on buys and sells.
 
-- The fee accrues in the quote token, usually SOL.
-- `PlatformConfig.creator_fee_rate` sets the rate.
-- The creator-fee vault is keyed by **creator and quote mint**. The same creator reuses that vault across launches sharing the quote mint.
-- The creator claims it from the Portfolio page.
-- Migration stops new bonding-curve accrual. Any existing balance remains claimable.
+- <span className="updiff">The fee accrues in the quote token, usually SOL.</span>
+- <span className="updiff">`PlatformConfig.creator_fee_rate` sets the rate.</span>
+- <span className="updiff">The creator-fee vault is keyed by **creator and quote mint**. The same creator reuses that vault across launches sharing the quote mint.</span>
+- <span className="updiff">The creator claims it from the Portfolio page.</span>
+- <span className="updiff">Migration stops new bonding-curve accrual. Any existing balance remains claimable.</span>
 
 ## Phase 2: CPMM creator fees
 
-Every newly initialized launch migrates to CPMM. CPMM creator fees accrue only when the selected `AmmConfig` has a non-zero creator-fee rate.
+<span className="updiff">Every newly initialized launch migrates to CPMM. CPMM creator fees accrue only when the selected `AmmConfig` has a non-zero creator-fee rate.</span>
 
-By default, the launch creator becomes the CPMM pool creator. A platform can instead set `platformCpCreator`, in which case that address receives the CPMM creator-fee rights.
+<span className="updiff">By default, the launch creator becomes the CPMM pool creator. A platform can instead set `platformCpCreator`, in which case that address receives the CPMM creator-fee rights.</span>
 
-The recorded CPMM creator can use creator-signed collection. Another payer can trigger permissionless collection, but CPMM fixes the creator's destinations to its canonical associated token accounts.
+<span className="updiff">The recorded CPMM creator can use creator-signed collection. Another payer can trigger permissionless collection, but CPMM fixes the creator's destinations to its canonical associated token accounts.</span>
 
-At collection, the protocol keeps its configured share of the accrued creator fee, and the recorded creator receives the rest.
+<span className="updiff">At collection, the protocol keeps its configured share of the accrued creator fee, and the recorded creator receives the rest.</span>
 
 ## What happens to LP tokens
 
@@ -40,11 +42,11 @@ platform locked LP = platformScale + creatorScale
 burned LP          = burnScale
 ```
 
-If the locked share is nonzero, one Fee Key NFT goes to the platform's configured lock-NFT wallet. This NFT controls LP-fee harvesting; CPMM creator-fee collection stays with the pool's recorded creator. Creator Fee Keys from migrations completed before the upgrade remain with their existing holders.
+<span className="updiff">If the locked share is nonzero, one Fee Key NFT goes to the platform's configured lock-NFT wallet. This NFT controls LP-fee harvesting; CPMM creator-fee collection stays with the pool's recorded creator. Creator Fee Keys from migrations completed before the upgrade remain with their existing holders.</span>
 
 ## Fee flow summary
 
-```text
+```text highlight={2-3,5-7,10-12,14-15}
 Bonding curve
   creator fee → vault keyed by (launch creator, quote mint)
               → ClaimCreatorFee
@@ -64,15 +66,15 @@ Locked LP
 
 ## Before you launch
 
-- Check the bonding-curve `creator_fee_rate` and the creator/quote-mint vault path.
-- Check whether `platformCpCreator` replaces you as the CPMM creator-of-record.
-- Check the CPMM config's creator-fee rate, fee-on setting, and creator-fee share rate.
+- <span className="updiff">Check the bonding-curve `creator_fee_rate` and the creator/quote-mint vault path.</span>
+- <span className="updiff">Check whether `platformCpCreator` replaces you as the CPMM creator-of-record.</span>
+- <span className="updiff">Check the CPMM config's creator-fee rate, fee-on setting, and creator-fee share rate.</span>
 - For migrations executed after the upgrade, do not treat `creatorScale` as a promised creator Fee Key allocation. For earlier migrations, verify the existing Fee Key record.
-- Keep referrals separate. `shareFeeRate` pays a trade referrer's quote-token ATA directly.
+- <span className="updiff">Keep referrals separate. `shareFeeRate` pays a trade referrer's quote-token ATA directly.</span>
 
 ## Pointers
 
 - [LaunchLab creator fees](/docs/en/products/launchlab/creator-fees) — technical reference.
 - [LP fee distribution](/docs/en/products/launchlab/tips-and-gotchas/lp-fee-distribution) — effective scale calculation.
-- [CPMM fees](/docs/en/products/cpmm/fees) covers the post-migration fee counters and collection.
+- <span className="updiff">[CPMM fees](/docs/en/products/cpmm/fees) covers the post-migration fee counters and collection.</span>
 - [LaunchLab platforms](/docs/en/user-flows/launchlab-platforms) — platform settings to review.

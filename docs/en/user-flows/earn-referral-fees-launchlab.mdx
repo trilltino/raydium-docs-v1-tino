@@ -2,9 +2,11 @@
 title: "Earn referral fees (LaunchLab)"
 description: "Share a LaunchLab token page with your wallet as the referrer and receive referral fees on attributed curve trades."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
-  LaunchLab referrals are separate from [Raydium Swap referrals and Blinks](/docs/en/user-flows/referrals-and-blinks). The Raydium LaunchLab UI uses a **1%** referral rate.
+  <span className="updiff">LaunchLab referrals are separate from [Raydium Swap referrals and Blinks](/docs/en/user-flows/referrals-and-blinks). The Raydium LaunchLab UI uses a **1%** referral rate.</span>
 </Info>
 
 <Warning>
@@ -13,46 +15,46 @@ description: "Share a LaunchLab token page with your wallet as the referrer and 
 
 ## How it works
 
-Any wallet holder can act as a referrer. When a trade carries your wallet as its referral recipient, the referral component is paid in the launch's quote token as part of that confirmed trade transaction.
+<span className="updiff">Any wallet holder can act as a referrer. When a trade carries your wallet as its referral recipient, the referral component is paid in the launch's quote token as part of that confirmed trade transaction.</span>
 
-On the Raydium LaunchLab UI:
+<span className="updiff">On the Raydium LaunchLab UI:</span>
 
-- The referral rate is **1%** of the applicable trade amount.
-- Buys and sells on the bonding curve can carry the referral.
-- Payment goes directly to your quote-token associated token account.
+- <span className="updiff">The referral rate is **1%** of the applicable trade amount.</span>
+- <span className="updiff">Buys and sells on the bonding curve can carry the referral.</span>
+- <span className="updiff">Payment goes directly to your quote-token associated token account.</span>
 
-## Link and attribution scope
+## <span className="updiff">Link and attribution scope</span>
 
-The Raydium UI uses the `lreferrer` URL/query parameter to carry the referrer address. If a recipient opens another token and that parameter survives in the trade URL or application state, the later trade can remain attributed to you. Only trades that carry your `lreferrer` value pay you.
+<span className="updiff">The Raydium UI uses the `lreferrer` URL/query parameter to carry the referrer address. If a recipient opens another token and that parameter survives in the trade URL or application state, the later trade can remain attributed to you. Only trades that carry your `lreferrer` value pay you.</span>
 
 ## Generating your referral link
 
 1. Connect your wallet on [raydium.io/launchpad](https://raydium.io/launchpad).
 2. Navigate to any LaunchLab token's detail page.
-3. Click **Share** on the token page.
-4. Copy the generated link and verify that it contains your wallet address in `lreferrer`.
-5. Share the link with your audience.
+3. <span className="updiff">Click **Share** on the token page.</span>
+4. <span className="updiff">Copy the generated link and verify that it contains your wallet address in `lreferrer`.</span>
+5. <span className="updiff">Share the link with your audience.</span>
 
 <Note>
-  Connect the wallet that should receive the fees before creating the link. Anyone inspecting the link can identify the referral address.
+  <span className="updiff">Connect the wallet that should receive the fees before creating the link. Anyone inspecting the link can identify the referral address.</span>
 </Note>
 
 ## What you earn
 
-| Scenario | Referral fee |
+| Scenario | <span className="updiff">Referral fee</span> |
 |---|---|
-| Attributed buy of the linked token | 1% of the applicable trade amount |
-| Attributed sell of the linked token | 1% of the applicable trade amount |
-| Attributed trade of another LaunchLab token | 1% only if your `lreferrer` value remains attached to that trade |
-| Trade without your referral parameter | No referral payment to you |
+| <span className="updiff">Attributed buy of the linked token</span> | <span className="updiff">1% of the applicable trade amount</span> |
+| <span className="updiff">Attributed sell of the linked token</span> | <span className="updiff">1% of the applicable trade amount</span> |
+| <span className="updiff">Attributed trade of another LaunchLab token</span> | <span className="updiff">1% only if your `lreferrer` value remains attached to that trade</span> |
+| <span className="updiff">Trade without your referral parameter</span> | <span className="updiff">No referral payment to you</span> |
 
-Other integrations can set a different rate, up to the selected config's maximum share rate.
+<span className="updiff">Other integrations can set a different rate, up to the selected config's maximum share rate.</span>
 
-For the SDK parameters and remaining accounts, see [LaunchLab code demos](/docs/en/products/launchlab/code-demos) and [LaunchLab instructions](/docs/en/products/launchlab/instructions).
+<span className="updiff">For the SDK parameters and remaining accounts, see [LaunchLab code demos](/docs/en/products/launchlab/code-demos) and [LaunchLab instructions](/docs/en/products/launchlab/instructions).</span>
 
 ## Pointers
 
-- [Referrals & Blinks](/docs/en/user-flows/referrals-and-blinks) covers the separate Raydium Swap referral flow.
-- [LaunchLab overview](/docs/en/user-flows/launchlab-overview) explains how LaunchLab trading and migration work.
-- [Buying a LaunchLab token](/docs/en/user-flows/buying-a-launchlab-token) describes the trades you refer.
-- [How creator fees work](/docs/en/user-flows/how-creator-fees-work) explains creator fees, which are separate from referrals.
+- <span className="updiff">[Referrals & Blinks](/docs/en/user-flows/referrals-and-blinks) covers the separate Raydium Swap referral flow.</span>
+- <span className="updiff">[LaunchLab overview](/docs/en/user-flows/launchlab-overview) explains how LaunchLab trading and migration work.</span>
+- <span className="updiff">[Buying a LaunchLab token](/docs/en/user-flows/buying-a-launchlab-token) describes the trades you refer.</span>
+- <span className="updiff">[How creator fees work](/docs/en/user-flows/how-creator-fees-work) explains creator fees, which are separate from referrals.</span>

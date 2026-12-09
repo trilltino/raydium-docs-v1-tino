@@ -41,7 +41,10 @@ Danh sách tài khoản hoạt động hiện nay hoàn toàn ở phía pool:
 
 Tài khoản trạng thái gốc. Bố cục gần như giống hệt AMM v4 — các tham số pool, số thập phân, phí, tham chiếu vault/mint — với một bổ sung: trường `model_data_key` trỏ đến bảng tra cứu.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ Các trường quan trọng đối với người tích hợp:
 ## `ModelDataInfo`
 
 Bảng tra cứu. Một mảng thưa lớn các điểm giá/số lượng.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

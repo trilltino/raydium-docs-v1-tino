@@ -2,6 +2,8 @@
 title: "Infrastruktur bersama"
 description: "Primitif yang dipakai bersama oleh semua program Raydium — PDA otoritas, akun AmmConfig, pembukuan biaya perdagangan dan biaya kreator CPMM, akun observasi, dan REST API publik — didefinisikan sekali di sini agar bab tiap produk dapat merujuk kembali."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
   **Halaman ini diterjemahkan secara otomatis oleh AI. Versi bahasa Inggris adalah acuan resmi.**
@@ -17,7 +19,7 @@ description: "Primitif yang dipakai bersama oleh semua program Raydium — PDA o
 
 Tiga jenis berbagi berjalan melalui basis kode:
 
-- **Konvensi bersama.** Program-program memakai ulang pola derivasi PDA, akun konfigurasi, pembukuan biaya, dan akun observasi, tetapi setiap program menetapkan seed dan perilakunya sendiri. Nama field yang mirip tidak menjamin aturan penyelesaian yang sama.
+- <span className="updiff">**Konvensi bersama.** Program-program memakai ulang pola derivasi PDA, akun konfigurasi, pembukuan biaya, dan akun observasi, tetapi setiap program menetapkan seed dan perilakunya sendiri. Nama field yang mirip tidak menjamin aturan penyelesaian yang sama.</span>
 - **Berbagi akun.** Segelintir akun adalah *literal* catatan yang sama di banyak pool (PDA otoritas global di CPMM, akun AmmConfig).
 - **Berbagi off-chain.** Satu REST API dan satu SDK TypeScript melayani keempat program. Integrator berinteraksi dengan satu host HTTP dan satu paket NPM terlepas dari program mana yang akhirnya mereka panggil.
 
@@ -77,11 +79,11 @@ AMM v4 tidak memiliki `AmmConfig` — parameter biayanya per-pool, dikodekan ker
 
 Tabel lengkap siapa yang dapat mengubah apa ada di [`security/admin-and-multisig`](/docs/i18n/id/security/admin-and-multisig). Pembagian biaya yang menghadap pengguna saat ini ada di [`ray/protocol-fees`](/docs/i18n/id/ray/protocol-fees).
 
-## 3. Pembukuan biaya perdagangan dan biaya kreator
+## <span className="updiff">3. Pembukuan biaya perdagangan dan biaya kreator</span>
 
-CPMM dan CLMM membagi **biaya perdagangan** di antara LP, protokol, dan dana. CPMM juga dapat mengenakan biaya kreator opsional dengan tarif terpisah. Jangan memodelkan biaya kreator itu sebagai bagian keempat dari biaya perdagangan:
+<span className="updiff">CPMM dan CLMM membagi **biaya perdagangan** di antara LP, protokol, dan dana. CPMM juga dapat mengenakan biaya kreator opsional dengan tarif terpisah. Jangan memodelkan biaya kreator itu sebagai bagian keempat dari biaya perdagangan:</span>
 
-```
+``` highlight={1-4,6-9}
 CPMM / CLMM trade fee
   ├── LP share
   ├── Protocol share
@@ -95,17 +97,17 @@ CPMM creator fee (independent rate, when enabled)
 
 Secara mekanis:
 
-1. **Biaya perdagangan memakai `trade_fee_rate`.** Bagian LP tetap berada dalam pembukuan pool. CPMM mengambil biaya perdagangannya dari input swap. CLMM juga mendukung penarikan biaya satu sisi di tingkat pool, jadi periksa mode biaya produk sebelum mengasumsikan potongan hanya dari input.
-2. **Biaya kreator CPMM memakai `creator_fee_rate` secara independen.** Biaya ini tidak pernah mengurangi bagian LP, protokol, atau dana dari biaya perdagangan. `PoolState.creator_fee_on` menentukan apakah biaya kreator dipotong dari input atau output pada setiap swap. CLMM tidak memiliki bucket biaya kreator gaya CPMM ini.
-3. **Bagian non-LP terakumulasi di penghitung terpisah.** Bagian ini tetap berada di vault tetapi dikecualikan dari cadangan yang dipakai kurva sampai instruksi penarikan yang sesuai dijalankan.
-4. **Penarikan menentukan tujuan.** Jalur protokol dan dana memerlukan otoritas `AmmConfig` masing-masing. Penarikan kreator CPMM memerlukan tanda tangan kreator yang tercatat atau memakai jalur tanpa izin, yang dapat dipicu pembayar mana pun tetapi menetapkan tujuan kreator ke ATA kanonis kreator tersebut. Kedua jalur kreator menerapkan bagian protokol yang dikonfigurasi atas bucket kreator pada saat penarikan.
+1. <span className="updiff">**Biaya perdagangan memakai `trade_fee_rate`.** Bagian LP tetap berada dalam pembukuan pool. CPMM mengambil biaya perdagangannya dari input swap. CLMM juga mendukung penarikan biaya satu sisi di tingkat pool, jadi periksa mode biaya produk sebelum mengasumsikan potongan hanya dari input.</span>
+2. <span className="updiff">**Biaya kreator CPMM memakai `creator_fee_rate` secara independen.** Biaya ini tidak pernah mengurangi bagian LP, protokol, atau dana dari biaya perdagangan. `PoolState.creator_fee_on` menentukan apakah biaya kreator dipotong dari input atau output pada setiap swap. CLMM tidak memiliki bucket biaya kreator gaya CPMM ini.</span>
+3. <span className="updiff">**Bagian non-LP terakumulasi di penghitung terpisah.** Bagian ini tetap berada di vault tetapi dikecualikan dari cadangan yang dipakai kurva sampai instruksi penarikan yang sesuai dijalankan.</span>
+4. <span className="updiff">**Penarikan menentukan tujuan.** Jalur protokol dan dana memerlukan otoritas `AmmConfig` masing-masing. Penarikan kreator CPMM memerlukan tanda tangan kreator yang tercatat atau memakai jalur tanpa izin, yang dapat dipicu pembayar mana pun tetapi menetapkan tujuan kreator ke ATA kanonis kreator tersebut. Kedua jalur kreator menerapkan bagian protokol yang dikonfigurasi atas bucket kreator pada saat penarikan.</span>
 
 Beberapa pengamatan yang penting:
 
-- **Persentase pembagian biaya perdagangan berlaku untuk biaya perdagangan, bukan seluruh transaksi.** Biaya perdagangan 0,25% dengan bagian protokol 12% memberi protokol `0.25% × 12% = 0.03%` dari transaksi, sebelum memperhitungkan biaya kreator terpisah.
-- **Biaya kreator CPMM bersifat opsional per pool dan ditetapkan saat pembuatan.** Kelulusan LaunchLab dapat mengaktifkannya melalui `InitializeWithPermission`. Sejak 2026-10-30, kreator mana pun dapat mengaktifkan jalur ini melalui `InitializeV2`; SDK memilih instruksi tersebut saat `creatorFeeOn` ditetapkan. Tetap diperlukan `creator_fee_rate` bukan nol agar ada yang terakumulasi.
-- **AMM v4 memakai penyelesaian PnL tertunda.** Fraksi `pnl_numerator / pnl_denominator` miliknya berlaku untuk pertumbuhan yang dihitung oleh `calc_take_pnl`, bukan langsung untuk biaya setiap swap. AMM v4 tidak memiliki bucket dana maupun kreator.
-- **Dana vs protokol** — keduanya adalah tujuan treasury protokol, tetapi memiliki penanda tangan dan tujuan penggunaan yang berbeda. `protocol` secara historis mendanai operasional; `fund` adalah treasury jangka panjang.
+- <span className="updiff">**Persentase pembagian biaya perdagangan berlaku untuk biaya perdagangan, bukan seluruh transaksi.** Biaya perdagangan 0,25% dengan bagian protokol 12% memberi protokol `0.25% × 12% = 0.03%` dari transaksi, sebelum memperhitungkan biaya kreator terpisah.</span>
+- <span className="updiff">**Biaya kreator CPMM bersifat opsional per pool dan ditetapkan saat pembuatan.** Kelulusan LaunchLab dapat mengaktifkannya melalui `InitializeWithPermission`. Sejak 2026-10-30, kreator mana pun dapat mengaktifkan jalur ini melalui `InitializeV2`; SDK memilih instruksi tersebut saat `creatorFeeOn` ditetapkan. Tetap diperlukan `creator_fee_rate` bukan nol agar ada yang terakumulasi.</span>
+- <span className="updiff">**AMM v4 memakai penyelesaian PnL tertunda.** Fraksi `pnl_numerator / pnl_denominator` miliknya berlaku untuk pertumbuhan yang dihitung oleh `calc_take_pnl`, bukan langsung untuk biaya setiap swap. AMM v4 tidak memiliki bucket dana maupun kreator.</span>
+- <span className="updiff">**Dana vs protokol** — keduanya adalah tujuan treasury protokol, tetapi memiliki penanda tangan dan tujuan penggunaan yang berbeda. `protocol` secara historis mendanai operasional; `fund` adalah treasury jangka panjang.</span>
 
 Tingkat spesifik ada di [`reference/fee-comparison`](/docs/i18n/id/reference/fee-comparison) dan [`ray/protocol-fees`](/docs/i18n/id/ray/protocol-fees).
 

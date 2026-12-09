@@ -12,10 +12,10 @@ description: "API'den Stable AMM havuzunu tanımlama, Liquidity modülü aracıl
 <Info>
   **Sürüm bilgisi.**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`
+  - <span className="updiff">SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`</span>
   - Cluster: Solana `mainnet-beta`
   - Stable AMM program ID: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` (bkz. [`reference/program-addresses`](/docs/i18n/tr/reference/program-addresses))
-  - Son doğrulama: **2026-11-26** SDK `0.2.87-alpha` kaynağı ve `raydium-sdk-V2-demo` amm/trade örneklerine karşı
+  - <span className="updiff">Son doğrulama: **2026-11-26** SDK `0.2.87-alpha` kaynağı ve `raydium-sdk-V2-demo` amm/trade örneklerine karşı</span>
 
   SDK'nın `liquidity` modülü Stable AMM havuzlarını yerel olarak işler. Stable havuzlar `ApiV3PoolInfoStandardItem` üzerinde **`version: 5`** (veya `pooltype: "StablePool"`) olarak görünür; AMM v4 (`version: 4`) sabit-ürün havuzları için olduğu gibi aynı `addLiquidity` / `removeLiquidity` / swap yardımcıları bunlar için de çalışır — SDK varyantı algılar ve doğru talimatları otomatik olarak yayınlar. Off-chain stable-curve matematiği `src/raydium/liquidity/stable.ts` içinde yer alır.
 </Info>

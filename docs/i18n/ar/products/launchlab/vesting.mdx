@@ -37,6 +37,9 @@ description: "الرموز المقفولة، جدول الإفراج بفترة
 
 تعيش هذه القيم الثلاث على `PoolState.vesting_schedule` (struct `VestingSchedule`) بالإضافة إلى `start_time` على السلسلة، والذي يسجله البرنامج باسم `block_time + cliff_period` في لحظة انتهاء جمع التمويل بنجاح (عند استيفاء شروط التخرج لأول مرة).
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = LaunchLab program
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

@@ -41,7 +41,10 @@ description: "AmmInfo、ModelDataInfo、DataElement、Fees 和金庫配置。Sta
 
 根狀態帳戶。配置幾乎與 AMM v4 相同——池參數、小數位、費用、金庫/鑄幣參考——加上一個新增項：指向查詢表的 `model_data_key` 欄位。
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ pub struct OutPutData {
 ## `ModelDataInfo`
 
 查詢表。價格/數量點的大型稀疏陣列。
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

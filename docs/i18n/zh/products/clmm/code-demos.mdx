@@ -204,7 +204,7 @@ await execute({ sendAndConfirm: true });
 
 对于直接使用的 Anchor 客户端，请保持声明的账户不变，并追加池账户：
 
-CLMM 程序：见 [reference/program-addresses](/docs/en/reference/program-addresses)；源 `ecb1577`； Solana `mainnet-beta`；最后验证于 2026-08-13。
+<span className="updiff">CLMM 程序：见 [reference/program-addresses](/docs/en/reference/program-addresses)；源 `ecb1577`； Solana `mainnet-beta`；最后验证于 2026-08-13。</span>
 
 ```ts
 await program.methods
@@ -311,11 +311,11 @@ await execute({ sendAndConfirm: true });
 
 ## 创建可自定义的 CLMM 池
 
-可定制池构建器提供动态费和单边收费功能。使用 `createCustomizablePool` 为 `(config, mint0, mint1)` 三元组创建规范池。使用 `createCustomizablePoolV2` 创建一个额外的池，其 PDA 包含非零的 `seed_index`。
+<span className="updiff">可定制池构建器提供动态费和单边收费功能。使用 `createCustomizablePool` 为 `(config, mint0, mint1)` 三元组创建规范池。使用 `createCustomizablePoolV2` 创建一个额外的池，其 PDA 包含非零的 `seed_index`。</span>
 
-本示例与更新后的 demo 一致，会创建一个额外的 V2 池：
+<span className="updiff">本示例与更新后的 demo 一致，会创建一个额外的 V2 池：</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -336,15 +336,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint` 必须是池的两个铸币地址之一。SDK 会对铸币地址排序，并把你的选择映射到链上的 `Token0Only` 或 `Token1Only` 模式。省略它则使用 `FromInput`。旧的 `collectFeeOn` SDK 参数已弃用并会被拒绝；链上的 `CollectFeeOn` 枚举仍然存在。
+<span className="updiff">`collectFeeOnMint` 必须是池的两个铸币地址之一。SDK 会对铸币地址排序，并把你的选择映射到链上的 `Token0Only` 或 `Token1Only` 模式。省略它则使用 `FromInput`。旧的 `collectFeeOn` SDK 参数已弃用并会被拒绝；链上的 `CollectFeeOn` 枚举仍然存在。</span>
 
 <Warning>
-  **V2 改变的是池地址的推导方式，而不仅仅是费用参数。** SDK 会检查前 100 个非零 seed index，并选择第一个可用的。如果你打算创建规范池，请不要使用 V2。对于该路径，请使用相同的 `collectFeeOnMint` 和 `dynamicFeeConfig` 参数调用 `createCustomizablePool`。
+  <span className="updiff">**V2 改变的是池地址的推导方式，而不仅仅是费用参数。** SDK 会检查前 100 个非零 seed index，并选择第一个可用的。如果你打算创建规范池，请不要使用 V2。对于该路径，请使用相同的 `collectFeeOnMint` 和 `dynamicFeeConfig` 参数调用 `createCustomizablePool`。</span>
 
-  不存在 `enableDynamicFee`、`dynamicFeeConfigId` 或 `startTime` 参数。**传入 `dynamicFeeConfig` 即启用动态费。** 省略它则创建静态费率池。
+  <span className="updiff">不存在 `enableDynamicFee`、`dynamicFeeConfigId` 或 `startTime` 参数。**传入 `dynamicFeeConfig` 即启用动态费。** 省略它则创建静态费率池。</span>
 </Warning>
 
-普通的 `createPool` 仍可用于默认费率的池。关于链上 `CreateCustomizablePool` 和 `CreateCustomizablePoolV2` 各自的账户列表，请参见 [`products/clmm/instructions`](/docs/i18n/zh/products/clmm/instructions)。
+<span className="updiff">普通的 `createPool` 仍可用于默认费率的池。关于链上 `CreateCustomizablePool` 和 `CreateCustomizablePoolV2` 各自的账户列表，请参见 [`products/clmm/instructions`](/docs/i18n/zh/products/clmm/instructions)。</span>
 
 ## 限价单
 

@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 uçtan uca — kurulum, dört modül ar
 </Info>
 
 <Info>
-  **Sürüm notu.** Bu sayfa `@raydium-io/raydium-sdk-v2@0.2.88-alpha` sürümünü belgeler; bu, bu sitedeki tüm kod örneklerinin kullandığı sürümdür. SDK henüz 1.0'dan öncedir ve tür yüzeyi sürümler arasında değişmiştir — sürümünüzü sabitleyin.
+  <span className="updiff">**Sürüm notu.** Bu sayfa `@raydium-io/raydium-sdk-v2@0.2.88-alpha` sürümünü belgeler; bu, bu sitedeki tüm kod örneklerinin kullandığı sürümdür. SDK henüz 1.0'dan öncedir ve tür yüzeyi sürümler arasında değişmiştir — sürümünüzü sabitleyin.</span>
 
-  Sabitlenen sürüm 2026-12-07'de `0.2.87-alpha` sürümünden yükseltildi. [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) deposu, güncellenmiş havuz oluşturma örneklerinin kullandığı commit'te `0.2.87-alpha` sürümünü kurar. Demolar en son `0.2.42-alpha` (2026-04) ile **çalıştırıldı**. Herkese açık oluşturucu imzaları 2026-12-07'de yayımlanmış `0.2.88-alpha` paketine göre yeniden kontrol edildi. Herhangi bir uyumsuzluğu dokümantasyon hatası olarak değerlendirin ve [bir issue açın](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  <span className="updiff">Sabitlenen sürüm 2026-12-07'de `0.2.87-alpha` sürümünden yükseltildi. [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) deposu, güncellenmiş havuz oluşturma örneklerinin kullandığı commit'te `0.2.87-alpha` sürümünü kurar. Demolar en son `0.2.42-alpha` (2026-04) ile **çalıştırıldı**. Herkese açık oluşturucu imzaları 2026-12-07'de yayımlanmış `0.2.88-alpha` paketine göre yeniden kontrol edildi. Herhangi bir uyumsuzluğu dokümantasyon hatası olarak değerlendirin ve [bir issue açın](https://github.com/raydium-io/raydium-docs-v1/issues/new).</span>
 </Info>
 
 ## Kurulum
@@ -51,7 +51,7 @@ const raydium = await Raydium.load({
 
 Yüklendikten sonra, `raydium` nesnesi bir API istemcisinin yanı sıra on modül arayüzü ortaya çıkarır:
 
-```ts
+```ts highlight={1-4}
 raydium.cpmm       // CPMM pools: createPool with optional creatorFeeOn / InitializeV2,
                    //             addLiquidity, withdrawLiquidity, swap, ...
 raydium.clmm       // CLMM pools: createPool, customizable pool and V2 builders,
@@ -109,13 +109,13 @@ Döndürülen alanlar:
 
 Neredeyse her oluşturucu dahili olarak zincir üstü durumu getirir: havuz bilgisi (teklifler için), token programı sahipliği (Token-2022 vs SPL yönlendirmesi için), hesap kira muafiyeti (ATA oluşturma için), vb. SDK agresif bir şekilde önbelleğe alır ancak yeni bir havuz için ilk çağrı RPC gidiş-dönüşleri içerir. Yeniden getirmeyi önlemek için uzun ömürlü bir `raydium` örneği tutun.
 
-## CLMM özelleştirilebilir havuzlar ve limit emirler
+## <span className="updiff">CLMM özelleştirilebilir havuzlar ve limit emirler</span>
 
-CLMM cephesi dinamik ücret, tek taraflı ücret ve limit emir özelliklerini sunar:
+<span className="updiff">CLMM cephesi dinamik ücret, tek taraflı ücret ve limit emir özelliklerini sunar:</span>
 
-- **`raydium.clmm.createCustomizablePool`** — kanonik özelleştirilebilir havuzu oluşturur ve `collectFeeOnMint` ile `dynamicFeeConfig` kabul eder. Ücret tahsil mint'i havuzun mint'lerinden biri olmalıdır; swap girdisinden tahsil etmek için bunu atlayın. Eski `collectFeeOn` parametresi kullanımdan kaldırılmıştır ve reddedilir.
-- **`raydium.clmm.createCustomizablePoolV2`** — sıfırdan farklı `seed_index` içeren bir PDA'da ek bir havuz oluşturur. SDK ilk 100 seed index'i kontrol eder ve ilk uygun olanı seçer. Aynı `collectFeeOnMint` ve `dynamicFeeConfig` parametrelerini kabul eder. Orijinal havuz PDA'sına ihtiyacınız varsa bunun yerine kanonik yöntemi kullanın.
-- **Dinamik ücretler** — `dynamicFeeConfig` sağlandığında etkinleşir. Ayrı bir `enableDynamicFee` bayrağı veya `dynamicFeeConfigId` yoktur. Klasik `createPool`, varsayılan ücretli havuzlar için çalışmaya devam eder.
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** — kanonik özelleştirilebilir havuzu oluşturur ve `collectFeeOnMint` ile `dynamicFeeConfig` kabul eder. Ücret tahsil mint'i havuzun mint'lerinden biri olmalıdır; swap girdisinden tahsil etmek için bunu atlayın. Eski `collectFeeOn` parametresi kullanımdan kaldırılmıştır ve reddedilir.</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** — sıfırdan farklı `seed_index` içeren bir PDA'da ek bir havuz oluşturur. SDK ilk 100 seed index'i kontrol eder ve ilk uygun olanı seçer. Aynı `collectFeeOnMint` ve `dynamicFeeConfig` parametrelerini kabul eder. Orijinal havuz PDA'sına ihtiyacınız varsa bunun yerine kanonik yöntemi kullanın.</span>
+- <span className="updiff">**Dinamik ücretler** — `dynamicFeeConfig` sağlandığında etkinleşir. Ayrı bir `enableDynamicFee` bayrağı veya `dynamicFeeConfigId` yoktur. Klasik `createPool`, varsayılan ücretli havuzlar için çalışmaya devam eder.</span>
 - **`raydium.clmm.openLimitOrder`** — tek tick'lik bir limit emri açar. `poolInfo`, `baseIn` (yön), `orderTick`, `amount` ve isteğe bağlı olarak `tickArrayBitmap`, `noneIndex`, `ownerInfo` alır. Tick'i nicelemek için dışa aktarılan `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` yardımcısını kullanın.
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — mevcut bir emrin doldurulmamış kısmını ayarlar. Her ikisi de `{ poolInfo, limitOrder, amount }` alır; `decreaseLimitOrder` isteğe bağlı bir `slippage` ekler. Azaltma, tamamen doldurulmuş bir emirde `InvalidOrderPhase` ile geri döner.
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — doldurulmuş çıktıyı sahibinin ATA'sına süpürür. `settleLimitOrder` yalnızca `{ limitOrder }` alır — `poolInfo` almaz. Emrin sahibi veya programın `limit_order_admin` keeper'ı bunu çağırabilir.
@@ -144,7 +144,7 @@ Bir mint ile ilk etkileşimde, kullanıcının İlişkili Token Hesabı mevcut o
 
 SDK varsayılan olarak işlem birimi fiyatları eklemez. Yüksek hacimli pencereler sırasında (yeni havuz başlatmaları, meme-coin olayları) bu, işleminizin diğerleriyle rekabet ettiği ve iniş yapmayabileceği anlamına gelir. Açık bir `computeBudgetConfig` sağlayın:
 
-```ts
+```ts highlight={5}
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in

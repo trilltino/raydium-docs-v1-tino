@@ -26,12 +26,12 @@ Vesting for a launch is described by three numbers, recorded once at `Initialize
 | Field | Type | Meaning |
 |-------|------|---------|
 | `total_locked_amount` | `u64` | Sum of all base tokens locked across all beneficiaries (creator + platform). Must satisfy `total_locked_amount <= supply * max_lock_rate / 1_000_000` from the binding `GlobalConfig`. |
-| `cliff_period` | `u64` (seconds) | Wait time after fundraising completes before any tokens unlock. |
+| `cliff_period` | `u64` (seconds) | <span className="updiff">Wait time after fundraising completes before any tokens unlock.</span> |
 | `unlock_period` | `u64` (seconds) | Duration of the linear unlock window after the cliff. `0` means everything unlocks instantly at the end of the cliff. |
 
-`PoolState.vesting_schedule` is a `VestingSchedule` struct. It holds these three values and the on-chain `start_time`. Read `start_time` from the pool. In sampled mainnet launches it equals the completing buy's `block_time + cliff_period`, and `MigrateToCpswap` leaves it unchanged.
+<span className="updiff">`PoolState.vesting_schedule` is a `VestingSchedule` struct. It holds these three values and the on-chain `start_time`. Read `start_time` from the pool. In sampled mainnet launches it equals the completing buy's `block_time + cliff_period`, and `MigrateToCpswap` leaves it unchanged.</span>
 
-```rust
+```rust highlight={6}
 // states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -46,7 +46,7 @@ pub struct VestingSchedule {
 
 ## Linear unlock formula
 
-Once `start_time` is set, the program computes the cumulative unlocked amount for each `VestingRecord` as:
+<span className="updiff">Once `start_time` is set, the program computes the cumulative unlocked amount for each `VestingRecord` as:</span>
 
 ```
 elapsed         = min(now, start_time + unlock_period) − start_time
@@ -197,7 +197,7 @@ The creator allocates two `VestingRecord` accounts immediately after `Initialize
 
 `allocated_share_amount = 100_000_000`, equal to `total_locked_amount` — no further allocations possible.
 
-Fundraising completes on `2027-01-01T00:00Z`, so the pool stores `start_time = 2027-01-01 + 180 days = 2027-06-30`.
+<span className="updiff">Fundraising completes on `2027-01-01T00:00Z`, so the pool stores `start_time = 2027-01-01 + 180 days = 2027-06-30`.</span>
 
 On `2027-09-28` (90 days after `start_time`), Beneficiary A calls `ClaimVestedToken`:
 
@@ -223,7 +223,7 @@ A receives another 34.52M tokens. After `2028-06-30` (the end of `unlock_period`
 
 - **Beneficiary loses their key.** The pubkey on `VestingRecord.beneficiary` is the only signer that can call `ClaimVestedToken`. There is no recovery path. Set the beneficiary to a multisig if recovery matters.
 - **Token-2022 transfer fees.** If the base mint is a Token-2022 mint with a transfer-fee extension, the beneficiary receives `delta_amount − transfer_fee`, not the full delta. The pool's vault still records the gross amount as transferred — the difference accrues to the mint's withheld-fee account.
-- **Pool not migrated.** Calling `ClaimVestedToken` before migration reverts with `PoolNotMigrated`, even after `start_time` has passed. A launch that never completes fundraising, or never migrates, leaves locked tokens unreachable in the vault.
+- <span className="updiff">**Pool not migrated.** Calling `ClaimVestedToken` before migration reverts with `PoolNotMigrated`, even after `start_time` has passed. A launch that never completes fundraising, or never migrates, leaves locked tokens unreachable in the vault.</span>
 - **Over-allocation attempts.** The program enforces `allocated_share_amount <= total_locked_amount` on every `CreateVestingAccount`. The remainder (if any) of `total_locked_amount` left unallocated is **lost** — those tokens stay in the vault forever once the launch graduates. Allocate the full amount unless that's the intent.
 
 ## Pointers

@@ -35,7 +35,7 @@ description: "CLMM 池涉及的每個帳戶：PoolState、AmmConfig、TickArrayS
 
 池的即時狀態，在每次交換和每次頭寸變更時讀取。
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

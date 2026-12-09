@@ -204,7 +204,7 @@ await execute({ sendAndConfirm: true });
 
 Anchor クライアントを直接使う場合は、宣言済みのアカウントはそのままにして、プールを追加します：
 
-CLMM プログラム：[reference/program-addresses](/docs/en/reference/program-addresses) を参照。ソース `ecb1577`。 Solana `mainnet-beta`。最後に 2026-08-13 に確認。
+<span className="updiff">CLMM プログラム：[reference/program-addresses](/docs/en/reference/program-addresses) を参照。ソース `ecb1577`。 Solana `mainnet-beta`。最後に 2026-08-13 に確認。</span>
 
 ```ts
 await program.methods
@@ -311,11 +311,11 @@ await execute({ sendAndConfirm: true });
 
 ## カスタマイズ可能な CLMM プールの作成
 
-カスタマイズ可能プールのビルダーは、ダイナミックフィーと片側のフィー徴収を提供します。`(config, mint0, mint1)` の組に対する正規プールには `createCustomizablePool` を使います。PDA に非ゼロの `seed_index` を含む追加プールには `createCustomizablePoolV2` を使います。
+<span className="updiff">カスタマイズ可能プールのビルダーは、ダイナミックフィーと片側のフィー徴収を提供します。`(config, mint0, mint1)` の組に対する正規プールには `createCustomizablePool` を使います。PDA に非ゼロの `seed_index` を含む追加プールには `createCustomizablePoolV2` を使います。</span>
 
-この例は更新後のデモと同じ内容で、追加の V2 プールを作成します。
+<span className="updiff">この例は更新後のデモと同じ内容で、追加の V2 プールを作成します。</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -336,15 +336,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint` はプールの 2 つのミントのいずれかである必要があります。SDK はミントを並べ替え、選択をオンチェーンの `Token0Only` または `Token1Only` モードに対応付けます。省略すると `FromInput` が使われます。旧 SDK パラメータ `collectFeeOn` は非推奨で、指定するとエラーになります。オンチェーンの `CollectFeeOn` 列挙型は引き続き存在します。
+<span className="updiff">`collectFeeOnMint` はプールの 2 つのミントのいずれかである必要があります。SDK はミントを並べ替え、選択をオンチェーンの `Token0Only` または `Token1Only` モードに対応付けます。省略すると `FromInput` が使われます。旧 SDK パラメータ `collectFeeOn` は非推奨で、指定するとエラーになります。オンチェーンの `CollectFeeOn` 列挙型は引き続き存在します。</span>
 
 <Warning>
-  **V2 で変わるのはフィーのパラメータだけではなく、プールアドレスの導出方法です。** SDK は最初の 100 個の非ゼロ seed index を調べ、最初に空いているものを選びます。正規プールを作成するつもりなら V2 は使わないでください。その場合は、同じ `collectFeeOnMint` と `dynamicFeeConfig` パラメータで `createCustomizablePool` を呼び出します。
+  <span className="updiff">**V2 で変わるのはフィーのパラメータだけではなく、プールアドレスの導出方法です。** SDK は最初の 100 個の非ゼロ seed index を調べ、最初に空いているものを選びます。正規プールを作成するつもりなら V2 は使わないでください。その場合は、同じ `collectFeeOnMint` と `dynamicFeeConfig` パラメータで `createCustomizablePool` を呼び出します。</span>
 
-  `enableDynamicFee`、`dynamicFeeConfigId`、`startTime` というパラメータは存在しません。**`dynamicFeeConfig` を渡すとダイナミックフィーが有効になります。** 省略すると固定フィーのプールになります。
+  <span className="updiff">`enableDynamicFee`、`dynamicFeeConfigId`、`startTime` というパラメータは存在しません。**`dynamicFeeConfig` を渡すとダイナミックフィーが有効になります。** 省略すると固定フィーのプールになります。</span>
 </Warning>
 
-通常の `createPool` は、デフォルトフィーのプールでは引き続き使えます。オンチェーンの `CreateCustomizablePool` と `CreateCustomizablePoolV2` それぞれのアカウントリストは [`products/clmm/instructions`](/docs/i18n/ja/products/clmm/instructions) を参照してください。
+<span className="updiff">通常の `createPool` は、デフォルトフィーのプールでは引き続き使えます。オンチェーンの `CreateCustomizablePool` と `CreateCustomizablePoolV2` それぞれのアカウントリストは [`products/clmm/instructions`](/docs/i18n/ja/products/clmm/instructions) を参照してください。</span>
 
 ## 指値注文
 

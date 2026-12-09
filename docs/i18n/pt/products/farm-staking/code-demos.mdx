@@ -10,7 +10,7 @@ description: "Exemplos em TypeScript para criar um farm, fazer stake de LP, cole
 </Info>
 
 <Info>
-  **Banner de versão.** Todos os exemplos visam `@raydium-io/raydium-sdk-v2@0.2.88-alpha` contra Solana mainnet-beta, **verificado em 2026-11-26** — cada nome de builder, nome de parâmetro e tipo de parâmetro abaixo foi verificado contra o `src/raydium/farm/` dessa versão e contra [`raydium-sdk-V2-demo/src/farm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/farm). O SDK despacha v3 / v5 / v6 internamente com base no proprietário do programa do farm; os exemplos abaixo assumem um farm v6. Veja [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses) para os três IDs de programa.
+  <span className="updiff">**Banner de versão.** Todos os exemplos visam `@raydium-io/raydium-sdk-v2@0.2.88-alpha` contra Solana mainnet-beta, **verificado em 2026-11-26** — cada nome de builder, nome de parâmetro e tipo de parâmetro abaixo foi verificado contra o `src/raydium/farm/` dessa versão e contra [`raydium-sdk-V2-demo/src/farm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/farm). O SDK despacha v3 / v5 / v6 internamente com base no proprietário do programa do farm; os exemplos abaixo assumem um farm v6. Veja [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses) para os três IDs de programa.</span>
 
   Os nomes dos métodos do módulo farm não são o que você esperaria: não há `getFarmById` e não há `setRewards`. A busca passa por `raydium.api.fetchFarmInfoById`, e os builders de edição de recompensas são `addNewRewardToken` / `addNewRewardsToken` e `restartReward` / `restartRewards`.
 </Info>

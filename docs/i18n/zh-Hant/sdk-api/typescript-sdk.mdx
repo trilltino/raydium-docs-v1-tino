@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 端到端指南 — 安裝、四個模�
 </Info>
 
 <Info>
-  **版本說明。** 本頁文件涵蓋 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`，這是本網站所有程式碼示例所使用的版本。SDK 尚未達到 1.0，型別介面在各版本間有所演變 — 請固定你的版本。
+  <span className="updiff">**版本說明。** 本頁文件涵蓋 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`，這是本網站所有程式碼示例所使用的版本。SDK 尚未達到 1.0，型別介面在各版本間有所演變 — 請固定你的版本。</span>
 
-  該版本固定已於 2026-12-07 從 `0.2.87-alpha` 升級。[`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) 儲存庫在更新池建立範例所用的提交中安裝的是 `0.2.87-alpha`。這些範例最後一次**執行**是在 `0.2.42-alpha`（2026-04）上。其公開建構器簽名已於 2026-12-07 針對已發布的 `0.2.88-alpha` 套件重新檢查。如有不一致，請視為文件錯誤並[提交 issue](https://github.com/raydium-io/raydium-docs-v1/issues/new)。
+  <span className="updiff">該版本固定已於 2026-12-07 從 `0.2.87-alpha` 升級。[`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) 儲存庫在更新池建立範例所用的提交中安裝的是 `0.2.87-alpha`。這些範例最後一次**執行**是在 `0.2.42-alpha`（2026-04）上。其公開建構器簽名已於 2026-12-07 針對已發布的 `0.2.88-alpha` 套件重新檢查。如有不一致，請視為文件錯誤並[提交 issue](https://github.com/raydium-io/raydium-docs-v1/issues/new)。</span>
 </Info>
 
 ## 安裝
@@ -51,7 +51,7 @@ const raydium = await Raydium.load({
 
 載入後，`raydium` 物件會公開十個模組外觀，加上一個 API 用戶端：
 
-```ts
+```ts highlight={1-4}
 raydium.cpmm       // CPMM pools: createPool with optional creatorFeeOn / InitializeV2,
                    //             addLiquidity, withdrawLiquidity, swap, ...
 raydium.clmm       // CLMM pools: createPool, customizable pool and V2 builders,
@@ -108,13 +108,13 @@ const { execute, builder, transaction, instructionTypes, signers, extInfo } =
 
 幾乎每個建構器都在內部取得鏈上狀態：池資訊（用於報價）、代幣程式所有權（用於 Token-2022 與 SPL 路由）、帳戶租金豁免（用於 ATA 建立）等。SDK 會積極快取，但新池的首次呼叫涉及 RPC 往返。保持長期存在的 `raydium` 實例以避免重新取得。
 
-## CLMM 可自訂池和限價單
+## <span className="updiff">CLMM 可自訂池和限價單</span>
 
-CLMM facade 提供動態費、單邊收費和限價單功能：
+<span className="updiff">CLMM facade 提供動態費、單邊收費和限價單功能：</span>
 
-- **`raydium.clmm.createCustomizablePool`** — 建立標準的可自訂池，接受 `collectFeeOnMint` 和 `dynamicFeeConfig`。收費鑄幣地址必須是池的鑄幣地址之一；省略它則從交換輸入收費。舊的 `collectFeeOn` 參數已棄用並會被拒絕。
-- **`raydium.clmm.createCustomizablePoolV2`** — 在 `seed_index` 非零的 PDA 上建立一個額外的池。SDK 會檢查前 100 個 seed index 並選擇第一個可用的。它接受相同的 `collectFeeOnMint` 和 `dynamicFeeConfig` 參數。如果你需要原有的池 PDA，請改用標準方法。
-- **動態費** — 傳入 `dynamicFeeConfig` 即可啟用。沒有單獨的 `enableDynamicFee` 旗標或 `dynamicFeeConfigId`。經典的 `createPool` 仍可用於預設費率的池。
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** — 建立標準的可自訂池，接受 `collectFeeOnMint` 和 `dynamicFeeConfig`。收費鑄幣地址必須是池的鑄幣地址之一；省略它則從交換輸入收費。舊的 `collectFeeOn` 參數已棄用並會被拒絕。</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** — 在 `seed_index` 非零的 PDA 上建立一個額外的池。SDK 會檢查前 100 個 seed index 並選擇第一個可用的。它接受相同的 `collectFeeOnMint` 和 `dynamicFeeConfig` 參數。如果你需要原有的池 PDA，請改用標準方法。</span>
+- <span className="updiff">**動態費** — 傳入 `dynamicFeeConfig` 即可啟用。沒有單獨的 `enableDynamicFee` 旗標或 `dynamicFeeConfigId`。經典的 `createPool` 仍可用於預設費率的池。</span>
 - **`raydium.clmm.openLimitOrder`** — 開立單一 tick 限價單。接受 `poolInfo`、`baseIn`（方向）、`orderTick`、`amount`，以及可選的 `tickArrayBitmap`、`noneIndex`、`ownerInfo`。請使用匯出的 `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` 輔助工具來量化 tick。
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — 調整現有訂單的未成交部分。兩者都接受 `{ poolInfo, limitOrder, amount }`；`decreaseLimitOrder` 另有可選的 `slippage`。對已完全成交的訂單減少時會以 `InvalidOrderPhase` 回復。
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — 將已成交的輸出掃入所有者的 ATA。`settleLimitOrder` 只接受 `{ limitOrder }` — 沒有 `poolInfo`。訂單所有者或程式的 `limit_order_admin` 保管人都可以呼叫。
@@ -143,7 +143,7 @@ SDK 的啟動設定是叢集特定的。混合 `cluster: "mainnet"` 與 devnet `
 
 SDK 預設不新增計算單位價格。在高交易量時段（新池啟動、迷因幣事件），這意味著你的交易與許多其他交易競爭，可能無法成交。提供明確的 `computeBudgetConfig`：
 
-```ts
+```ts highlight={5}
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in

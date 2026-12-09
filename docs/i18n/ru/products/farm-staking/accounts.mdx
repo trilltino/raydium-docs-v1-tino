@@ -29,7 +29,10 @@ SDK возвращает отображаемое представление `Fa
 
 v6 — текущая версия. Её структура аккаунта наиболее универсальна.
 
-```rust programs/farm_v6/src/state/farm.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/farm_v6/src/state/farm.rs highlight={1}
 // (сокращённо)
 pub struct FarmState {
     pub state: u64,                // битовое поле: 0 = активна, 1 = пауза, ...

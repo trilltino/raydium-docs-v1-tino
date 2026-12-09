@@ -110,11 +110,11 @@ Değişmez kontrolü, LP ücretinin rezervlerde kaldığını varsayar. Farklı 
 
 ### CPMM kuralı
 
-Ücretler `1_000_000` paydalı `u64` oranlardır. `protocol_fee_rate` ve `fund_fee_rate` **işlem ücretini** alt bölümlere ayırır. `creator_fee_rate` bağımsızdır: swap hacmine uygulanır ve işlem ücreti paylarını asla azaltmaz.
+<span className="updiff">Ücretler `1_000_000` paydalı `u64` oranlardır. `protocol_fee_rate` ve `fund_fee_rate` **işlem ücretini** alt bölümlere ayırır. `creator_fee_rate` bağımsızdır: swap hacmine uygulanır ve işlem ücreti paylarını asla azaltmaz.</span>
 
-Her iki ücret de girdiden alındığında program toplam kesintiyi bir kez yuvarlar, ardından oranlara göre böler:
+<span className="updiff">Her iki ücret de girdiden alındığında program toplam kesintiyi bir kez yuvarlar, ardından oranlara göre böler:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-`creator_fee_on` çıktı token'ını seçtiğinde girdiden yalnızca işlem ücreti düşülür. Yaratıcı ücreti bu durumda `ceil(Δy · creator_fee_rate / 1_000_000)` olur ve eğri çıktısından düşülür. Bkz. [`products/cpmm/fees`](/docs/i18n/tr/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">`creator_fee_on` çıktı token'ını seçtiğinde girdiden yalnızca işlem ücreti düşülür. Yaratıcı ücreti bu durumda `ceil(Δy · creator_fee_rate / 1_000_000)` olur ve eğri çıktısından düşülür. Bkz. [`products/cpmm/fees`](/docs/i18n/tr/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-LP dışı üç kova ayrı ayrı birikir ve değişmezde kullanılan rezervlerin dışında tutulur. Yaratıcı ücretleri tahsil edildiğinde yapılandırılabilir bir protokol payı yaratıcı kovasından protokol kovasına aktarılır; yaratıcıya yalnızca kalan kısım gider.
+<span className="updiff">LP dışı üç kova ayrı ayrı birikir ve değişmezde kullanılan rezervlerin dışında tutulur. Yaratıcı ücretleri tahsil edildiğinde yapılandırılabilir bir protokol payı yaratıcı kovasından protokol kovasına aktarılır; yaratıcıya yalnızca kalan kısım gider.</span>
 
 ### AMM v4 kuralı
 
-Brüt swap ücreti `swap_fee_numerator / swap_fee_denominator` kullanır; normalde `25 / 10_000`:
+<span className="updiff">Brüt swap ücreti `swap_fee_numerator / swap_fee_denominator` kullanır; normalde `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-Program her swap'te `pnl_numerator / pnl_denominator × gross_fee` hesaplamaz. Ücretin tamamı başta rezervlerde kalır ve `k` değerini artırır. Daha sonra `calc_take_pnl`, `TargetOrders` tabanına göre büyümeyi ölçer, token tarafı PnL tutarlarını türetir ve bu büyümeye `pnl_numerator / pnl_denominator` uygular. Varsayılanlarda bu oran `12 / 100`'dür; sık anılan hacmin %0,03'ü ekonomik bir ücret eşdeğeridir, swap başına kesin bir kesinti değildir. Tam sayı yuvarlaması sonucu değiştirir ve program PnL'i yalnızca her iki token tarafı tutarı da sıfırdan farklıysa kaydeder.
+<span className="updiff">Program her swap'te `pnl_numerator / pnl_denominator × gross_fee` hesaplamaz. Ücretin tamamı başta rezervlerde kalır ve `k` değerini artırır. Daha sonra `calc_take_pnl`, `TargetOrders` tabanına göre büyümeyi ölçer, token tarafı PnL tutarlarını türetir ve bu büyümeye `pnl_numerator / pnl_denominator` uygular. Varsayılanlarda bu oran `12 / 100`'dür; sık anılan hacmin %0,03'ü ekonomik bir ücret eşdeğeridir, swap başına kesin bir kesinti değildir. Tam sayı yuvarlaması sonucu değiştirir ve program PnL'i yalnızca her iki token tarafı tutarı da sıfırdan farklıysa kaydeder.</span>
 
-Kaydedilen PnL `state_data.need_take_pnl_*` içinde birikir ve rezervlerin dışında tutulur. Büyümenin geri kalanı LP'lerde kalır. Bkz. [`products/amm-v4/math`](/docs/i18n/tr/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">Kaydedilen PnL `state_data.need_take_pnl_*` içinde birikir ve rezervlerin dışında tutulur. Büyümenin geri kalanı LP'lerde kalır. Bkz. [`products/amm-v4/math`](/docs/i18n/tr/products/amm-v4/math#settlement-step-pnl).</span>
 
-Her iki program da kaydedilmiş LP dışı ücretleri eğri rezervlerinin dışında tutar, ancak uzlaşma zamanlamaları ve muhasebeleri farklıdır.
+<span className="updiff">Her iki program da kaydedilmiş LP dışı ücretleri eğri rezervlerinin dışında tutar, ancak uzlaşma zamanlamaları ve muhasebeleri farklıdır.</span>
 
 ## Yuvarlama kuralları
 

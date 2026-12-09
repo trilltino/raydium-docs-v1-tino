@@ -37,6 +37,9 @@ description: "锁定代币、悬崖期和线性解锁计划、每个受益人的
 
 这三个值存储在 `PoolState.vesting_schedule`（一个 `VestingSchedule` 结构体）加上链上的 `start_time`，程序在融资成功结束时（首次满足毕业条件时）将其记录为 `block_time + cliff_period`。
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = LaunchLab program
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

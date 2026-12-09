@@ -5,7 +5,7 @@ description: "How CLMM splits a trade fee across LPs, protocol, and fund; how th
 
 ## Fee tiers
 
-CLMM pools bind to an `AmmConfig` at creation; the config decides the trade-fee rate, the protocol and fund shares, and the **tick spacing** (see [`products/clmm/ticks-and-positions`](/docs/en/products/clmm/ticks-and-positions)). Select a tier by its rate and spacing, and read the `AmmConfig` accounts for the complete set (see [`AmmConfig` in Accounts](/docs/en/products/clmm/accounts#ammconfig)).
+<span className="updiff">CLMM pools bind to an `AmmConfig` at creation; the config decides the trade-fee rate, the protocol and fund shares, and the **tick spacing** (see [`products/clmm/ticks-and-positions`](/docs/en/products/clmm/ticks-and-positions)). Select a tier by its rate and spacing, and read the `AmmConfig` accounts for the complete set (see [`AmmConfig` in Accounts](/docs/en/products/clmm/accounts#ammconfig)).</span>
 
 The trade-fee rate is in units of `1/FEE_RATE_DENOMINATOR = 1/1_000_000` of volume. The protocol and fund rates are in the same denominator but applied to the **trade fee**, not to volume — the same convention as CPMM.
 
@@ -20,26 +20,26 @@ step_fund        = floor(step_trade_fee * fund_fee_rate     / 1_000_000)
 step_lp          = step_trade_fee - step_protocol - step_fund
 ```
 
-- `step_lp` flows into `fee_growth_global_{fee_side}_x64` scaled by current active liquidity: `fee_growth_global += step_lp × 2^64 / pool.liquidity`.
-- `step_protocol` accrues into `PoolState.protocol_fees_token_{fee_side}`, and `CollectProtocolFee` sweeps it.
-- `step_fund` accrues into `PoolState.fund_fees_token_{fee_side}`, and `CollectFundFee` sweeps it.
+- <span className="updiff">`step_lp` flows into `fee_growth_global_{fee_side}_x64` scaled by current active liquidity: `fee_growth_global += step_lp × 2^64 / pool.liquidity`.</span>
+- <span className="updiff">`step_protocol` accrues into `PoolState.protocol_fees_token_{fee_side}`, and `CollectProtocolFee` sweeps it.</span>
+- <span className="updiff">`step_fund` accrues into `PoolState.fund_fees_token_{fee_side}`, and `CollectFundFee` sweeps it.</span>
 
-The fee side is the input token for `FromInput` pools and the configured token for single-sided pools.
+<span className="updiff">The fee side is the input token for `FromInput` pools and the configured token for single-sided pools.</span>
 
 Just like CPMM, the protocol and fund portions sit in the vaults but are **excluded from the curve's liquidity view**: the swap math reads `pool.liquidity`, which is not inflated by pending-but-unswept fees.
 
 ## Why fees are per-side
 
-Every step of a swap charges its fee in the same token, so each swap's fees accrue on *one* side. Which side depends on the pool's `fee_on`:
+<span className="updiff">Every step of a swap charges its fee in the same token, so each swap's fees accrue on *one* side. Which side depends on the pool's `fee_on`:</span>
 
-- **`FromInput` pools** charge the input token. If a user swaps token0 for token1, `fee_growth_global_0_x64` rises and `fee_growth_global_1_x64` does not; the next swap may go the other way. Over time, a balanced pool accrues on both sides.
-- **`Token0Only` / `Token1Only` pools** always charge the configured token, taking it from the input in one direction and from the output in the other.
+- <span className="updiff">**`FromInput` pools** charge the input token. If a user swaps token0 for token1, `fee_growth_global_0_x64` rises and `fee_growth_global_1_x64` does not; the next swap may go the other way. Over time, a balanced pool accrues on both sides.</span>
+- <span className="updiff">**`Token0Only` / `Token1Only` pools** always charge the configured token, taking it from the input in one direction and from the output in the other.</span>
 
-Read each pool's `fee_on` to find its fee token.
+<span className="updiff">Read each pool's `fee_on` to find its fee token.</span>
 
 ## Single-sided fee (`CollectFeeOn`)
 
-Pools created via [`CreateCustomizablePool`](/docs/en/products/clmm/instructions) or `CreateCustomizablePoolV2` can opt into a non-default fee-collection mode. The mode is fixed at pool creation and stored in `PoolState.fee_on`.
+<span className="updiff">Pools created via [`CreateCustomizablePool`](/docs/en/products/clmm/instructions) or `CreateCustomizablePoolV2` can opt into a non-default fee-collection mode. The mode is fixed at pool creation and stored in `PoolState.fee_on`.</span>
 
 | `CollectFeeOn` value | `fee_on` byte | Behavior |
 |---|---|---|
@@ -56,7 +56,7 @@ pool.is_fee_on_token0(zero_for_one: bool) -> bool  // for telemetry / accounting
 
 **LP-level effect** — the fee is still routed through the standard `fee_growth_global_{0,1}_x64` accumulators per swap step, so positions still settle fees with the same `fee_growth_inside` formula. The asymmetry is only on the *direction* of side accrual, not on the math.
 
-`fee_on` is fixed at creation. Pools created via `CreatePool` are `FromInput`.
+<span className="updiff">`fee_on` is fixed at creation. Pools created via `CreatePool` are `FromInput`.</span>
 
 ## Dynamic fee
 
@@ -102,31 +102,31 @@ The 10% cap (`MAX_FEE_RATE_NUMERATOR = 100_000` in `1e6`-units) is hard-coded as
 
 ### Choosing parameters
 
-Pools copy a `DynamicFeeConfig`'s parameters when they are created. A valid config has `filter_period > 0`, `decay_period > filter_period`, a `reduction_factor` of 1 to 9,999, a `dynamic_fee_control` of 1 to 99,999, and `max_volatility_accumulator × tick_spacing ≤ u32::MAX`.
+<span className="updiff">Pools copy a `DynamicFeeConfig`'s parameters when they are created. A valid config has `filter_period > 0`, `decay_period > filter_period`, a `reduction_factor` of 1 to 9,999, a `dynamic_fee_control` of 1 to 99,999, and `max_volatility_accumulator × tick_spacing ≤ u32::MAX`.</span>
 
 <Warning>
-  A new pool copies values from the selected **on-chain account**. Read that `DynamicFeeConfig` account when exact creation inputs matter. A pool created earlier keeps whatever it copied then; read its `dynamic_fee_info`.
+  <span className="updiff">A new pool copies values from the selected **on-chain account**. Read that `DynamicFeeConfig` account when exact creation inputs matter. A pool created earlier keeps whatever it copied then; read its `dynamic_fee_info`.</span>
 </Warning>
 
-What the parameters do:
+<span className="updiff">What the parameters do:</span>
 
-| Parameter | Effect |
+| <span className="updiff">Parameter</span> | <span className="updiff">Effect</span> |
 |---|---|
-| `filter_period` | Holds the reference through micro-volatility; lower = more reactive |
-| `decay_period` | After this window of quiet, the reference resets and the fee returns to base |
-| `reduction_factor` | Of `10_000`. A higher value keeps the raised fee for longer. |
-| `dynamic_fee_control` | Of `100_000`. Gain on the curve |
-| `max_volatility_accumulator` | Saturates how high the surcharge can climb |
+| <span className="updiff">`filter_period`</span> | <span className="updiff">Holds the reference through micro-volatility; lower = more reactive</span> |
+| <span className="updiff">`decay_period`</span> | <span className="updiff">After this window of quiet, the reference resets and the fee returns to base</span> |
+| <span className="updiff">`reduction_factor`</span> | <span className="updiff">Of `10_000`. A higher value keeps the raised fee for longer.</span> |
+| <span className="updiff">`dynamic_fee_control`</span> | <span className="updiff">Of `100_000`. Gain on the curve</span> |
+| <span className="updiff">`max_volatility_accumulator`</span> | <span className="updiff">Saturates how high the surcharge can climb</span> |
 
-Calibrate by replaying historical swaps against the formula.
+<span className="updiff">Calibrate by replaying historical swaps against the formula.</span>
 
 ### What LPs see
 
-Dynamic fee revenue accrues to the same accumulators as the base fee, `fee_growth_global_{0,1}_x64`, and LPs claim it through the same path.
+<span className="updiff">Dynamic fee revenue accrues to the same accumulators as the base fee, `fee_growth_global_{0,1}_x64`, and LPs claim it through the same path.</span>
 
 ### What integrators need to know
 
-- The fee a quote returns can change between block N and block N+1 even if pool reserves haven't moved, because every swap shifts the volatility accumulator. A quote can therefore differ at execution if another swap moves the accumulator first.
+- <span className="updiff">The fee a quote returns can change between block N and block N+1 even if pool reserves haven't moved, because every swap shifts the volatility accumulator. A quote can therefore differ at execution if another swap moves the accumulator first.</span>
 - `volatility_accumulator` and `last_update_timestamp` are public on-chain — clients can replicate the formula client-side for offline simulations.
 
 ## Per-position fee accounting
@@ -147,17 +147,17 @@ On every subsequent touch (`IncreaseLiquidity`, `DecreaseLiquidity`, and implici
 
 3. `fee_growth_inside_{0,1}_last_x64` is updated.
 
-Tokens move through `DecreaseLiquidity` or `DecreaseLiquidityV2`. A `DecreaseLiquidity` call with `liquidity = 0` collects fees only.
+<span className="updiff">Tokens move through `DecreaseLiquidity` or `DecreaseLiquidityV2`. A `DecreaseLiquidity` call with `liquidity = 0` collects fees only.</span>
 
 ### Out-of-range positions earn nothing
 
-If a position's range does not contain `tick_current`, the `fee_growth_inside` computed for it stays fixed while the price sits outside. The position resumes accruing fees when the price returns to its range.
+<span className="updiff">If a position's range does not contain `tick_current`, the `fee_growth_inside` computed for it stays fixed while the price sits outside. The position resumes accruing fees when the price returns to its range.</span>
 
 ## Reward streams
 
 A CLMM pool can have up to **three** reward streams concurrently active. Each stream is a (reward mint, emissions rate, start time, end time) tuple stored in `PoolState.reward_infos[i]`.
 
-```rust
+```rust highlight={2,7}
 pub struct RewardInfo {
     pub reward_state: u8,               // Uninitialized | Initialized | Opening | Ended
     pub open_time: u64,
@@ -177,7 +177,7 @@ pub struct RewardInfo {
 
 Every liquidity-touching instruction (and `UpdateRewardInfos` as a standalone) advances all active streams to `now`:
 
-```
+``` highlight={5}
 for each reward_info with state in {Open, Ended within grace}:
     elapsed         = min(now, end_time) − last_update_time
     if elapsed > 0 && pool.liquidity > 0:
@@ -186,7 +186,7 @@ for each reward_info with state in {Open, Ended within grace}:
     last_update_time = min(now, end_time)
 ```
 
-Emissions accrue only while in-range liquidity is non-zero. The rest of the budget stays in the reward vault; after `end_time` the stream's `authority` can recover it with `CollectRemainingRewards`. A stream can also be topped up or extended with `SetRewardParams`.
+<span className="updiff">Emissions accrue only while in-range liquidity is non-zero. The rest of the budget stays in the reward vault; after `end_time` the stream's `authority` can recover it with `CollectRemainingRewards`. A stream can also be topped up or extended with `SetRewardParams`.</span>
 
 ### Per-position reward accrual
 
@@ -200,26 +200,26 @@ for each stream i:
     personal_position.reward_infos[i].growth_inside_last_x64 = reward_growth_inside_now_i
 ```
 
-Users claim via `DecreaseLiquidity`, which transfers `reward_amount_owed` from the stream's vault to the user and zeros the counter.
+<span className="updiff">Users claim via `DecreaseLiquidity`, which transfers `reward_amount_owed` from the stream's vault to the user and zeros the counter.</span>
 
 ### Only in-range positions earn rewards
 
-`reward_growth_inside` uses the same formula as `fee_growth_inside`, through the tick-outside accumulators, so only positions in range accrue rewards, as in Uniswap v3.
+<span className="updiff">`reward_growth_inside` uses the same formula as `fee_growth_inside`, through the tick-outside accumulators, so only positions in range accrue rewards, as in Uniswap v3.</span>
 
 ### Funding and ending streams
 
-A stream is created via `InitializeReward`, which deposits the total budget (`emissions_per_second × (end_time − open_time)`) into the stream's reward vault up-front. The program rejects `InitializeReward` if the funder's balance is short. For the stream's own `authority`, `SetRewardParams` can extend `end_time` or raise the emission rate within the program's minimum and maximum reward periods; shrinking either is blocked, to protect emissions already promised to LPs. The program admin and operation-account owners go through a separate, less restricted update path.
+<span className="updiff">A stream is created via `InitializeReward`, which deposits the total budget (`emissions_per_second × (end_time − open_time)`) into the stream's reward vault up-front. The program rejects `InitializeReward` if the funder's balance is short. For the stream's own `authority`, `SetRewardParams` can extend `end_time` or raise the emission rate within the program's minimum and maximum reward periods; shrinking either is blocked, to protect emissions already promised to LPs. The program admin and operation-account owners go through a separate, less restricted update path.</span>
 
-When `now > end_time`, the stream moves to `Ended`, but the program still reads its `reward_growth_global_x64`. LPs can still call `DecreaseLiquidity` to collect what they earned, long after emissions stop.
+<span className="updiff">When `now > end_time`, the stream moves to `Ended`, but the program still reads its `reward_growth_global_x64`. LPs can still call `DecreaseLiquidity` to collect what they earned, long after emissions stop.</span>
 
 ## Admin collection
 
 | Signer | Instruction | Effect |
 |--------|-------------|--------|
-| `amm_config.owner` or the program admin | `CollectProtocolFee` | Move up to the requested amounts of `protocol_fees_token_{0,1}` to recipient accounts the signer chooses. |
-| `amm_config.fund_owner` or the program admin | `CollectFundFee` | Same, for `fund_fees_token_{0,1}`. |
+| <span className="updiff">`amm_config.owner` or the program admin</span> | `CollectProtocolFee` | <span className="updiff">Move up to the requested amounts of `protocol_fees_token_{0,1}` to recipient accounts the signer chooses.</span> |
+| <span className="updiff">`amm_config.fund_owner` or the program admin</span> | `CollectFundFee` | <span className="updiff">Same, for `fund_fees_token_{0,1}`.</span> |
 
-Both leave the curve unchanged, because accrued amounts already sit outside `pool.liquidity`. See [`security/admin-and-multisig`](/docs/en/security/admin-and-multisig) for who holds these signers on mainnet.
+<span className="updiff">Both leave the curve unchanged, because accrued amounts already sit outside `pool.liquidity`. See [`security/admin-and-multisig`](/docs/en/security/admin-and-multisig) for who holds these signers on mainnet.</span>
 
 ## Token-2022 interactions
 
@@ -227,10 +227,10 @@ Fees and rewards are all denominated in one of the pool's or stream's tokens. To
 
 - **Transfer fee on the input mint of a swap.** The pool receives `amount_in − mint_transfer_fee`. The CLMM program's step input is computed against the net amount, so the pool's fee accumulators reflect real-in-the-vault tokens.
 - **Transfer fee on the output mint.** The pool sends `amount_out`; the user receives `amount_out − mint_transfer_fee`. Slippage checks should be done against the user-receive amount.
-- **Transfer fee on a reward mint.** Emissions are counted in the units that reach the vault at `InitializeReward` time, because the funder pays the mint transfer fee on the way in. Withdrawals at `DecreaseLiquidity` then pay the mint transfer fee again, so LPs receive these rewards net of that fee.
+- <span className="updiff">**Transfer fee on a reward mint.** Emissions are counted in the units that reach the vault at `InitializeReward` time, because the funder pays the mint transfer fee on the way in. Withdrawals at `DecreaseLiquidity` then pay the mint transfer fee again, so LPs receive these rewards net of that fee.</span>
 - **Non-transferable / confidential / group-member mints.** Rejected at `CreatePool` / `InitializeReward`.
 
-The combined effect on a multi-hop transfer-fee swap can be substantial, so include it in quotes; see [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees) for the reference calculation.
+<span className="updiff">The combined effect on a multi-hop transfer-fee swap can be substantial, so include it in quotes; see [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees) for the reference calculation.</span>
 
 ## Reading fees and rewards off-chain
 
@@ -252,14 +252,14 @@ for (const p of positions) {
 }
 ```
 
-The layout fields are `tokenFeesOwedA` / `tokenFeesOwedB`, and each entry of `rewardInfos` is `{ growthInsideLastX64, rewardAmountOwed }`. The reward mint comes from the pool's `rewardInfos`.
+<span className="updiff">The layout fields are `tokenFeesOwedA` / `tokenFeesOwedB`, and each entry of `rewardInfos` is `{ growthInsideLastX64, rewardAmountOwed }`. The reward mint comes from the pool's `rewardInfos`.</span>
 
 `tokenFeesOwed*` and `rewardAmountOwed` are snapshots from the last time the position was touched. To see the **current** values (reflecting growth since then), simulate a zero-liquidity `DecreaseLiquidity`, or recompute from the global `fee_growth_*` and the two tick-outside snapshots.
 
 ## Where to go next
 
 - [`products/clmm/math`](/docs/en/products/clmm/math) — full derivation of `fee_growth_inside`.
-- [`products/clmm/instructions`](/docs/en/products/clmm/instructions) has the `DecreaseLiquidity`, `InitializeReward` and `SetRewardParams` account lists.
+- <span className="updiff">[`products/clmm/instructions`](/docs/en/products/clmm/instructions) has the `DecreaseLiquidity`, `InitializeReward` and `SetRewardParams` account lists.</span>
 - [`algorithms/token-2022-transfer-fees`](/docs/en/algorithms/token-2022-transfer-fees) — quoting with transfer-fee mints.
 - [`reference/fee-comparison`](/docs/en/reference/fee-comparison) — side-by-side CLMM/CPMM/AMM-v4 fee matrix.
 

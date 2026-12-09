@@ -186,7 +186,7 @@ Die Creator-Gebühr ist optional und pro Pool. Der **Satz** befindet sich auf `A
 - **Kann nach der Erstellung nicht erneut aktiviert oder umgeleitet werden.** Ein Pool, der mit `enable_creator_fee = false` initialisiert wurde, wird nie eine Creator-Gebühr erheben; einer, der mit einem bestimmten `creator_fee_on` initialisiert wurde, kann nicht die Seiten wechseln.
 - **Das Aktivieren legt nicht den Satz fest.** Ein Pool, der mit aktivierter Gebühr erstellt wurde, erhebt die `creator_fee_rate` seiner Gebühren-Stufe. Der Standardwert ist `0`, daher sammelt ein aktivierter Pool auf einer solchen Stufe nichts an. Prüfen Sie die Konfiguration, bevor Sie den Pool erstellen.
 
-CPMM-Creator-Gebühren sind vom "Burn & Earn"-Fee-Key von Raydium getrennt. Burn & Earn sperrt eine LP-Position im Programm [LP Lock](/docs/i18n/de/reference/program-addresses) und leitet die LP-Gebühren dieser Position an den Inhaber des Fee Key. Der CPMM-Creator-Gebührenstrom gehört weiterhin `PoolState.pool_creator`, abzüglich des Protokollanteils beim Einzug; weder das Sperren der LP-Position noch die Übertragung des Fee Key überträgt diese Zuordnung.
+<span className="updiff">CPMM-Creator-Gebühren sind vom "Burn & Earn"-Fee-Key von Raydium getrennt. Burn & Earn sperrt eine LP-Position im Programm [LP Lock](/docs/i18n/de/reference/program-addresses) und leitet die LP-Gebühren dieser Position an den Inhaber des Fee Key. Der CPMM-Creator-Gebührenstrom gehört weiterhin `PoolState.pool_creator`, abzüglich des Protokollanteils beim Einzug; weder das Sperren der LP-Position noch die Übertragung des Fee Key überträgt diese Zuordnung.</span>
 
 ## Protokoll-Anteil der Creator-Gebühr
 
@@ -202,6 +202,9 @@ Zwei Quellen, in Prioritätsreihenfolge:
 Beide sind `u64`s über den gleichen `FEE_RATE_DENOMINATOR = 1_000_000`, und beide sind auf den Nenner begrenzt. Die Einziehungsanweisungen **nehmen immer das `creator_fee_share`-Konto**, auch wenn es nie erstellt wurde — das Programm prüft, ob es leer ist, und fällt auf den Standard zurück. Die Übergabe der falschen Adresse schlägt die PDA-Einschränkung fehl, nicht den Fallback.
 
 ### Was die Aufteilung tut
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 shared_amount  = floor(creator_fee * share_rate / 1_000_000);   // to the protocol

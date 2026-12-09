@@ -32,7 +32,10 @@ Başka hiçbir şey değişmedi. Hiçbir hesap büyümedi veya küçülmedi, hi�
 
 ## Ne değişti
 
-```rust states/platform_config.rs
+
+<span className="updiff-codetitle" />
+
+```rust states/platform_config.rs highlight={1}
 // — PlatformParams::check(), CreatePlatformConfig tarafından çalıştırılır
 - require!(self.fee_rate <= 10000, ErrorCode::InvalidInput);
 + require!(self.fee_rate <= 50000, ErrorCode::InvalidInput);

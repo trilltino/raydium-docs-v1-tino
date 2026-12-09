@@ -129,7 +129,10 @@ export function deriveCpmmAccounts(
 
 ### `PoolState`
 
-```rust programs/cp-swap/src/states/pool.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/cp-swap/src/states/pool.rs highlight={3}
 pub struct PoolState {
     pub amm_config: Pubkey,               // привязывает этот пул к AmmConfig
     pub pool_creator: Pubkey,             // creator-fee recipient; normally the initialize signer
@@ -177,8 +180,8 @@ pub struct PoolState {
 - **`status`** — битовая маска, контролирующая, разрешены ли `Swap`, `Deposit`, `Withdraw`. Обновляется администратором через `UpdatePoolStatus`. SDK проверяет это перед построением транзакции; если вы CPI'ите напрямую, проверьте это сами.
 - **`token0_program` / `token1_program`** — программа токена для CPI в каждое хранилище. Один может быть классическим SPL Token, а другой Token-2022; они независимы.
 - **`open_time`** — временная метка Unix. Swap'ы до этого времени не удаются. Deposit'ы разрешены до `open_time`, чтобы пул мог быть заполнен.
-- **`pool_creator`** — получатель комиссии создателя. `Initialize` и `InitializeV2` записывают подписанта-создателя. `InitializeWithPermission` записывает отдельно переданный аккаунт создателя. Оплата комиссии транзакции не меняет это поле и не перенаправляет комиссии создателя.
-- **`creator_fee_on` / `enable_creator_fee`** — вместе определяют, действует ли необязательная комиссия создателя и какой токен она использует. `enable_creator_fee == false` полностью отключает путь комиссии создателя. Когда она включена, `BothToken` (`0`) берёт комиссию с того токена, который является входом свопа. `OnlyToken0` (`1`) всегда использует token0: со входа при свопах `token_0 → token_1` и с выхода при свопах `token_1 → token_0`. `OnlyToken1` (`2`) работает наоборот. Задаётся при создании пула: `Initialize` всегда сохраняет её отключённой, `InitializeV2` сохраняет выбор создателя (добавлено 2026-10-30), а `InitializeWithPermission` всегда сохраняет её включённой с `creator_fee_on` вызывающей стороны. Позже изменить нельзя.
+- <span className="updiff">**`pool_creator`** — получатель комиссии создателя. `Initialize` и `InitializeV2` записывают подписанта-создателя. `InitializeWithPermission` записывает отдельно переданный аккаунт создателя. Оплата комиссии транзакции не меняет это поле и не перенаправляет комиссии создателя.</span>
+- <span className="updiff">**`creator_fee_on` / `enable_creator_fee`** — вместе определяют, действует ли необязательная комиссия создателя и какой токен она использует. `enable_creator_fee == false` полностью отключает путь комиссии создателя. Когда она включена, `BothToken` (`0`) берёт комиссию с того токена, который является входом свопа. `OnlyToken0` (`1`) всегда использует token0: со входа при свопах `token_0 → token_1` и с выхода при свопах `token_1 → token_0`. `OnlyToken1` (`2`) работает наоборот. Задаётся при создании пула: `Initialize` всегда сохраняет её отключённой, `InitializeV2` сохраняет выбор создателя (добавлено 2026-10-30), а `InitializeWithPermission` всегда сохраняет её включённой с `creator_fee_on` вызывающей стороны. Позже изменить нельзя.</span>
 - **`creator_fees_token_{0,1}`** — накопленные комиссии создателя, собираемые через `CollectCreatorFee` или `CollectCreatorFeePermissionless`. Оба пути обнуляют полные счётчики, но с обновлением creator-fee-share от 2026-09-19 из пула уходит только часть баланса: доля протокола **добавляется к `protocol_fees_token_{0,1}`** и остаток передаётся создателю. Путь без разрешения фиксирует получателей на канонических ATA `pool_creator`. Сам `PoolState` не изменился — нет отдельного счётчика для общей суммы.
 
 ### `AmmConfig`
@@ -226,6 +229,9 @@ PDA Permission создаётся через `CreatePermissionPda` либо ад
 ### `CreatorFeeShare`
 
 Опциональный аккаунт, который переопределяет долю протокола в комиссии создателя для одной пары `(pool creator, AmmConfig)`. Добавлено обновлением creator-fee-share от 2026-09-19.
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 pub const CREATOR_FEE_SHARE_SEED: &str = "creator_fee_share";

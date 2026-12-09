@@ -186,7 +186,7 @@ Phí tạo pool là tùy chọn và theo pool. **Tỷ lệ** nằm trên `AmmCon
 - **Không thể được bật lại hoặc định tuyến lại sau khi tạo.** Một pool được khởi tạo với `enable_creator_fee = false` sẽ không bao giờ tính phí tạo pool; một pool được khởi tạo với một `creator_fee_on` cụ thể không thể chuyển đổi phía.
 - **Bật phí không đặt tỷ lệ.** Một pool được tạo với phí được bật sẽ tính `creator_fee_rate` của tầng phí của nó. Giá trị mặc định là `0`, vì vậy trên tầng như vậy, pool được bật sẽ không tích lũy gì. Hãy kiểm tra cấu hình trước khi tạo pool.
 
-Phí người tạo pool của CPMM tách biệt với Fee Key của "Burn & Earn" của Raydium. Burn & Earn khóa một vị thế LP trong chương trình [LP Lock](/docs/i18n/vi/reference/program-addresses) và chuyển phí LP của vị thế đó tới người nắm giữ Fee Key. Dòng phí người tạo pool của CPMM vẫn thuộc về `PoolState.pool_creator`, sau khi trừ phần giao thức lúc thu phí; cả việc khóa LP lẫn việc chuyển nhượng Fee Key đều không chuyển giao quyền này.
+<span className="updiff">Phí người tạo pool của CPMM tách biệt với Fee Key của "Burn & Earn" của Raydium. Burn & Earn khóa một vị thế LP trong chương trình [LP Lock](/docs/i18n/vi/reference/program-addresses) và chuyển phí LP của vị thế đó tới người nắm giữ Fee Key. Dòng phí người tạo pool của CPMM vẫn thuộc về `PoolState.pool_creator`, sau khi trừ phần giao thức lúc thu phí; cả việc khóa LP lẫn việc chuyển nhượng Fee Key đều không chuyển giao quyền này.</span>
 
 ## Phần giao thức của phí tạo pool
 
@@ -202,6 +202,9 @@ Hai nguồn, theo thứ tự ưu tiên:
 Cả hai đều là `u64` trên cùng `FEE_RATE_DENOMINATOR = 1_000_000`, và cả hai đều bị giới hạn ở mẫu số. Các lệnh thu thập **luôn lấy tài khoản `creator_fee_share`**, ngay cả khi nó chưa bao giờ được tạo — chương trình kiểm tra xem nó có trống không và quay lại mặc định. Chuyển địa chỉ sai sẽ không thành công ràng buộc PDA, không phải fallback.
 
 ### Phần chia làm gì
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 shared_amount  = floor(creator_fee * share_rate / 1_000_000);   // to the protocol

@@ -37,6 +37,9 @@ O vesting para um lançamento é descrito por três números, registrados uma ve
 
 Esses três valores residem em `PoolState.vesting_schedule` (uma struct `VestingSchedule`) mais o `start_time` em cadeia, que o programa registra como `block_time + cliff_period` no momento em que a arrecadação termina com sucesso (quando as condições de formatura são primeiramente atendidas).
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = LaunchLab program
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

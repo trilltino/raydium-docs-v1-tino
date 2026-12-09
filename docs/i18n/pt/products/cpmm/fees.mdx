@@ -186,7 +186,7 @@ A taxa do criador é opcional e por pool. A **taxa** vive em `AmmConfig.creator_
 - **Não pode ser reabilitada ou redirecionada após a criação.** Um pool inicializado com `enable_creator_fee = false` nunca cobrará uma taxa de criador; um inicializado com um `creator_fee_on` particular não pode mudar de lado.
 - **Habilitá-la não define a alíquota.** Um pool criado com a taxa habilitada cobra o `creator_fee_rate` do seu nível. O padrão é `0`, então em um nível assim um pool habilitado não acumula nada. Verifique a configuração antes de criar o pool.
 
-As taxas do criador do CPMM são separadas do Fee Key do "Burn & Earn" da Raydium. O Burn & Earn bloqueia uma posição de LP sob o programa [LP Lock](/docs/i18n/pt/reference/program-addresses) e envia as taxas de LP dessa posição ao detentor do Fee Key. O fluxo da taxa do criador do CPMM continua pertencendo a `PoolState.pool_creator`, menos a parte do protocolo na coleta; nem bloquear o LP nem transferir o Fee Key transfere essa designação.
+<span className="updiff">As taxas do criador do CPMM são separadas do Fee Key do "Burn & Earn" da Raydium. O Burn & Earn bloqueia uma posição de LP sob o programa [LP Lock](/docs/i18n/pt/reference/program-addresses) e envia as taxas de LP dessa posição ao detentor do Fee Key. O fluxo da taxa do criador do CPMM continua pertencendo a `PoolState.pool_creator`, menos a parte do protocolo na coleta; nem bloquear o LP nem transferir o Fee Key transfere essa designação.</span>
 
 ## Parcela do protocolo da taxa do criador
 
@@ -202,6 +202,9 @@ Duas fontes, em ordem de prioridade:
 Ambos são `u64`s sobre o mesmo `FEE_RATE_DENOMINATOR = 1_000_000`, e ambos são limitados ao denominador. As instruções de coleta **sempre pegam a conta `creator_fee_share`**, mesmo quando ela nunca foi criada — o programa verifica se está vazia e volta para o padrão. Passar o endereço errado falha na restrição de PDA, não no fallback.
 
 ### O que a divisão faz
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 shared_amount  = floor(creator_fee * share_rate / 1_000_000);   // para o protocolo

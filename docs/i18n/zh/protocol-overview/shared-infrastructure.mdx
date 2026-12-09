@@ -2,6 +2,8 @@
 title: "共享基础设施"
 description: "每个 Raydium 程序共享的基础组件——权限 PDA、AmmConfig 账户、交易费与 CPMM 创建者费的记账、观察账户以及公开 REST API 接口——在此统一定义，方便各产品章节回引。"
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
   **本页内容由 AI 自动翻译，所有内容以英文版本为准。**
@@ -17,7 +19,7 @@ description: "每个 Raydium 程序共享的基础组件——权限 PDA、AmmCo
 
 代码库中有三种共享方式：
 
-- **约定共享。** 各程序复用 PDA 推导、配置账户、费用记账和观察账户等模式，但每个程序都定义自己的种子和行为。字段名称相似并不代表结算规则相同。
+- <span className="updiff">**约定共享。** 各程序复用 PDA 推导、配置账户、费用记账和观察账户等模式，但每个程序都定义自己的种子和行为。字段名称相似并不代表结算规则相同。</span>
 - **账户共享。** 少数几个账户在许多池中*字面上*是相同的记录（CPMM 中的全局权限 PDA、AmmConfig 账户）。
 - **链下共享。** 一个 REST API 和一个 TypeScript SDK 为所有四个程序提供服务。集成者与一个 HTTP 主机和一个 NPM 包交互，无论他们最终调用哪个程序。
 
@@ -77,11 +79,11 @@ AMM v4 没有 `AmmConfig`——其费用参数是每个池的，在创建时硬�
 
 谁可以更改什么的完整表格在 [`security/admin-and-multisig`](/docs/i18n/zh/security/admin-and-multisig) 中。当前用户面向的费用分割在 [`ray/protocol-fees`](/docs/i18n/zh/ray/protocol-fees) 中。
 
-## 3. 交易费与创建者费的记账
+## <span className="updiff">3. 交易费与创建者费的记账</span>
 
-CPMM 和 CLMM 将其**交易费**分配给 LP、协议和基金。CPMM 还可以按单独的费率收取可选的创建者费。不要把创建者费当作交易费的第四份：
+<span className="updiff">CPMM 和 CLMM 将其**交易费**分配给 LP、协议和基金。CPMM 还可以按单独的费率收取可选的创建者费。不要把创建者费当作交易费的第四份：</span>
 
-```
+``` highlight={1-4,6-9}
 CPMM / CLMM trade fee
   ├── LP share
   ├── Protocol share
@@ -95,17 +97,17 @@ CPMM creator fee (independent rate, when enabled)
 
 机制上：
 
-1. **交易费使用 `trade_fee_rate`。** LP 份额保留在池的记账中。CPMM 从交换输入收取交易费。CLMM 还支持池级的单边收费，因此在假定只从输入扣费之前，请先确认该产品的收费模式。
-2. **CPMM 的创建者费独立使用 `creator_fee_rate`。** 它从不减少交易费中的 LP、协议或基金份额。`PoolState.creator_fee_on` 决定每次交换时创建者费是从输入还是输出中扣除。CLMM 没有这种 CPMM 式的创建者费桶。
-3. **非 LP 份额累积在单独的计数器中。** 它们仍留在金库中，但在相应的归集指令执行之前，不计入曲线使用的储备。
-4. **归集时结算各去向。** 协议和基金路径需要 `AmmConfig` 中相应的权限。CPMM 创建者费归集要么需要记录的创建者签名，要么使用无权限路径；后者任何支付者都可以触发，但创建者的接收地址固定为该创建者的规范 ATA。两条创建者路径都会在归集时应用协议在创建者费桶中的配置份额。
+1. <span className="updiff">**交易费使用 `trade_fee_rate`。** LP 份额保留在池的记账中。CPMM 从交换输入收取交易费。CLMM 还支持池级的单边收费，因此在假定只从输入扣费之前，请先确认该产品的收费模式。</span>
+2. <span className="updiff">**CPMM 的创建者费独立使用 `creator_fee_rate`。** 它从不减少交易费中的 LP、协议或基金份额。`PoolState.creator_fee_on` 决定每次交换时创建者费是从输入还是输出中扣除。CLMM 没有这种 CPMM 式的创建者费桶。</span>
+3. <span className="updiff">**非 LP 份额累积在单独的计数器中。** 它们仍留在金库中，但在相应的归集指令执行之前，不计入曲线使用的储备。</span>
+4. <span className="updiff">**归集时结算各去向。** 协议和基金路径需要 `AmmConfig` 中相应的权限。CPMM 创建者费归集要么需要记录的创建者签名，要么使用无权限路径；后者任何支付者都可以触发，但创建者的接收地址固定为该创建者的规范 ATA。两条创建者路径都会在归集时应用协议在创建者费桶中的配置份额。</span>
 
 几个承重的观察：
 
-- **交易费分配比例作用于交易费，而不是整笔交易。** 0.25% 的交易费加上 12% 的协议份额，意味着协议获得交易额的 `0.25% × 12% = 0.03%`，这还未考虑任何单独的创建者费。
-- **CPMM 创建者费按池选择启用，并在创建时固定。** LaunchLab 毕业可以通过 `InitializeWithPermission` 启用它。自 2026-10-30 起，任何创建者都可以通过 `InitializeV2` 启用该路径；当定义了 `creatorFeeOn` 时，SDK 会选择该指令。要有任何累积，`creator_fee_rate` 仍须为非零。
-- **AMM v4 采用延迟的 PnL 结算。** 其 `pnl_numerator / pnl_denominator` 比例作用于 `calc_take_pnl` 计算出的增长，而不是直接作用于每笔交换的费用。它没有基金桶，也没有创建者费桶。
-- **基金与协议** — 两者都是协议金库的去向，但签名者和预期用途不同。`protocol` 历来用于支付运营；`fund` 是更长期的金库。
+- <span className="updiff">**交易费分配比例作用于交易费，而不是整笔交易。** 0.25% 的交易费加上 12% 的协议份额，意味着协议获得交易额的 `0.25% × 12% = 0.03%`，这还未考虑任何单独的创建者费。</span>
+- <span className="updiff">**CPMM 创建者费按池选择启用，并在创建时固定。** LaunchLab 毕业可以通过 `InitializeWithPermission` 启用它。自 2026-10-30 起，任何创建者都可以通过 `InitializeV2` 启用该路径；当定义了 `creatorFeeOn` 时，SDK 会选择该指令。要有任何累积，`creator_fee_rate` 仍须为非零。</span>
+- <span className="updiff">**AMM v4 采用延迟的 PnL 结算。** 其 `pnl_numerator / pnl_denominator` 比例作用于 `calc_take_pnl` 计算出的增长，而不是直接作用于每笔交换的费用。它没有基金桶，也没有创建者费桶。</span>
+- <span className="updiff">**基金与协议** — 两者都是协议金库的去向，但签名者和预期用途不同。`protocol` 历来用于支付运营；`fund` 是更长期的金库。</span>
 
 具体费率在 [`reference/fee-comparison`](/docs/i18n/zh/reference/fee-comparison) 和 [`ray/protocol-fees`](/docs/i18n/zh/ray/protocol-fees) 中。
 

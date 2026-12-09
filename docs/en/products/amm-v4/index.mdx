@@ -15,13 +15,13 @@ It is still the highest-liquidity product on Raydium for many legacy pairs but i
 
 **Program ID:** see [reference/program-addresses](/docs/en/reference/program-addresses).
 
-**Token-2022:** AMM v4 pools accept classic SPL tokens only.
+<span className="updiff">**Token-2022:** AMM v4 pools accept classic SPL tokens only.</span>
 
 ## Chapter contents
 
 <CardGroup cols={2}>
   <Card title="Overview" icon="circle-info" href="/docs/en/products/amm-v4/overview">
-    Conceptual model: AMM v4 as a pure constant-product pool, the OpenBook hybrid it started as, and why that design existed.
+    <span className="updiff">Conceptual model: AMM v4 as a pure constant-product pool, the OpenBook hybrid it started as, and why that design existed.</span>
   </Card>
   <Card title="Accounts" icon="database" href="/docs/en/products/amm-v4/accounts">
     AmmInfo, TargetOrders, OpenOrders, LP mint, token vaults, market vault signer. Seeds, field layouts, invariants.
@@ -30,13 +30,13 @@ It is still the highest-liquidity product on Raydium for many legacy pairs but i
     xy=k invariant, price calculation. The reserve formula is now vault-only; the OpenBook limit-order grid math is retained as historical context.
   </Card>
   <Card title="Instructions" icon="terminal" href="/docs/en/products/amm-v4/instructions">
-    Initialize2, Deposit, Withdraw, SwapBaseIn / V2, SwapBaseOut / V2, SetParams, WithdrawPnl, CreateConfigAccount, UpdateConfigAccount, WithdrawExcessLamports.
+    <span className="updiff">Initialize2, Deposit, Withdraw, SwapBaseIn / V2, SwapBaseOut / V2, SetParams, WithdrawPnl, CreateConfigAccount, UpdateConfigAccount, WithdrawExcessLamports.</span>
   </Card>
   <Card title="Fees" icon="percent" href="/docs/en/products/amm-v4/fees">
     LP fee, protocol fee, trade fee split. Historical PnL handling for orderbook fills (retired).
   </Card>
   <Card title="Code demos" icon="code" href="/docs/en/products/amm-v4/code-demos">
-    TypeScript (raydium-sdk-v2) examples for swap, deposit, and withdraw, plus Rust CPI sketches for SwapBaseIn and SwapBaseInV2.
+    <span className="updiff">TypeScript (raydium-sdk-v2) examples for swap, deposit, and withdraw, plus Rust CPI sketches for SwapBaseIn and SwapBaseInV2.</span>
   </Card>
 </CardGroup>
 

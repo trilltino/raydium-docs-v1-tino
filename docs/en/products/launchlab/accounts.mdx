@@ -33,7 +33,7 @@ The SDK reads this with `raydium.launchpad.getRpcPoolInfo({ poolId })`, which re
 
 The per-launch root state. Field names below match the on-chain Rust struct (`states/pool.rs`); some values are simplified for readability — consult the source for the exact memory layout.
 
-```rust
+```rust highlight={41}
 // states/pool.rs (abridged)
 pub struct PoolState {
     pub epoch:                     u64,        // recent_epoch tracker
@@ -81,7 +81,7 @@ pub struct VestingSchedule {
 
 `PoolStatus` values (the IDL variant names are `Fund` / `Migrate` / `Trade`):
 
-```
+``` highlight={3}
 0 = Fund            — accepting buys / sells; below total_quote_fund_raising
 1 = Migrate         — threshold reached; awaiting MigrateToAmm / MigrateToCpswap
 2 = Trade           — migration done; post-graduation AMM trading; vesting claims allowed after start_time
@@ -233,14 +233,14 @@ Read it only when the owning `PlatformConfig.restrict_curve_param` is `1` — at
 
 | Event | Status | `real_base` | `real_quote` | Post-graduation pool |
 |-------|--------|-------------|--------------|----------------------|
-| `Initialize` | Fund | 0 | 0 | — |
-| `BuyExactIn` / `BuyExactOut` | Fund | `+base_out` | `+quote_in_after_fee` | — |
-| Buy that completes fundraising | Fund to Migrate | `+base_out` | `+quote_in_after_fee` | Sets `vesting_schedule.start_time` |
-| `SellExactIn` / `SellExactOut` | Fund | `−base_in` | `−quote_out_before_fee` | — |
-| `MigrateToCpswap` (or legacy `MigrateToAmm`) | Migrate to Trade | (frozen) | (frozen) | created; CPMM LP is split into platform-owned locked LP and burned LP |
+| `Initialize` | <span className="updiff">Fund</span> | 0 | 0 | — |
+| `BuyExactIn` / `BuyExactOut` | <span className="updiff">Fund</span> | `+base_out` | `+quote_in_after_fee` | — |
+| <span className="updiff">Buy that completes fundraising</span> | <span className="updiff">Fund to Migrate</span> | <span className="updiff">`+base_out`</span> | <span className="updiff">`+quote_in_after_fee`</span> | <span className="updiff">Sets `vesting_schedule.start_time`</span> |
+| <span className="updiff">`SellExactIn` / `SellExactOut`</span> | <span className="updiff">Fund</span> | <span className="updiff">`−base_in`</span> | <span className="updiff">`−quote_out_before_fee`</span> | <span className="updiff">—</span> |
+| <span className="updiff">`MigrateToCpswap` (or legacy `MigrateToAmm`)</span> | <span className="updiff">Migrate to Trade</span> | <span className="updiff">(frozen)</span> | <span className="updiff">(frozen)</span> | <span className="updiff">created; CPMM LP is split into platform-owned locked LP and burned LP</span> |
 | `ClaimCreatorFee` / `ClaimPlatformFee*` | any | — | — | drains a fee vault |
-| `CreateVestingAccount` | Fund | — | — | bumps `vesting_schedule.allocated_share_amount` |
-| `ClaimVestedToken` | Trade only | — | — | drains `base_vault` |
+| `CreateVestingAccount` | <span className="updiff">Fund</span> | — | — | bumps `vesting_schedule.allocated_share_amount` |
+| `ClaimVestedToken` | <span className="updiff">Trade only</span> | — | — | drains `base_vault` |
 | `CollectExcessLamports` | any | — | — | — (moves lamports only, never token balances) |
 
 ## Where to go next

@@ -2,6 +2,8 @@
 title: "Buying a LaunchLab token"
 description: "How to find, research, and buy a token on Raydium LaunchLab, including the bonding curve, fees, slippage, launch states, and migration risks."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Warning>
   LaunchLab is a **permissionless** platform. Anyone can create a token with any name or ticker at any time. There is no vetting process. Always research a token independently before purchasing. This page explains mechanics only and does not constitute financial advice.
@@ -9,77 +11,77 @@ description: "How to find, research, and buy a token on Raydium LaunchLab, inclu
 
 ## What LaunchLab tokens are
 
-LaunchLab tokens trade against a constant-product bonding curve during fundraising, where buys raise the price and sells lower it.
+<span className="updiff">LaunchLab tokens trade against a constant-product bonding curve during fundraising, where buys raise the price and sells lower it.</span>
 
-When the launch reaches its funding threshold, curve trading closes and Raydium's migration wallet creates a CPMM pool, where the token then trades.
+<span className="updiff">When the launch reaches its funding threshold, curve trading closes and Raydium's migration wallet creates a CPMM pool, where the token then trades.</span>
 
 ## Before you buy
 
-### Verify the token and launch
+### <span className="updiff">Verify the token and launch</span>
 
-- Verify the token's mint address against a source you trust. Scammers can create tokens with identical names and logos.
-- Verify the quote mint so you know which asset you are spending and which asset any creator or referral fees use.
-- Check the launch status: trading on the curve, waiting for migration, or trading in its CPMM pool.
-- Review the funding target, amount sold, remaining curve supply, and current quote.
-- Current LaunchLab initialization revokes the base mint authority when it mints the full supply. Verify it on the mint itself.
-- For a Token-2022 launch, inspect its extensions, transfer-fee rate and cap, transfer-fee config authority, and withdraw-withheld authority.
-- Inspect creator and platform history if available. No single check establishes that a token is safe.
+- <span className="updiff">Verify the token's mint address against a source you trust. Scammers can create tokens with identical names and logos.</span>
+- <span className="updiff">Verify the quote mint so you know which asset you are spending and which asset any creator or referral fees use.</span>
+- <span className="updiff">Check the launch status: trading on the curve, waiting for migration, or trading in its CPMM pool.</span>
+- <span className="updiff">Review the funding target, amount sold, remaining curve supply, and current quote.</span>
+- <span className="updiff">Current LaunchLab initialization revokes the base mint authority when it mints the full supply. Verify it on the mint itself.</span>
+- <span className="updiff">For a Token-2022 launch, inspect its extensions, transfer-fee rate and cap, transfer-fee config authority, and withdraw-withheld authority.</span>
+- <span className="updiff">Inspect creator and platform history if available. No single check establishes that a token is safe.</span>
 
-### Understand the fees
+### <span className="updiff">Understand the fees</span>
 
-A curve trade can include protocol, platform, creator and referral fees. The quote shows each component; check the confirmation for the exact amounts.
+<span className="updiff">A curve trade can include protocol, platform, creator and referral fees. The quote shows each component; check the confirmation for the exact amounts.</span>
 
 ### Understand the curve mechanics
 
-Buys raise the price and sells lower it, so a large trade can move execution before your transaction lands. Use the quote and slippage bound to limit what you accept.
+<span className="updiff">Buys raise the price and sells lower it, so a large trade can move execution before your transaction lands. Use the quote and slippage bound to limit what you accept.</span>
 
 ## Step-by-step: buying via the UI
 
 1. Navigate to [raydium.io/launchpad](https://raydium.io/launchpad) and find the token you want to buy.
 2. Click the token page to open its detail view.
 3. Connect your wallet if you haven't already.
-4. Enter the amount of SOL or the supported quote token you want to spend.
-5. Review the **estimated tokens received**, **price impact**, and fee components shown in the UI.
-6. Review the **slippage tolerance**.
+4. <span className="updiff">Enter the amount of SOL or the supported quote token you want to spend.</span>
+5. <span className="updiff">Review the **estimated tokens received**, **price impact**, and fee components shown in the UI.</span>
+6. <span className="updiff">Review the **slippage tolerance**.</span>
 7. Click **Buy** and approve the transaction in your wallet.
-8. After the transaction confirms, verify the token balance and actual balance changes.
+8. <span className="updiff">After the transaction confirms, verify the token balance and actual balance changes.</span>
 
 <Tip>
-  You can sell back to the curve until the launch reaches its funding threshold. After migration, use the standard Swap interface for its CPMM pool.
+  <span className="updiff">You can sell back to the curve until the launch reaches its funding threshold. After migration, use the standard Swap interface for its CPMM pool.</span>
 </Tip>
 
 ## Slippage
 
-Slippage tolerance bounds the difference between the quote and the execution you are willing to accept. A low tolerance can cause a transaction to fail when state changes before execution. A high tolerance permits a worse execution within that bound.
+<span className="updiff">Slippage tolerance bounds the difference between the quote and the execution you are willing to accept. A low tolerance can cause a transaction to fail when state changes before execution. A high tolerance permits a worse execution within that bound.</span>
 
-The Raydium LaunchLab UI defaults to **2.5%**. Review the actual minimum-received or maximum-spent bound before signing.
+<span className="updiff">The Raydium LaunchLab UI defaults to **2.5%**. Review the actual minimum-received or maximum-spent bound before signing.</span>
 
-## After the funding threshold
+## <span className="updiff">After the funding threshold</span>
 
-When the funding threshold is reached, curve trading closes and the authorized migration wallet creates the token's CPMM pool. After migration:
+<span className="updiff">When the funding threshold is reached, curve trading closes and the authorized migration wallet creates the token's CPMM pool. After migration:</span>
 
-- Curve trading stays closed.
+- <span className="updiff">Curve trading stays closed.</span>
 - Your tokens remain in your wallet untouched.
-- Verify the resulting CPMM pool address and mints before trading through another interface.
-- Raydium Swap and aggregators show the pool once they have indexed it.
+- <span className="updiff">Verify the resulting CPMM pool address and mints before trading through another interface.</span>
+- <span className="updiff">Raydium Swap and aggregators show the pool once they have indexed it.</span>
 
 ## Risks
 
 | Risk | Description |
 |---|---|
-| Liquidity-control risk | Check the actual lock and burn records. Current migrations assign the combined locked-LP Fee Key to the configured platform wallet; creator-owned Fee Keys belong to historical migrations under the earlier model. |
-| Migration delay | A launch that reaches its threshold waits for the authorized wallet to run migration. |
-| No graduation | If the launch never meets its funding condition, it remains on the curve. Selling back to the curve can return less quote than you paid. |
-| Price and execution risk | Prices and available liquidity can change before your transaction executes. |
-| Token authority risk | Check Token-2022 transfer-fee authorities, other extensions, holder concentration and project control, as well as mint revocation. |
+| Liquidity-control risk | <span className="updiff">Check the actual lock and burn records. Current migrations assign the combined locked-LP Fee Key to the configured platform wallet; creator-owned Fee Keys belong to historical migrations under the earlier model.</span> |
+| <span className="updiff">Migration delay</span> | <span className="updiff">A launch that reaches its threshold waits for the authorized wallet to run migration.</span> |
+| <span className="updiff">No graduation</span> | <span className="updiff">If the launch never meets its funding condition, it remains on the curve. Selling back to the curve can return less quote than you paid.</span> |
+| <span className="updiff">Price and execution risk</span> | <span className="updiff">Prices and available liquidity can change before your transaction executes.</span> |
+| <span className="updiff">Token authority risk</span> | <span className="updiff">Check Token-2022 transfer-fee authorities, other extensions, holder concentration and project control, as well as mint revocation.</span> |
 | Fake tokens | Scammers create look-alike tokens. Verify the mint address independently. |
 | Smart-contract risk | No on-chain program is risk-free. Only use funds you are prepared to put at risk. |
 
 ## Pointers
 
-- [LaunchLab overview](/docs/en/products/launchlab/overview) explains the bonding curve and migration.
+- <span className="updiff">[LaunchLab overview](/docs/en/products/launchlab/overview) explains the bonding curve and migration.</span>
 - [LaunchLab overview for users](/docs/en/user-flows/launchlab-overview) — product-level flow and safety basics.
 - [Creating a LaunchLab token](/docs/en/user-flows/creating-a-launchlab-token) — the creator's perspective.
-- [How creator fees work](/docs/en/user-flows/how-creator-fees-work) explains creator fees and where they go.
-- [LaunchLab platforms](/docs/en/user-flows/launchlab-platforms) explains how platform settings affect launches.
+- <span className="updiff">[How creator fees work](/docs/en/user-flows/how-creator-fees-work) explains creator fees and where they go.</span>
+- <span className="updiff">[LaunchLab platforms](/docs/en/user-flows/launchlab-platforms) explains how platform settings affect launches.</span>
 - [Trust and safety](/docs/en/getting-started/trust-and-safety) — general guidelines for safe DeFi usage.

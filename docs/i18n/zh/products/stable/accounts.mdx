@@ -41,7 +41,10 @@ description: "AmmInfo、ModelDataInfo、DataElement、Fees 和金库布局。Sta
 
 根状态账户。布局几乎与 AMM v4 相同——池参数、小数位、费用、金库/铸币引用——加上一个新增项：指向查找表的 `model_data_key` 字段。
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ pub struct OutPutData {
 ## `ModelDataInfo`
 
 查找表。价格/数量点的大型稀疏数组。
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

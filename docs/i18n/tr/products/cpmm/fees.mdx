@@ -186,7 +186,7 @@ Yaratıcı ücreti isteğe bağlı ve havuz başınadır. **Oran** `AmmConfig.cr
 - **Oluşturmadan sonra yeniden etkinleştirilemez veya yeniden yönlendirilemez.** `enable_creator_fee = false` ile başlatılan bir havuz asla yaratıcı ücreti ücretlendirmez; belirli bir `creator_fee_on` ile başlatılan bir havuz taraf değiştiremez.
 - **Etkinleştirmek oranı belirlemez.** Ücret etkin olarak oluşturulan bir havuz, katmanının `creator_fee_rate` oranını uygular. Varsayılan `0`'dır, bu nedenle böyle bir katmanda etkin bir havuz hiçbir şey tahakkuk ettirmez. Havuzu oluşturmadan önce config'i kontrol edin.
 
-CPMM yaratıcı ücretleri, Raydium'un "Burn & Earn" Fee Key'inden ayrıdır. Burn & Earn bir LP pozisyonunu [LP Lock](/docs/i18n/tr/reference/program-addresses) programı altında kilitler ve o pozisyonun LP ücretlerini Fee Key sahibine yönlendirir. CPMM yaratıcı ücreti akışı, tahsilattaki protokol payı düşüldükten sonra hâlâ `PoolState.pool_creator` adresine aittir; ne LP'yi kilitlemek ne de Fee Key'i devretmek bu atamayı devreder.
+<span className="updiff">CPMM yaratıcı ücretleri, Raydium'un "Burn & Earn" Fee Key'inden ayrıdır. Burn & Earn bir LP pozisyonunu [LP Lock](/docs/i18n/tr/reference/program-addresses) programı altında kilitler ve o pozisyonun LP ücretlerini Fee Key sahibine yönlendirir. CPMM yaratıcı ücreti akışı, tahsilattaki protokol payı düşüldükten sonra hâlâ `PoolState.pool_creator` adresine aittir; ne LP'yi kilitlemek ne de Fee Key'i devretmek bu atamayı devreder.</span>
 
 ## Yaratıcı ücretinin protokol payı
 
@@ -202,6 +202,9 @@ CPMM yaratıcı ücretleri, Raydium'un "Burn & Earn" Fee Key'inden ayrıdır. Bu
 Her ikisi de aynı `FEE_RATE_DENOMINATOR = 1_000_000` üzerinde `u64`'tür ve her ikisi de paydaya sınırlandırılır. Koleksiyon talimatları **her zaman `creator_fee_share` hesabını alır**, hiçbir zaman oluşturulmamış olsa bile — program bunun boş olup olmadığını kontrol eder ve varsayılana geri döner. Yanlış adres geçmek geri dönüşü değil, PDA kısıtlamasını başarısız kılar.
 
 ### Bölüşüm ne yapar
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 shared_amount  = floor(creator_fee * share_rate / 1_000_000);   // protokole

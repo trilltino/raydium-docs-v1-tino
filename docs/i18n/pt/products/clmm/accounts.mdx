@@ -35,7 +35,7 @@ Um pool CLMM ativo é descrito pelas seguintes famílias de contas. Todas são d
 
 O estado ativo do pool, lido em cada swap e em cada mudança de posição.
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

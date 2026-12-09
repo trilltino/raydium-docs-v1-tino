@@ -41,7 +41,10 @@ Inventaris aktif sekarang sepenuhnya di sisi pool:
 
 Akun status root. Tata letaknya hampir identik dengan AMM v4 — parameter pool, desimal, biaya, referensi vault/mint — dengan satu penambahan: bidang `model_data_key` yang menunjuk ke tabel pencarian.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (diringkas)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ Bidang utama yang dihadapi integrator:
 ## `ModelDataInfo`
 
 Tabel pencarian. Larik jarang besar dari titik harga/kuantitas.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

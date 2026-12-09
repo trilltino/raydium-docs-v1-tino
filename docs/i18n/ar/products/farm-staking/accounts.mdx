@@ -29,7 +29,10 @@ description: "FarmState و UserStake / Ledger وخزائن المكافآت وس
 
 v6 هو الإصدار الحالي. هيكل حسابه هو الأكثر عمومية.
 
-```rust programs/farm_v6/src/state/farm.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/farm_v6/src/state/farm.rs highlight={1}
 // (abridged)
 pub struct FarmState {
     pub state: u64,                // bitfield: 0 = live, 1 = paused, ...

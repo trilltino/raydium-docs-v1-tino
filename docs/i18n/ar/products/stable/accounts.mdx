@@ -40,7 +40,10 @@ Stable AMM هو برنامج مستقل؛ هيكل حساباته على جان�
 
 حساب الحالة الجذري. التخطيط متطابق تقريباً مع AMM v4 — معاملات المجمع والعشريات والرسوم والمراجع إلى الخزائن والعملات — مع إضافة واحدة: حقل `model_data_key` يشير إلى جدول البحث.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -124,6 +127,9 @@ pub struct OutPutData {
 ## `ModelDataInfo`
 
 جدول البحث. مصفوفة متفرقة كبيرة من نقاط السعر والكمية.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

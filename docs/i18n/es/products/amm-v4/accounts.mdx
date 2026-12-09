@@ -38,7 +38,10 @@ Nota: el prefijo "serum" se mantiene en el IDL y los nombres de campos de AMM v4
 
 La cuenta de estado raíz del pool. Grande (≈ 752 bytes) porque lleva referencias de pool y OpenBook en línea.
 
-```rust programs/amm/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/amm/src/state.rs highlight={1}
 // (abreviado; el orden de campos / nombres sigue el IDL)
 pub struct AmmInfo {
     pub status: u64,           // máscara de bits: swap/depósito/retiro/crank habilitado

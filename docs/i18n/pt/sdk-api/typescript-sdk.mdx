@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 completo — instalação, as quatro fa
 </Info>
 
 <Info>
-  **Banner de versão.** Esta página documenta `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, a versão fixada que todos os exemplos de código neste site usam. O SDK está em pré-1.0 e a superfície de tipos evoluiu entre releases — fixe sua versão.
+  <span className="updiff">**Banner de versão.** Esta página documenta `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, a versão fixada que todos os exemplos de código neste site usam. O SDK está em pré-1.0 e a superfície de tipos evoluiu entre releases — fixe sua versão.</span>
 
-  A versão fixada foi atualizada a partir de `0.2.87-alpha` em 2026-12-07. O repositório [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) instala `0.2.87-alpha` no commit usado pelos exemplos atualizados de criação de pool. As demos foram **executadas** pela última vez com `0.2.42-alpha` (2026-04). Suas assinaturas públicas de builders foram reverificadas com o pacote publicado `0.2.88-alpha` em 2026-12-07. Trate qualquer divergência como bug de documentação e [abra uma issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  <span className="updiff">A versão fixada foi atualizada a partir de `0.2.87-alpha` em 2026-12-07. O repositório [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) instala `0.2.87-alpha` no commit usado pelos exemplos atualizados de criação de pool. As demos foram **executadas** pela última vez com `0.2.42-alpha` (2026-04). Suas assinaturas públicas de builders foram reverificadas com o pacote publicado `0.2.88-alpha` em 2026-12-07. Trate qualquer divergência como bug de documentação e [abra uma issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).</span>
 </Info>
 
 ## Instalar
@@ -51,7 +51,7 @@ const raydium = await Raydium.load({
 
 Uma vez carregado, o objeto `raydium` expõe dez fachadas de módulos mais um cliente de API:
 
-```ts
+```ts highlight={1-4}
 raydium.cpmm       // CPMM pools: createPool with optional creatorFeeOn / InitializeV2,
                    //             addLiquidity, withdrawLiquidity, swap, ...
 raydium.clmm       // CLMM pools: createPool, customizable pool and V2 builders,
@@ -109,13 +109,13 @@ Campos retornados:
 
 Quase todo builder busca internamente o estado on-chain: informações de pool (para quotes), propriedade do programa de token (para roteamento Token-2022 vs SPL), aluguel de isenção de conta (para criação de ATA), etc. O SDK faz cache agressivamente, mas a primeira chamada para um novo pool envolve round-trips de RPC. Mantenha uma instância `raydium` de longa duração para evitar re-buscar.
 
-## Pools personalizáveis e ordens limitadas do CLMM
+## <span className="updiff">Pools personalizáveis e ordens limitadas do CLMM</span>
 
-A fachada do CLMM oferece taxas dinâmicas, taxa de um só lado e ordens limitadas:
+<span className="updiff">A fachada do CLMM oferece taxas dinâmicas, taxa de um só lado e ordens limitadas:</span>
 
-- **`raydium.clmm.createCustomizablePool`** — cria o pool personalizável canônico e aceita `collectFeeOnMint` e `dynamicFeeConfig`. O mint de cobrança da taxa deve ser um dos mints do pool; omita-o para cobrar da entrada do swap. O antigo parâmetro `collectFeeOn` está obsoleto e é rejeitado.
-- **`raydium.clmm.createCustomizablePoolV2`** — cria um pool adicional em uma PDA com `seed_index` diferente de zero. O SDK verifica os primeiros 100 seed index e escolhe o primeiro disponível. Aceita os mesmos parâmetros `collectFeeOnMint` e `dynamicFeeConfig`. Use o método canônico se precisar da PDA original do pool.
-- **Taxas dinâmicas** — passar `dynamicFeeConfig` as ativa. Não há uma flag `enableDynamicFee` separada nem `dynamicFeeConfigId`. O `createPool` clássico continua funcionando para pools com a taxa padrão.
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** — cria o pool personalizável canônico e aceita `collectFeeOnMint` e `dynamicFeeConfig`. O mint de cobrança da taxa deve ser um dos mints do pool; omita-o para cobrar da entrada do swap. O antigo parâmetro `collectFeeOn` está obsoleto e é rejeitado.</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** — cria um pool adicional em uma PDA com `seed_index` diferente de zero. O SDK verifica os primeiros 100 seed index e escolhe o primeiro disponível. Aceita os mesmos parâmetros `collectFeeOnMint` e `dynamicFeeConfig`. Use o método canônico se precisar da PDA original do pool.</span>
+- <span className="updiff">**Taxas dinâmicas** — passar `dynamicFeeConfig` as ativa. Não há uma flag `enableDynamicFee` separada nem `dynamicFeeConfigId`. O `createPool` clássico continua funcionando para pools com a taxa padrão.</span>
 - **`raydium.clmm.openLimitOrder`** — abra uma ordem limitada de um único tick. Leva `poolInfo`, `baseIn` (direção), `orderTick`, `amount` e, opcionalmente, `tickArrayBitmap`, `noneIndex`, `ownerInfo`. Use o helper exportado `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` para quantizar o tick.
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — ajuste a porção não preenchida de uma ordem existente. Ambos levam `{ poolInfo, limitOrder, amount }`; `decreaseLimitOrder` adiciona um `slippage` opcional. Diminuir reverte em uma ordem totalmente preenchida com `InvalidOrderPhase`.
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — varre a saída preenchida para o ATA do proprietário. `settleLimitOrder` leva apenas `{ limitOrder }` — sem `poolInfo`. Tanto o proprietário da ordem quanto o keeper `limit_order_admin` do programa podem chamá-lo.
@@ -144,7 +144,7 @@ Na primeira interação com um mint, a Conta de Token Associada do usuário pode
 
 O SDK não adiciona preços de unidade de computação por padrão. Em janelas de alto volume (lançamentos de novo pool, eventos de meme-coin), isso significa que sua transação compete com muitas outras e pode não chegar. Forneça um `computeBudgetConfig` explícito:
 
-```ts
+```ts highlight={5}
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in

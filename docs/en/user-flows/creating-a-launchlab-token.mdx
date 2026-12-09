@@ -2,6 +2,8 @@
 title: "Creating a LaunchLab token"
 description: "Create a LaunchLab token through JustSendIt or Advanced, with current configuration limits, vesting, migration, and fee-rights mechanics."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
   Raydium LaunchLab is infrastructure for token creation. Launching a token carries financial and reputational risk. Nothing on this page constitutes financial, legal, or investment advice. Consult appropriate professionals before launching a token that involves public fundraising.
@@ -11,145 +13,145 @@ description: "Create a LaunchLab token through JustSendIt or Advanced, with curr
 
 LaunchLab offers two creation paths accessible from [raydium.io/launchpad/create](https://raydium.io/launchpad/create):
 
-| | **JustSendIt** | **Advanced** |
+| | <span className="updiff">**JustSendIt**</span> | <span className="updiff">**Advanced**</span> |
 |---|---|---|
-| Token supply | Deployment default | Current UI presets: 100M, 1B, or 10B |
-| Funding target | Deployment default | Configurable within the selected config and platform rules |
-| Curve allocation | Deployment default | The current UI allows 51% to 80% |
-| Vesting | None | Optional, within UI and on-chain limits |
+| <span className="updiff">Token supply</span> | <span className="updiff">Deployment default</span> | <span className="updiff">Current UI presets: 100M, 1B, or 10B</span> |
+| <span className="updiff">Funding target</span> | <span className="updiff">Deployment default</span> | <span className="updiff">Configurable within the selected config and platform rules</span> |
+| <span className="updiff">Curve allocation</span> | <span className="updiff">Deployment default</span> | <span className="updiff">The current UI allows 51% to 80%</span> |
+| <span className="updiff">Vesting</span> | <span className="updiff">None</span> | <span className="updiff">Optional, within UI and on-chain limits</span> |
 | Post-migration fees | Platform-defined CPMM creator fee and LP policy | Platform-defined CPMM creator fee and LP policy |
 
-## What creation costs
+## <span className="updiff">What creation costs</span>
 
-Keep enough SOL for the complete transaction and any optional initial buy. The wallet simulation and confirmation can include:
+<span className="updiff">Keep enough SOL for the complete transaction and any optional initial buy. The wallet simulation and confirmation can include:</span>
 
-- Solana network and priority fees;
-- rent for new mint, launch-state, token, and associated accounts;
-- charges shown by the selected LaunchLab configuration and platform;
-- the optional initial-buy amount and its trading fees.
+- <span className="updiff">Solana network and priority fees;</span>
+- <span className="updiff">rent for new mint, launch-state, token, and associated accounts;</span>
+- <span className="updiff">charges shown by the selected LaunchLab configuration and platform;</span>
+- <span className="updiff">the optional initial-buy amount and its trading fees.</span>
 
-Review the exact balance changes before signing.
+<span className="updiff">Review the exact balance changes before signing.</span>
 
-## JustSendIt mode
+## <span className="updiff">JustSendIt mode</span>
 
-JustSendIt uses the selected deployment's defaults and requires fewer inputs.
+<span className="updiff">JustSendIt uses the selected deployment's defaults and requires fewer inputs.</span>
 
 ### What you need
 
-- A connected wallet with enough SOL for the costs above.
+- <span className="updiff">A connected wallet with enough SOL for the costs above.</span>
 - A token name and ticker symbol.
 - An image or GIF that meets the UI requirements.
 
 ### Steps
 
-1. Go to [raydium.io/launchpad/create](https://raydium.io/launchpad/create) and select **JustSendIt**.
+1. <span className="updiff">Go to [raydium.io/launchpad/create](https://raydium.io/launchpad/create) and select **JustSendIt**.</span>
 2. Enter the token **name** and **ticker**.
-3. Optionally add a **description** and **social links**.
+3. <span className="updiff">Optionally add a **description** and **social links**.</span>
 4. Upload a **logo image or GIF**.
-5. Optionally enter an **initial buy amount** in SOL. Review the tokens and fees in the resulting transaction.
+5. <span className="updiff">Optionally enter an **initial buy amount** in SOL. Review the tokens and fees in the resulting transaction.</span>
 6. Review the summary and click **Create**.
 7. Approve the transaction in your wallet.
 
-Your token launches on the bonding curve. With the default SOL configuration, the funding target is 85 SOL. When the curve reaches its target, Raydium's migration wallet creates the token's CPMM pool.
+<span className="updiff">Your token launches on the bonding curve. With the default SOL configuration, the funding target is 85 SOL. When the curve reaches its target, Raydium's migration wallet creates the token's CPMM pool.</span>
 
-## Advanced mode
+## <span className="updiff">Advanced mode</span>
 
-Advanced exposes the launch parameters supported by the current UI, selected `GlobalConfig`, and platform rules.
+<span className="updiff">Advanced exposes the launch parameters supported by the current UI, selected `GlobalConfig`, and platform rules.</span>
 
 ### What you need
 
-- A connected wallet with enough SOL for creation, account rent, and any initial buy.
-- The token metadata and launch parameters ready before you sign.
+- <span className="updiff">A connected wallet with enough SOL for creation, account rent, and any initial buy.</span>
+- <span className="updiff">The token metadata and launch parameters ready before you sign.</span>
 
-Supply, curve allocation, funding target and vesting schedule are fixed when you create the launch.
+<span className="updiff">Supply, curve allocation, funding target and vesting schedule are fixed when you create the launch.</span>
 
 ### Configuration options
 
 #### Token details
 
-- **Name, ticker, logo.** The same as JustSendIt.
-- **Description and social links.** Launch sites that support them display these.
+- <span className="updiff">**Name, ticker, logo.** The same as JustSendIt.</span>
+- <span className="updiff">**Description and social links.** Launch sites that support them display these.</span>
 
 #### Supply and curve allocation
 
-- **Total supply.** Choose 100 million, 1 billion or 10 billion.
-- **Curve allocation.** This sets the share of supply that the public can buy on the curve. The current UI allows 51% to 80%.
-- **Vested allocation.** Tokens reserved for vesting stay out of both the curve sale and the migration liquidity.
+- <span className="updiff">**Total supply.** Choose 100 million, 1 billion or 10 billion.</span>
+- <span className="updiff">**Curve allocation.** This sets the share of supply that the public can buy on the curve. The current UI allows 51% to 80%.</span>
+- <span className="updiff">**Vested allocation.** Tokens reserved for vesting stay out of both the curve sale and the migration liquidity.</span>
 
-#### Funding target
+#### <span className="updiff">Funding target</span>
 
-- With the default SOL configuration, the target defaults to **85 SOL**, with a minimum of **24 SOL**.
-- If the curve never reaches the target, the launch stays on the curve.
+- <span className="updiff">With the default SOL configuration, the target defaults to **85 SOL**, with a minimum of **24 SOL**.</span>
+- <span className="updiff">If the curve never reaches the target, the launch stays on the curve.</span>
 
-#### Vesting
+#### <span className="updiff">Vesting</span>
 
-Vesting locks part of the token supply and releases it linearly to designated wallets over a schedule. The Raydium UI limits vesting to 30% of supply.
+<span className="updiff">Vesting locks part of the token supply and releases it linearly to designated wallets over a schedule. The Raydium UI limits vesting to 30% of supply.</span>
 
 | Field | Description |
 |---|---|
-| Total locked amount | Tokens reserved across creator and platform beneficiaries, subject to UI, config, and platform limits. |
-| Cliff period | Wait time after fundraising completes before tokens start unlocking. |
-| Unlock period | Duration of linear unlock after the cliff. |
+| Total locked amount | <span className="updiff">Tokens reserved across creator and platform beneficiaries, subject to UI, config, and platform limits.</span> |
+| Cliff period | <span className="updiff">Wait time after fundraising completes before tokens start unlocking.</span> |
+| Unlock period | <span className="updiff">Duration of linear unlock after the cliff.</span> |
 
-The vesting clock starts when fundraising completes. Beneficiaries can claim once the launch has migrated.
+<span className="updiff">The vesting clock starts when fundraising completes. Beneficiaries can claim once the launch has migrated.</span>
 
 <Warning>
-  Supply, total locked amount, cliff, and unlock period are fixed at launch.
+  <span className="updiff">Supply, total locked amount, cliff, and unlock period are fixed at launch.</span>
 </Warning>
 
-**Beneficiary records are created separately.** After launch, create a vesting record for each beneficiary. Any locked amount you don't allocate stays locked and unallocated. See [LaunchLab vesting](/docs/en/products/launchlab/vesting).
+<span className="updiff">**Beneficiary records are created separately.** After launch, create a vesting record for each beneficiary. Any locked amount you don't allocate stays locked and unallocated. See [LaunchLab vesting](/docs/en/products/launchlab/vesting).</span>
 
-#### Post-migration LP and creator fees
+#### <span className="updiff">Post-migration LP and creator fees</span>
 
-When authorized migration creates the CPMM pool:
+<span className="updiff">When authorized migration creates the CPMM pool:</span>
 
-1. The pool's initial LP tokens are minted to the migration recipient controlled by the launch flow.
-2. For migrations under the updated program, `platformScale + creatorScale` determines the locked share. Its Fee Key goes to the configured platform NFT wallet.
-3. `burnScale` determines the burned share.
-4. Token creators receive no Fee Key from current migrations. Creator Fee Keys from migrations completed before the 2026-08-17 upgrade stay with their holders.
+1. <span className="updiff">The pool's initial LP tokens are minted to the migration recipient controlled by the launch flow.</span>
+2. <span className="updiff">For migrations under the updated program, `platformScale + creatorScale` determines the locked share. Its Fee Key goes to the configured platform NFT wallet.</span>
+3. <span className="updiff">`burnScale` determines the burned share.</span>
+4. <span className="updiff">Token creators receive no Fee Key from current migrations. Creator Fee Keys from migrations completed before the 2026-08-17 upgrade stay with their holders.</span>
 
-After migration, you earn CPMM creator fees while you remain the pool's recorded creator. A platform can assign that role to `platformCpCreator` instead. See [How creator fees work](/docs/en/user-flows/how-creator-fees-work).
+<span className="updiff">After migration, you earn CPMM creator fees while you remain the pool's recorded creator. A platform can assign that role to `platformCpCreator` instead. See [How creator fees work](/docs/en/user-flows/how-creator-fees-work).</span>
 
 ### Steps
 
-1. Select **Advanced** on the creation page.
-2. Fill in token details.
-3. Select a supported **total supply** and **curve allocation**.
-4. Set the **funding target** within the selected config and platform rules.
-5. Configure the total vesting amount and schedule if needed. Plan beneficiary records separately.
-6. Optionally enter an initial buy amount.
-7. Review the curve settings, migration liquidity, platform fee settings, and LP split.
-8. Click **Create** and approve the transaction.
+1. <span className="updiff">Select **Advanced** on the creation page.</span>
+2. <span className="updiff">Fill in token details.</span>
+3. <span className="updiff">Select a supported **total supply** and **curve allocation**.</span>
+4. <span className="updiff">Set the **funding target** within the selected config and platform rules.</span>
+5. <span className="updiff">Configure the total vesting amount and schedule if needed. Plan beneficiary records separately.</span>
+6. <span className="updiff">Optionally enter an initial buy amount.</span>
+7. <span className="updiff">Review the curve settings, migration liquidity, platform fee settings, and LP split.</span>
+8. <span className="updiff">Click **Create** and approve the transaction.</span>
 
 ## After your token launches
 
 ### Monitor curve progress
 
-Your token's LaunchLab page shows curve progress, quote raised relative to the funding target, and the current price.
+<span className="updiff">Your token's LaunchLab page shows curve progress, quote raised relative to the funding target, and the current price.</span>
 
-If the launch does not meet its funding condition, it remains on the curve.
+<span className="updiff">If the launch does not meet its funding condition, it remains on the curve.</span>
 
-### Migration
+### <span className="updiff">Migration</span>
 
-The trade that reaches the funding target closes curve trading. Raydium's migration wallet then creates the CPMM pool and locks or burns the LP according to the platform's settings.
+<span className="updiff">The trade that reaches the funding target closes curve trading. Raydium's migration wallet then creates the CPMM pool and locks or burns the LP according to the platform's settings.</span>
 
-After migration, verify the CPMM pool, LP lock or burn records, Fee Key owner, and creator-fee configuration. Claim any available pre-migration creator-fee balance through the Portfolio page.
+<span className="updiff">After migration, verify the CPMM pool, LP lock or burn records, Fee Key owner, and creator-fee configuration. Claim any available pre-migration creator-fee balance through the Portfolio page.</span>
 
-## Operational pitfalls
+## <span className="updiff">Operational pitfalls</span>
 
-| Pitfall | What to check |
+| <span className="updiff">Pitfall</span> | <span className="updiff">What to check</span> |
 |---|---|
-| Treating a live config value as a protocol constant | Read the selected `GlobalConfig`, platform config, and current UI constraints. |
-| Leaving vesting supply unallocated | Create and verify the intended beneficiary records before the applicable cutoff. |
-| Assuming the token creator receives a new Fee Key | Check `platformLockNftWallet` and the actual migration record. Current migrations assign the combined locked share to the platform. |
-| Transferring a Fee Key unintentionally | The new holder controls future LP-fee collection. Verify the recipient before transferring it. |
+| <span className="updiff">Treating a live config value as a protocol constant</span> | <span className="updiff">Read the selected `GlobalConfig`, platform config, and current UI constraints.</span> |
+| <span className="updiff">Leaving vesting supply unallocated</span> | <span className="updiff">Create and verify the intended beneficiary records before the applicable cutoff.</span> |
+| <span className="updiff">Assuming the token creator receives a new Fee Key</span> | <span className="updiff">Check `platformLockNftWallet` and the actual migration record. Current migrations assign the combined locked share to the platform.</span> |
+| <span className="updiff">Transferring a Fee Key unintentionally</span> | <span className="updiff">The new holder controls future LP-fee collection. Verify the recipient before transferring it.</span> |
 
 ## Pointers
 
-- [LaunchLab overview](/docs/en/products/launchlab/overview) explains the curve lifecycle and migration.
+- <span className="updiff">[LaunchLab overview](/docs/en/products/launchlab/overview) explains the curve lifecycle and migration.</span>
 - [LaunchLab overview for users](/docs/en/user-flows/launchlab-overview) — product-level lifecycle and launch modes.
-- [LaunchLab bonding curve](/docs/en/products/launchlab/bonding-curve) has the curve math and funding thresholds.
-- [LaunchLab vesting](/docs/en/products/launchlab/vesting) covers the vesting accounts and instructions.
+- <span className="updiff">[LaunchLab bonding curve](/docs/en/products/launchlab/bonding-curve) has the curve math and funding thresholds.</span>
+- <span className="updiff">[LaunchLab vesting](/docs/en/products/launchlab/vesting) covers the vesting accounts and instructions.</span>
 - [How creator fees work](/docs/en/user-flows/how-creator-fees-work) — pre- and post-migration fee details.
 - [LaunchLab platforms](/docs/en/user-flows/launchlab-platforms) — how platform configuration affects launch settings and fees.
-- [Launch a token developer guide](/docs/en/user-flows/launch-token-launchlab) walks through a launch with the SDK.
+- <span className="updiff">[Launch a token developer guide](/docs/en/user-flows/launch-token-launchlab) walks through a launch with the SDK.</span>

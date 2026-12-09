@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 von Anfang bis Ende — Installation, d
 </Info>
 
 <Info>
-  **Versionsbanner.** Diese Seite dokumentiert `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, die Version, die alle Code-Demos auf dieser Website verwenden. Das SDK ist noch nicht 1.0 und die Typ-Oberfläche hat sich über Releases hinweg entwickelt — fixieren Sie Ihre Version.
+  <span className="updiff">**Versionsbanner.** Diese Seite dokumentiert `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, die Version, die alle Code-Demos auf dieser Website verwenden. Das SDK ist noch nicht 1.0 und die Typ-Oberfläche hat sich über Releases hinweg entwickelt — fixieren Sie Ihre Version.</span>
 
-  Die festgelegte Version wurde am 2026-12-07 von `0.2.87-alpha` angehoben. Das Repository [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) installiert `0.2.87-alpha` in dem Commit, den die aktualisierten Beispiele zur Pool-Erstellung verwenden. Die Demos wurden zuletzt gegen `0.2.42-alpha` (2026-04) **ausgeführt**. Ihre öffentlichen Builder-Signaturen wurden am 2026-12-07 gegen das veröffentlichte Paket `0.2.88-alpha` erneut geprüft. Behandeln Sie jede Abweichung als Dokumentationsfehler und [eröffnen Sie ein Issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  <span className="updiff">Die festgelegte Version wurde am 2026-12-07 von `0.2.87-alpha` angehoben. Das Repository [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) installiert `0.2.87-alpha` in dem Commit, den die aktualisierten Beispiele zur Pool-Erstellung verwenden. Die Demos wurden zuletzt gegen `0.2.42-alpha` (2026-04) **ausgeführt**. Ihre öffentlichen Builder-Signaturen wurden am 2026-12-07 gegen das veröffentlichte Paket `0.2.88-alpha` erneut geprüft. Behandeln Sie jede Abweichung als Dokumentationsfehler und [eröffnen Sie ein Issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).</span>
 </Info>
 
 ## Installation
@@ -51,7 +51,7 @@ const raydium = await Raydium.load({
 
 Nach dem Laden stellt das `raydium`-Objekt zehn Modulfassaden plus einen API-Client bereit:
 
-```ts
+```ts highlight={1-4}
 raydium.cpmm       // CPMM pools: createPool with optional creatorFeeOn / InitializeV2,
                    //             addLiquidity, withdrawLiquidity, swap, ...
 raydium.clmm       // CLMM pools: createPool, customizable pool and V2 builders,
@@ -109,13 +109,13 @@ Zurückgegebene Felder:
 
 Fast jeder Builder ruft intern On-Chain-State ab: Pool-Informationen (für Quotes), Token-Programm-Eigentümerschaft (für Token-2022 vs. SPL-Routing), Account-Rent-Exemption (für ATA-Erstellung) usw. Das SDK speichert aggressiv, aber der erste Aufruf für einen neuen Pool beinhaltet RPC-Roundtrips. Behalten Sie eine langlebige `raydium`-Instanz, um erneutes Abrufen zu vermeiden.
 
-## Anpassbare CLMM-Pools und Limit-Orders
+## <span className="updiff">Anpassbare CLMM-Pools und Limit-Orders</span>
 
-Die CLMM-Fassade bietet dynamische Gebühren, einseitige Gebühren und Limit-Orders:
+<span className="updiff">Die CLMM-Fassade bietet dynamische Gebühren, einseitige Gebühren und Limit-Orders:</span>
 
-- **`raydium.clmm.createCustomizablePool`** — erstellt den kanonischen anpassbaren Pool und akzeptiert `collectFeeOnMint` und `dynamicFeeConfig`. Der Mint für die Gebührenerhebung muss einer der Mints des Pools sein; lassen Sie ihn weg, um vom Swap-Input zu erheben. Der alte Parameter `collectFeeOn` ist veraltet und wird abgelehnt.
-- **`raydium.clmm.createCustomizablePoolV2`** — erstellt einen zusätzlichen Pool an einer PDA mit von null verschiedenem `seed_index`. Das SDK prüft die ersten 100 Seed-Indizes und wählt den ersten freien. Es akzeptiert dieselben Parameter `collectFeeOnMint` und `dynamicFeeConfig`. Verwenden Sie stattdessen die kanonische Methode, wenn Sie die ursprüngliche Pool-PDA benötigen.
-- **Dynamische Gebühren** — werden durch die Übergabe von `dynamicFeeConfig` aktiviert. Es gibt kein separates Flag `enableDynamicFee` und keine `dynamicFeeConfigId`. Das klassische `createPool` funktioniert weiterhin für Pools mit Standardgebühr.
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** — erstellt den kanonischen anpassbaren Pool und akzeptiert `collectFeeOnMint` und `dynamicFeeConfig`. Der Mint für die Gebührenerhebung muss einer der Mints des Pools sein; lassen Sie ihn weg, um vom Swap-Input zu erheben. Der alte Parameter `collectFeeOn` ist veraltet und wird abgelehnt.</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** — erstellt einen zusätzlichen Pool an einer PDA mit von null verschiedenem `seed_index`. Das SDK prüft die ersten 100 Seed-Indizes und wählt den ersten freien. Es akzeptiert dieselben Parameter `collectFeeOnMint` und `dynamicFeeConfig`. Verwenden Sie stattdessen die kanonische Methode, wenn Sie die ursprüngliche Pool-PDA benötigen.</span>
+- <span className="updiff">**Dynamische Gebühren** — werden durch die Übergabe von `dynamicFeeConfig` aktiviert. Es gibt kein separates Flag `enableDynamicFee` und keine `dynamicFeeConfigId`. Das klassische `createPool` funktioniert weiterhin für Pools mit Standardgebühr.</span>
 - **`raydium.clmm.openLimitOrder`** — öffnet eine Limit-Order mit einem einzelnen Tick. Nimmt `poolInfo`, `baseIn` (Richtung), `orderTick`, `amount` und optional `tickArrayBitmap`, `noneIndex`, `ownerInfo`. Verwenden Sie den exportierten Helfer `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })`, um den Tick zu quantisieren.
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — passen Sie den ungefüllten Teil einer bestehenden Order an. Beide nehmen `{ poolInfo, limitOrder, amount }`; `decreaseLimitOrder` fügt ein optionales `slippage` hinzu. Das Verringern wird bei einer vollständig gefüllten Order mit `InvalidOrderPhase` zurückgewiesen.
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — fegen Sie gefüllte Ausgaben zur ATA des Eigentümers. `settleLimitOrder` nimmt nur `{ limitOrder }` — kein `poolInfo`. Entweder der Eigentümer der Order oder der `limit_order_admin`-Keeper des Programms können sie aufrufen.
@@ -144,7 +144,7 @@ Bei der ersten Interaktion mit einem Mint existiert das Associated Token Account
 
 Das SDK fügt standardmäßig keine Compute-Unit-Preise hinzu. In Hochlast-Fenster (neue Pool-Starts, Meme-Coin-Events) bedeutet dies, dass Ihre Transaktion mit vielen anderen konkurriert und möglicherweise nicht landet. Geben Sie eine explizite `computeBudgetConfig` an:
 
-```ts
+```ts highlight={5}
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in

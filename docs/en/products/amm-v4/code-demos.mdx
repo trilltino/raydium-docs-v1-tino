@@ -2,15 +2,17 @@
 title: "AMM v4 code demos"
 description: "TypeScript examples for swapping against and providing liquidity to an existing AMM v4 pool. For new pools, see CPMM."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
-  **Version banner.** All demos target `@raydium-io/raydium-sdk-v2@0.2.88-alpha` on Solana mainnet-beta. Builder names, parameter names, and parameter types were compared with [`raydium-sdk-V2-demo/src/amm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/amm) on 2026-11-26 and type-checked against the published `0.2.88-alpha` package on **2026-12-07**. The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses).
+  <span className="updiff">**Version banner.** All demos target `@raydium-io/raydium-sdk-v2@0.2.88-alpha` on Solana mainnet-beta. Builder names, parameter names, and parameter types were compared with [`raydium-sdk-V2-demo/src/amm`](https://github.com/raydium-io/raydium-sdk-V2-demo/tree/master/src/amm) on 2026-11-26 and type-checked against the published `0.2.88-alpha` package on **2026-12-07**. The program ID is listed in [`reference/program-addresses`](/docs/en/reference/program-addresses).</span>
 
   Two traps that bite most first integrations: `computeAmountOut`'s `slippage` is a plain **number** (`0.005` = 0.5%), not a `Percent`; and `liquidity.swap` **requires** `inputMint` as a base58 string.
 </Info>
 
 <Info>
-  **For new pools, use [CPMM](/docs/en/products/cpmm/code-demos).** The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it. The demos below cover swap, deposit and withdraw on existing pools.
+  <span className="updiff">**For new pools, use [CPMM](/docs/en/products/cpmm/code-demos).** The AMM v4 program still accepts `Initialize2`, and the SDK's `createPoolV4` builds it. The demos below cover swap, deposit and withdraw on existing pools.</span>
 </Info>
 
 ## Setup
@@ -29,7 +31,7 @@ const raydium = await Raydium.load({ owner, connection, cluster: "mainnet" });
 
 ## Fetch a pool by id
 
-```ts
+```ts highlight={4,7}
 import { PublicKey } from "@solana/web3.js";
 
 // `liquidity.getPoolInfoFromRpc` takes the pool id as a base58 STRING, not a PublicKey.
@@ -43,7 +45,7 @@ console.log("Version:", poolInfo.version);       // 4 for AMM v4
 console.log("Market:", poolKeys.marketId);       // already a base58 string
 ```
 
-`poolKeys` is a keyed object (`AmmV4Keys`) that the instruction builders read by field name: `id`, `authority`, `openOrders`, `targetOrders`, `vault.A` / `vault.B`, `mintLp`, and the legacy `market*` fields, which the program accepts positionally and ignores. The builders put those keys in the order the program expects.
+<span className="updiff">`poolKeys` is a keyed object (`AmmV4Keys`) that the instruction builders read by field name: `id`, `authority`, `openOrders`, `targetOrders`, `vault.A` / `vault.B`, `mintLp`, and the legacy `market*` fields, which the program accepts positionally and ignores. The builders put those keys in the order the program expects.</span>
 
 ## Swap (base-in)
 
@@ -76,7 +78,7 @@ const { txId } = await execute({ sendAndConfirm: true });
 console.log("Swap tx:", txId);
 ```
 
-The SDK builds the 8-account V2 swap instructions.
+<span className="updiff">The SDK builds the 8-account V2 swap instructions.</span>
 
 ## Swap (base-out)
 
@@ -136,7 +138,7 @@ const { execute } = await raydium.liquidity.addLiquidity({
 await execute({ sendAndConfirm: true });
 ```
 
-`fixedSide: "a"` tells the SDK you supplied the exact `amountInA` and that `amountInB` should be at most `maxAnotherAmount`. The pro-rata math uses the vault balances minus accrued PnL.
+<span className="updiff">`fixedSide: "a"` tells the SDK you supplied the exact `amountInA` and that `amountInB` should be at most `maxAnotherAmount`. The pro-rata math uses the vault balances minus accrued PnL.</span>
 
 ## Remove liquidity
 
@@ -155,13 +157,13 @@ const { execute } = await raydium.liquidity.removeLiquidity({
 await execute({ sendAndConfirm: true });
 ```
 
-The example sets both minimum outputs to `0`, so it provides no slippage protection. In production, set them from a fresh quote less your slippage tolerance. The program checks them only when both are set, and then rejects the withdrawal with `ExceededSlippage` if either side comes in lower.
+<span className="updiff">The example sets both minimum outputs to `0`, so it provides no slippage protection. In production, set them from a fresh quote less your slippage tolerance. The program checks them only when both are set, and then rejects the withdrawal with `ExceededSlippage` if either side comes in lower.</span>
 
 ## Compute-unit / priority fee tuning
 
-The priority fee is charged on the compute-unit limit you request, so an oversized limit costs money. ATA creation, wSOL wrapping and other instructions in the transaction add to the swap's own usage. Simulate the transaction you built, add headroom, and pass the resulting limit explicitly:
+<span className="updiff">The priority fee is charged on the compute-unit limit you request, so an oversized limit costs money. ATA creation, wSOL wrapping and other instructions in the transaction add to the swap's own usage. Simulate the transaction you built, add headroom, and pass the resulting limit explicitly:</span>
 
-```ts
+```ts highlight={4}
 const { execute, transaction } = await raydium.liquidity.swap({
   /* ...params... */
   computeBudgetConfig: {
@@ -171,15 +173,15 @@ const { execute, transaction } = await raydium.liquidity.swap({
 });
 ```
 
-If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.88-alpha` adds no Compute Budget instruction. The transaction then uses Solana's runtime default limit and pays no priority fee.
+<span className="updiff">If you omit `computeBudgetConfig` on a legacy or `TxVersion.V0` transaction, `0.2.88-alpha` adds no Compute Budget instruction. The transaction then uses Solana's runtime default limit and pays no priority fee.</span>
 
-A `TxVersion.V1` transaction carries its compute limit and priority fee in the V1 transaction configuration instead of Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit, so the transaction can still pay a priority fee. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).
+<span className="updiff">A `TxVersion.V1` transaction carries its compute limit and priority fee in the V1 transaction configuration instead of Compute Budget instructions. If you omit `computeBudgetConfig`, the V1 builder requests the SDK's default priority-fee configuration and falls back to a 600,000 CU limit, so the transaction can still pay a priority fee. See [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning).</span>
 
 ## Direct Rust CPI
 
-If you must CPI into AMM v4 from your own Anchor program, you will need to model `SwapBaseIn`'s account list verbatim. A minimal sketch of the legacy v1 call:
+<span className="updiff">If you must CPI into AMM v4 from your own Anchor program, you will need to model `SwapBaseIn`'s account list verbatim. A minimal sketch of the legacy v1 call:</span>
 
-```rust
+```rust highlight={5,9-10,53}
 use anchor_lang::prelude::*;
 use anchor_lang::solana_program::program::invoke_signed;
 use anchor_lang::solana_program::instruction::Instruction;
@@ -266,15 +268,18 @@ pub fn proxy_swap(
 }
 ```
 
-The sketch builds the `Instruction` by hand. The program crate's plain-Rust builders are listed at the end of this section.
+<span className="updiff">The sketch builds the `Instruction` by hand. The program crate's plain-Rust builders are listed at the end of this section.</span>
 
 <Note>
-  The sketch above uses the **legacy v1 `SwapBaseIn` layout** (tag 9, 18 accounts with `amm_target_orders`); the program ignores the market accounts. **For new code, use `SwapBaseInV2` / `SwapBaseOutV2`** (tags 16 / 17), which take 8 accounts: `token_program`, `amm`, `amm_authority`, the two pool vaults, the two user token accounts and `user_owner`.
+  <span className="updiff">The sketch above uses the **legacy v1 `SwapBaseIn` layout** (tag 9, 18 accounts with `amm_target_orders`); the program ignores the market accounts. **For new code, use `SwapBaseInV2` / `SwapBaseOutV2`** (tags 16 / 17), which take 8 accounts: `token_program`, `amm`, `amm_authority`, the two pool vaults, the two user token accounts and `user_owner`.</span>
 </Note>
 
-The V2 call:
+<span className="updiff">The V2 call:</span>
 
-```rust
+
+<span className="updiff-codetitle" />
+
+```rust highlight={1-3,5,7-26,28-36,38-54}
 use anchor_lang::prelude::*;
 use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::solana_program::program::invoke;
@@ -331,22 +336,22 @@ pub fn proxy_swap_v2(
 }
 ```
 
-The program crate also exports plain-Rust builders that return an `Instruction`: `swap_base_in`, `swap_base_in_v2` and the matching `swap_base_out` pair, all in `program/src/instruction.rs`. To use them, depend on `raydium-amm/program` from git with the `no-entrypoint` feature. Your `solana-program` version must be compatible with the crate's pinned `=3.0.0`.
+<span className="updiff">The program crate also exports plain-Rust builders that return an `Instruction`: `swap_base_in`, `swap_base_in_v2` and the matching `swap_base_out` pair, all in `program/src/instruction.rs`. To use them, depend on `raydium-amm/program` from git with the `no-entrypoint` feature. Your `solana-program` version must be compatible with the crate's pinned `=3.0.0`.</span>
 
 ## Pitfalls
 
-- **Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account or 18-account list. A mismatched *count* reverts with `WrongAccountsNumber`. Fill every slot, including the market accounts, whose contents the program ignores. The V2 entrypoints avoid this.
-- **Quote from reserves.** Subtract accrued PnL (`need_take_pnl_*`) from the vault balances. The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.
-- **Calling removed instructions.** `MonitorStep`, `MigrateToOpenBook`, `WithdrawSrm`, `SimulateInfo`, `AdminCancelOrders`, and legacy `Initialize` / `PreInitialize` now revert. Use `Initialize2` for pool creation.
-- **Token-2022 mints.** AMM v4 supports classic SPL tokens only; put Token-2022 pairs on CPMM or CLMM.
-- **Failures that land on-chain.** `execute` defaults to `skipPreflight = true`, so a transaction that would fail is still sent, lands, and pays its fee. Pass `skipPreflight: false` while developing.
-- **Pools waiting to open.** A pool at status `7` (`WaitingTrade`) rejects swaps with `InvalidStatus` until `pool_open_time`. Check `poolKeys.openTime` before quoting a new pool.
+- <span className="updiff">**Wrong account count on v1 swaps.** The legacy `SwapBaseIn` / `SwapBaseOut` still require the full 17-account or 18-account list. A mismatched *count* reverts with `WrongAccountsNumber`. Fill every slot, including the market accounts, whose contents the program ignores. The V2 entrypoints avoid this.</span>
+- <span className="updiff">**Quote from reserves.** Subtract accrued PnL (`need_take_pnl_*`) from the vault balances. The SDK quote or `api-v3.raydium.io/pools/info/ids` handles this for you.</span>
+- <span className="updiff">**Calling removed instructions.** `MonitorStep`, `MigrateToOpenBook`, `WithdrawSrm`, `SimulateInfo`, `AdminCancelOrders`, and legacy `Initialize` / `PreInitialize` now revert. Use `Initialize2` for pool creation.</span>
+- <span className="updiff">**Token-2022 mints.** AMM v4 supports classic SPL tokens only; put Token-2022 pairs on CPMM or CLMM.</span>
+- <span className="updiff">**Failures that land on-chain.** `execute` defaults to `skipPreflight = true`, so a transaction that would fail is still sent, lands, and pays its fee. Pass `skipPreflight: false` while developing.</span>
+- <span className="updiff">**Pools waiting to open.** A pool at status `7` (`WaitingTrade`) rejects swaps with `InvalidStatus` until `pool_open_time`. Check `poolKeys.openTime` before quoting a new pool.</span>
 
 ## Where to go next
 
 - [`products/amm-v4/instructions`](/docs/en/products/amm-v4/instructions) — the instruction-level surface behind these demos.
 - [`user-flows/migrate-amm-v4-to-cpmm`](/docs/en/user-flows/migrate-amm-v4-to-cpmm) — if you are an LP considering migration.
-- [`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning) covers priority-fee sizing for AMM v4 swaps.
+- <span className="updiff">[`integration-guides/priority-fee-tuning`](/docs/en/integration-guides/priority-fee-tuning) covers priority-fee sizing for AMM v4 swaps.</span>
 
 Sources:
 

@@ -10,9 +10,9 @@ description: "@raydium-io/raydium-sdk-v2 de bout en bout — installation, les q
 </Info>
 
 <Info>
-  **Banneau de version.** Cette page documente `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, la version épinglée que chaque démo de code sur ce site utilise. Le SDK est pré-1.0 et la surface des types a évolué entre les versions — épinglez votre version.
+  <span className="updiff">**Banneau de version.** Cette page documente `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, la version épinglée que chaque démo de code sur ce site utilise. Le SDK est pré-1.0 et la surface des types a évolué entre les versions — épinglez votre version.</span>
 
-  La version épinglée a été avancée depuis `0.2.87-alpha` le 2026-12-07. Le dépôt [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) installe `0.2.87-alpha` au commit utilisé par les exemples de création de pool mis à jour. Les démos ont été **exécutées** pour la dernière fois avec `0.2.42-alpha` (2026-04). Leurs signatures publiques de builders ont été revérifiées le 2026-12-07 par rapport au paquet publié `0.2.88-alpha`. Considérez toute incohérence comme un bug de documentation et [ouvrez une issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  <span className="updiff">La version épinglée a été avancée depuis `0.2.87-alpha` le 2026-12-07. Le dépôt [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) installe `0.2.87-alpha` au commit utilisé par les exemples de création de pool mis à jour. Les démos ont été **exécutées** pour la dernière fois avec `0.2.42-alpha` (2026-04). Leurs signatures publiques de builders ont été revérifiées le 2026-12-07 par rapport au paquet publié `0.2.88-alpha`. Considérez toute incohérence comme un bug de documentation et [ouvrez une issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).</span>
 </Info>
 
 ## Installation
@@ -51,7 +51,7 @@ const raydium = await Raydium.load({
 
 Une fois chargé, l'objet `raydium` expose dix façades de modules plus un client d'API :
 
-```ts
+```ts highlight={1-4}
 raydium.cpmm       // CPMM pools: createPool with optional creatorFeeOn / InitializeV2,
                    //             addLiquidity, withdrawLiquidity, swap, ...
 raydium.clmm       // CLMM pools: createPool, customizable pool and V2 builders,
@@ -109,13 +109,13 @@ Champs retournés :
 
 Presque chaque constructeur récupère en interne l'état on-chain : les informations du pool (pour les devis), la propriété du programme de jetons (pour le routage Token-2022 vs SPL), l'exemption de loyer du compte (pour la création d'ATA), etc. Le SDK met en cache de manière agressive mais le premier appel pour un nouveau pool implique des allers-retours RPC. Conservez une instance `raydium` longue durée pour éviter de re-récupérer.
 
-## Pools personnalisables et ordres à cours limité CLMM
+## <span className="updiff">Pools personnalisables et ordres à cours limité CLMM</span>
 
-La façade CLMM expose les frais dynamiques, les frais sur un seul côté et les ordres à cours limité :
+<span className="updiff">La façade CLMM expose les frais dynamiques, les frais sur un seul côté et les ordres à cours limité :</span>
 
-- **`raydium.clmm.createCustomizablePool`** — crée le pool personnalisable canonique et accepte `collectFeeOnMint` et `dynamicFeeConfig`. Le mint de collecte des frais doit être l'un des mints du pool ; omettez-le pour collecter sur l'entrée du swap. L'ancien paramètre `collectFeeOn` est obsolète et rejeté.
-- **`raydium.clmm.createCustomizablePoolV2`** — crée un pool supplémentaire à une PDA dont le `seed_index` est non nul. Le SDK examine les 100 premiers seed index et choisit le premier disponible. Il accepte les mêmes paramètres `collectFeeOnMint` et `dynamicFeeConfig`. Utilisez plutôt la méthode canonique si vous avez besoin de la PDA d'origine du pool.
-- **Frais dynamiques** — fournir `dynamicFeeConfig` les active. Il n'y a ni indicateur `enableDynamicFee` séparé ni `dynamicFeeConfigId`. Le `createPool` classique fonctionne toujours pour les pools à frais par défaut.
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** — crée le pool personnalisable canonique et accepte `collectFeeOnMint` et `dynamicFeeConfig`. Le mint de collecte des frais doit être l'un des mints du pool ; omettez-le pour collecter sur l'entrée du swap. L'ancien paramètre `collectFeeOn` est obsolète et rejeté.</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** — crée un pool supplémentaire à une PDA dont le `seed_index` est non nul. Le SDK examine les 100 premiers seed index et choisit le premier disponible. Il accepte les mêmes paramètres `collectFeeOnMint` et `dynamicFeeConfig`. Utilisez plutôt la méthode canonique si vous avez besoin de la PDA d'origine du pool.</span>
+- <span className="updiff">**Frais dynamiques** — fournir `dynamicFeeConfig` les active. Il n'y a ni indicateur `enableDynamicFee` séparé ni `dynamicFeeConfigId`. Le `createPool` classique fonctionne toujours pour les pools à frais par défaut.</span>
 - **`raydium.clmm.openLimitOrder`** — ouvrir un ordre limite à un seul tick. Prend `poolInfo`, `baseIn` (direction), `orderTick`, `amount`, et éventuellement `tickArrayBitmap`, `noneIndex`, `ownerInfo`. Utilisez l'assistant exporté `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` pour quantifier le tick.
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — ajuster la portion non remplie d'un ordre existant. Les deux prennent `{ poolInfo, limitOrder, amount }` ; `decreaseLimitOrder` ajoute un `slippage` optionnel. La diminution revient sur un ordre entièrement rempli avec `InvalidOrderPhase`.
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — balayer la sortie remplie vers l'ATA du propriétaire. `settleLimitOrder` ne prend que `{ limitOrder }` — pas de `poolInfo`. Soit le propriétaire de l'ordre, soit le gardien `limit_order_admin` du programme peuvent l'appeler.
@@ -144,7 +144,7 @@ Lors de la première interaction avec un mint, le compte de jeton associé de l'
 
 Le SDK n'ajoute pas de prix d'unité de calcul par défaut. Dans les fenêtres de volume élevé (lancements de nouveaux pools, événements de pièces mèmes), cela signifie que votre transaction entre en concurrence avec beaucoup d'autres et peut ne pas arriver. Fournissez un `computeBudgetConfig` explicite :
 
-```ts
+```ts highlight={5}
 const { execute } = await raydium.cpmm.swap({
   poolInfo,
   baseIn,                    // required: which side inputAmount is denominated in

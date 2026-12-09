@@ -4,7 +4,7 @@ description: "Exemplos completos em TypeScript: criar um pool CLMM, abrir uma po
 ---
 
 <Info>
-  **Aviso de versão.** Todas as demos em TypeScript usam `@raydium-io/raydium-sdk-v2@0.2.88-alpha` na Solana mainnet-beta. Elas foram executadas pela última vez com `0.2.42-alpha` (2026-04); suas assinaturas de chamada foram reverificadas com o pacote publicado `0.2.87-alpha` em 2026-11-26. O esqueleto de CPI em Rust no final usa `raydium-clmm` em `master`, Anchor `1.0.2`, a mesma versão da página do CPMM, então os dois podem ficar no mesmo crate. Os IDs de programa vêm de [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses) por meio do SDK.
+  <span className="updiff">**Aviso de versão.** Todas as demos em TypeScript usam `@raydium-io/raydium-sdk-v2@0.2.88-alpha` na Solana mainnet-beta. Elas foram executadas pela última vez com `0.2.42-alpha` (2026-04); suas assinaturas de chamada foram reverificadas com o pacote publicado `0.2.87-alpha` em 2026-11-26. O esqueleto de CPI em Rust no final usa `raydium-clmm` em `master`, Anchor `1.0.2`, a mesma versão da página do CPMM, então os dois podem ficar no mesmo crate. Os IDs de programa vêm de [`reference/program-addresses`](/docs/i18n/pt/reference/program-addresses) por meio do SDK.</span>
 </Info>
 
 ## Configuração
@@ -202,7 +202,7 @@ Para fechar a posição por completo depois de zerar a liquidez e as taxas, pass
 
 Para um cliente Anchor direto, mantenha as contas declaradas inalteradas e anexe o pool:
 
-Programa CLMM: veja [reference/program-addresses](/docs/en/reference/program-addresses); fonte `ecb1577`; Solana `mainnet-beta`; última verificação 2026-08-13.
+<span className="updiff">Programa CLMM: veja [reference/program-addresses](/docs/en/reference/program-addresses); fonte `ecb1577`; Solana `mainnet-beta`; última verificação 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -314,11 +314,11 @@ Sempre passe o `remainingAccounts` retornado pela simulação: se faltarem conta
 
 ## Criar um pool CLMM personalizável
 
-Os builders de pools personalizáveis oferecem taxas dinâmicas e cobrança de taxa em um único lado. Use `createCustomizablePool` para o pool canônico de uma tripla `(config, mint0, mint1)`. Use `createCustomizablePoolV2` para um pool adicional cuja PDA inclui um `seed_index` diferente de zero.
+<span className="updiff">Os builders de pools personalizáveis oferecem taxas dinâmicas e cobrança de taxa em um único lado. Use `createCustomizablePool` para o pool canônico de uma tripla `(config, mint0, mint1)`. Use `createCustomizablePoolV2` para um pool adicional cuja PDA inclui um `seed_index` diferente de zero.</span>
 
-Este exemplo reproduz a demo atualizada e cria um pool V2 adicional:
+<span className="updiff">Este exemplo reproduz a demo atualizada e cria um pool V2 adicional:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -339,15 +339,15 @@ await execute({ sendAndConfirm: true });
 console.log("Pool personalizável:", extInfo.address.id);   // string base58
 ```
 
-`collectFeeOnMint` deve ser um dos dois mints do pool. O SDK ordena os mints e mapeia sua seleção para o modo on-chain `Token0Only` ou `Token1Only`. Omita-o para usar `FromInput`. O antigo parâmetro `collectFeeOn` do SDK está obsoleto e é rejeitado; o enum on-chain `CollectFeeOn` continua existindo.
+<span className="updiff">`collectFeeOnMint` deve ser um dos dois mints do pool. O SDK ordena os mints e mapeia sua seleção para o modo on-chain `Token0Only` ou `Token1Only`. Omita-o para usar `FromInput`. O antigo parâmetro `collectFeeOn` do SDK está obsoleto e é rejeitado; o enum on-chain `CollectFeeOn` continua existindo.</span>
 
 <Warning>
-  **O V2 muda a derivação do endereço do pool, não apenas o parâmetro de taxa.** O SDK verifica os primeiros 100 seed index diferentes de zero e escolhe o primeiro disponível. Não use o V2 se você pretende criar o pool canônico. Para esse caminho, chame `createCustomizablePool` com os mesmos parâmetros `collectFeeOnMint` e `dynamicFeeConfig`.
+  <span className="updiff">**O V2 muda a derivação do endereço do pool, não apenas o parâmetro de taxa.** O SDK verifica os primeiros 100 seed index diferentes de zero e escolhe o primeiro disponível. Não use o V2 se você pretende criar o pool canônico. Para esse caminho, chame `createCustomizablePool` com os mesmos parâmetros `collectFeeOnMint` e `dynamicFeeConfig`.</span>
 
-  Não existem os parâmetros `enableDynamicFee`, `dynamicFeeConfigId` nem `startTime`. **Passar `dynamicFeeConfig` ativa as taxas dinâmicas.** Omita-o para um pool de taxa estática.
+  <span className="updiff">Não existem os parâmetros `enableDynamicFee`, `dynamicFeeConfigId` nem `startTime`. **Passar `dynamicFeeConfig` ativa as taxas dinâmicas.** Omita-o para um pool de taxa estática.</span>
 </Warning>
 
-O `createPool` comum continua funcionando para pools com a taxa padrão. Veja [`products/clmm/instructions`](/docs/i18n/pt/products/clmm/instructions) para as listas de contas distintas das instruções on-chain `CreateCustomizablePool` e `CreateCustomizablePoolV2`.
+<span className="updiff">O `createPool` comum continua funcionando para pools com a taxa padrão. Veja [`products/clmm/instructions`](/docs/i18n/pt/products/clmm/instructions) para as listas de contas distintas das instruções on-chain `CreateCustomizablePool` e `CreateCustomizablePoolV2`.</span>
 
 ## Ordens limitadas
 

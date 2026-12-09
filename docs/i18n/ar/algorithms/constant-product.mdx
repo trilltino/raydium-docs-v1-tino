@@ -112,11 +112,11 @@ require!(k_after >= k_before, ErrorCode::InvariantViolation);
 
 ### اتفاقية CPMM
 
-الرسوم معدلات من النوع `u64` على مقام قدره `1_000_000`. يقسّم `protocol_fee_rate` و`fund_fee_rate` **رسم التداول**. أما `creator_fee_rate` فمستقل: يُطبَّق على حجم المبادلة ولا يقلّل أبدًا حصص رسم التداول.
+<span className="updiff">الرسوم معدلات من النوع `u64` على مقام قدره `1_000_000`. يقسّم `protocol_fee_rate` و`fund_fee_rate` **رسم التداول**. أما `creator_fee_rate` فمستقل: يُطبَّق على حجم المبادلة ولا يقلّل أبدًا حصص رسم التداول.</span>
 
-عندما يُؤخذ الرسمان كلاهما من المُدخل، يقرّب البرنامج مجموع الخصم مرة واحدة ثم يقسمه بحسب المعدلات:
+<span className="updiff">عندما يُؤخذ الرسمان كلاهما من المُدخل، يقرّب البرنامج مجموع الخصم مرة واحدة ثم يقسمه بحسب المعدلات:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -125,23 +125,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-عندما يختار `creator_fee_on` رمز المُخرج، يُخصم رسم التداول وحده من المُدخل. ويصبح رسم المنشئ عندئذ `ceil(Δy · creator_fee_rate / 1_000_000)` ويُخصم من مُخرج المنحنى. انظر [`products/cpmm/fees`](/docs/i18n/ar/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">عندما يختار `creator_fee_on` رمز المُخرج، يُخصم رسم التداول وحده من المُدخل. ويصبح رسم المنشئ عندئذ `ceil(Δy · creator_fee_rate / 1_000_000)` ويُخصم من مُخرج المنحنى. انظر [`products/cpmm/fees`](/docs/i18n/ar/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-تتراكم الحاويات الثلاث غير الخاصة بمزودي السيولة بشكل منفصل وتُستبعد من الاحتياطيات المستخدمة في الثابت. وعند جمع رسوم المنشئ، تنتقل حصة بروتوكول قابلة للضبط من حاوية المنشئ إلى حاوية البروتوكول؛ ولا يذهب إلى المنشئ إلا الباقي.
+<span className="updiff">تتراكم الحاويات الثلاث غير الخاصة بمزودي السيولة بشكل منفصل وتُستبعد من الاحتياطيات المستخدمة في الثابت. وعند جمع رسوم المنشئ، تنتقل حصة بروتوكول قابلة للضبط من حاوية المنشئ إلى حاوية البروتوكول؛ ولا يذهب إلى المنشئ إلا الباقي.</span>
 
 ### اتفاقية AMM v4
 
-يستخدم رسم المبادلة الإجمالي `swap_fee_numerator / swap_fee_denominator`، وعادةً ما يكون `25 / 10_000`:
+<span className="updiff">يستخدم رسم المبادلة الإجمالي `swap_fee_numerator / swap_fee_denominator`، وعادةً ما يكون `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-لا يحسب البرنامج `pnl_numerator / pnl_denominator × gross_fee` في كل مبادلة. يبقى الرسم كاملًا في الاحتياطيات أولًا ويرفع `k`. لاحقًا، تقيس `calc_take_pnl` النمو مقارنة بخط الأساس `TargetOrders`، وتستخرج مبالغ PnL لكل جانب من الرموز، وتطبّق `pnl_numerator / pnl_denominator` على ذلك النمو. في الإعدادات الافتراضية تبلغ هذه النسبة `12 / 100`؛ ونسبة 0.03% من الحجم التي يُستشهد بها كثيرًا هي مكافئ اقتصادي للرسم، لا خصمًا دقيقًا لكل مبادلة. يغيّر التقريب الصحيح النتيجة، ولا يسجّل البرنامج PnL إلا إذا كان المبلغان على جانبي الرمزين غير صفريين.
+<span className="updiff">لا يحسب البرنامج `pnl_numerator / pnl_denominator × gross_fee` في كل مبادلة. يبقى الرسم كاملًا في الاحتياطيات أولًا ويرفع `k`. لاحقًا، تقيس `calc_take_pnl` النمو مقارنة بخط الأساس `TargetOrders`، وتستخرج مبالغ PnL لكل جانب من الرموز، وتطبّق `pnl_numerator / pnl_denominator` على ذلك النمو. في الإعدادات الافتراضية تبلغ هذه النسبة `12 / 100`؛ ونسبة 0.03% من الحجم التي يُستشهد بها كثيرًا هي مكافئ اقتصادي للرسم، لا خصمًا دقيقًا لكل مبادلة. يغيّر التقريب الصحيح النتيجة، ولا يسجّل البرنامج PnL إلا إذا كان المبلغان على جانبي الرمزين غير صفريين.</span>
 
-يتراكم الـ PnL المسجَّل في `state_data.need_take_pnl_*` ويُستبعد من الاحتياطيات. ويحتفظ مزودو السيولة بباقي النمو. انظر [`products/amm-v4/math`](/docs/i18n/ar/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">يتراكم الـ PnL المسجَّل في `state_data.need_take_pnl_*` ويُستبعد من الاحتياطيات. ويحتفظ مزودو السيولة بباقي النمو. انظر [`products/amm-v4/math`](/docs/i18n/ar/products/amm-v4/math#settlement-step-pnl).</span>
 
-يستبعد البرنامجان كلاهما الرسوم المسجَّلة غير الخاصة بمزودي السيولة من احتياطيات المنحنى، لكن توقيت التسوية وطريقة المحاسبة تختلفان بينهما.
+<span className="updiff">يستبعد البرنامجان كلاهما الرسوم المسجَّلة غير الخاصة بمزودي السيولة من احتياطيات المنحنى، لكن توقيت التسوية وطريقة المحاسبة تختلفان بينهما.</span>
 
 ## قواعد التقريب
 

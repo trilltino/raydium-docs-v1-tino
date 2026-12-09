@@ -57,16 +57,16 @@ Account-level operational authorities (e.g. `protocol_owner`, `fund_owner` on CP
 | mainnet-beta | `RayqjDRsNEFuPcDE4JpEScwJvwusmHYuNZ3MgET4D7U` |
 | devnet | `DRayJkSKsijbcEqdooK4uUGcT6gjbEuwUh7V6Nmqct7M` |
 
-### CPMM creator-fee share authority
+### <span className="updiff">CPMM creator-fee share authority</span>
 
-`CreateCreatorFeeShare` and `CloseCreatorFeeShare` accept either the shared program admin above or this dedicated owner.
+<span className="updiff">`CreateCreatorFeeShare` and `CloseCreatorFeeShare` accept either the shared program admin above or this dedicated owner.</span>
 
-| Cluster | Dedicated creator-fee-share owner |
+| <span className="updiff">Cluster</span> | <span className="updiff">Dedicated creator-fee-share owner</span> |
 |---------|-----------------------------------|
-| mainnet-beta | `RayRrPVNAg3hTPa1yfZiR49FqCpkmiLaP4yWsVBnoBZ` |
-| devnet | `DRay2aRSqmGVMkcvsQNU4iskM1ztX31EP7pyrtrntqBQ` |
+| <span className="updiff">mainnet-beta</span> | <span className="updiff">`RayRrPVNAg3hTPa1yfZiR49FqCpkmiLaP4yWsVBnoBZ`</span> |
+| <span className="updiff">devnet</span> | <span className="updiff">`DRay2aRSqmGVMkcvsQNU4iskM1ztX31EP7pyrtrntqBQ`</span> |
 
-Source: [`programs/cp-swap/src/lib.rs`](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/lib.rs#L74-L80) and the [creation](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/create_creator_fee_share.rs#L16-L21) and [closure](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/close_creator_fee_share.rs#L6-L11) account constraints.
+<span className="updiff">Source: [`programs/cp-swap/src/lib.rs`](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/lib.rs#L74-L80) and the [creation](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/create_creator_fee_share.rs#L16-L21) and [closure](https://github.com/raydium-io/raydium-cp-swap/blob/3d69122790e97cd6aff24e8ba95940793773f58c/programs/cp-swap/src/instructions/admin/close_creator_fee_share.rs#L6-L11) account constraints.</span>
 
 ### Support-mint registry authorities
 
@@ -186,16 +186,16 @@ AMM v4 also compiles `3TRTX4dXUpp2eqxi3tvQDFYUV7SdDJjcPE3Y4mbtftaX` under its `t
 | mainnet-beta | `Ray8HHtixhL9zvnokMyELCVGp622PDPJj96zcVC9RWp` |
 | devnet | `DRaypkxM96mjYYnqMmuYjsSL3stHxLf1CvYuTcqxUaav` |
 
-CPMM `AmmConfig` index `0` (the 0.25% tier), as read on mainnet on 2026-11-21. An admin can change these values, so read the account before you rely on them:
+<span className="updiff">CPMM `AmmConfig` index `0` (the 0.25% tier), as read on mainnet on 2026-11-21. An admin can change these values, so read the account before you rely on them:</span>
 
 | Field | Value | Meaning |
 |-------|-------|---------|
 | `trade_fee_rate` | `2500` | 0.25% of trade volume |
 | `protocol_fee_rate` | `120000` | 12% **of the trade fee** (not volume) routed to protocol |
 | `fund_fee_rate` | `40000` | 4% **of the trade fee** routed to the fund multisig |
-| `creator_fee_rate` | `500` | 0.05% of trade volume to the pool creator, charged only on pools with the creator fee enabled |
-| `creator_fee_share_rate` | `50000` | 5% **of the creator fee** moved to the protocol when it is collected, unless a `CreatorFeeShare` account overrides it for that creator |
-| `create_pool_fee` | `150000000` | 0.15 SOL, in lamports, paid to the pool-creation fee receiver above when a pool is created |
+| `creator_fee_rate` | `500` | <span className="updiff">0.05% of trade volume to the pool creator, charged only on pools with the creator fee enabled</span> |
+| <span className="updiff">`creator_fee_share_rate`</span> | <span className="updiff">`50000`</span> | <span className="updiff">5% **of the creator fee** moved to the protocol when it is collected, unless a `CreatorFeeShare` account overrides it for that creator</span> |
+| <span className="updiff">`create_pool_fee`</span> | <span className="updiff">`150000000`</span> | <span className="updiff">0.15 SOL, in lamports, paid to the pool-creation fee receiver above when a pool is created</span> |
 
 See [`products/cpmm/fees`](/docs/en/products/cpmm/fees) for how the splits compose, and [`reference/fee-comparison`](/docs/en/reference/fee-comparison) for the cross-product matrix.
 

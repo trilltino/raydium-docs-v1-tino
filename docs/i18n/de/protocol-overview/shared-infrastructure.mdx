@@ -2,6 +2,8 @@
 title: "Gemeinsame Infrastruktur"
 description: "Die Grundbausteine, die alle Raydium-Programme teilen — Authority-PDAs, AmmConfig-Konten, die Abrechnung von Handelsgebühr und CPMM-Creator-Gebühr, Observation-Konten und die öffentliche REST-API — einmal hier definiert, damit die Produktkapitel darauf verweisen können."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
   **Diese Seite wurde mit KI automatisch übersetzt. Maßgeblich ist stets die englische Version.**
@@ -17,7 +19,7 @@ description: "Die Grundbausteine, die alle Raydium-Programme teilen — Authorit
 
 Drei Arten von Sharing durchziehen die Codebasis:
 
-- **Gemeinsame Konventionen.** Die Programme nutzen dieselben Muster für PDA-Ableitung, Konfigurationskonten, Gebührenabrechnung und Observation-Konten, aber jedes Programm definiert eigene Seeds und eigenes Verhalten. Ähnliche Feldnamen garantieren keine identischen Abrechnungsregeln.
+- <span className="updiff">**Gemeinsame Konventionen.** Die Programme nutzen dieselben Muster für PDA-Ableitung, Konfigurationskonten, Gebührenabrechnung und Observation-Konten, aber jedes Programm definiert eigene Seeds und eigenes Verhalten. Ähnliche Feldnamen garantieren keine identischen Abrechnungsregeln.</span>
 - **Account-Sharing.** Eine Handvoll Konten sind *buchstäblich* der gleiche Datensatz über viele Pools hinweg (die globale Authority-PDA in CPMM, die AmmConfig-Konten).
 - **Off-Chain-Sharing.** Eine REST-API und ein TypeScript-SDK bedienen alle vier Programme. Integratoren interagieren mit einem HTTP-Host und einem NPM-Paket, unabhängig davon, welches Programm sie letztendlich aufrufen.
 
@@ -77,11 +79,11 @@ AMM v4 hat keine `AmmConfig` — seine Gebührenparameter sind Pro-Pool, bei der
 
 Eine vollständige Tabelle, wer was ändern kann, ist in [`security/admin-and-multisig`](/docs/i18n/de/security/admin-and-multisig). Aktuelle benutzerfreundliche Gebührenaufteilungen sind in [`ray/protocol-fees`](/docs/i18n/de/ray/protocol-fees).
 
-## 3. Abrechnung von Handelsgebühr und Creator-Gebühr
+## <span className="updiff">3. Abrechnung von Handelsgebühr und Creator-Gebühr</span>
 
-CPMM und CLMM teilen ihre **Handelsgebühr** zwischen LPs, Protokoll und Fonds auf. CPMM kann zusätzlich eine optionale Creator-Gebühr mit eigenem Satz erheben. Modellieren Sie diese Creator-Gebühr nicht als vierten Anteil der Handelsgebühr:
+<span className="updiff">CPMM und CLMM teilen ihre **Handelsgebühr** zwischen LPs, Protokoll und Fonds auf. CPMM kann zusätzlich eine optionale Creator-Gebühr mit eigenem Satz erheben. Modellieren Sie diese Creator-Gebühr nicht als vierten Anteil der Handelsgebühr:</span>
 
-```
+``` highlight={1-4,6-9}
 CPMM / CLMM trade fee
   ├── LP share
   ├── Protocol share
@@ -95,17 +97,17 @@ CPMM creator fee (independent rate, when enabled)
 
 Mechanisch:
 
-1. **Die Handelsgebühr verwendet `trade_fee_rate`.** Der LP-Anteil verbleibt in der Abrechnung des Pools. CPMM nimmt seine Handelsgebühr vom Swap-Input. CLMM unterstützt zusätzlich einseitige Gebührenerhebung auf Pool-Ebene; prüfen Sie daher den Gebührenmodus des Produkts, bevor Sie einen reinen Input-Abzug annehmen.
-2. **Die Creator-Gebühr von CPMM verwendet `creator_fee_rate` unabhängig.** Sie verringert nie die LP-, Protokoll- oder Fondsanteile der Handelsgebühr. `PoolState.creator_fee_on` bestimmt, ob die Creator-Gebühr bei jedem Swap vom Input oder vom Output abgezogen wird. CLMM hat keinen solchen Creator-Gebühren-Bucket nach CPMM-Art.
-3. **Nicht-LP-Anteile sammeln sich in separaten Zählern.** Sie bleiben in den Vaults, werden aber aus den von der Kurve genutzten Reserven herausgerechnet, bis die zugehörige Einzugsanweisung ausgeführt wird.
-4. **Der Einzug legt die Ziele fest.** Protokoll- und Fondspfad erfordern die jeweilige `AmmConfig`-Authority. Der Creator-Einzug bei CPMM erfordert entweder die Signatur des gespeicherten Creators oder nutzt den permissionless Pfad, den jeder Zahler auslösen kann, der die Creator-Ziele aber auf die kanonischen ATAs dieses Creators festlegt. Beide Creator-Pfade wenden beim Einzug den konfigurierten Protokollanteil am Creator-Bucket an.
+1. <span className="updiff">**Die Handelsgebühr verwendet `trade_fee_rate`.** Der LP-Anteil verbleibt in der Abrechnung des Pools. CPMM nimmt seine Handelsgebühr vom Swap-Input. CLMM unterstützt zusätzlich einseitige Gebührenerhebung auf Pool-Ebene; prüfen Sie daher den Gebührenmodus des Produkts, bevor Sie einen reinen Input-Abzug annehmen.</span>
+2. <span className="updiff">**Die Creator-Gebühr von CPMM verwendet `creator_fee_rate` unabhängig.** Sie verringert nie die LP-, Protokoll- oder Fondsanteile der Handelsgebühr. `PoolState.creator_fee_on` bestimmt, ob die Creator-Gebühr bei jedem Swap vom Input oder vom Output abgezogen wird. CLMM hat keinen solchen Creator-Gebühren-Bucket nach CPMM-Art.</span>
+3. <span className="updiff">**Nicht-LP-Anteile sammeln sich in separaten Zählern.** Sie bleiben in den Vaults, werden aber aus den von der Kurve genutzten Reserven herausgerechnet, bis die zugehörige Einzugsanweisung ausgeführt wird.</span>
+4. <span className="updiff">**Der Einzug legt die Ziele fest.** Protokoll- und Fondspfad erfordern die jeweilige `AmmConfig`-Authority. Der Creator-Einzug bei CPMM erfordert entweder die Signatur des gespeicherten Creators oder nutzt den permissionless Pfad, den jeder Zahler auslösen kann, der die Creator-Ziele aber auf die kanonischen ATAs dieses Creators festlegt. Beide Creator-Pfade wenden beim Einzug den konfigurierten Protokollanteil am Creator-Bucket an.</span>
 
 Ein paar tragende Beobachtungen:
 
-- **Die Aufteilungsprozentsätze gelten für die Handelsgebühr, nicht für den gesamten Trade.** Bei 0,25 % Handelsgebühr und 12 % Protokollanteil erhält das Protokoll `0.25% × 12% = 0.03%` des Trades — vor Berücksichtigung einer separaten Creator-Gebühr.
-- **CPMM-Creator-Gebühren sind pro Pool optional und werden bei der Erstellung festgelegt.** LaunchLab-Graduierungen können sie über `InitializeWithPermission` aktivieren. Seit dem 2026-10-30 kann jeder Creator den Pfad über `InitializeV2` aktivieren; das SDK wählt diese Anweisung, wenn `creatorFeeOn` gesetzt ist. Damit sich etwas ansammelt, ist weiterhin ein von null verschiedener `creator_fee_rate` nötig.
-- **AMM v4 nutzt eine verzögerte PnL-Abrechnung.** Sein Anteil `pnl_numerator / pnl_denominator` gilt für das von `calc_take_pnl` berechnete Wachstum, nicht direkt für die Gebühr jedes Swaps. Es hat weder einen Fonds- noch einen Creator-Bucket.
-- **Fonds vs. Protokoll** — beides sind Ziele der Protokoll-Treasury, aber mit unterschiedlichen Signierern und Verwendungszwecken. `protocol` finanziert traditionell den Betrieb; `fund` ist die längerfristige Treasury.
+- <span className="updiff">**Die Aufteilungsprozentsätze gelten für die Handelsgebühr, nicht für den gesamten Trade.** Bei 0,25 % Handelsgebühr und 12 % Protokollanteil erhält das Protokoll `0.25% × 12% = 0.03%` des Trades — vor Berücksichtigung einer separaten Creator-Gebühr.</span>
+- <span className="updiff">**CPMM-Creator-Gebühren sind pro Pool optional und werden bei der Erstellung festgelegt.** LaunchLab-Graduierungen können sie über `InitializeWithPermission` aktivieren. Seit dem 2026-10-30 kann jeder Creator den Pfad über `InitializeV2` aktivieren; das SDK wählt diese Anweisung, wenn `creatorFeeOn` gesetzt ist. Damit sich etwas ansammelt, ist weiterhin ein von null verschiedener `creator_fee_rate` nötig.</span>
+- <span className="updiff">**AMM v4 nutzt eine verzögerte PnL-Abrechnung.** Sein Anteil `pnl_numerator / pnl_denominator` gilt für das von `calc_take_pnl` berechnete Wachstum, nicht direkt für die Gebühr jedes Swaps. Es hat weder einen Fonds- noch einen Creator-Bucket.</span>
+- <span className="updiff">**Fonds vs. Protokoll** — beides sind Ziele der Protokoll-Treasury, aber mit unterschiedlichen Signierern und Verwendungszwecken. `protocol` finanziert traditionell den Betrieb; `fund` ist die längerfristige Treasury.</span>
 
 Spezifische Sätze sind in [`reference/fee-comparison`](/docs/i18n/de/reference/fee-comparison) und [`ray/protocol-fees`](/docs/i18n/de/ray/protocol-fees).
 

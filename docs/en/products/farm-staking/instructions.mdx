@@ -2,6 +2,8 @@
 title: "Farm / Staking instructions"
 description: "The farm instructions across farm v3, v5 and v6: CreateFarm, Deposit, Withdraw, AddReward / SetRewards / RestartRewards and WithdrawReward."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
   Farm instructions are version-specific. A `Deposit` on v6 is not callable on a v5 farm and vice versa. The SDK dispatches by reading the farm's program owner; for on-chain CPI you must choose the right program ID up front.
@@ -15,13 +17,13 @@ description: "The farm instructions across farm v3, v5 and v6: CreateFarm, Depos
 | Add a user ledger (may be implicit) | `CreateUserLedger` | `CreateAssociatedLedger` | Implicit in `Deposit` |
 | Stake | `Deposit` | `Deposit` | `Deposit` |
 | Unstake | `Withdraw` | `Withdraw` | `Withdraw` |
-| Claim rewards only | `Withdraw` with `amount = 0` | `Withdraw` with `amount = 0` | `Withdraw` with `amount = 0` |
+| Claim rewards only | <span className="updiff">`Withdraw` with `amount = 0`</span> | <span className="updiff">`Withdraw` with `amount = 0`</span> | <span className="updiff">`Withdraw` with `amount = 0`</span> |
 | Add a reward stream after creation | N/A | `AddReward` | `AddReward` |
 | Edit an existing reward stream | N/A | `SetRewards` | `SetRewards` |
 | Restart a reward after end_time | N/A | `RestartRewards` | `RestartRewards` |
 | Withdraw unclaimed reward budget (admin) | N/A | `WithdrawReward` | `WithdrawReward` |
 
-On every version, the SDK claims rewards with `Withdraw` and `amount = 0`. **Harvest** is the user-facing action; the SDK has no separate harvest builder. On v3 and v5, `Deposit` with `amount = 0` also claims.
+<span className="updiff">On every version, the SDK claims rewards with `Withdraw` and `amount = 0`. **Harvest** is the user-facing action; the SDK has no separate harvest builder. On v3 and v5, `Deposit` with `amount = 0` also claims.</span>
 
 The SDK abstracts all of these behind `raydium.farm.deposit({ ... })` etc. The sections below document the underlying account lists for integrators who need to build instructions manually (aggregators, monitoring tools, SDK extensions).
 
@@ -114,7 +116,7 @@ If the `user_ledger` does not exist, the SDK prepends a `CreateAccount`-style ix
 
 **Preconditions**
 
-- `amount > 0` for a true stake. Use `Withdraw` with `amount = 0` for a claim-only v6 transaction.
+- <span className="updiff">`amount > 0` for a true stake. Use `Withdraw` with `amount = 0` for a claim-only v6 transaction.</span>
 - `user_staking_ata` holds at least `amount`.
 - Each live reward vault holds at least the pending owed to this user.
 
@@ -137,13 +139,13 @@ amount: u64
 - `amount ≤ user_ledger.deposited`.
 - Farm is not paused.
 
-## Claim-only settlement
+## <span className="updiff">Claim-only settlement</span>
 
 Claim pending rewards without changing stake.
 
-On every version, call `Withdraw` with `amount = 0`. This is what the SDK's `harvestAllRewards` sends.
+<span className="updiff">On every version, call `Withdraw` with `amount = 0`. This is what the SDK's `harvestAllRewards` sends.</span>
 
-**Accounts.** It takes the same accounts as the selected version's `Withdraw` or `Deposit`. No staking-side tokens move when the amount is zero.
+<span className="updiff">**Accounts.** It takes the same accounts as the selected version's `Withdraw` or `Deposit`. No staking-side tokens move when the amount is zero.</span>
 
 **Effect** — refresh `reward_per_share_x64[i]`, pay out `pending_i`, re-snapshot `reward_debts[i]`. No change to `total_staked` or `deposited`.
 
@@ -228,12 +230,12 @@ reward_index: u8
 
 - `Deposit` / `Withdraw` have the same shape as v6 but use up to 2 reward slots and `reward_per_share` is `u128` (fixed-point with a different radix).
 - `CreateAssociatedLedger` is a required separate call before the first `Deposit`; v6 merged it.
-- `AddReward` is available. Claim with `Withdraw` and `amount = 0`, as on v6.
+- <span className="updiff">`AddReward` is available. Claim with `Withdraw` and `amount = 0`, as on v6.</span>
 
 ## v3 variations
 
 - Single reward stream. No `AddReward`, no second slot.
-- Claim with `Withdraw` and `amount = 0`, as on v5 and v6.
+- <span className="updiff">Claim with `Withdraw` and `amount = 0`, as on v5 and v6.</span>
 - `CreateUserLedger` must be called before the first `Deposit`.
 
 ## State-change matrix
@@ -243,7 +245,7 @@ reward_index: u8
 | `CreateFarm` | 0 | — | 0 | funded by creator |
 | `Deposit(n)` | +n | +n | refreshed | −pending (paid out) |
 | `Withdraw(n)` | −n | −n | refreshed | −pending |
-| Claim only: `Withdraw(0)` on any version | — | — | refreshed | −pending |
+| <span className="updiff">Claim only: `Withdraw(0)` on any version</span> | — | — | refreshed | −pending |
 | `AddReward` | — | — | — | +new budget |
 | `SetRewards` | — | — | — | +delta budget |
 | `RestartRewards` | — | — | — | +budget |

@@ -12,10 +12,10 @@ description: "Cara mengidentifikasi pool Stable AMM dari API, melakukan swap mel
 <Info>
   **Banner versi.**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`
+  - <span className="updiff">SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`</span>
   - Cluster: Solana `mainnet-beta`
   - ID program Stable AMM: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` (lihat [`reference/program-addresses`](/docs/i18n/id/reference/program-addresses))
-  - Terakhir diverifikasi: **2026-11-26** terhadap SDK `0.2.87-alpha` source dan demo amm/trade `raydium-sdk-V2-demo`
+  - <span className="updiff">Terakhir diverifikasi: **2026-11-26** terhadap SDK `0.2.87-alpha` source dan demo amm/trade `raydium-sdk-V2-demo`</span>
 
   Modul `liquidity` SDK menangani pool Stable AMM secara native. Pool stabil muncul sebagai **`version: 5`** (atau `pooltype: "StablePool"`) pada `ApiV3PoolInfoStandardItem`; helper `addLiquidity` / `removeLiquidity` / swap yang sama bekerja untuk mereka seperti untuk pool constant-product AMM v4 (`version: 4`) — SDK mendeteksi varian dan memancarkan instruksi yang benar secara otomatis. Matematika kurva stabil off-chain berada di `src/raydium/liquidity/stable.ts`.
 </Info>

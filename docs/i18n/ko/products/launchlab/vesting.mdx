@@ -37,6 +37,9 @@ description: "락된 토큰, 클리프와 선형 언락 스케줄, 수혜자별 
 
 이 세 값은 `PoolState.vesting_schedule` (`VestingSchedule` 구조체)과 온체인 `start_time`에 있으며, 이는 프로그램이 펀드레이징이 성공적으로 끝날 때 기록합니다 (졸업 조건이 처음 충족될 때).
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = LaunchLab program
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

@@ -41,7 +41,10 @@ El inventario activo es ahora completamente del lado del pool:
 
 Cuenta de estado raíz. El diseño es casi idéntico a AMM v4 — parámetros del pool, decimales, comisiones, referencias de bóvedas/mints — con una adición: un campo `model_data_key` que apunta a la tabla de búsqueda.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (abridged)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ Campos clave orientados al integrador:
 ## `ModelDataInfo`
 
 La tabla de búsqueda. Un gran arreglo disperso de puntos de precio/cantidad.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

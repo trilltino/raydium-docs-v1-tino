@@ -9,7 +9,7 @@ description: "Harvest farm rewards and collect CLMM fees and rewards through the
 
 ## Farm harvest
 
-Farm rewards accrue while your eligible LP tokens are staked in an active farm. Harvesting transfers pending rewards to your wallet and leaves your stake in the farm.
+<span className="updiff">Farm rewards accrue while your eligible LP tokens are staked in an active farm. Harvesting transfers pending rewards to your wallet and leaves your stake in the farm.</span>
 
 ### UI walkthrough
 
@@ -21,11 +21,11 @@ Farm rewards accrue while your eligible LP tokens are staked in an active farm. 
 
 ## Combined deposit or withdraw with harvest
 
-Farm deposits and withdrawals can settle pending rewards as part of the same action. If you add or remove stake, review the confirmation carefully because it may also harvest pending rewards.
+<span className="updiff">Farm deposits and withdrawals can settle pending rewards as part of the same action. If you add or remove stake, review the confirmation carefully because it may also harvest pending rewards.</span>
 
 ## CLMM collect fees
 
-CLMM positions earn swap fees while the price is inside their range. Most pools charge fees in the token being sold, so fees accrue in both pool tokens; single-sided pools charge one configured token. Fees accrue on the position and do not auto-compound.
+<span className="updiff">CLMM positions earn swap fees while the price is inside their range. Most pools charge fees in the token being sold, so fees accrue in both pool tokens; single-sided pools charge one configured token. Fees accrue on the position and do not auto-compound.</span>
 
 1. Open your CLMM position from [raydium.io/portfolio](https://raydium.io/portfolio).
 2. Click **Collect fees**.
@@ -45,9 +45,9 @@ Some CLMM pools have reward streams in addition to swap fees.
 
 If the UI offers **Collect all**, use it to collect fees and rewards together.
 
-## Claim costs
+## <span className="updiff">Claim costs</span>
 
-Every claim costs a Solana transaction fee and may include a priority fee during congestion. Compare the pending amount with that cost and whether you intend to compound it.
+<span className="updiff">Every claim costs a Solana transaction fee and may include a priority fee during congestion. Compare the pending amount with that cost and whether you intend to compound it.</span>
 
 ## Troubleshooting
 
@@ -73,15 +73,15 @@ Large batch claims can fail if too many positions or reward streams are included
 
 ## Verification
 
-After harvest or collection:
+<span className="updiff">After harvest or collection:</span>
 
 - Check that the transaction status is **Success**.
 - Confirm the reward or fee token balance increased in your wallet.
 - Refresh Raydium's portfolio page and confirm pending amounts reset or decreased.
-- After collecting from a CLMM position, confirm its liquidity is unchanged.
+- <span className="updiff">After collecting from a CLMM position, confirm its liquidity is unchanged.</span>
 
 ## Pointers
 
-- [`products/farm-staking/instructions`](/docs/en/products/farm-staking/instructions) has the claim-only instruction details for each version.
+- <span className="updiff">[`products/farm-staking/instructions`](/docs/en/products/farm-staking/instructions) has the claim-only instruction details for each version.</span>
 - [`products/clmm/fees`](/docs/en/products/clmm/fees) — CLMM's built-in rewards.
 - [`integration-guides/wallet-integration`](/docs/en/integration-guides/wallet-integration) — showing pending rewards in a wallet UI.

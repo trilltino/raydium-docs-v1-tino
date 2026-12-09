@@ -204,7 +204,7 @@ Untuk menutup posisi sepenuhnya setelah likuiditas dan biaya dinolkan, berikan `
 
 Untuk klien Anchor langsung, biarkan akun yang dideklarasikan tetap dan tambahkan pool:
 
-Program CLMM: lihat [reference/program-addresses](/docs/en/reference/program-addresses); sumber `ecb1577`; Solana `mainnet-beta`; terakhir diverifikasi 2026-08-13.
+<span className="updiff">Program CLMM: lihat [reference/program-addresses](/docs/en/reference/program-addresses); sumber `ecb1577`; Solana `mainnet-beta`; terakhir diverifikasi 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -316,11 +316,11 @@ Selalu sertakan `remainingAccounts` yang dikembalikan simulasi: jika kurang, swa
 
 ## Membuat pool CLMM yang dapat dikustomisasi
 
-Builder pool yang dapat dikustomisasi menyediakan biaya dinamis dan penarikan biaya satu sisi. Gunakan `createCustomizablePool` untuk pool kanonis dari tripel `(config, mint0, mint1)`. Gunakan `createCustomizablePoolV2` untuk pool tambahan yang PDA-nya menyertakan `seed_index` bukan nol.
+<span className="updiff">Builder pool yang dapat dikustomisasi menyediakan biaya dinamis dan penarikan biaya satu sisi. Gunakan `createCustomizablePool` untuk pool kanonis dari tripel `(config, mint0, mint1)`. Gunakan `createCustomizablePoolV2` untuk pool tambahan yang PDA-nya menyertakan `seed_index` bukan nol.</span>
 
-Contoh ini mengikuti demo yang diperbarui dan membuat pool V2 tambahan:
+<span className="updiff">Contoh ini mengikuti demo yang diperbarui dan membuat pool V2 tambahan:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -341,15 +341,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // string base58
 ```
 
-`collectFeeOnMint` harus salah satu dari dua mint pool. SDK mengurutkan mint dan memetakan pilihan Anda ke mode on-chain `Token0Only` atau `Token1Only`. Hilangkan untuk memakai `FromInput`. Parameter SDK lama `collectFeeOn` sudah usang dan ditolak; enum on-chain `CollectFeeOn` masih ada.
+<span className="updiff">`collectFeeOnMint` harus salah satu dari dua mint pool. SDK mengurutkan mint dan memetakan pilihan Anda ke mode on-chain `Token0Only` atau `Token1Only`. Hilangkan untuk memakai `FromInput`. Parameter SDK lama `collectFeeOn` sudah usang dan ditolak; enum on-chain `CollectFeeOn` masih ada.</span>
 
 <Warning>
-  **V2 mengubah derivasi alamat pool, bukan hanya parameter biaya.** SDK memeriksa 100 seed index bukan nol pertama dan memilih yang pertama tersedia. Jangan gunakan V2 jika Anda ingin membuat pool kanonis. Untuk jalur itu, panggil `createCustomizablePool` dengan parameter `collectFeeOnMint` dan `dynamicFeeConfig` yang sama.
+  <span className="updiff">**V2 mengubah derivasi alamat pool, bukan hanya parameter biaya.** SDK memeriksa 100 seed index bukan nol pertama dan memilih yang pertama tersedia. Jangan gunakan V2 jika Anda ingin membuat pool kanonis. Untuk jalur itu, panggil `createCustomizablePool` dengan parameter `collectFeeOnMint` dan `dynamicFeeConfig` yang sama.</span>
 
-  Tidak ada parameter `enableDynamicFee`, `dynamicFeeConfigId`, atau `startTime`. **Memberikan `dynamicFeeConfig` mengaktifkan biaya dinamis.** Hilangkan untuk pool dengan biaya statis.
+  <span className="updiff">Tidak ada parameter `enableDynamicFee`, `dynamicFeeConfigId`, atau `startTime`. **Memberikan `dynamicFeeConfig` mengaktifkan biaya dinamis.** Hilangkan untuk pool dengan biaya statis.</span>
 </Warning>
 
-`createPool` biasa tetap berfungsi untuk pool dengan biaya default. Lihat [`products/clmm/instructions`](/docs/i18n/id/products/clmm/instructions) untuk daftar akun yang berbeda dari instruksi on-chain `CreateCustomizablePool` dan `CreateCustomizablePoolV2`.
+<span className="updiff">`createPool` biasa tetap berfungsi untuk pool dengan biaya default. Lihat [`products/clmm/instructions`](/docs/i18n/id/products/clmm/instructions) untuk daftar akun yang berbeda dari instruksi on-chain `CreateCustomizablePool` dan `CreateCustomizablePoolV2`.</span>
 
 ## Limit order
 

@@ -12,10 +12,10 @@ description: "كيفية تحديد مجمع Stable AMM من واجهة برمج
 <Info>
   **لافتة الإصدار.**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`
+  - <span className="updiff">SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`</span>
   - الكتلة: Solana `mainnet-beta`
   - معرّف برنامج Stable AMM: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` (انظر [`reference/program-addresses`](/docs/i18n/ar/reference/program-addresses))
-  - آخر تحقق: **2026-11-26** مقابل مصدر SDK `0.2.87-alpha` وعروض amm/trade التوضيحية في `raydium-sdk-V2-demo`
+  - <span className="updiff">آخر تحقق: **2026-11-26** مقابل مصدر SDK `0.2.87-alpha` وعروض amm/trade التوضيحية في `raydium-sdk-V2-demo`</span>
 
   وحدة `liquidity` في SDK تتعامل مع مجمعات Stable AMM بشكل أصلي. تظهر مجمعات الاستقرار كـ **`version: 5`** (أو `pooltype: "StablePool"`) على `ApiV3PoolInfoStandardItem`؛ نفس مساعدات `addLiquidity` / `removeLiquidity` / swap تعمل معها كما هو الحال مع مجمعات الناتج الثابت AMM v4 (`version: 4`) — يكتشف SDK المتغير ويصدر التعليمات الصحيحة تلقائيًا. رياضيات منحنى الاستقرار خارج السلسلة توجد في `src/raydium/liquidity/stable.ts`.
 </Info>

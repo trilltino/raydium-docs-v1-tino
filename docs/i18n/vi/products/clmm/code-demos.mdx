@@ -204,7 +204,7 @@ await execute({ sendAndConfirm: true });
 
 Với client Anchor gọi trực tiếp, giữ nguyên các tài khoản đã khai báo và thêm pool vào:
 
-Chương trình CLMM: xem [reference/program-addresses](/docs/en/reference/program-addresses); nguồn `ecb1577`; Solana `mainnet-beta`; xác minh lần cuối 2026-08-13.
+<span className="updiff">Chương trình CLMM: xem [reference/program-addresses](/docs/en/reference/program-addresses); nguồn `ecb1577`; Solana `mainnet-beta`; xác minh lần cuối 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -311,11 +311,11 @@ Luôn truyền `remainingAccounts` mà bước mô phỏng trả về: nếu thi
 
 ## Tạo pool CLMM tùy chỉnh được
 
-Các builder pool tùy chỉnh cung cấp phí động và thu phí một phía. Dùng `createCustomizablePool` cho pool chuẩn của bộ ba `(config, mint0, mint1)`. Dùng `createCustomizablePoolV2` cho một pool bổ sung có PDA chứa `seed_index` khác 0.
+<span className="updiff">Các builder pool tùy chỉnh cung cấp phí động và thu phí một phía. Dùng `createCustomizablePool` cho pool chuẩn của bộ ba `(config, mint0, mint1)`. Dùng `createCustomizablePoolV2` cho một pool bổ sung có PDA chứa `seed_index` khác 0.</span>
 
-Ví dụ này giống bản demo đã cập nhật và tạo một pool V2 bổ sung:
+<span className="updiff">Ví dụ này giống bản demo đã cập nhật và tạo một pool V2 bổ sung:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -336,15 +336,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // chuỗi base58
 ```
 
-`collectFeeOnMint` phải là một trong hai mint của pool. SDK sắp xếp các mint và ánh xạ lựa chọn của bạn sang chế độ on-chain `Token0Only` hoặc `Token1Only`. Bỏ qua tham số này để dùng `FromInput`. Tham số SDK cũ `collectFeeOn` đã bị loại bỏ và sẽ bị từ chối; enum on-chain `CollectFeeOn` vẫn tồn tại.
+<span className="updiff">`collectFeeOnMint` phải là một trong hai mint của pool. SDK sắp xếp các mint và ánh xạ lựa chọn của bạn sang chế độ on-chain `Token0Only` hoặc `Token1Only`. Bỏ qua tham số này để dùng `FromInput`. Tham số SDK cũ `collectFeeOn` đã bị loại bỏ và sẽ bị từ chối; enum on-chain `CollectFeeOn` vẫn tồn tại.</span>
 
 <Warning>
-  **V2 thay đổi cách suy ra địa chỉ pool, không chỉ tham số phí.** SDK kiểm tra 100 seed index khác 0 đầu tiên và chọn giá trị còn trống đầu tiên. Đừng dùng V2 nếu bạn định tạo pool chuẩn. Với trường hợp đó, hãy gọi `createCustomizablePool` với cùng các tham số `collectFeeOnMint` và `dynamicFeeConfig`.
+  <span className="updiff">**V2 thay đổi cách suy ra địa chỉ pool, không chỉ tham số phí.** SDK kiểm tra 100 seed index khác 0 đầu tiên và chọn giá trị còn trống đầu tiên. Đừng dùng V2 nếu bạn định tạo pool chuẩn. Với trường hợp đó, hãy gọi `createCustomizablePool` với cùng các tham số `collectFeeOnMint` và `dynamicFeeConfig`.</span>
 
-  Không có tham số `enableDynamicFee`, `dynamicFeeConfigId` hay `startTime`. **Truyền `dynamicFeeConfig` sẽ bật phí động.** Bỏ qua nó để có pool phí cố định.
+  <span className="updiff">Không có tham số `enableDynamicFee`, `dynamicFeeConfigId` hay `startTime`. **Truyền `dynamicFeeConfig` sẽ bật phí động.** Bỏ qua nó để có pool phí cố định.</span>
 </Warning>
 
-`createPool` thông thường vẫn dùng được cho các pool có phí mặc định. Xem [`products/clmm/instructions`](/docs/i18n/vi/products/clmm/instructions) để biết danh sách tài khoản riêng của các lệnh on-chain `CreateCustomizablePool` và `CreateCustomizablePoolV2`.
+<span className="updiff">`createPool` thông thường vẫn dùng được cho các pool có phí mặc định. Xem [`products/clmm/instructions`](/docs/i18n/vi/products/clmm/instructions) để biết danh sách tài khoản riêng của các lệnh on-chain `CreateCustomizablePool` và `CreateCustomizablePoolV2`.</span>
 
 ## Lệnh giới hạn (Limit orders)
 

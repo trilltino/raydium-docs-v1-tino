@@ -35,7 +35,7 @@ Canlı bir CLMM havuzu aşağıdaki hesap aileleri tarafından tanımlanır. CLM
 
 Havuzun canlı durumu, her swap ve her pozisyon değişikliğinde okunur.
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

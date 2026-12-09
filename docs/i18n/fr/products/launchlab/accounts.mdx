@@ -39,7 +39,10 @@ Le SDK lit ceci avec `raydium.launchpad.getRpcPoolInfo({ poolId })`, qui retourn
 
 L'état racine par lancement. Les noms de champs ci-dessous correspondent à la structure Rust on-chain (`states/pool.rs`) ; certaines valeurs sont simplifiées pour la lisibilité — consultez la source pour la disposition exacte de la mémoire.
 
-```rust states/pool.rs
+
+<span className="updiff-codetitle" />
+
+```rust states/pool.rs highlight={1}
 // (abridged)
 pub struct PoolState {
     pub epoch:                     u64,        // recent_epoch tracker

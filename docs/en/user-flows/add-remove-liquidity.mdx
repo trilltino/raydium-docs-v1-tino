@@ -12,9 +12,9 @@ description: "Deposit, withdraw, harvest farm rewards, and collect CLMM fees and
 Check that you have:
 
 - The token pair you want to deposit.
-- Enough SOL for transaction fees, priority fees, and any required token-account rent.
+- <span className="updiff">Enough SOL for transaction fees, priority fees, and any required token-account rent.</span>
 - The correct pool on Raydium.io.
-- A clear understanding of whether the position is full-range CPMM liquidity or range-bound CLMM liquidity.
+- <span className="updiff">A clear understanding of whether the position is full-range CPMM liquidity or range-bound CLMM liquidity.</span>
 
 If you are creating a new pool, start with [Pool Creation](/docs/en/user-flows/choosing-a-pool-type).
 
@@ -44,8 +44,8 @@ CLMM positions are NFTs. They have four common actions:
 
 - **Open position**: mint a new position NFT with an initial range and liquidity.
 - **Increase liquidity**: add more liquidity to an existing position.
-- **Decrease liquidity**: remove part of the liquidity while keeping the NFT. This instruction also collects pending fees and rewards.
-- **Close position**: decrease liquidity to zero and collect all pending fees and rewards, then close the empty position NFT account.
+- <span className="updiff">**Decrease liquidity**: remove part of the liquidity while keeping the NFT. This instruction also collects pending fees and rewards.</span>
+- <span className="updiff">**Close position**: decrease liquidity to zero and collect all pending fees and rewards, then close the empty position NFT account.</span>
 
 <Info>
   Most new CLMM positions remain unfrozen and transferable. A position is bound to its initial NFT owner only when it uses a V2 open path and either pool mint's freeze authority matches CLMM's restricted-issuer list. That matching NFT account is frozen, so it cannot be transferred or moved into an escrow. Its owner can still increase or decrease liquidity, collect fees and rewards, and close the position through Raydium.
@@ -56,7 +56,7 @@ CLMM positions are NFTs. They have four common actions:
 1. Open the CLMM pool page.
 2. Choose a lower price and upper price.
 3. Enter the deposit amount.
-4. Review whether the position is in range or out of range at the current tick.
+4. <span className="updiff">Review whether the position is in range or out of range at the current tick.</span>
 5. Confirm and approve.
 
 Your selected range determines the token ratio. If the current price is near the lower edge, the position may require mostly one token. If it is near the upper edge, it may require mostly the other token.
@@ -64,8 +64,8 @@ Your selected range determines the token ratio. If the current price is near the
 ## Increase, decrease, or close a CLMM position
 
 - **Increase**: open the position card, click **Increase**, enter an amount, review the required token pair, and sign.
-- **Decrease**: click **Decrease**, choose a percentage or amount, review the estimated token return and pending balances, and sign.
-- **Close**: decrease liquidity to zero, collect unclaimed fees and rewards, then close the position. Closing burns the empty position NFT and returns rent where applicable.
+- <span className="updiff">**Decrease**: click **Decrease**, choose a percentage or amount, review the estimated token return and pending balances, and sign.</span>
+- <span className="updiff">**Close**: decrease liquidity to zero, collect unclaimed fees and rewards, then close the position. Closing burns the empty position NFT and returns rent where applicable.</span>
 
 If the position belongs to a restricted-issuer pool, use the current Raydium UI or an updated SDK to close it. The close transaction must include the pool account so the CLMM program can atomically thaw and burn the frozen position NFT.
 
@@ -85,7 +85,7 @@ Farm deposits and withdrawals often settle pending rewards as part of the same a
 
 ## Collect CLMM fees and rewards
 
-CLMM positions earn swap fees while the price is inside their range. Most pools charge fees in the token being sold, so fees accrue in both pool tokens; single-sided pools charge one configured token. Fees accrue on the position and do not auto-compound.
+<span className="updiff">CLMM positions earn swap fees while the price is inside their range. Most pools charge fees in the token being sold, so fees accrue in both pool tokens; single-sided pools charge one configured token. Fees accrue on the position and do not auto-compound.</span>
 
 1. Open your CLMM position from [raydium.io/portfolio](https://raydium.io/portfolio).
 2. Click **Collect fees** or **Collect rewards**.
@@ -96,9 +96,9 @@ If the UI offers **Collect all**, use it to collect fees and rewards together.
 
 To compound manually, collect fees, rebalance the two tokens if needed, then increase liquidity on the position.
 
-## Claim costs
+## <span className="updiff">Claim costs</span>
 
-Every claim costs a Solana transaction fee and may include a priority fee during congestion. Compare the pending amount with that cost and whether you intend to compound it.
+<span className="updiff">Every claim costs a Solana transaction fee and may include a priority fee during congestion. Compare the pending amount with that cost and whether you intend to compound it.</span>
 
 ## Verification
 
@@ -124,7 +124,7 @@ After harvesting or collecting:
 
 ### Slippage on deposit ratio
 
-The deposit ratio is computed at quote time. If the pool price moves before you sign, the transaction may fail. Re-quote and retry. Review the minimum amounts in the transaction before you sign.
+<span className="updiff">The deposit ratio is computed at quote time. If the pool price moves before you sign, the transaction may fail. Re-quote and retry. Review the minimum amounts in the transaction before you sign.</span>
 
 ### Token-2022 transfer fees on deposit
 

@@ -2,38 +2,40 @@
 title: "LaunchLab platforms"
 description: "How third-party PlatformConfig accounts shape LaunchLab fees, branding, launch restrictions, vesting, migration, and post-migration rights."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
-  A LaunchLab platform is an on-chain configuration used by a launch site or community. Platform settings can affect fees, branding, creator-fee support, launch restrictions, and post-migration pool behavior.
+  <span className="updiff">A LaunchLab platform is an on-chain configuration used by a launch site or community. Platform settings can affect fees, branding, creator-fee support, launch restrictions, and post-migration pool behavior.</span>
 </Info>
 
-LaunchLab supports third-party launch environments through **PlatformConfig PDAs**. A platform can offer its own branded token-launch experience while using LaunchLab program infrastructure and Raydium's authorized CPMM migration path.
+<span className="updiff">LaunchLab supports third-party launch environments through **PlatformConfig PDAs**. A platform can offer its own branded token-launch experience while using LaunchLab program infrastructure and Raydium's authorized CPMM migration path.</span>
 
 ## What a platform can control
 
-| Configuration | Why it matters |
+| <span className="updiff">Configuration</span> | Why it matters |
 |---|---|
-| `creatorFeeRate` | Sets the bonding-curve creator-fee component. |
-| `feeRate` and `platformClaimFeeWallet` | Sets the platform trade-fee component and the wallet authorized to claim it. Pre-migration platform fees accrue to a claim vault, which that wallet claims from. |
-| `name`, `web`, `img` | Stores the platform's on-chain branding strings. |
-| `cpConfigId` | Selects the CPMM `AmmConfig` used for migration. |
-| `platformCpCreator` | Optionally replaces the launch creator as the post-migration CPMM creator-of-record. |
-| `platformScale`, `creatorScale`, `burnScale` | Determines locked and burned LP. Under the updated migration flow, the first two combine into the platform-owned locked share. |
-| `platformLockNftWallet` | Receives the platform Fee Key when the locked share is nonzero. |
-| `platformVestingWallet`, `platformVestingScale` | Controls the platform's vesting beneficiary and share. |
-| `transferFeeExtensionAuth` | Controls applicable Token-2022 transfer-fee authorities during launch and migration. |
-| `restrictGlobalConfig` | Can require an allow record for the selected `GlobalConfig`. |
-| `restrictCurveParam`, `curveRuleManager` | Enables `PlatformCurveRule` checks and delegates rule management without transferring platform-admin ownership. |
+| <span className="updiff">`creatorFeeRate`</span> | <span className="updiff">Sets the bonding-curve creator-fee component.</span> |
+| <span className="updiff">`feeRate` and `platformClaimFeeWallet`</span> | <span className="updiff">Sets the platform trade-fee component and the wallet authorized to claim it. Pre-migration platform fees accrue to a claim vault, which that wallet claims from.</span> |
+| <span className="updiff">`name`, `web`, `img`</span> | <span className="updiff">Stores the platform's on-chain branding strings.</span> |
+| <span className="updiff">`cpConfigId`</span> | <span className="updiff">Selects the CPMM `AmmConfig` used for migration.</span> |
+| <span className="updiff">`platformCpCreator`</span> | <span className="updiff">Optionally replaces the launch creator as the post-migration CPMM creator-of-record.</span> |
+| <span className="updiff">`platformScale`, `creatorScale`, `burnScale`</span> | <span className="updiff">Determines locked and burned LP. Under the updated migration flow, the first two combine into the platform-owned locked share.</span> |
+| <span className="updiff">`platformLockNftWallet`</span> | <span className="updiff">Receives the platform Fee Key when the locked share is nonzero.</span> |
+| <span className="updiff">`platformVestingWallet`, `platformVestingScale`</span> | <span className="updiff">Controls the platform's vesting beneficiary and share.</span> |
+| <span className="updiff">`transferFeeExtensionAuth`</span> | <span className="updiff">Controls applicable Token-2022 transfer-fee authorities during launch and migration.</span> |
+| <span className="updiff">`restrictGlobalConfig`</span> | <span className="updiff">Can require an allow record for the selected `GlobalConfig`.</span> |
+| <span className="updiff">`restrictCurveParam`, `curveRuleManager`</span> | <span className="updiff">Enables `PlatformCurveRule` checks and delegates rule management without transferring platform-admin ownership.</span> |
 
-`GlobalConfig` supplies the protocol limits and the authorized migration wallet; `PlatformConfig` works within those limits.
+<span className="updiff">`GlobalConfig` supplies the protocol limits and the authorized migration wallet; `PlatformConfig` works within those limits.</span>
 
-## Three different post-launch rights
+## <span className="updiff">Three different post-launch rights</span>
 
-Each right has its own beneficiary:
+<span className="updiff">Each right has its own beneficiary:</span>
 
-1. **Pre-migration platform fees** accrue to platform fee vaults and are claimed by `platformClaimFeeWallet`.
-2. **Locked-LP fees** belong to the current holder of the platform Fee Key sent to `platformLockNftWallet`.
-3. **CPMM creator fees** follow the recorded CPMM `pool_creator`, which can be the launch creator or `platformCpCreator`.
+1. <span className="updiff">**Pre-migration platform fees** accrue to platform fee vaults and are claimed by `platformClaimFeeWallet`.</span>
+2. <span className="updiff">**Locked-LP fees** belong to the current holder of the platform Fee Key sent to `platformLockNftWallet`.</span>
+3. <span className="updiff">**CPMM creator fees** follow the recorded CPMM `pool_creator`, which can be the launch creator or `platformCpCreator`.</span>
 
 
 
@@ -41,27 +43,27 @@ Each right has its own beneficiary:
 
 Before launching under any platform, confirm:
 
-- The platform fee rate and claim wallet.
-- The bonding-curve creator fee rate.
-- The CPMM config, creator-fee settings, and creator-of-record.
-- The LP lock and burn scales and the platform Fee Key recipient.
-- Any platform vesting share and beneficiary.
-- Token-2022 transfer-fee authorities where applicable.
-- Global-config allowlist and curve-rule restrictions.
-- The platform's own terms, policies, or eligibility rules.
+- <span className="updiff">The platform fee rate and claim wallet.</span>
+- <span className="updiff">The bonding-curve creator fee rate.</span>
+- <span className="updiff">The CPMM config, creator-fee settings, and creator-of-record.</span>
+- <span className="updiff">The LP lock and burn scales and the platform Fee Key recipient.</span>
+- <span className="updiff">Any platform vesting share and beneficiary.</span>
+- <span className="updiff">Token-2022 transfer-fee authorities where applicable.</span>
+- <span className="updiff">Global-config allowlist and curve-rule restrictions.</span>
+- <span className="updiff">The platform's own terms, policies, or eligibility rules.</span>
 
 <Warning>
-  Platform settings can materially change creator economics and user expectations. Review them before signing the launch transaction. Mutable platform settings can also differ between launch creation and migration; read the relevant values at both points.
+  <span className="updiff">Platform settings can materially change creator economics and user expectations. Review them before signing the launch transaction. Mutable platform settings can also differ between launch creation and migration; read the relevant values at both points.</span>
 </Warning>
 
 ## What traders should check
 
 When buying a LaunchLab token, the platform can affect the fee path and post-migration liquidity handling. Before trading:
 
-- Check the token's platform, quote mint, and launch state.
-- Check the protocol, platform, creator, and any referral fee components.
-- Check whether LP is configured to be burned or locked, then verify the actual migration records after migration.
-- Verify the token mint from the token page and an independent source where possible.
+- <span className="updiff">Check the token's platform, quote mint, and launch state.</span>
+- <span className="updiff">Check the protocol, platform, creator, and any referral fee components.</span>
+- <span className="updiff">Check whether LP is configured to be burned or locked, then verify the actual migration records after migration.</span>
+- <span className="updiff">Verify the token mint from the token page and an independent source where possible.</span>
 
 ## Pointers
 

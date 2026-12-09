@@ -110,11 +110,11 @@ Die Invarianten-Überprüfung setzt voraus, dass die LP-Gebühr in den Reserven 
 
 ### CPMM-Konvention
 
-Gebühren sind `u64`-Sätze mit dem Nenner `1_000_000`. `protocol_fee_rate` und `fund_fee_rate` unterteilen die **Handelsgebühr**. `creator_fee_rate` ist unabhängig: Sie gilt für das Swap-Volumen und verringert nie die Anteile der Handelsgebühr.
+<span className="updiff">Gebühren sind `u64`-Sätze mit dem Nenner `1_000_000`. `protocol_fee_rate` und `fund_fee_rate` unterteilen die **Handelsgebühr**. `creator_fee_rate` ist unabhängig: Sie gilt für das Swap-Volumen und verringert nie die Anteile der Handelsgebühr.</span>
 
-Werden beide Gebühren vom Input genommen, rundet das Programm den kombinierten Abzug einmal und teilt ihn dann nach den Sätzen auf:
+<span className="updiff">Werden beide Gebühren vom Input genommen, rundet das Programm den kombinierten Abzug einmal und teilt ihn dann nach den Sätzen auf:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-Wählt `creator_fee_on` den Output-Token, wird nur die Handelsgebühr vom Input abgezogen. Die Creator-Gebühr beträgt dann `ceil(Δy · creator_fee_rate / 1_000_000)` und wird vom Kurven-Output abgezogen. Siehe [`products/cpmm/fees`](/docs/i18n/de/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">Wählt `creator_fee_on` den Output-Token, wird nur die Handelsgebühr vom Input abgezogen. Die Creator-Gebühr beträgt dann `ceil(Δy · creator_fee_rate / 1_000_000)` und wird vom Kurven-Output abgezogen. Siehe [`products/cpmm/fees`](/docs/i18n/de/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-Die drei Nicht-LP-Buckets sammeln sich getrennt an und werden aus den in der Invariante verwendeten Reserven herausgerechnet. Beim Einzug der Creator-Gebühren wird ein konfigurierbarer Protokollanteil vom Creator-Bucket in den Protokoll-Bucket verschoben; nur der Rest geht an den Creator.
+<span className="updiff">Die drei Nicht-LP-Buckets sammeln sich getrennt an und werden aus den in der Invariante verwendeten Reserven herausgerechnet. Beim Einzug der Creator-Gebühren wird ein konfigurierbarer Protokollanteil vom Creator-Bucket in den Protokoll-Bucket verschoben; nur der Rest geht an den Creator.</span>
 
 ### AMM v4-Konvention
 
-Die Brutto-Swap-Gebühr verwendet `swap_fee_numerator / swap_fee_denominator`, normalerweise `25 / 10_000`:
+<span className="updiff">Die Brutto-Swap-Gebühr verwendet `swap_fee_numerator / swap_fee_denominator`, normalerweise `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-Das Programm berechnet **nicht** bei jedem Swap `pnl_numerator / pnl_denominator × gross_fee`. Die gesamte Gebühr bleibt zunächst in den Reserven und erhöht `k`. Später misst `calc_take_pnl` das Wachstum gegenüber der `TargetOrders`-Basis, leitet tokenseitige PnL-Beträge ab und wendet `pnl_numerator / pnl_denominator` auf dieses Wachstum an. Unter den Standardwerten beträgt dieser Anteil `12 / 100`; die oft genannten 0,03 % des Volumens sind ein wirtschaftliches Gebührenäquivalent, kein exakter Abzug pro Swap. Ganzzahlige Rundung verändert das Ergebnis, und das Programm verbucht PnL nur, wenn beide tokenseitigen Beträge von null verschieden sind.
+<span className="updiff">Das Programm berechnet **nicht** bei jedem Swap `pnl_numerator / pnl_denominator × gross_fee`. Die gesamte Gebühr bleibt zunächst in den Reserven und erhöht `k`. Später misst `calc_take_pnl` das Wachstum gegenüber der `TargetOrders`-Basis, leitet tokenseitige PnL-Beträge ab und wendet `pnl_numerator / pnl_denominator` auf dieses Wachstum an. Unter den Standardwerten beträgt dieser Anteil `12 / 100`; die oft genannten 0,03 % des Volumens sind ein wirtschaftliches Gebührenäquivalent, kein exakter Abzug pro Swap. Ganzzahlige Rundung verändert das Ergebnis, und das Programm verbucht PnL nur, wenn beide tokenseitigen Beträge von null verschieden sind.</span>
 
-Verbuchter PnL sammelt sich in `state_data.need_take_pnl_*` und wird aus den Reserven herausgerechnet. Das restliche Wachstum behalten die LPs. Siehe [`products/amm-v4/math`](/docs/i18n/de/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">Verbuchter PnL sammelt sich in `state_data.need_take_pnl_*` und wird aus den Reserven herausgerechnet. Das restliche Wachstum behalten die LPs. Siehe [`products/amm-v4/math`](/docs/i18n/de/products/amm-v4/math#settlement-step-pnl).</span>
 
-Beide Programme rechnen verbuchte Nicht-LP-Gebühren aus den Kurvenreserven heraus, unterscheiden sich aber im Abrechnungszeitpunkt und in der Buchführung.
+<span className="updiff">Beide Programme rechnen verbuchte Nicht-LP-Gebühren aus den Kurvenreserven heraus, unterscheiden sich aber im Abrechnungszeitpunkt und in der Buchführung.</span>
 
 ## Rundungsregeln
 

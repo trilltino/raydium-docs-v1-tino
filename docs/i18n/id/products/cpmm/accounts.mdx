@@ -129,7 +129,10 @@ Definisi Rust lengkap berada di sumber [`raydium-cp-swap`](https://github.com/ra
 
 ### `PoolState`
 
-```rust programs/cp-swap/src/states/pool.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/cp-swap/src/states/pool.rs highlight={3}
 pub struct PoolState {
     pub amm_config: Pubkey,               // mengikat pool ini ke AmmConfig
     pub pool_creator: Pubkey,             // creator-fee recipient; normally the initialize signer
@@ -177,8 +180,8 @@ Apa yang benar-benar harus dibaca:
 - **`status`** — bitmask yang mengontrol apakah `Swap`, `Deposit`, `Withdraw` diizinkan. Diperbarui oleh admin melalui `UpdatePoolStatus`. SDK memeriksa ini sebelum membangun transaksi; jika Anda melakukan CPI secara langsung, periksa sendiri.
 - **`token0_program` / `token1_program`** — program token untuk CPI ke dalam untuk setiap vault. Satu dapat berupa SPL Token klasik dan yang lain Token-2022; mereka independen.
 - **`open_time`** — timestamp Unix. Swap sebelum waktu ini gagal. Deposit diizinkan sebelum `open_time` sehingga pool dapat disemai.
-- **`pool_creator`** — penerima biaya kreator. `Initialize` dan `InitializeV2` mencatat penanda tangan kreator. `InitializeWithPermission` mencatat akun kreator yang diberikan secara terpisah. Membayar biaya transaksi tidak mengubah field ini dan tidak mengalihkan biaya kreator.
-- **`creator_fee_on` / `enable_creator_fee`** — bersama-sama menentukan apakah biaya kreator opsional aktif dan token mana yang dipakai. `enable_creator_fee == false` menonaktifkan jalur biaya kreator sepenuhnya. Saat aktif, `BothToken` (`0`) mengambil biaya dari token yang menjadi input swap. `OnlyToken0` (`1`) selalu memakai token0: dari input pada swap `token_0 → token_1` dan dari output pada swap `token_1 → token_0`. `OnlyToken1` (`2`) melakukan kebalikannya. Ditetapkan saat pembuatan pool: `Initialize` selalu menyimpannya nonaktif, `InitializeV2` menyimpan pilihan kreator (ditambahkan 2026-10-30), dan `InitializeWithPermission` selalu menyimpannya aktif dengan `creator_fee_on` milik pemanggil. Tidak dapat diubah kemudian.
+- <span className="updiff">**`pool_creator`** — penerima biaya kreator. `Initialize` dan `InitializeV2` mencatat penanda tangan kreator. `InitializeWithPermission` mencatat akun kreator yang diberikan secara terpisah. Membayar biaya transaksi tidak mengubah field ini dan tidak mengalihkan biaya kreator.</span>
+- <span className="updiff">**`creator_fee_on` / `enable_creator_fee`** — bersama-sama menentukan apakah biaya kreator opsional aktif dan token mana yang dipakai. `enable_creator_fee == false` menonaktifkan jalur biaya kreator sepenuhnya. Saat aktif, `BothToken` (`0`) mengambil biaya dari token yang menjadi input swap. `OnlyToken0` (`1`) selalu memakai token0: dari input pada swap `token_0 → token_1` dan dari output pada swap `token_1 → token_0`. `OnlyToken1` (`2`) melakukan kebalikannya. Ditetapkan saat pembuatan pool: `Initialize` selalu menyimpannya nonaktif, `InitializeV2` menyimpan pilihan kreator (ditambahkan 2026-10-30), dan `InitializeWithPermission` selalu menyimpannya aktif dengan `creator_fee_on` milik pemanggil. Tidak dapat diubah kemudian.</span>
 - **`creator_fees_token_{0,1}`** — biaya pembuat yang terakrual, disapu oleh `CollectCreatorFee` atau `CollectCreatorFeePermissionless`. Kedua jalur menghilangkan penghitung penuh, tetapi sejak upgrade creator-fee-share 2026-09-19 hanya sebagian dari saldo yang meninggalkan pool: bagian protokol **ditambahkan ke `protocol_fees_token_{0,1}`** dan sisanya ditransfer ke pembuat. Jalur tanpa izin memperbaiki penerima ke ATA kanonik `pool_creator`. `PoolState` itu sendiri tidak berubah — tidak ada penghitung terpisah untuk jumlah yang dibagikan.
 
 ### `AmmConfig`
@@ -226,6 +229,9 @@ PDA Permission dibuat melalui `CreatePermissionPda` oleh admin CPMM atau otorita
 ### `CreatorFeeShare`
 
 Akun opsional yang menimpa bagian protokol dari biaya pembuat untuk satu pasangan `(pool creator, AmmConfig)`. Ditambahkan oleh upgrade creator-fee-share 2026-09-19.
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 pub const CREATOR_FEE_SHARE_SEED: &str = "creator_fee_share";

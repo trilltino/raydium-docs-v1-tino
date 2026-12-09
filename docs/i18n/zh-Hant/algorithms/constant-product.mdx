@@ -110,11 +110,11 @@ require!(k_after >= k_before, ErrorCode::InvariantViolation);
 
 ### CPMM 約定
 
-費率是以 `1_000_000` 為分母的 `u64` 值。`protocol_fee_rate` 和 `fund_fee_rate` 細分的是**交易費**。`creator_fee_rate` 是獨立的：它作用於交換量，從不減少交易費中的各份額。
+<span className="updiff">費率是以 `1_000_000` 為分母的 `u64` 值。`protocol_fee_rate` 和 `fund_fee_rate` 細分的是**交易費**。`creator_fee_rate` 是獨立的：它作用於交換量，從不減少交易費中的各份額。</span>
 
-當兩種費用都從輸入中收取時，程式會對合計扣除額只取整一次，然後按費率拆分：
+<span className="updiff">當兩種費用都從輸入中收取時，程式會對合計扣除額只取整一次，然後按費率拆分：</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-當 `creator_fee_on` 選擇輸出代幣時，只有交易費從輸入中扣除。創作者費改為 `ceil(Δy · creator_fee_rate / 1_000_000)`，從曲線輸出中扣除。參見 [`products/cpmm/fees`](/docs/i18n/zh-Hant/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from)。
+<span className="updiff">當 `creator_fee_on` 選擇輸出代幣時，只有交易費從輸入中扣除。創作者費改為 `ceil(Δy · creator_fee_rate / 1_000_000)`，從曲線輸出中扣除。參見 [`products/cpmm/fees`](/docs/i18n/zh-Hant/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from)。</span>
 
-三個非 LP 費用桶分別累積，並且不計入不變量所用的儲備。收取創作者費時，可設定的協議份額會從創作者費桶移入協議費用桶；只有剩餘部分歸創作者。
+<span className="updiff">三個非 LP 費用桶分別累積，並且不計入不變量所用的儲備。收取創作者費時，可設定的協議份額會從創作者費桶移入協議費用桶；只有剩餘部分歸創作者。</span>
 
 ### AMM v4 約定
 
-總交換費使用 `swap_fee_numerator / swap_fee_denominator`，通常為 `25 / 10_000`：
+<span className="updiff">總交換費使用 `swap_fee_numerator / swap_fee_denominator`，通常為 `25 / 10_000`：</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-程式**不會**在每次交換時計算 `pnl_numerator / pnl_denominator × gross_fee`。全部費用最初都留在儲備中並提高 `k`。之後，`calc_take_pnl` 以 `TargetOrders` 為基線衡量增長，推導出各代幣一側的 PnL 數額，並對該增長套用 `pnl_numerator / pnl_denominator`。預設情況下該比例為 `12 / 100`；常被引用的交易量 0.03% 是經濟上的費用等價值，而不是每筆交換精確扣除的金額。整數取整會影響結果，並且只有當兩側代幣的數額都不為零時，程式才會記入 PnL。
+<span className="updiff">程式**不會**在每次交換時計算 `pnl_numerator / pnl_denominator × gross_fee`。全部費用最初都留在儲備中並提高 `k`。之後，`calc_take_pnl` 以 `TargetOrders` 為基線衡量增長，推導出各代幣一側的 PnL 數額，並對該增長套用 `pnl_numerator / pnl_denominator`。預設情況下該比例為 `12 / 100`；常被引用的交易量 0.03% 是經濟上的費用等價值，而不是每筆交換精確扣除的金額。整數取整會影響結果，並且只有當兩側代幣的數額都不為零時，程式才會記入 PnL。</span>
 
-已記入的 PnL 累積到 `state_data.need_take_pnl_*` 中，並且不計入儲備。其餘增長歸 LP 所有。參見 [`products/amm-v4/math`](/docs/i18n/zh-Hant/products/amm-v4/math#settlement-step-pnl)。
+<span className="updiff">已記入的 PnL 累積到 `state_data.need_take_pnl_*` 中，並且不計入儲備。其餘增長歸 LP 所有。參見 [`products/amm-v4/math`](/docs/i18n/zh-Hant/products/amm-v4/math#settlement-step-pnl)。</span>
 
-兩個程式都把已記入的非 LP 費用排除在曲線儲備之外，但它們的結算時機和記帳方式不同。
+<span className="updiff">兩個程式都把已記入的非 LP 費用排除在曲線儲備之外，但它們的結算時機和記帳方式不同。</span>
 
 ## 舍入規則
 

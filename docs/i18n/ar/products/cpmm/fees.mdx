@@ -186,7 +186,7 @@ curve_x = raw_vault_0_balance − (protocol_fees_token0
 - **لا يمكن إعادة تفعيله أو إعادة توجيهه بعد الإنشاء.** مجموعة تم تهيئتها مع `enable_creator_fee = false` لن تفرض أبدًا رسم منشئ؛ واحدة تم تهيئتها مع `creator_fee_on` معين لا يمكنها تبديل الجوانب.
 - **التفعيل لا يحدد المعدل.** المجموعة المنشأة مع تفعيل الرسوم تفرض `creator_fee_rate` الخاص بفئتها. القيمة الافتراضية `0`، لذا على مثل هذه الفئة لا تراكم المجموعة المفعّلة شيئًا. تحقق من الإعدادات قبل إنشاء المجموعة.
 
-رسوم المنشئ في CPMM منفصلة عن Fee Key الخاص بآلية "Burn & Earn" في Raydium. تقفل Burn & Earn مركز LP تحت برنامج [LP Lock](/docs/i18n/ar/reference/program-addresses) وتوجّه رسوم LP لذلك المركز إلى حامل Fee Key. يظل تدفق رسوم المنشئ في CPMM ملكًا لـ `PoolState.pool_creator`، مخصومًا منه حصة البروتوكول عند الجمع؛ ولا يؤدي قفل LP ولا نقل Fee Key إلى نقل هذه الصفة.
+<span className="updiff">رسوم المنشئ في CPMM منفصلة عن Fee Key الخاص بآلية "Burn & Earn" في Raydium. تقفل Burn & Earn مركز LP تحت برنامج [LP Lock](/docs/i18n/ar/reference/program-addresses) وتوجّه رسوم LP لذلك المركز إلى حامل Fee Key. يظل تدفق رسوم المنشئ في CPMM ملكًا لـ `PoolState.pool_creator`، مخصومًا منه حصة البروتوكول عند الجمع؛ ولا يؤدي قفل LP ولا نقل Fee Key إلى نقل هذه الصفة.</span>
 
 ## حصة البروتوكول من رسم المنشئ
 
@@ -202,6 +202,9 @@ curve_x = raw_vault_0_balance − (protocol_fees_token0
 كلاهما `u64` على نفس `FEE_RATE_DENOMINATOR = 1_000_000`، وكلاهما مقيد بالمقسوم عليه. تعليمات التحصيل **تأخذ دائمًا حساب `creator_fee_share`**، حتى عندما لم يتم إنشاؤه أبدًا — يتحقق البرنامج ما إذا كان فارغًا ويعود إلى التكوين. تمرير العنوان الخاطئ يفشل قيد PDA، وليس الرجوع.
 
 ### ما الذي يفعله التقسيم
+
+
+<span className="updiff-codetitle" />
 
 ```rust programs/cp-swap/src/states/creator_fee_share.rs
 shared_amount  = floor(creator_fee * share_rate / 1_000_000);   // to the protocol

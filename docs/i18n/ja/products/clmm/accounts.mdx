@@ -33,7 +33,7 @@ description: "CLMM プールが操作するすべてのアカウント：PoolSta
 
 プールのライブ状態。すべてのスワップとすべてのポジション変更時に読み取られます。
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

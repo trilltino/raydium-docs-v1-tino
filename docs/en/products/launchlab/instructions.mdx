@@ -63,7 +63,7 @@ Create a new launch. `InitializeV2` adds only the `amm_fee_on` argument over the
 
 Four positional arguments, not one struct. (`InitializeWithToken2022` appends a fifth, `transfer_fee_extension_param: Option<TransferFeeExtensionParams>`; the deprecated `Initialize` drops `amm_fee_on`.)
 
-```rust
+```rust highlight={19}
 base_mint_param: MintParams {
     decimals: u8,                 // must equal the program's BASE_MINT_DECIMALS
     name:     String,
@@ -198,7 +198,7 @@ slot, and `system_program` is a *remaining* account rather than a declared one.
 5. Update `base_sold += base_out`, `quote_reserve_real += quote_in_after_fee × (lp_share / total_share)`.
 6. Update fee counters (`protocol_fees_quote`, `creator_fees_quote`).
 7. `state_data.num_buys += 1`.
-8. If this buy completes fundraising, the program moves `pool_state.status` to `Migrate` and sets `vesting_schedule.start_time`. Migration is a later transaction signed by the migration wallet; see [`MigrateToCpswap`](#migratetoamm-/-migratetocpswap).
+8. <span className="updiff">If this buy completes fundraising, the program moves `pool_state.status` to `Migrate` and sets `vesting_schedule.start_time`. Migration is a later transaction signed by the migration wallet; see [`MigrateToCpswap`](#migratetoamm-/-migratetocpswap).</span>
 
 ## `BuyExactOut`
 
@@ -290,7 +290,7 @@ Neither takes any.
 
 **Effect (common to both)**
 
-1. Verify `pool_state.status == Migrate`, which means the pool has reached `quote_reserve_target`. Otherwise revert with `PoolMigrated` if the status is already `Trade`, or with `PoolFunding` if the pool is still funding.
+1. <span className="updiff">Verify `pool_state.status == Migrate`, which means the pool has reached `quote_reserve_target`. Otherwise revert with `PoolMigrated` if the status is already `Trade`, or with `PoolFunding` if the pool is still funding.</span>
 2. Verify `pool_state.migrate_type` matches the instruction (`0` for AMM, `1` for CPMM). Otherwise revert with `MigrateTypeNotMatch`.
 3. Compute the post-graduation reserves:
    - `base_amount_out = base_vault.amount − vesting_schedule.total_locked_amount`
@@ -298,7 +298,7 @@ Neither takes any.
 4. CPI into the target program (`AMM v4 Initialize2` or `CPMM InitializeWithPermission`) with those reserves to create the post-graduation pool.
 5. For CPMM migrations executed after the 2026-08-17 upgrade, combine `platform_scale + creator_scale` into one platform-owned locked-LP share and mint at most one Fee Key NFT to `platform_nft_wallet`. Burn the `burn_scale` remainder. Before the upgrade, `creator_scale` was locked separately and its Fee Key went to the token creator. Completed historical migrations are not modified. For legacy AMM v4 graduation, the LP disposition follows that instruction's existing flow.
 6. (No mint-authority step. `base_mint.mint_authority` was already set to `None` at launch creation — see the note below.)
-7. Set `pool_state.status = Trade`. `vesting_schedule.start_time` keeps the value set when fundraising completed.
+7. <span className="updiff">Set `pool_state.status = Trade`. `vesting_schedule.start_time` keeps the value set when fundraising completed.</span>
 
 **Token-2022 transfer-fee authority handover** — when the base mint is a Token-2022 mint carrying `TransferFeeConfig` **and** `PlatformConfig.transfer_fee_extension_auth` is non-default, migration also reassigns that extension's authorities to the platform key:
 
@@ -545,16 +545,16 @@ These are documented on dedicated pages because each has its own state model:
 
 | Instruction | `status` | `real_base` | `real_quote` | Fee counters | Post-state pool |
 |-------------|----------|-------------|--------------|--------------|------------------|
-| `Initialize{V2,WithToken2022}` | Fund | 0 | 0 | 0 | — |
-| `BuyExactIn(q_in)` | Fund | +∆ | +∆q_after_fee | `quote_protocol_fee += ∆`, `platform_fee += ∆` | — |
-| `SellExactIn(b_in)` | Fund | −∆ | −∆q_before_fee | (same) | — |
-| Buy that completes fundraising | To Migrate | +∆ | +∆q_after_fee | (same) | sets `vesting_schedule.start_time` |
-| `MigrateToCpswap` / legacy `MigrateToAmm` | To Trade | (frozen) | (frozen) | `migrate_fee` set | created; CPMM LP split into platform lock and burn |
+| `Initialize{V2,WithToken2022}` | <span className="updiff">Fund</span> | 0 | 0 | 0 | — |
+| `BuyExactIn(q_in)` | <span className="updiff">Fund</span> | +∆ | +∆q_after_fee | `quote_protocol_fee += ∆`, `platform_fee += ∆` | — |
+| `SellExactIn(b_in)` | <span className="updiff">Fund</span> | −∆ | −∆q_before_fee | (same) | — |
+| <span className="updiff">Buy that completes fundraising</span> | <span className="updiff">To Migrate</span> | <span className="updiff">+∆</span> | <span className="updiff">+∆q_after_fee</span> | <span className="updiff">(same)</span> | <span className="updiff">sets `vesting_schedule.start_time`</span> |
+| `MigrateToCpswap` / legacy `MigrateToAmm` | <span className="updiff">To Trade</span> | (frozen) | (frozen) | `migrate_fee` set | created; CPMM LP split into platform lock and burn |
 | `CollectExcessLamports` | — | — | — | — | — |
 | `CollectFee` / `CollectMigrateFee` | any | — | — | counter zeroed | — |
 | `ClaimCreatorFee` / `ClaimPlatformFee*` | any | — | — | drains vault | — |
-| `CreateVestingAccount` | Fund | — | — | — | bumps `allocated_share_amount` |
-| `ClaimVestedToken` | Trade | — | — | — | drains `base_vault` |
+| `CreateVestingAccount` | <span className="updiff">Fund</span> | — | — | — | bumps `allocated_share_amount` |
+| `ClaimVestedToken` | <span className="updiff">Trade</span> | — | — | — | drains `base_vault` |
 
 ## Where to go next
 

@@ -87,7 +87,7 @@ Requests exceeding limits are rejected with an error.
 
 Two new endpoints expose calibration data for the CLMM `CreateCustomizablePool` flow:
 
-- `GET /main/clmm-dynamic-config` lists the `DynamicFeeConfig` tiers (filter period, decay period, reduction factor, max numerator, dynamic-fee control). Pass the `id` of one of these as `dynamicFeeConfig` to `createCustomizablePool`; supplying it enables dynamic fees.
+- <span className="updiff">`GET /main/clmm-dynamic-config` lists the `DynamicFeeConfig` tiers (filter period, decay period, reduction factor, max numerator, dynamic-fee control). Pass the `id` of one of these as `dynamicFeeConfig` to `createCustomizablePool`; supplying it enables dynamic fees.</span>
 - `GET /main/clmm-limit-order-config` — per-pool limit-order configuration: whether limit orders are enabled, the minimum input amount, and the off-chain `limit_order_admin` keeper authorized to settle filled orders.
 
 Per-wallet limit-order data (open / filled / closed) lives on Temp API; see [`api-reference/temp-api-v1/overview`](/docs/en/api-reference/temp-api-v1/overview).

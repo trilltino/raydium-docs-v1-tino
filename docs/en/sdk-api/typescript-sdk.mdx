@@ -4,9 +4,9 @@ description: "@raydium-io/raydium-sdk-v2 end-to-end — installation, the four m
 ---
 
 <Info>
-  **Version banner.** This page documents `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, the pin every code demo in this site carries. The SDK is pre-1.0, and its types have changed between releases. Pin your version.
+  <span className="updiff">**Version banner.** This page documents `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, the pin every code demo in this site carries. The SDK is pre-1.0, and its types have changed between releases. Pin your version.</span>
 
-  The pin was advanced from `0.2.87-alpha` on 2026-12-07. `0.2.88-alpha` is the SDK's current release. It is also the minimum version for LaunchLab from 2026-12-21 13:00 UTC, when the LaunchLab program starts rejecting the legacy fee-vault addresses that older versions pass. The [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) repo that the code-demo pages link to installs `0.2.87-alpha`. That version works for every product except LaunchLab, so raise it to `0.2.88-alpha` before you run the demo's LaunchLab scripts. The demos on these pages were last **executed** against `0.2.42-alpha` (2026-04). Their builder signatures were type-checked against the published `0.2.88-alpha` package on 2026-12-07. Treat any mismatch as a documentation bug and [open an issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).
+  <span className="updiff">The pin was advanced from `0.2.87-alpha` on 2026-12-07. `0.2.88-alpha` is the SDK's current release. It is also the minimum version for LaunchLab from 2026-12-21 13:00 UTC, when the LaunchLab program starts rejecting the legacy fee-vault addresses that older versions pass. The [`raydium-sdk-V2-demo`](https://github.com/raydium-io/raydium-sdk-V2-demo) repo that the code-demo pages link to installs `0.2.87-alpha`. That version works for every product except LaunchLab, so raise it to `0.2.88-alpha` before you run the demo's LaunchLab scripts. The demos on these pages were last **executed** against `0.2.42-alpha` (2026-04). Their builder signatures were type-checked against the published `0.2.88-alpha` package on 2026-12-07. Treat any mismatch as a documentation bug and [open an issue](https://github.com/raydium-io/raydium-docs-v1/issues/new).</span>
 </Info>
 
 ## Install
@@ -62,7 +62,7 @@ raydium.account    // Wallet token accounts, ATA lookup and creation
 raydium.api        // The REST client (fetchPoolById, getCpmmConfigs, fetchLaunchConfigs, ...)
 ```
 
-`raydium.cpmm.createPool` takes an optional `creatorFeeOn` parameter in SDK `0.2.88-alpha`. Add it to charge a creator fee; the SDK then builds `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).
+<span className="updiff">`raydium.cpmm.createPool` takes an optional `creatorFeeOn` parameter in SDK `0.2.88-alpha`. Add it to charge a creator fee; the SDK then builds `InitializeV2`. See [`products/cpmm/code-demos`](/docs/en/products/cpmm/code-demos#create-a-cpmm-pool).</span>
 
 ## Transaction builders
 
@@ -103,13 +103,13 @@ Returned fields:
 
 Almost every builder internally fetches on-chain state: pool info (for quotes), token program ownership (for Token-2022 vs SPL routing), account rent-exemption (for ATA creation), etc. The SDK caches aggressively but the first call for a new pool involves RPC round-trips. Keep a long-lived `raydium` instance to avoid re-fetching.
 
-## CLMM customizable pools and limit orders
+## <span className="updiff">CLMM customizable pools and limit orders</span>
 
-The CLMM facade exposes dynamic-fee, single-sided-fee, and limit-order features:
+<span className="updiff">The CLMM facade exposes dynamic-fee, single-sided-fee, and limit-order features:</span>
 
-- **`raydium.clmm.createCustomizablePool`** creates the canonical customizable pool and accepts `collectFeeOnMint` and `dynamicFeeConfig`. The fee-collection mint must be one of the pool's mints. By default, the pool collects fees from the swap input. The old `collectFeeOn` parameter is deprecated and rejected.
-- **`raydium.clmm.createCustomizablePoolV2`** creates an additional pool at a nonzero-`seed_index` PDA. The SDK checks the first 100 seed indexes and selects the first available one. If all 100 are taken, it falls back to index 1, and `forerunCreate` always uses index 1. Both fail when index 1 already holds a pool ([SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235)). It accepts the same `collectFeeOnMint` and `dynamicFeeConfig` parameters. Use the canonical method instead if you need the original pool PDA.
-- **Dynamic fees.** Supplying `dynamicFeeConfig` enables them. Classic `createPool` continues to work for default-fee pools.
+- <span className="updiff">**`raydium.clmm.createCustomizablePool`** creates the canonical customizable pool and accepts `collectFeeOnMint` and `dynamicFeeConfig`. The fee-collection mint must be one of the pool's mints. By default, the pool collects fees from the swap input. The old `collectFeeOn` parameter is deprecated and rejected.</span>
+- <span className="updiff">**`raydium.clmm.createCustomizablePoolV2`** creates an additional pool at a nonzero-`seed_index` PDA. The SDK checks the first 100 seed indexes and selects the first available one. If all 100 are taken, it falls back to index 1, and `forerunCreate` always uses index 1. Both fail when index 1 already holds a pool ([SDK issue #235](https://github.com/raydium-io/raydium-sdk-V2/issues/235)). It accepts the same `collectFeeOnMint` and `dynamicFeeConfig` parameters. Use the canonical method instead if you need the original pool PDA.</span>
+- <span className="updiff">**Dynamic fees.** Supplying `dynamicFeeConfig` enables them. Classic `createPool` continues to work for default-fee pools.</span>
 - **`raydium.clmm.openLimitOrder`** — open a single-tick limit order. Takes `poolInfo`, `baseIn` (direction), `orderTick`, `amount`, and optionally `tickArrayBitmap`, `noneIndex`, `ownerInfo`. Use the exported `getOrderTick({ baseIn, mintADecimal, mintBDecimal, tickSpacing, price })` helper to quantize the tick.
 - **`raydium.clmm.increaseLimitOrder` / `decreaseLimitOrder`** — adjust the unfilled portion of an existing order. Both take `{ poolInfo, limitOrder, amount }`; `decreaseLimitOrder` adds an optional `slippage`. Decreasing reverts on a fully-filled order with `InvalidOrderPhase`.
 - **`raydium.clmm.settleLimitOrder` / `settleAllLimitOrder`** — sweep filled output to the owner's ATA. `settleLimitOrder` takes only `{ limitOrder }` — no `poolInfo`. Either the order's owner or the program's `limit_order_admin` keeper can call it.

@@ -35,7 +35,7 @@ description: "كل حساب يلمسه مجمع CLMM: PoolState و AmmConfig و 
 
 الحالة الحية للمجمع، تُقرأ في كل مبادلة وكل تغيير موضع.
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

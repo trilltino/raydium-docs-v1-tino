@@ -1086,6 +1086,15 @@ def git_show(commit: str, path: str) -> str | None:
     return r.stdout.decode("utf-8").replace("\r\n", "\n")
 
 
+def read_page(path: str) -> str:
+    """Read a page from disk without the yellow upstream-diff highlights."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("highlight_upstream_diff", Path(__file__).with_name("highlight-upstream-diff.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.strip(Path(path).read_text(encoding="utf-8").replace("\r\n", "\n"))
+
+
 def section(text: str | None, heading: str) -> str | None:
     if text is None:
         return None
@@ -1168,7 +1177,7 @@ def render(vectors: dict) -> tuple[str, list[dict]]:
             path = f"docs/en/{s_['file']}.mdx"
             base = s_["base"] or base_default
             was = section(git_show(base, path), s_["heading"])
-            now = section(Path(path).read_text(encoding="utf-8").replace("\r\n", "\n"), s_["now_heading"])
+            now = section(read_page(path), s_["now_heading"])
             if now is None:
                 missing.append(f"{e['id']}: now heading {s_['now_heading']!r} in {path}")
             name = f"`{s_['file']}`, {s_['now_heading'].lstrip('# ').strip()}".replace('"', "'")
@@ -1186,7 +1195,7 @@ def render(vectors: dict) -> tuple[str, list[dict]]:
         if labelled:
             s_ = labelled[0]
             path = f"docs/en/{s_['file']}.mdx"
-            now = section(Path(path).read_text(encoding="utf-8").replace("\r\n", "\n"), s_["now_heading"])
+            now = section(read_page(path), s_["now_heading"])
             acc.append(f'<Accordion title="Now: {s_["file"]}, {s_["now_heading"].lstrip("# ").replace(chr(96), "").replace(chr(34), chr(39))} in the working tree">\n\n{fence(now) if now else "Section not found."}\n\n</Accordion>\n')
             h = history(path, labelled[0]["base"])
             hist_lines.append(f"- `{path}` since `{labelled[0]['base']}`: " + "; ".join(f"`{x.split(' ', 1)[0]}` {x.split(' ', 1)[1]}" if re.match(r"^[0-9a-f]{7,12} \d{4}-", x) else x for x in h))

@@ -110,11 +110,11 @@ La verificación del invariante asume que la comisión del LP permanece en las r
 
 ### Convención CPMM
 
-Las comisiones son tasas `u64` sobre un denominador de `1_000_000`. `protocol_fee_rate` y `fund_fee_rate` subdividen la **comisión de intercambio**. `creator_fee_rate` es independiente: se aplica al volumen del swap y nunca reduce las partes de la comisión de intercambio.
+<span className="updiff">Las comisiones son tasas `u64` sobre un denominador de `1_000_000`. `protocol_fee_rate` y `fund_fee_rate` subdividen la **comisión de intercambio**. `creator_fee_rate` es independiente: se aplica al volumen del swap y nunca reduce las partes de la comisión de intercambio.</span>
 
-Cuando ambas comisiones se cobran de la entrada, el programa redondea una sola vez la deducción combinada y luego la divide según las tasas:
+<span className="updiff">Cuando ambas comisiones se cobran de la entrada, el programa redondea una sola vez la deducción combinada y luego la divide según las tasas:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-Cuando `creator_fee_on` selecciona el token de salida, solo la comisión de intercambio se descuenta de la entrada. La comisión del creador es entonces `ceil(Δy · creator_fee_rate / 1_000_000)` y se descuenta de la salida de la curva. Consulta [`products/cpmm/fees`](/docs/i18n/es/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">Cuando `creator_fee_on` selecciona el token de salida, solo la comisión de intercambio se descuenta de la entrada. La comisión del creador es entonces `ceil(Δy · creator_fee_rate / 1_000_000)` y se descuenta de la salida de la curva. Consulta [`products/cpmm/fees`](/docs/i18n/es/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-Los tres buckets que no son de los LP se acumulan por separado y se excluyen de las reservas usadas en el invariante. Al recolectar las comisiones del creador, una parte configurable del protocolo pasa del bucket del creador al del protocolo; solo el resto va al creador.
+<span className="updiff">Los tres buckets que no son de los LP se acumulan por separado y se excluyen de las reservas usadas en el invariante. Al recolectar las comisiones del creador, una parte configurable del protocolo pasa del bucket del creador al del protocolo; solo el resto va al creador.</span>
 
 ### Convención AMM v4
 
-La comisión bruta del swap usa `swap_fee_numerator / swap_fee_denominator`, normalmente `25 / 10_000`:
+<span className="updiff">La comisión bruta del swap usa `swap_fee_numerator / swap_fee_denominator`, normalmente `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-El programa **no** calcula `pnl_numerator / pnl_denominator × gross_fee` en cada swap. Toda la comisión permanece inicialmente en las reservas y eleva `k`. Más tarde, `calc_take_pnl` mide el crecimiento respecto a la línea base de `TargetOrders`, deriva los importes de PnL de cada lado de token y aplica `pnl_numerator / pnl_denominator` a ese crecimiento. Con los valores predeterminados esta fracción es `12 / 100`; el 0,03% del volumen que se suele citar es un equivalente económico de la comisión, no una deducción exacta por swap. El redondeo entero cambia el resultado, y el programa solo registra PnL cuando los importes de ambos lados de token son distintos de cero.
+<span className="updiff">El programa **no** calcula `pnl_numerator / pnl_denominator × gross_fee` en cada swap. Toda la comisión permanece inicialmente en las reservas y eleva `k`. Más tarde, `calc_take_pnl` mide el crecimiento respecto a la línea base de `TargetOrders`, deriva los importes de PnL de cada lado de token y aplica `pnl_numerator / pnl_denominator` a ese crecimiento. Con los valores predeterminados esta fracción es `12 / 100`; el 0,03% del volumen que se suele citar es un equivalente económico de la comisión, no una deducción exacta por swap. El redondeo entero cambia el resultado, y el programa solo registra PnL cuando los importes de ambos lados de token son distintos de cero.</span>
 
-El PnL registrado se acumula en `state_data.need_take_pnl_*` y se excluye de las reservas. Los LP conservan el resto del crecimiento. Consulta [`products/amm-v4/math`](/docs/i18n/es/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">El PnL registrado se acumula en `state_data.need_take_pnl_*` y se excluye de las reservas. Los LP conservan el resto del crecimiento. Consulta [`products/amm-v4/math`](/docs/i18n/es/products/amm-v4/math#settlement-step-pnl).</span>
 
-Ambos programas excluyen de las reservas de la curva las comisiones registradas que no son de los LP, pero difieren en el momento de la liquidación y en la contabilidad.
+<span className="updiff">Ambos programas excluyen de las reservas de la curva las comisiones registradas que no son de los LP, pero difieren en el momento de la liquidación y en la contabilidad.</span>
 
 ## Reglas de redondeo
 

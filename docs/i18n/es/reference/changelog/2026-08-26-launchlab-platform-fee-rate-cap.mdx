@@ -32,7 +32,10 @@ Nada más cambió. Ninguna cuenta creció o se redujo, ninguna instrucción gan�
 
 ## Qué cambió
 
-```rust states/platform_config.rs
+
+<span className="updiff-codetitle" />
+
+```rust states/platform_config.rs highlight={1}
 // — PlatformParams::check(), ejecutado por CreatePlatformConfig
 - require!(self.fee_rate <= 10000, ErrorCode::InvalidInput);
 + require!(self.fee_rate <= 50000, ErrorCode::InvalidInput);

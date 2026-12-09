@@ -41,7 +41,10 @@ Aktif envanter artık tamamen havuz tarafıdır:
 
 Kök durum hesabı. Düzen AMM v4'e neredeyse özdeştir — havuz parametreleri, ondalıklar, ücretler, vault/mint referansları — bir ekleme ile: arama tablosuna işaret eden bir `model_data_key` alanı.
 
-```rust raydium-stable/program/src/state.rs
+
+<span className="updiff-codetitle" />
+
+```rust raydium-stable/program/src/state.rs highlight={1}
 // (kısaltılmış)
 pub struct AmmInfo {
     pub account_type: u64,              // = 0 (AmmAccount)
@@ -125,6 +128,9 @@ Entegratör tarafından karşılaşılan anahtar alanlar:
 ## `ModelDataInfo`
 
 Arama tablosu. Fiyat/miktar noktalarının büyük bir seyrek dizisi.
+
+
+<span className="updiff-codetitle" />
 
 ```rust raydium-stable/program/src/state.rs
 pub const ELEMENT_SIZE: usize = 50000;

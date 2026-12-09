@@ -10,7 +10,7 @@ description: "每个 CPMM 操作的端到端 TypeScript 示例 — 创建池、�
 </Info>
 
 <Info>
-  **版本说明。** 所有 TypeScript 示例针对 Solana mainnet-beta 上的 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`。它们最后一次在 `0.2.42-alpha`（2026-04）上执行；其调用签名已于 2026-11-26 针对已发布的 `0.2.87-alpha` 包重新检查。Rust CPI 框架针对 `master` 分支上的 `raydium-cp-swap`，Anchor `1.0.2`。程序 ID 通过 [`reference/program-addresses`](/docs/i18n/zh/reference/program-addresses) 中的常量获取。
+  <span className="updiff">**版本说明。** 所有 TypeScript 示例针对 Solana mainnet-beta 上的 `@raydium-io/raydium-sdk-v2@0.2.88-alpha`。它们最后一次在 `0.2.42-alpha`（2026-04）上执行；其调用签名已于 2026-11-26 针对已发布的 `0.2.87-alpha` 包重新检查。Rust CPI 框架针对 `master` 分支上的 `raydium-cp-swap`，Anchor `1.0.2`。程序 ID 通过 [`reference/program-addresses`](/docs/i18n/zh/reference/program-addresses) 中的常量获取。</span>
 </Info>
 
 ## 前置条件
@@ -46,7 +46,7 @@ const raydium = await Raydium.load({
 
 源代码：[`src/cpmm/createCpmmPool.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/createCpmmPool.ts)
 
-```ts
+```ts highlight={3-7,11-12,32}
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
 import {
@@ -97,12 +97,12 @@ SDK 会自动处理以下几点：
 - 根据每一侧选择正确的代币程序（SPL Token 与 Token-2022）。
 
 <Note>
-  **定义 `creatorFeeOn` 后，`createPool` 会构建 `InitializeV2`。** 省略它则构建原有的 `Initialize` 指令，创建者费处于关闭状态。`FeeOn.OnlyTokenA`、`OnlyTokenB` 和 `BothToken` 用于选择收费的代币；它们不设置费率，也不设置接收方。SDK 在对铸币地址排序时会保留你选择的 A/B 一侧。
+  <span className="updiff">**定义 `creatorFeeOn` 后，`createPool` 会构建 `InitializeV2`。** 省略它则构建原有的 `Initialize` 指令，创建者费处于关闭状态。`FeeOn.OnlyTokenA`、`OnlyTokenB` 和 `BothToken` 用于选择收费的代币；它们不设置费率，也不设置接收方。SDK 在对铸币地址排序时会保留你选择的 A/B 一侧。</span>
 </Note>
 
-配置为 SDK owner 的钱包以创建者身份签名，并被记录在 `PoolState.pool_creator` 中。它还要支付池的租金、建池费和初始流动性。单独设置交易 `feePayer` 不会改变记录的创建者，也不会转移创建者费。常规归集需要记录的创建者签名；无权限归集可以由其他支付者触发，但创建者份额只会发送到该创建者的规范 ATA。
+<span className="updiff">配置为 SDK owner 的钱包以创建者身份签名，并被记录在 `PoolState.pool_creator` 中。它还要支付池的租金、建池费和初始流动性。单独设置交易 `feePayer` 不会改变记录的创建者，也不会转移创建者费。常规归集需要记录的创建者签名；无权限归集可以由其他支付者触发，但创建者份额只会发送到该创建者的规范 ATA。</span>
 
-费率来自 `AmmConfig.creator_fee_rate`。如果它为零，启用创建者费路径也不会累积任何费用。归集时，程序会把配置的协议份额移入协议费桶，并将剩余部分支付给创建者。参见 [`products/cpmm/fees`](/docs/i18n/zh/products/cpmm/fees) 和 [`products/cpmm/instructions`](/docs/i18n/zh/products/cpmm/instructions#initializev2)。
+<span className="updiff">费率来自 `AmmConfig.creator_fee_rate`。如果它为零，启用创建者费路径也不会累积任何费用。归集时，程序会把配置的协议份额移入协议费桶，并将剩余部分支付给创建者。参见 [`products/cpmm/fees`](/docs/i18n/zh/products/cpmm/fees) 和 [`products/cpmm/instructions`](/docs/i18n/zh/products/cpmm/instructions#initializev2)。</span>
 
 确认后，你可以使用以下方式获取实时池状态：
 
@@ -117,7 +117,7 @@ const { poolKeys, poolInfo, rpcData } = await raydium.cpmm.getPoolInfoFromRpc(
 
 源代码：[`src/cpmm/swap.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swap.ts)
 
-```ts
+```ts highlight={1,3-4,6-7,13-16,18-23,25-28,40}
 const POOL_ID = "<POOL_ID>";   // base58 string
 
 // 1. Load current pool state directly from an RPC (not from the API).
@@ -166,7 +166,7 @@ console.log("Swap tx:", txId);
 
 源代码：[`src/cpmm/swapBaseOut.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/swapBaseOut.ts)
 
-```ts
+```ts highlight={1,4-15,20,22}
 const amountOutWanted = new BN(15_000_000);        // 15 USDC (mintB)
 const slippage        = 0.005;
 
@@ -251,7 +251,7 @@ await execute({ sendAndConfirm: true });
 
 来源：[`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts)、[`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-协议费和基金费的收集受权限控制。创建者费有两条路径：创建者签名的 `CollectCreatorFee`，以及无权限的 `CollectCreatorFeePermissionless`，任何支付者都可以调用，但只能转账到创建者的规范 ATA。`0.2.88-alpha` 为两条创建者路径提供了模块级构建器：
+<span className="updiff">协议费和基金费的收集受权限控制。创建者费有两条路径：创建者签名的 `CollectCreatorFee`，以及无权限的 `CollectCreatorFeePermissionless`，任何支付者都可以调用，但只能转账到创建者的规范 ATA。`0.2.88-alpha` 为两条创建者路径提供了模块级构建器：</span>
 
 ```ts
 // 创建者签名
@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  **两个创建者指令都在 2026-09-19 程序升级中更改了账户列表。** 现在每个指令都接收位于 `["creator_fee_share", creator, ammConfig]` 的 `creator_fee_share` PDA，无权限版本还额外接收 `amm_config`——两者都**追加在 `system_program` 之后**而不是插入，因此原有账户的位置保持不变。`0.2.88-alpha` 的构建器会追加这两个账户。`0.2.64-alpha` 生成的是较短的列表，程序会因缺少账户而拒绝该交易。如果你从 IDL 生成客户端，请刷新 IDL。
+  <span className="updiff">**两个创建者指令都在 2026-09-19 程序升级中更改了账户列表。** 现在每个指令都接收位于 `["creator_fee_share", creator, ammConfig]` 的 `creator_fee_share` PDA，无权限版本还额外接收 `amm_config`——两者都**追加在 `system_program` 之后**而不是插入，因此原有账户的位置保持不变。`0.2.88-alpha` 的构建器会追加这两个账户。`0.2.64-alpha` 生成的是较短的列表，程序会因缺少账户而拒绝该交易。如果你从 IDL 生成客户端，请刷新 IDL。</span>
 
   即使 PDA 从未被创建过，传递它也是强制的 — 派生它并传递；当账户为空时，程序会回退到 `AmmConfig.creator_fee_share_rate`。
 </Warning>

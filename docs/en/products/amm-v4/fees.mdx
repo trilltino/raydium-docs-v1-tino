@@ -5,14 +5,14 @@ description: "The 0.25% trade fee, its LP / protocol split, PnL generation from 
 
 ## The one published tier
 
-AMM v4 stores fees directly on each pool's `AmmInfo.fees` struct. Its program-wide `AmmConfig` account holds the fee owners and the pool-creation fee. `Initialize2` takes no fee arguments, so every new pool starts with the published defaults below. The admin can change a pool's fees afterwards with `SetParams`.
+<span className="updiff">AMM v4 stores fees directly on each pool's `AmmInfo.fees` struct. Its program-wide `AmmConfig` account holds the fee owners and the pool-creation fee. `Initialize2` takes no fee arguments, so every new pool starts with the published defaults below. The admin can change a pool's fees afterwards with `SetParams`.</span>
 
 | On-chain field | Default | Meaning |
 |----------------|---------|---------|
 | `swap_fee_numerator / swap_fee_denominator` | `25 / 10_000` | **Gross trade fee on AMM-path swaps: 0.25% of input volume.** |
 | `trade_fee_numerator / trade_fee_denominator` | `25 / 10_000` | Vestigial after the OpenBook removal (historically used for limit-order pricing). Same `0.25%` as `swap_fee` by default. |
 | `pnl_numerator / pnl_denominator` | `12 / 100` | **Protocol's share of the swap fee: 12%** — i.e. `0.25% × 12% = 0.03%` of volume. Accrues to `need_take_pnl_*` counters. |
-| `min_separate_numerator / min_separate_denominator` | `5 / 10_000` | Only validated (numerator below denominator) since the OpenBook removal. It formerly widened the order grid's bid/ask spread, together with `trade_fee`. |
+| `min_separate_numerator / min_separate_denominator` | `5 / 10_000` | <span className="updiff">Only validated (numerator below denominator) since the OpenBook removal. It formerly widened the order grid's bid/ask spread, together with `trade_fee`.</span> |
 
 Note that `pnl_numerator / pnl_denominator` is a fraction **of the swap fee**, not of trade volume — a common misreading. The LP share is the complement (`88%` of the fee = `0.22%` of volume) and is implicit; there is no separate "LP share" numerator.
 
@@ -50,12 +50,12 @@ This OpenBook PnL was **not** the same as the 0.03% protocol fee. OpenBook PnL i
 
 ## Collection
 
-`WithdrawPnl` sweeps the protocol fee. The signer must be the program admin (`amm_owner`) or the `pnl_owner` stored on the program-wide `AmmConfig`. The caller supplies the two destination token accounts; the program checks only that their mints match the pool's. It works in any status except `Uninitialized`. Sweeping:
+<span className="updiff">`WithdrawPnl` sweeps the protocol fee. The signer must be the program admin (`amm_owner`) or the `pnl_owner` stored on the program-wide `AmmConfig`. The caller supplies the two destination token accounts; the program checks only that their mints match the pool's. It works in any status except `Uninitialized`. Sweeping:</span>
 
-1. Transfers `need_take_pnl_coin` / `need_take_pnl_pc` from the pool vaults to the destination accounts.
+1. <span className="updiff">Transfers `need_take_pnl_coin` / `need_take_pnl_pc` from the pool vaults to the destination accounts.</span>
 2. Zeroes the counters.
 
-If either counter exceeds its vault balance, the instruction returns `TakePnlError`. The operation does not move the curve, so LPs should not see any price change across a `WithdrawPnl` call. The `WithdrawPnl` account layout changed in the 2026-07 upgrade (see [instructions](/docs/en/products/amm-v4/instructions#withdrawpnl)).
+<span className="updiff">If either counter exceeds its vault balance, the instruction returns `TakePnlError`. The operation does not move the curve, so LPs should not see any price change across a `WithdrawPnl` call. The `WithdrawPnl` account layout changed in the 2026-07 upgrade (see [instructions](/docs/en/products/amm-v4/instructions#withdrawpnl)).</span>
 
 ## LP fee redemption
 
@@ -89,10 +89,10 @@ Full matrix in [`reference/fee-comparison`](/docs/en/reference/fee-comparison).
 
 ## Integrator notes
 
-- **Quoting.** Fetch `AmmInfo` via the SDK or `api-v3.raydium.io/pools/info/ids`. Quote against the vault balances minus `need_take_pnl_*`, which sits in the vault but is excluded from the curve.
-- **SDK fee parameter.** In SDK V2 `0.2.88-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use a fixed `25 / 10_000` swap fee, while the program reads each pool's `AmmInfo.fees`. For a pool whose fee differs from the default, calculate the quote from the on-chain fee values.
-- **Read fees from chain.** The admin can change any pool's fees with `SetParams`, so read `AmmInfo.fees` for each pool.
-- **Rewards.** AMM v4 pools earn rewards through ecosystem farms. Farm v6 is current, and Farm v3 and v5 are wind-down only. See [`products/farm-staking`](/docs/en/products/farm-staking).
+- <span className="updiff">**Quoting.** Fetch `AmmInfo` via the SDK or `api-v3.raydium.io/pools/info/ids`. Quote against the vault balances minus `need_take_pnl_*`, which sits in the vault but is excluded from the curve.</span>
+- <span className="updiff">**SDK fee parameter.** In SDK V2 `0.2.88-alpha`, `liquidity.computeAmountOut()` and `liquidity.computeAmountIn()` use a fixed `25 / 10_000` swap fee, while the program reads each pool's `AmmInfo.fees`. For a pool whose fee differs from the default, calculate the quote from the on-chain fee values.</span>
+- <span className="updiff">**Read fees from chain.** The admin can change any pool's fees with `SetParams`, so read `AmmInfo.fees` for each pool.</span>
+- <span className="updiff">**Rewards.** AMM v4 pools earn rewards through ecosystem farms. Farm v6 is current, and Farm v3 and v5 are wind-down only. See [`products/farm-staking`](/docs/en/products/farm-staking).</span>
 
 ## Where to go next
 

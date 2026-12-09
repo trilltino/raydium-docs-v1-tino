@@ -204,7 +204,7 @@ Pour fermer entièrement la position après avoir ramené la liquidité et les f
 
 Pour un client Anchor direct, conservez les comptes déclarés tels quels et ajoutez le pool :
 
-Programme CLMM : voir [reference/program-addresses](/docs/en/reference/program-addresses) ; source `ecb1577` ; Solana `mainnet-beta` ; dernière vérification 2026-08-13.
+<span className="updiff">Programme CLMM : voir [reference/program-addresses](/docs/en/reference/program-addresses) ; source `ecb1577` ; Solana `mainnet-beta` ; dernière vérification 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -316,11 +316,11 @@ Transmettez toujours les `remainingAccounts` renvoyés par la simulation : s'il 
 
 ## Créer un pool CLMM personnalisable
 
-Les builders de pools personnalisables exposent les frais dynamiques et la collecte des frais sur un seul côté. Utilisez `createCustomizablePool` pour le pool canonique d'un triplet `(config, mint0, mint1)`. Utilisez `createCustomizablePoolV2` pour un pool supplémentaire dont la PDA inclut un `seed_index` non nul.
+<span className="updiff">Les builders de pools personnalisables exposent les frais dynamiques et la collecte des frais sur un seul côté. Utilisez `createCustomizablePool` pour le pool canonique d'un triplet `(config, mint0, mint1)`. Utilisez `createCustomizablePoolV2` pour un pool supplémentaire dont la PDA inclut un `seed_index` non nul.</span>
 
-Cet exemple reprend la démo mise à jour et crée un pool V2 supplémentaire :
+<span className="updiff">Cet exemple reprend la démo mise à jour et crée un pool V2 supplémentaire :</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -341,15 +341,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint` doit être l'un des deux mints du pool. Le SDK trie les mints et associe votre choix au mode on-chain `Token0Only` ou `Token1Only`. Omettez-le pour utiliser `FromInput`. L'ancien paramètre SDK `collectFeeOn` est obsolète et rejeté ; l'enum on-chain `CollectFeeOn` existe toujours.
+<span className="updiff">`collectFeeOnMint` doit être l'un des deux mints du pool. Le SDK trie les mints et associe votre choix au mode on-chain `Token0Only` ou `Token1Only`. Omettez-le pour utiliser `FromInput`. L'ancien paramètre SDK `collectFeeOn` est obsolète et rejeté ; l'enum on-chain `CollectFeeOn` existe toujours.</span>
 
 <Warning>
-  **V2 change la dérivation de l'adresse du pool, pas seulement le paramètre de frais.** Le SDK examine les 100 premiers seed index non nuls et choisit le premier disponible. N'utilisez pas V2 si vous voulez créer le pool canonique. Dans ce cas, appelez `createCustomizablePool` avec les mêmes paramètres `collectFeeOnMint` et `dynamicFeeConfig`.
+  <span className="updiff">**V2 change la dérivation de l'adresse du pool, pas seulement le paramètre de frais.** Le SDK examine les 100 premiers seed index non nuls et choisit le premier disponible. N'utilisez pas V2 si vous voulez créer le pool canonique. Dans ce cas, appelez `createCustomizablePool` avec les mêmes paramètres `collectFeeOnMint` et `dynamicFeeConfig`.</span>
 
-  Il n'existe pas de paramètre `enableDynamicFee`, `dynamicFeeConfigId` ni `startTime`. **Fournir `dynamicFeeConfig` active les frais dynamiques.** Omettez-le pour un pool à frais statiques.
+  <span className="updiff">Il n'existe pas de paramètre `enableDynamicFee`, `dynamicFeeConfigId` ni `startTime`. **Fournir `dynamicFeeConfig` active les frais dynamiques.** Omettez-le pour un pool à frais statiques.</span>
 </Warning>
 
-Le `createPool` ordinaire fonctionne toujours pour les pools à frais par défaut. Consultez [`products/clmm/instructions`](/docs/i18n/fr/products/clmm/instructions) pour les listes de comptes distinctes des instructions on-chain `CreateCustomizablePool` et `CreateCustomizablePoolV2`.
+<span className="updiff">Le `createPool` ordinaire fonctionne toujours pour les pools à frais par défaut. Consultez [`products/clmm/instructions`](/docs/i18n/fr/products/clmm/instructions) pour les listes de comptes distinctes des instructions on-chain `CreateCustomizablePool` et `CreateCustomizablePoolV2`.</span>
 
 ## Ordres limites
 

@@ -131,8 +131,8 @@ Eylül 2026 itibariyle birlikte çalışması bilinen sürümler:
 |---------|---------|------|
 | `@solana/web3.js` | `^1.95` | 1.x API'si. `2.x` / `3.x` farklı, uyumsuz bir API yüzeyidir; Raydium SDK'sı 1.x'i hedefler. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15, `createUnwrapLamportsInstruction`'ı ortaya çıkaran şeydir — bkz. [geri alınabilir kira](/docs/i18n/tr/solana-fundamentals/rent-and-reclaimable-rent). |
-| `@anchor-lang/core` | `^1.0` (şu anda `1.2.2` olarak çözümlenir) | Anchor 1.x TypeScript istemcisi. Raydium'un kendi depoları tam olarak `1.0.2` sabitler; istemci tarafı kullanımı için herhangi bir 1.x çalışır, ancak test paketlerini eşleştirmek istiyorsanız `1.0.2` sabitleyin. |
-| `@raydium-io/raydium-sdk-v2` | `0.2.88-alpha` | Bu belgelerdeki her kod demosu kullanan sabitlemedir. |
+| `@anchor-lang/core` | <span className="updiff">`^1.0` (şu anda `1.2.2` olarak çözümlenir)</span> | Anchor 1.x TypeScript istemcisi. Raydium'un kendi depoları tam olarak `1.0.2` sabitler; istemci tarafı kullanımı için herhangi bir 1.x çalışır, ancak test paketlerini eşleştirmek istiyorsanız `1.0.2` sabitleyin. |
+| `@raydium-io/raydium-sdk-v2` | <span className="updiff">`0.2.88-alpha`</span> | Bu belgelerdeki her kod demosu kullanan sabitlemedir. |
 
 <Note>
   **`@coral-xyz/anchor` donduruldu; paket artık `@anchor-lang/core`.** `@coral-xyz/anchor` Anchor Coral'dan çıktığında `0.32.1` adresinde durdu. Anchor 1.x, `@anchor-lang/core` olarak yayınlanır ve Raydium'un kendi program depoları 2026-09-09 yükseltmelerinde test paketlerini buna geçirdiler (CLMM 2026-09-30'de). Gerçekten kullandığınız içe aktarmalar değişmez — `import { Program, BN, AnchorProvider } from "@anchor-lang/core"` — bu nedenle geçiş bir paket yeniden adlandırması artı bir kilitleme dosyası güncellemesidir.
@@ -324,7 +324,7 @@ my-raydium-app/
 
 Minimal `package.json`:
 
-```json
+```json highlight={6,11,13}
 {
   "name": "my-raydium-app",
   "type": "module",

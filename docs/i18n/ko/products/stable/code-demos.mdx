@@ -12,10 +12,10 @@ description: "API에서 Stable AMM 풀을 식별하고, Liquidity 모듈을 통�
 <Info>
   **버전 정보**
 
-  - SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`
+  - <span className="updiff">SDK: `@raydium-io/raydium-sdk-v2@0.2.88-alpha`</span>
   - 클러스터: Solana `mainnet-beta`
   - Stable AMM 프로그램 ID: `5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h` ([`reference/program-addresses`](/docs/i18n/ko/reference/program-addresses) 참조)
-  - 마지막 검증: **2026-11-26** (SDK `0.2.87-alpha` 소스 및 `raydium-sdk-V2-demo` amm/trade 데모 기준)
+  - <span className="updiff">마지막 검증: **2026-11-26** (SDK `0.2.87-alpha` 소스 및 `raydium-sdk-V2-demo` amm/trade 데모 기준)</span>
 
   SDK의 `liquidity` 모듈은 Stable AMM 풀을 기본적으로 지원합니다. Stable 풀은 `ApiV3PoolInfoStandardItem`에서 **`version: 5`** (또는 `pooltype: "StablePool"`)로 표시되며, AMM v4 (`version: 4`) 상수곱 풀과 동일한 `addLiquidity` / `removeLiquidity` / 스왑 헬퍼를 사용합니다. SDK가 변형을 감지하고 올바른 명령어를 자동으로 생성합니다. 오프체인 stable-curve 수학은 `src/raydium/liquidity/stable.ts`에 있습니다.
 </Info>

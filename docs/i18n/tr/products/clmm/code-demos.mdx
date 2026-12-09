@@ -204,7 +204,7 @@ Likiditeyi ve ücretleri sıfırladıktan sonra pozisyonu tamamen kapatmak için
 
 Doğrudan bir Anchor istemcisi kullanıyorsanız bildirilen hesapları olduğu gibi bırakın ve havuzu ekleyin:
 
-CLMM programı: [reference/program-addresses](/docs/en/reference/program-addresses) bölümüne bakın; kaynak `ecb1577`; Solana `mainnet-beta`; son doğrulama 2026-08-13.
+<span className="updiff">CLMM programı: [reference/program-addresses](/docs/en/reference/program-addresses) bölümüne bakın; kaynak `ecb1577`; Solana `mainnet-beta`; son doğrulama 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -316,11 +316,11 @@ Simülasyonun döndürdüğü `remainingAccounts` değerlerini her zaman iletin:
 
 ## Özelleştirilebilir bir CLMM havuzu oluşturma
 
-Özelleştirilebilir havuz oluşturucuları dinamik ücretleri ve tek taraflı ücret tahsilini sunar. Bir `(config, mint0, mint1)` üçlüsünün kanonik havuzu için `createCustomizablePool` kullanın. PDA'sı sıfırdan farklı bir `seed_index` içeren ek bir havuz için `createCustomizablePoolV2` kullanın.
+<span className="updiff">Özelleştirilebilir havuz oluşturucuları dinamik ücretleri ve tek taraflı ücret tahsilini sunar. Bir `(config, mint0, mint1)` üçlüsünün kanonik havuzu için `createCustomizablePool` kullanın. PDA'sı sıfırdan farklı bir `seed_index` içeren ek bir havuz için `createCustomizablePoolV2` kullanın.</span>
 
-Bu örnek güncellenmiş demoyu izler ve ek bir V2 havuzu oluşturur:
+<span className="updiff">Bu örnek güncellenmiş demoyu izler ve ek bir V2 havuzu oluşturur:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -341,15 +341,15 @@ await execute({ sendAndConfirm: true });
 console.log("Özelleştirilebilir havuz:", extInfo.address.id);   // base58 dizgisi
 ```
 
-`collectFeeOnMint`, havuzun iki mint'inden biri olmalıdır. SDK mint'leri sıralar ve seçiminizi zincir üstü `Token0Only` veya `Token1Only` moduna eşler. `FromInput` kullanmak için bunu atlayın. Eski `collectFeeOn` SDK parametresi kullanımdan kaldırılmıştır ve reddedilir; zincir üstü `CollectFeeOn` enum'u hâlâ mevcuttur.
+<span className="updiff">`collectFeeOnMint`, havuzun iki mint'inden biri olmalıdır. SDK mint'leri sıralar ve seçiminizi zincir üstü `Token0Only` veya `Token1Only` moduna eşler. `FromInput` kullanmak için bunu atlayın. Eski `collectFeeOn` SDK parametresi kullanımdan kaldırılmıştır ve reddedilir; zincir üstü `CollectFeeOn` enum'u hâlâ mevcuttur.</span>
 
 <Warning>
-  **V2 yalnızca ücret parametresini değil, havuz adresinin türetilmesini de değiştirir.** SDK sıfırdan farklı ilk 100 seed index'i kontrol eder ve ilk uygun olanı seçer. Kanonik havuzu oluşturmak istiyorsanız V2'yi kullanmayın. Bu yol için aynı `collectFeeOnMint` ve `dynamicFeeConfig` parametreleriyle `createCustomizablePool` çağırın.
+  <span className="updiff">**V2 yalnızca ücret parametresini değil, havuz adresinin türetilmesini de değiştirir.** SDK sıfırdan farklı ilk 100 seed index'i kontrol eder ve ilk uygun olanı seçer. Kanonik havuzu oluşturmak istiyorsanız V2'yi kullanmayın. Bu yol için aynı `collectFeeOnMint` ve `dynamicFeeConfig` parametreleriyle `createCustomizablePool` çağırın.</span>
 
-  `enableDynamicFee`, `dynamicFeeConfigId` veya `startTime` parametresi yoktur. **`dynamicFeeConfig` sağlamak dinamik ücretleri etkinleştirir.** Statik ücretli bir havuz için bunu atlayın.
+  <span className="updiff">`enableDynamicFee`, `dynamicFeeConfigId` veya `startTime` parametresi yoktur. **`dynamicFeeConfig` sağlamak dinamik ücretleri etkinleştirir.** Statik ücretli bir havuz için bunu atlayın.</span>
 </Warning>
 
-Normal `createPool`, varsayılan ücretli havuzlar için çalışmaya devam eder. Zincir üstü `CreateCustomizablePool` ve `CreateCustomizablePoolV2` talimatlarının ayrı hesap listeleri için [`products/clmm/instructions`](/docs/i18n/tr/products/clmm/instructions) sayfasına bakın.
+<span className="updiff">Normal `createPool`, varsayılan ücretli havuzlar için çalışmaya devam eder. Zincir üstü `CreateCustomizablePool` ve `CreateCustomizablePoolV2` talimatlarının ayrı hesap listeleri için [`products/clmm/instructions`](/docs/i18n/tr/products/clmm/instructions) sayfasına bakın.</span>
 
 ## Limit emirleri
 

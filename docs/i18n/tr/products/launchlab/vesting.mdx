@@ -37,6 +37,9 @@ Bir başlatma için hak kazanım, `Initialize` zamanında kaydedilen üç sayı 
 
 Bu üç değer `PoolState.vesting_schedule` üzerinde (`VestingSchedule` yapısı) ve zincir üstü `start_time` ile birlikte yaşar; program bunu fundraising başarıyla bittiğinde (mezuniyet koşulları ilk karşılandığında) `block_time + cliff_period` olarak kaydeder.
 
+
+<span className="updiff-codetitle" />
+
 ```rust states/pool.rs
 pub struct VestingSchedule {
     pub total_locked_amount:     u64,
@@ -87,6 +90,9 @@ seeds = [
 ]
 program = LaunchLab program
 ```
+
+
+<span className="updiff-codetitle" />
 
 ```rust states/vesting.rs
 #[account]

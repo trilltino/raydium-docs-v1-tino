@@ -35,7 +35,7 @@ Một pool CLMM đang hoạt động được mô tả bởi các họ tài kho�
 
 Trạng thái trực tiếp của pool, được đọc trên mỗi swap và mỗi thay đổi vị trí.
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

@@ -33,7 +33,7 @@ description: "Каждый аккаунт, с которым взаимодей�
 
 Текущее состояние пула, читается при каждом своппе и каждом изменении позиции.
 
-```rust
+```rust highlight={5}
 // programs/amm/src/states/pool.rs
 pub struct PoolState {
     pub bump:           [u8; 1],

@@ -29,7 +29,10 @@ El SDK devuelve la vista a nivel de visualización en `raydium.api.fetchFarmInfo
 
 v6 es la versión actual. Su estructura de cuenta es la más general.
 
-```rust programs/farm_v6/src/state/farm.rs
+
+<span className="updiff-codetitle" />
+
+```rust programs/farm_v6/src/state/farm.rs highlight={1}
 // (abreviado)
 pub struct FarmState {
     pub state: u64,                // bitfield: 0 = activo, 1 = pausado, ...

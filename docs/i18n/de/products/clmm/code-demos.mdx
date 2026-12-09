@@ -204,7 +204,7 @@ Um die Position vollständig zu schließen, nachdem Liquidität und Gebühren au
 
 Für einen direkten Anchor-Client lassen Sie die deklarierten Konten unverändert und hängen den Pool an:
 
-CLMM-Programm: siehe [reference/program-addresses](/docs/en/reference/program-addresses); Quelle `ecb1577`; Solana `mainnet-beta`; zuletzt verifiziert 2026-08-13.
+<span className="updiff">CLMM-Programm: siehe [reference/program-addresses](/docs/en/reference/program-addresses); Quelle `ecb1577`; Solana `mainnet-beta`; zuletzt verifiziert 2026-08-13.</span>
 
 ```ts
 await program.methods
@@ -311,11 +311,11 @@ Die Simulation durchläuft die Tick-Map außerhalb der Chain mit derselben Logik
 
 ## Einen anpassbaren CLMM-Pool erstellen
 
-Die Builder für anpassbare Pools bieten dynamische Gebühren und einseitige Gebührenerhebung. Verwenden Sie `createCustomizablePool` für den kanonischen Pool eines `(config, mint0, mint1)`-Tripels. Verwenden Sie `createCustomizablePoolV2` für einen zusätzlichen Pool, dessen PDA einen von null verschiedenen `seed_index` enthält.
+<span className="updiff">Die Builder für anpassbare Pools bieten dynamische Gebühren und einseitige Gebührenerhebung. Verwenden Sie `createCustomizablePool` für den kanonischen Pool eines `(config, mint0, mint1)`-Tripels. Verwenden Sie `createCustomizablePoolV2` für einen zusätzlichen Pool, dessen PDA einen von null verschiedenen `seed_index` enthält.</span>
 
-Dieses Beispiel entspricht der aktualisierten Demo und erstellt einen zusätzlichen V2-Pool:
+<span className="updiff">Dieses Beispiel entspricht der aktualisierten Demo und erstellt einen zusätzlichen V2-Pool:</span>
 
-```ts
+```ts highlight={1,6,12}
 import { CLMM_PROGRAM_ID } from "@raydium-io/raydium-sdk-v2";
 
 const dynamicFeeConfigs = await raydium.api.getClmmDynamicConfigs();    // GET /main/clmm-dynamic-config
@@ -336,15 +336,15 @@ await execute({ sendAndConfirm: true });
 console.log("Customizable pool:", extInfo.address.id);   // base58 string
 ```
 
-`collectFeeOnMint` muss einer der beiden Mints des Pools sein. Das SDK sortiert die Mints und ordnet Ihre Auswahl dem On-Chain-Modus `Token0Only` oder `Token1Only` zu. Lassen Sie es weg, um `FromInput` zu verwenden. Der alte SDK-Parameter `collectFeeOn` ist veraltet und wird abgelehnt; das On-Chain-Enum `CollectFeeOn` existiert weiterhin.
+<span className="updiff">`collectFeeOnMint` muss einer der beiden Mints des Pools sein. Das SDK sortiert die Mints und ordnet Ihre Auswahl dem On-Chain-Modus `Token0Only` oder `Token1Only` zu. Lassen Sie es weg, um `FromInput` zu verwenden. Der alte SDK-Parameter `collectFeeOn` ist veraltet und wird abgelehnt; das On-Chain-Enum `CollectFeeOn` existiert weiterhin.</span>
 
 <Warning>
-  **V2 ändert die Ableitung der Pool-Adresse, nicht nur den Gebührenparameter.** Das SDK prüft die ersten 100 von null verschiedenen Seed-Indizes und wählt den ersten freien. Verwenden Sie V2 nicht, wenn Sie den kanonischen Pool erstellen wollen. Rufen Sie dafür `createCustomizablePool` mit denselben Parametern `collectFeeOnMint` und `dynamicFeeConfig` auf.
+  <span className="updiff">**V2 ändert die Ableitung der Pool-Adresse, nicht nur den Gebührenparameter.** Das SDK prüft die ersten 100 von null verschiedenen Seed-Indizes und wählt den ersten freien. Verwenden Sie V2 nicht, wenn Sie den kanonischen Pool erstellen wollen. Rufen Sie dafür `createCustomizablePool` mit denselben Parametern `collectFeeOnMint` und `dynamicFeeConfig` auf.</span>
 
-  Es gibt keine Parameter `enableDynamicFee`, `dynamicFeeConfigId` oder `startTime`. **Die Übergabe von `dynamicFeeConfig` aktiviert dynamische Gebühren.** Lassen Sie es für einen Pool mit statischer Gebühr weg.
+  <span className="updiff">Es gibt keine Parameter `enableDynamicFee`, `dynamicFeeConfigId` oder `startTime`. **Die Übergabe von `dynamicFeeConfig` aktiviert dynamische Gebühren.** Lassen Sie es für einen Pool mit statischer Gebühr weg.</span>
 </Warning>
 
-Das normale `createPool` funktioniert weiterhin für Pools mit Standardgebühr. Die unterschiedlichen Kontolisten der On-Chain-Anweisungen `CreateCustomizablePool` und `CreateCustomizablePoolV2` finden Sie unter [`products/clmm/instructions`](/docs/i18n/de/products/clmm/instructions).
+<span className="updiff">Das normale `createPool` funktioniert weiterhin für Pools mit Standardgebühr. Die unterschiedlichen Kontolisten der On-Chain-Anweisungen `CreateCustomizablePool` und `CreateCustomizablePoolV2` finden Sie unter [`products/clmm/instructions`](/docs/i18n/de/products/clmm/instructions).</span>
 
 ## Limit-Orders
 

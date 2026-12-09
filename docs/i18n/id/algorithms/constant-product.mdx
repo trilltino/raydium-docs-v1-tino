@@ -110,11 +110,11 @@ Pemeriksaan invariant mengasumsikan fee LP tetap dalam cadangan. Produk Raydium 
 
 ### Konvensi CPMM
 
-Biaya adalah tarif `u64` dengan penyebut `1_000_000`. `protocol_fee_rate` dan `fund_fee_rate` membagi **biaya perdagangan**. `creator_fee_rate` bersifat independen: tarif ini berlaku pada volume swap dan tidak pernah mengurangi bagian-bagian biaya perdagangan.
+<span className="updiff">Biaya adalah tarif `u64` dengan penyebut `1_000_000`. `protocol_fee_rate` dan `fund_fee_rate` membagi **biaya perdagangan**. `creator_fee_rate` bersifat independen: tarif ini berlaku pada volume swap dan tidak pernah mengurangi bagian-bagian biaya perdagangan.</span>
 
-Saat kedua biaya diambil dari input, program membulatkan potongan gabungannya sekali, lalu membaginya menurut tarif:
+<span className="updiff">Saat kedua biaya diambil dari input, program membulatkan potongan gabungannya sekali, lalu membaginya menurut tarif:</span>
 
-```
+``` highlight={1-6}
 total_fee      = ceil(Δx · (trade_fee_rate + creator_fee_rate) / 1_000_000)
 creator_fee    = floor(total_fee · creator_fee_rate / (trade_fee_rate + creator_fee_rate))
 trade_fee      = total_fee − creator_fee
@@ -123,23 +123,23 @@ fund_fee       = floor(trade_fee · fund_fee_rate / 1_000_000)
 lp_fee         = trade_fee − protocol_fee − fund_fee
 ```
 
-Saat `creator_fee_on` memilih token output, hanya biaya perdagangan yang dipotong dari input. Biaya kreator menjadi `ceil(Δy · creator_fee_rate / 1_000_000)` dan dipotong dari output kurva. Lihat [`products/cpmm/fees`](/docs/i18n/id/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).
+<span className="updiff">Saat `creator_fee_on` memilih token output, hanya biaya perdagangan yang dipotong dari input. Biaya kreator menjadi `ceil(Δy · creator_fee_rate / 1_000_000)` dan dipotong dari output kurva. Lihat [`products/cpmm/fees`](/docs/i18n/id/products/cpmm/fees#which-side-of-the-trade-the-fees-are-taken-from).</span>
 
-Tiga bucket non-LP terakumulasi secara terpisah dan dikecualikan dari cadangan yang dipakai dalam invarian. Saat biaya kreator ditarik, bagian protokol yang dapat dikonfigurasi berpindah dari bucket kreator ke bucket protokol; hanya sisanya yang diterima kreator.
+<span className="updiff">Tiga bucket non-LP terakumulasi secara terpisah dan dikecualikan dari cadangan yang dipakai dalam invarian. Saat biaya kreator ditarik, bagian protokol yang dapat dikonfigurasi berpindah dari bucket kreator ke bucket protokol; hanya sisanya yang diterima kreator.</span>
 
 ### Konvensi AMM v4
 
-Biaya swap kotor memakai `swap_fee_numerator / swap_fee_denominator`, biasanya `25 / 10_000`:
+<span className="updiff">Biaya swap kotor memakai `swap_fee_numerator / swap_fee_denominator`, biasanya `25 / 10_000`:</span>
 
-```
+``` highlight={1}
 gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by default
 ```
 
-Program **tidak** menghitung `pnl_numerator / pnl_denominator × gross_fee` pada setiap swap. Seluruh biaya awalnya tetap berada di cadangan dan menaikkan `k`. Kemudian, `calc_take_pnl` mengukur pertumbuhan terhadap baseline `TargetOrders`, menurunkan jumlah PnL untuk setiap sisi token, dan menerapkan `pnl_numerator / pnl_denominator` pada pertumbuhan itu. Dengan nilai default, fraksi ini adalah `12 / 100`; angka 0,03% dari volume yang sering dikutip adalah padanan biaya secara ekonomis, bukan potongan pasti per swap. Pembulatan bilangan bulat mengubah hasilnya, dan program hanya mencatat PnL bila jumlah di kedua sisi token sama-sama bukan nol.
+<span className="updiff">Program **tidak** menghitung `pnl_numerator / pnl_denominator × gross_fee` pada setiap swap. Seluruh biaya awalnya tetap berada di cadangan dan menaikkan `k`. Kemudian, `calc_take_pnl` mengukur pertumbuhan terhadap baseline `TargetOrders`, menurunkan jumlah PnL untuk setiap sisi token, dan menerapkan `pnl_numerator / pnl_denominator` pada pertumbuhan itu. Dengan nilai default, fraksi ini adalah `12 / 100`; angka 0,03% dari volume yang sering dikutip adalah padanan biaya secara ekonomis, bukan potongan pasti per swap. Pembulatan bilangan bulat mengubah hasilnya, dan program hanya mencatat PnL bila jumlah di kedua sisi token sama-sama bukan nol.</span>
 
-PnL yang tercatat terakumulasi di `state_data.need_take_pnl_*` dan dikecualikan dari cadangan. LP mempertahankan sisa pertumbuhan. Lihat [`products/amm-v4/math`](/docs/i18n/id/products/amm-v4/math#settlement-step-pnl).
+<span className="updiff">PnL yang tercatat terakumulasi di `state_data.need_take_pnl_*` dan dikecualikan dari cadangan. LP mempertahankan sisa pertumbuhan. Lihat [`products/amm-v4/math`](/docs/i18n/id/products/amm-v4/math#settlement-step-pnl).</span>
 
-Kedua program mengecualikan biaya non-LP yang tercatat dari cadangan kurva, tetapi waktu penyelesaian dan pembukuannya berbeda.
+<span className="updiff">Kedua program mengecualikan biaya non-LP yang tercatat dari cadangan kurva, tetapi waktu penyelesaian dan pembukuannya berbeda.</span>
 
 ## Aturan pembulatan
 

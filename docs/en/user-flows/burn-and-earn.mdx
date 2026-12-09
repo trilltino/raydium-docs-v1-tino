@@ -2,9 +2,11 @@
 title: "Burn & Earn (permanent liquidity lock)"
 description: "Permanently lock CPMM LP tokens or a CLMM position while retaining the right to claim its LP trading fees through a transferable Fee Key NFT."
 ---
+<span className="updiff-meta" data-fields="description" />
+
 
 <Info>
-  **What "burn" means here.** Despite the name, the selected CPMM LP amount or CLMM position NFT is **locked** in program-owned escrow, not destroyed. That liquidity cannot be withdrawn, but its LP fees continue to accrue. The transferable Fee Key NFT represents the right to collect them.
+  <span className="updiff">**What "burn" means here.** Despite the name, the selected CPMM LP amount or CLMM position NFT is **locked** in program-owned escrow, not destroyed. That liquidity cannot be withdrawn, but its LP fees continue to accrue. The transferable Fee Key NFT represents the right to collect them.</span>
 </Info>
 
 <Warning>
@@ -13,59 +15,59 @@ description: "Permanently lock CPMM LP tokens or a CLMM position while retaining
 
 ## What Burn & Earn is
 
-Burn & Earn lets a pool creator or another LP make selected liquidity **permanent** on-chain while keeping a separate right to harvest its LP trading fees. CPMM supports locking all or part of an LP balance. CLMM locks a whole position NFT.
+<span className="updiff">Burn & Earn lets a pool creator or another LP make selected liquidity **permanent** on-chain while keeping a separate right to harvest its LP trading fees. CPMM supports locking all or part of an LP balance. CLMM locks a whole position NFT.</span>
 
-Common uses include committing project liquidity, transferring LP-fee rights without transferring the underlying liquidity, and separating treasury liquidity custody from fee collection.
+<span className="updiff">Common uses include committing project liquidity, transferring LP-fee rights without transferring the underlying liquidity, and separating treasury liquidity custody from fee collection.</span>
 
 ## Supported pool types
 
 | Program | Burn & Earn support |
 |---|---|
-| CPMM | Full or partial LP-balance lock |
-| CLMM | Whole position NFT; full-range positions are recommended |
-| AMM v4 | Not supported |
+| CPMM | <span className="updiff">Full or partial LP-balance lock</span> |
+| CLMM | <span className="updiff">Whole position NFT; full-range positions are recommended</span> |
+| <span className="updiff">AMM v4</span> | Not supported |
 
-For CLMM, consider the permanence of the selected range. Once locked, you cannot rebalance. If price moves out of that range, the position stops accruing new fees and rewards until price returns. A full-range position avoids that range-exit risk.
+<span className="updiff">For CLMM, consider the permanence of the selected range. Once locked, you cannot rebalance. If price moves out of that range, the position stops accruing new fees and rewards until price returns. A full-range position avoids that range-exit risk.</span>
 
 ## How the lock works at the program level
 
-1. The selected CPMM LP amount or whole CLMM position NFT moves into program-owned escrow.
-2. A **Fee Key NFT** is minted to your wallet.
-3. The current Fee Key holder can collect the locked position's LP fees, and for CLMM its rewards.
-4. The underlying LP amount or position stays in escrow permanently.
+1. <span className="updiff">The selected CPMM LP amount or whole CLMM position NFT moves into program-owned escrow.</span>
+2. <span className="updiff">A **Fee Key NFT** is minted to your wallet.</span>
+3. <span className="updiff">The current Fee Key holder can collect the locked position's LP fees, and for CLMM its rewards.</span>
+4. <span className="updiff">The underlying LP amount or position stays in escrow permanently.</span>
 
-The Fee Key is a standard SPL NFT and can be transferred between wallets. Whoever holds the Fee Key when the applicable collection instruction executes receives the locked position's LP fees.
+<span className="updiff">The Fee Key is a standard SPL NFT and can be transferred between wallets. Whoever holds the Fee Key when the applicable collection instruction executes receives the locked position's LP fees.</span>
 
 ## UI walk-through
 
-1. Open the [CPMM lock page](https://raydium.io/liquidity/lock) or [CLMM lock page](https://raydium.io/clmm/lock).
-2. Select the pool or position to lock.
-3. For CPMM, choose how much of your LP balance to lock. For CLMM, review the whole position and its range.
-4. Verify the pool, position, amount, and irreversible lock. Type the confirmation sentence the UI shows.
-5. Click **Confirm, lock the liquidity permanently** and approve the transaction.
-6. Confirm that the Fee Key NFT arrived in your wallet and that the Portfolio page shows the locked position.
+1. <span className="updiff">Open the [CPMM lock page](https://raydium.io/liquidity/lock) or [CLMM lock page](https://raydium.io/clmm/lock).</span>
+2. <span className="updiff">Select the pool or position to lock.</span>
+3. <span className="updiff">For CPMM, choose how much of your LP balance to lock. For CLMM, review the whole position and its range.</span>
+4. <span className="updiff">Verify the pool, position, amount, and irreversible lock. Type the confirmation sentence the UI shows.</span>
+5. <span className="updiff">Click **Confirm, lock the liquidity permanently** and approve the transaction.</span>
+6. <span className="updiff">Confirm that the Fee Key NFT arrived in your wallet and that the Portfolio page shows the locked position.</span>
 
-Claim through the Portfolio page.
+<span className="updiff">Claim through the Portfolio page.</span>
 
-## Verifying a lock
+## <span className="updiff">Verifying a lock</span>
 
-Verify the actual locked amount and the pool's LP supply or position record on-chain. An API or UI percentage can help locate a lock.
+<span className="updiff">Verify the actual locked amount and the pool's LP supply or position record on-chain. An API or UI percentage can help locate a lock.</span>
 
-A lock covers one pool's liquidity. To judge a token, also check:
+<span className="updiff">A lock covers one pool's liquidity. To judge a token, also check:</span>
 
-- liquidity in other pools;
-- unlocked LP held elsewhere;
-- token-holder concentration;
-- mint or Token-2022 authorities and extensions;
-- the security of the token or its project.
+- <span className="updiff">liquidity in other pools;</span>
+- <span className="updiff">unlocked LP held elsewhere;</span>
+- <span className="updiff">token-holder concentration;</span>
+- <span className="updiff">mint or Token-2022 authorities and extensions;</span>
+- <span className="updiff">the security of the token or its project.</span>
 
 ## Pitfalls
 
-- **Irreversible.** The locked LP side cannot be retrieved. Confirm the exact amount before signing.
-- **CLMM range risk is permanent until price returns.** A locked out-of-range position cannot be rebalanced into a new range.
-- **Fee Key ownership controls collection.** Transferring it transfers future LP-fee rights. Losing or burning it can make those rights inaccessible.
-- **Token-2022 deductions are separate.** A transfer-fee mint can reduce the net amount received during transfers and fee claims.
-- **CPMM permits partial locks.** You can lock part of a CPMM LP balance directly. CLMM locks the whole position NFT.
+- <span className="updiff">**Irreversible.** The locked LP side cannot be retrieved. Confirm the exact amount before signing.</span>
+- <span className="updiff">**CLMM range risk is permanent until price returns.** A locked out-of-range position cannot be rebalanced into a new range.</span>
+- <span className="updiff">**Fee Key ownership controls collection.** Transferring it transfers future LP-fee rights. Losing or burning it can make those rights inaccessible.</span>
+- <span className="updiff">**Token-2022 deductions are separate.** A transfer-fee mint can reduce the net amount received during transfers and fee claims.</span>
+- <span className="updiff">**CPMM permits partial locks.** You can lock part of a CPMM LP balance directly. CLMM locks the whole position NFT.</span>
 
 ## LaunchLab uses Burn & Earn under the hood
 
@@ -79,5 +81,5 @@ Tokens graduated from [LaunchLab](/docs/en/products/launchlab) use LP-Lock for l
 
 Sources:
 
-- Raydium web UI lock flows at `raydium.io/liquidity/lock` and `raydium.io/clmm/lock`.
-- [Official LP-Lock CPI interface](https://github.com/raydium-io/raydium-cpi/blob/115df2779d53bacc7db9d0be2773a4b48a6d372b/programs/locking-cpi/src/lib.rs). LP-Lock program implementation source is not publicly available.
+- <span className="updiff">Raydium web UI lock flows at `raydium.io/liquidity/lock` and `raydium.io/clmm/lock`.</span>
+- <span className="updiff">[Official LP-Lock CPI interface](https://github.com/raydium-io/raydium-cpi/blob/115df2779d53bacc7db9d0be2773a4b48a6d372b/programs/locking-cpi/src/lib.rs). LP-Lock program implementation source is not publicly available.</span>
