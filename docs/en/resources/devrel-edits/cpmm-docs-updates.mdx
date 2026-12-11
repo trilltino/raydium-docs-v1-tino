@@ -7,9 +7,9 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 |---|---|
 | **Pull request** | [#46](https://github.com/raydium-io/raydium-docs-v1/pull/46) |
 | **Draft title** | `docs(cpmm): update accounts, instructions and integration guidance` |
-| **Changed files** | 12 (23 on the remote head `e3af808f`) |
-| **Review status** | Ready for review, not pushed. Updated 7 December 2026: SDK references moved to `0.2.88-alpha`, uncommitted. |
-| **Upstream merge** | One conflict, on CPMM code demos. See [Merging current upstream](#merging-current-upstream). |
+| **Changed files** | 12, on the remote head `72caca5e` |
+| **Review status** | Ready for review. Pushed on 9 December 2026 as `72caca5e`, with its SDK references at `0.2.88-alpha`. The GitHub title and description are still the 30 November ones. On 11 December 14 sentences on CPMM accounts, instructions, fees and code demos were reworded to follow the writing rules. That change is uncommitted in the worktree, so the pushed branch does not have it yet. |
+| **Upstream merge** | Merged on 9 December. The one conflict, on CPMM code demos, was resolved as described in [Merging current upstream](#merging-current-upstream). GitHub shows the pull request as mergeable. |
 | **Engineering-review dependencies** | CPMM-001 (example), 004, 005, 007 to 012, 015 and the compute figures, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#cpmm-mathematics) |
 
 **In short.** CPMM's docs were right about the design but wrong in details integrators act on: who may sign collection, what collection takes and moves, which Token-2022 mints pass, what each creator-fee mode charges, and live tier settings. This PR corrects those details and the SDK collection examples. Pool creation is in PR #41, and quote math is in engineering review.
@@ -72,11 +72,11 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 
 Upstream commit `2d040c47` (4 December) rewrote the end of the permissionless-collection account note on CPMM code demos. This PR changes the same lines.
 
-- **Upstream:** "A builder pinned to an SDK release that predates the upgrade emits the shorter list and the transaction is rejected for missing accounts. Check that the version you install carries the new accounts before using these helpers against the upgraded program, and refresh the IDL from [`reference/idl/cpmm`](/reference/idl/cpmm) if you generate clients from it."
+- **Upstream:** "A builder pinned to an SDK release that predates the upgrade emits the shorter list and the transaction is rejected for missing accounts. Check that the version you install carries the new accounts before using these helpers against the upgraded program, and refresh the IDL from [`reference/idl/cpmm`](/docs/en/reference/idl/cpmm) if you generate clients from it."
 - **This PR:** "The `0.2.88-alpha` builders append both accounts. `0.2.64-alpha` emits the shorter list, and the program rejects that transaction for missing accounts. Refresh the IDL if you generate clients from it."
-- **Resolution:** keep this PR's version-specific sentences, and take upstream's link to the new CPMM IDL archive: "Refresh the IDL from [`reference/idl/cpmm`](/reference/idl/cpmm) if you generate clients from it."
+- **Resolution:** keep this PR's version-specific sentences, and take upstream's link to the new CPMM IDL archive: "Refresh the IDL from [`reference/idl/cpmm`](/docs/en/reference/idl/cpmm) if you generate clients from it."
 
-The rest of upstream's changes merge cleanly. The resolution is applied when the PR is committed and merged with upstream `main`, after approval.
+The rest of upstream's changes merged cleanly. The branch merged upstream `main` with this resolution on 9 December.
 
 ## Verification
 

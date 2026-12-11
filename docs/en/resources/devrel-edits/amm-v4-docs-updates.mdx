@@ -8,7 +8,7 @@ description: "PR #45 brings the AMM v4 chapter in line with the current constant
 | **Pull request** | [#45](https://github.com/raydium-io/raydium-docs-v1/pull/45) |
 | **Draft title** | `docs(amm-v4): update current program and instruction guidance` |
 | **Changed files** | 9 (11 on the remote head `9213dce4`) |
-| **Review status** | Ready for review, not pushed. The maths is with Raydium's smart-contract engineers. Updated 7 December 2026: SDK references moved to `0.2.88-alpha`, uncommitted. |
+| **Review status** | Ready for review, not pushed. The maths is with Raydium's smart-contract engineers. Updated 7 December 2026: SDK references moved to `0.2.88-alpha`, uncommitted. On 11 December five sentences were split to follow the writing rules, also uncommitted. |
 | **Upstream merge** | One conflict, on AMM v4 accounts. See [Merging current upstream](#merging-current-upstream). |
 | **Engineering-review dependencies** | AMMV4-001 to AMMV4-011 and the compute figures, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#amm-v4-mathematics) |
 
@@ -67,8 +67,8 @@ Restored to the upstream wording in this PR and listed on the [engineering-revie
 Upstream commit `2d040c47` (4 December) changed the note under the legacy-accounts table on AMM v4 accounts. This PR rewrites the same note.
 
 - **Upstream:** "Note: "serum" is kept as the prefix in AMM v4's account layout and field names for backward compatibility. These accounts are no longer functional after the OpenBook removal." The only change from the base is "IDL" to "account layout".
-- **This PR:** "The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`."
-- **Resolution:** keep this PR's sentence. The program names the accounts `market_*`, and the table above it already marks each one as ignored.
+- **This PR:** "The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs in [`raydium-idl`](https://github.com/raydium-io/raydium-idl) cover CLMM, CPMM and LaunchLab."
+- **Resolution:** keep this PR's first sentence. The program names the accounts `market_*`, and the table above it already marks each one as ignored. Point the second sentence at the IDL archive that upstream added, because IDLs are now linked only there: "Raydium's published IDLs, archived in [`reference/idl`](/docs/en/reference/idl/index), cover CLMM, CPMM and LaunchLab."
 
 The rest of upstream's changes merge cleanly. The resolution is applied when the PR is committed and merged with upstream `main`, after approval.
 

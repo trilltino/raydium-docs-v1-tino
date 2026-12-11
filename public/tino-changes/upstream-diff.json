@@ -1,12 +1,14 @@
 {
   "upstream_repository": "raydium-io/raydium-docs-v1",
-  "upstream_commit": "7023f95844fb79abd1c36f1650278d024de5e175",
-  "local_base_commit": "0554289286a928a1e7a00a377f843ccc27ca719f",
+  "upstream_commit": "2d040c47b2a5c8117c030102798c9ed9660b7f22",
+  "local_base_commit": "1166da6c85c169ad829b3fd2a6b0b4a61a71e104",
   "includes_tracked_working_tree": true,
   "normalization": "docs/en/ becomes the upstream root; docs/i18n/<locale>/ becomes <locale>/. These prefixes are also removed from text. LF line endings and a final newline are used.",
   "excluded": [
     "docs/en/resources/devrel-edits/amm-v4-docs-updates.mdx",
+    "docs/en/resources/devrel-edits/index.mdx",
     "docs/en/resources/devrel-edits/issues.mdx",
+    "docs/en/resources/devrel-edits/pr-drafts.mdx",
     "docs/en/resources/devrel-edits/pull-requests.mdx",
     "docs/en/resources/devrel-edits/sdk-edits/create-pool.mdx",
     "docs/en/resources/devrel-edits/transfer-hooks.mdx",
@@ -15,10 +17,10 @@
     "all untracked files"
   ],
   "counts": {
-    "unchanged": 22,
-    "moved_or_path_only": 2463,
-    "modified": 403,
-    "added": 29,
+    "unchanged": 47,
+    "moved_or_path_only": 2404,
+    "modified": 533,
+    "added": 35,
     "removed": 0
   },
   "files": [
@@ -85,7 +87,7 @@
     {
       "upstream_path": "algorithms/constant-product.mdx",
       "local_path": "docs/en/algorithms/constant-product.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "algorithms/impermanent-loss.mdx",
@@ -100,7 +102,7 @@
     {
       "upstream_path": "algorithms/slippage-and-price-impact.mdx",
       "local_path": "docs/en/algorithms/slippage-and-price-impact.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "algorithms/token-2022-transfer-fees.mdx",
@@ -155,7 +157,7 @@
     {
       "upstream_path": "api-reference/openapi/api-v3.yaml",
       "local_path": "docs/en/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -315,7 +317,7 @@
     {
       "upstream_path": "ar/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/ar/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -420,7 +422,7 @@
     {
       "upstream_path": "ar/index.mdx",
       "local_path": "docs/i18n/ar/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/integration-guides/aggregator.mdx",
@@ -480,7 +482,7 @@
     {
       "upstream_path": "ar/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/ar/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/products/amm-v4/fees.mdx",
@@ -590,7 +592,7 @@
     {
       "upstream_path": "ar/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/ar/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/products/farm-staking/index.mdx",
@@ -625,7 +627,7 @@
     {
       "upstream_path": "ar/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/ar/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/products/launchlab/creator-fees.mdx",
@@ -635,7 +637,7 @@
     {
       "upstream_path": "ar/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/ar/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/products/launchlab/global-config.mdx",
@@ -730,7 +732,7 @@
     {
       "upstream_path": "ar/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/ar/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/products/routing/fees.mdx",
@@ -765,7 +767,7 @@
     {
       "upstream_path": "ar/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/ar/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/products/stable/fees.mdx",
@@ -825,7 +827,7 @@
     {
       "upstream_path": "ar/quick-start/index.mdx",
       "local_path": "docs/i18n/ar/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/quick-start/swap-from-cli.mdx",
@@ -968,6 +970,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "ar/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/ar/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "ar/reference/error-codes.mdx",
       "local_path": "docs/i18n/ar/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -980,6 +987,26 @@
     {
       "upstream_path": "ar/reference/glossary.mdx",
       "local_path": "docs/i18n/ar/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ar/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/ar/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ar/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/ar/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ar/reference/idl/index.mdx",
+      "local_path": "docs/i18n/ar/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ar/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/ar/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -1110,7 +1137,7 @@
     {
       "upstream_path": "ar/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/ar/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -1120,7 +1147,7 @@
     {
       "upstream_path": "ar/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/ar/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ar/solana-fundamentals/transactions-and-fees.mdx",
@@ -1335,7 +1362,7 @@
     {
       "upstream_path": "de/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/de/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -1440,7 +1467,7 @@
     {
       "upstream_path": "de/index.mdx",
       "local_path": "docs/i18n/de/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/integration-guides/aggregator.mdx",
@@ -1500,7 +1527,7 @@
     {
       "upstream_path": "de/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/de/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/products/amm-v4/fees.mdx",
@@ -1610,7 +1637,7 @@
     {
       "upstream_path": "de/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/de/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/products/farm-staking/index.mdx",
@@ -1645,7 +1672,7 @@
     {
       "upstream_path": "de/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/de/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/products/launchlab/creator-fees.mdx",
@@ -1655,7 +1682,7 @@
     {
       "upstream_path": "de/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/de/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/products/launchlab/global-config.mdx",
@@ -1750,7 +1777,7 @@
     {
       "upstream_path": "de/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/de/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/products/routing/fees.mdx",
@@ -1785,7 +1812,7 @@
     {
       "upstream_path": "de/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/de/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/products/stable/fees.mdx",
@@ -1845,7 +1872,7 @@
     {
       "upstream_path": "de/quick-start/index.mdx",
       "local_path": "docs/i18n/de/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/quick-start/swap-from-cli.mdx",
@@ -1988,6 +2015,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "de/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/de/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "de/reference/error-codes.mdx",
       "local_path": "docs/i18n/de/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -2000,6 +2032,26 @@
     {
       "upstream_path": "de/reference/glossary.mdx",
       "local_path": "docs/i18n/de/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "de/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/de/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "de/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/de/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "de/reference/idl/index.mdx",
+      "local_path": "docs/i18n/de/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "de/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/de/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -2130,7 +2182,7 @@
     {
       "upstream_path": "de/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/de/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -2140,7 +2192,7 @@
     {
       "upstream_path": "de/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/de/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "de/solana-fundamentals/transactions-and-fees.mdx",
@@ -2360,7 +2412,7 @@
     {
       "upstream_path": "es/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/es/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -2465,7 +2517,7 @@
     {
       "upstream_path": "es/index.mdx",
       "local_path": "docs/i18n/es/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/integration-guides/aggregator.mdx",
@@ -2525,7 +2577,7 @@
     {
       "upstream_path": "es/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/es/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/products/amm-v4/fees.mdx",
@@ -2635,7 +2687,7 @@
     {
       "upstream_path": "es/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/es/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/products/farm-staking/index.mdx",
@@ -2670,7 +2722,7 @@
     {
       "upstream_path": "es/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/es/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/products/launchlab/creator-fees.mdx",
@@ -2680,7 +2732,7 @@
     {
       "upstream_path": "es/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/es/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/products/launchlab/global-config.mdx",
@@ -2775,7 +2827,7 @@
     {
       "upstream_path": "es/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/es/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/products/routing/fees.mdx",
@@ -2810,7 +2862,7 @@
     {
       "upstream_path": "es/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/es/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/products/stable/fees.mdx",
@@ -2870,7 +2922,7 @@
     {
       "upstream_path": "es/quick-start/index.mdx",
       "local_path": "docs/i18n/es/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/quick-start/swap-from-cli.mdx",
@@ -3013,6 +3065,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "es/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/es/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "es/reference/error-codes.mdx",
       "local_path": "docs/i18n/es/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -3025,6 +3082,26 @@
     {
       "upstream_path": "es/reference/glossary.mdx",
       "local_path": "docs/i18n/es/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "es/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/es/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "es/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/es/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "es/reference/idl/index.mdx",
+      "local_path": "docs/i18n/es/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "es/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/es/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -3155,7 +3232,7 @@
     {
       "upstream_path": "es/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/es/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -3165,7 +3242,7 @@
     {
       "upstream_path": "es/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/es/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "es/solana-fundamentals/transactions-and-fees.mdx",
@@ -3380,7 +3457,7 @@
     {
       "upstream_path": "fr/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/fr/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -3485,7 +3562,7 @@
     {
       "upstream_path": "fr/index.mdx",
       "local_path": "docs/i18n/fr/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/integration-guides/aggregator.mdx",
@@ -3545,7 +3622,7 @@
     {
       "upstream_path": "fr/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/fr/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/products/amm-v4/fees.mdx",
@@ -3655,7 +3732,7 @@
     {
       "upstream_path": "fr/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/fr/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/products/farm-staking/index.mdx",
@@ -3690,7 +3767,7 @@
     {
       "upstream_path": "fr/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/fr/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/products/launchlab/creator-fees.mdx",
@@ -3700,7 +3777,7 @@
     {
       "upstream_path": "fr/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/fr/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/products/launchlab/global-config.mdx",
@@ -3795,7 +3872,7 @@
     {
       "upstream_path": "fr/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/fr/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/products/routing/fees.mdx",
@@ -3830,7 +3907,7 @@
     {
       "upstream_path": "fr/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/fr/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/products/stable/fees.mdx",
@@ -3890,7 +3967,7 @@
     {
       "upstream_path": "fr/quick-start/index.mdx",
       "local_path": "docs/i18n/fr/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/quick-start/swap-from-cli.mdx",
@@ -4033,6 +4110,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "fr/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/fr/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "fr/reference/error-codes.mdx",
       "local_path": "docs/i18n/fr/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -4045,6 +4127,26 @@
     {
       "upstream_path": "fr/reference/glossary.mdx",
       "local_path": "docs/i18n/fr/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "fr/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/fr/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "fr/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/fr/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "fr/reference/idl/index.mdx",
+      "local_path": "docs/i18n/fr/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "fr/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/fr/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -4175,7 +4277,7 @@
     {
       "upstream_path": "fr/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/fr/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -4185,7 +4287,7 @@
     {
       "upstream_path": "fr/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/fr/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "fr/solana-fundamentals/transactions-and-fees.mdx",
@@ -4435,7 +4537,7 @@
     {
       "upstream_path": "id/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/id/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -4540,7 +4642,7 @@
     {
       "upstream_path": "id/index.mdx",
       "local_path": "docs/i18n/id/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/integration-guides/aggregator.mdx",
@@ -4600,7 +4702,7 @@
     {
       "upstream_path": "id/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/id/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/products/amm-v4/fees.mdx",
@@ -4710,7 +4812,7 @@
     {
       "upstream_path": "id/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/id/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/products/farm-staking/index.mdx",
@@ -4745,7 +4847,7 @@
     {
       "upstream_path": "id/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/id/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/products/launchlab/creator-fees.mdx",
@@ -4755,7 +4857,7 @@
     {
       "upstream_path": "id/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/id/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/products/launchlab/global-config.mdx",
@@ -4850,7 +4952,7 @@
     {
       "upstream_path": "id/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/id/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/products/routing/fees.mdx",
@@ -4885,7 +4987,7 @@
     {
       "upstream_path": "id/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/id/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/products/stable/fees.mdx",
@@ -4945,7 +5047,7 @@
     {
       "upstream_path": "id/quick-start/index.mdx",
       "local_path": "docs/i18n/id/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/quick-start/swap-from-cli.mdx",
@@ -5088,6 +5190,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "id/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/id/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "id/reference/error-codes.mdx",
       "local_path": "docs/i18n/id/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -5100,6 +5207,26 @@
     {
       "upstream_path": "id/reference/glossary.mdx",
       "local_path": "docs/i18n/id/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "id/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/id/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "id/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/id/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "id/reference/idl/index.mdx",
+      "local_path": "docs/i18n/id/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "id/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/id/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -5230,7 +5357,7 @@
     {
       "upstream_path": "id/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/id/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -5240,7 +5367,7 @@
     {
       "upstream_path": "id/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/id/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "id/solana-fundamentals/transactions-and-fees.mdx",
@@ -5380,7 +5507,7 @@
     {
       "upstream_path": "integration-guides/aggregator.mdx",
       "local_path": "docs/en/integration-guides/aggregator.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "integration-guides/cpi-integration.mdx",
@@ -5520,7 +5647,7 @@
     {
       "upstream_path": "ja/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/ja/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -5625,7 +5752,7 @@
     {
       "upstream_path": "ja/index.mdx",
       "local_path": "docs/i18n/ja/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/integration-guides/aggregator.mdx",
@@ -5685,7 +5812,7 @@
     {
       "upstream_path": "ja/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/ja/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/products/amm-v4/fees.mdx",
@@ -5795,7 +5922,7 @@
     {
       "upstream_path": "ja/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/ja/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/products/farm-staking/index.mdx",
@@ -5830,7 +5957,7 @@
     {
       "upstream_path": "ja/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/ja/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/products/launchlab/creator-fees.mdx",
@@ -5840,7 +5967,7 @@
     {
       "upstream_path": "ja/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/ja/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/products/launchlab/global-config.mdx",
@@ -5935,7 +6062,7 @@
     {
       "upstream_path": "ja/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/ja/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/products/routing/fees.mdx",
@@ -5970,7 +6097,7 @@
     {
       "upstream_path": "ja/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/ja/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/products/stable/fees.mdx",
@@ -6030,7 +6157,7 @@
     {
       "upstream_path": "ja/quick-start/index.mdx",
       "local_path": "docs/i18n/ja/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/quick-start/swap-from-cli.mdx",
@@ -6173,6 +6300,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "ja/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/ja/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "ja/reference/error-codes.mdx",
       "local_path": "docs/i18n/ja/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -6185,6 +6317,26 @@
     {
       "upstream_path": "ja/reference/glossary.mdx",
       "local_path": "docs/i18n/ja/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ja/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/ja/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ja/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/ja/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ja/reference/idl/index.mdx",
+      "local_path": "docs/i18n/ja/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ja/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/ja/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -6315,7 +6467,7 @@
     {
       "upstream_path": "ja/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/ja/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -6325,7 +6477,7 @@
     {
       "upstream_path": "ja/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/ja/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ja/solana-fundamentals/transactions-and-fees.mdx",
@@ -6540,7 +6692,7 @@
     {
       "upstream_path": "ko/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/ko/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -6645,7 +6797,7 @@
     {
       "upstream_path": "ko/index.mdx",
       "local_path": "docs/i18n/ko/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/integration-guides/aggregator.mdx",
@@ -6705,7 +6857,7 @@
     {
       "upstream_path": "ko/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/ko/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/products/amm-v4/fees.mdx",
@@ -6815,7 +6967,7 @@
     {
       "upstream_path": "ko/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/ko/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/products/farm-staking/index.mdx",
@@ -6850,7 +7002,7 @@
     {
       "upstream_path": "ko/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/ko/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/products/launchlab/creator-fees.mdx",
@@ -6860,7 +7012,7 @@
     {
       "upstream_path": "ko/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/ko/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/products/launchlab/global-config.mdx",
@@ -6955,7 +7107,7 @@
     {
       "upstream_path": "ko/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/ko/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/products/routing/fees.mdx",
@@ -6990,7 +7142,7 @@
     {
       "upstream_path": "ko/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/ko/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/products/stable/fees.mdx",
@@ -7050,7 +7202,7 @@
     {
       "upstream_path": "ko/quick-start/index.mdx",
       "local_path": "docs/i18n/ko/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/quick-start/swap-from-cli.mdx",
@@ -7193,6 +7345,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "ko/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/ko/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "ko/reference/error-codes.mdx",
       "local_path": "docs/i18n/ko/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -7205,6 +7362,26 @@
     {
       "upstream_path": "ko/reference/glossary.mdx",
       "local_path": "docs/i18n/ko/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ko/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/ko/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ko/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/ko/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ko/reference/idl/index.mdx",
+      "local_path": "docs/i18n/ko/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ko/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/ko/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -7335,7 +7512,7 @@
     {
       "upstream_path": "ko/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/ko/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -7345,7 +7522,7 @@
     {
       "upstream_path": "ko/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/ko/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ko/solana-fundamentals/transactions-and-fees.mdx",
@@ -7505,7 +7682,7 @@
     {
       "upstream_path": "products/amm-v4/math.mdx",
       "local_path": "docs/en/products/amm-v4/math.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/amm-v4/overview.mdx",
@@ -7540,7 +7717,7 @@
     {
       "upstream_path": "products/clmm/math.mdx",
       "local_path": "docs/en/products/clmm/math.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/clmm/overview.mdx",
@@ -7580,7 +7757,7 @@
     {
       "upstream_path": "products/cpmm/math.mdx",
       "local_path": "docs/en/products/cpmm/math.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/cpmm/overview.mdx",
@@ -7740,7 +7917,7 @@
     {
       "upstream_path": "products/routing/fees.mdx",
       "local_path": "docs/en/products/routing/fees.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/routing/index.mdx",
@@ -7765,7 +7942,7 @@
     {
       "upstream_path": "products/stable/accounts.mdx",
       "local_path": "docs/en/products/stable/accounts.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/stable/code-demos.mdx",
@@ -7780,22 +7957,22 @@
     {
       "upstream_path": "products/stable/index.mdx",
       "local_path": "docs/en/products/stable/index.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/stable/instructions.mdx",
       "local_path": "docs/en/products/stable/instructions.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/stable/math.mdx",
       "local_path": "docs/en/products/stable/math.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "products/stable/overview.mdx",
       "local_path": "docs/en/products/stable/overview.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": null,
@@ -7820,12 +7997,12 @@
     {
       "upstream_path": "protocol-overview/shared-infrastructure.mdx",
       "local_path": "docs/en/protocol-overview/shared-infrastructure.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "protocol-overview/versions-and-migration.mdx",
       "local_path": "docs/en/protocol-overview/versions-and-migration.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "pt/ARCHITECTURE.mdx",
@@ -7920,7 +8097,7 @@
     {
       "upstream_path": "pt/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/pt/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -8025,7 +8202,7 @@
     {
       "upstream_path": "pt/index.mdx",
       "local_path": "docs/i18n/pt/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/integration-guides/aggregator.mdx",
@@ -8085,7 +8262,7 @@
     {
       "upstream_path": "pt/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/pt/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/products/amm-v4/fees.mdx",
@@ -8195,7 +8372,7 @@
     {
       "upstream_path": "pt/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/pt/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/products/farm-staking/index.mdx",
@@ -8230,7 +8407,7 @@
     {
       "upstream_path": "pt/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/pt/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/products/launchlab/creator-fees.mdx",
@@ -8240,7 +8417,7 @@
     {
       "upstream_path": "pt/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/pt/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/products/launchlab/global-config.mdx",
@@ -8335,7 +8512,7 @@
     {
       "upstream_path": "pt/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/pt/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/products/routing/fees.mdx",
@@ -8370,7 +8547,7 @@
     {
       "upstream_path": "pt/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/pt/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/products/stable/fees.mdx",
@@ -8430,7 +8607,7 @@
     {
       "upstream_path": "pt/quick-start/index.mdx",
       "local_path": "docs/i18n/pt/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/quick-start/swap-from-cli.mdx",
@@ -8573,6 +8750,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "pt/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/pt/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "pt/reference/error-codes.mdx",
       "local_path": "docs/i18n/pt/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -8585,6 +8767,26 @@
     {
       "upstream_path": "pt/reference/glossary.mdx",
       "local_path": "docs/i18n/pt/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "pt/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/pt/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "pt/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/pt/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "pt/reference/idl/index.mdx",
+      "local_path": "docs/i18n/pt/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "pt/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/pt/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -8715,7 +8917,7 @@
     {
       "upstream_path": "pt/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/pt/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -8725,7 +8927,7 @@
     {
       "upstream_path": "pt/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/pt/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "pt/solana-fundamentals/transactions-and-fees.mdx",
@@ -8885,7 +9087,7 @@
     {
       "upstream_path": "ray/ray-buybacks.mdx",
       "local_path": "docs/en/ray/ray-buybacks.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "ray/ray-staking.mdx",
@@ -9008,6 +9210,11 @@
       "status": "modified"
     },
     {
+      "upstream_path": "reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/en/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "reference/error-codes.mdx",
       "local_path": "docs/en/reference/error-codes.mdx",
       "status": "modified"
@@ -9015,12 +9222,32 @@
     {
       "upstream_path": "reference/fee-comparison.mdx",
       "local_path": "docs/en/reference/fee-comparison.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "reference/glossary.mdx",
       "local_path": "docs/en/reference/glossary.mdx",
       "status": "modified"
+    },
+    {
+      "upstream_path": "reference/idl/clmm.mdx",
+      "local_path": "docs/en/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "reference/idl/cpmm.mdx",
+      "local_path": "docs/en/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "reference/idl/index.mdx",
+      "local_path": "docs/en/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "reference/idl/launchlab.mdx",
+      "local_path": "docs/en/reference/idl/launchlab.mdx",
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "reference/index.mdx",
@@ -9035,7 +9262,7 @@
     {
       "upstream_path": "reference/token-2022-support.mdx",
       "local_path": "docs/en/reference/token-2022-support.mdx",
-      "status": "modified"
+      "status": "moved_or_path_only"
     },
     {
       "upstream_path": "resources/brand-kit.mdx",
@@ -9055,6 +9282,16 @@
     {
       "upstream_path": null,
       "local_path": "docs/en/resources/devrel-edits/cpmm-docs-updates.mdx",
+      "status": "added"
+    },
+    {
+      "upstream_path": null,
+      "local_path": "docs/en/resources/devrel-edits/math-and-fee-corrections.mdx",
+      "status": "added"
+    },
+    {
+      "upstream_path": null,
+      "local_path": "docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration.mdx",
       "status": "added"
     },
     {
@@ -9165,7 +9402,7 @@
     {
       "upstream_path": "ru/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/ru/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -9270,7 +9507,7 @@
     {
       "upstream_path": "ru/index.mdx",
       "local_path": "docs/i18n/ru/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/integration-guides/aggregator.mdx",
@@ -9330,7 +9567,7 @@
     {
       "upstream_path": "ru/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/ru/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/products/amm-v4/fees.mdx",
@@ -9440,7 +9677,7 @@
     {
       "upstream_path": "ru/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/ru/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/products/farm-staking/index.mdx",
@@ -9475,7 +9712,7 @@
     {
       "upstream_path": "ru/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/ru/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/products/launchlab/creator-fees.mdx",
@@ -9485,7 +9722,7 @@
     {
       "upstream_path": "ru/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/ru/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/products/launchlab/global-config.mdx",
@@ -9580,7 +9817,7 @@
     {
       "upstream_path": "ru/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/ru/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/products/routing/fees.mdx",
@@ -9615,7 +9852,7 @@
     {
       "upstream_path": "ru/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/ru/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/products/stable/fees.mdx",
@@ -9675,7 +9912,7 @@
     {
       "upstream_path": "ru/quick-start/index.mdx",
       "local_path": "docs/i18n/ru/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/quick-start/swap-from-cli.mdx",
@@ -9818,6 +10055,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "ru/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/ru/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "ru/reference/error-codes.mdx",
       "local_path": "docs/i18n/ru/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -9830,6 +10072,26 @@
     {
       "upstream_path": "ru/reference/glossary.mdx",
       "local_path": "docs/i18n/ru/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ru/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/ru/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ru/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/ru/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ru/reference/idl/index.mdx",
+      "local_path": "docs/i18n/ru/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "ru/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/ru/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -9960,7 +10222,7 @@
     {
       "upstream_path": "ru/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/ru/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -9970,7 +10232,7 @@
     {
       "upstream_path": "ru/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/ru/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "ru/solana-fundamentals/transactions-and-fees.mdx",
@@ -10099,12 +10361,22 @@
     },
     {
       "upstream_path": null,
+      "local_path": "scripts/build-devrel-math-page.py",
+      "status": "added"
+    },
+    {
+      "upstream_path": null,
       "local_path": "scripts/check-clmm-dynamic-config-api.py",
       "status": "added"
     },
     {
       "upstream_path": null,
       "local_path": "scripts/check-clmm-seed-index.mjs",
+      "status": "added"
+    },
+    {
+      "upstream_path": null,
+      "local_path": "scripts/check-devrel-maths.py",
       "status": "added"
     },
     {
@@ -10144,6 +10416,11 @@
     },
     {
       "upstream_path": null,
+      "local_path": "scripts/highlight-upstream-diff.py",
+      "status": "added"
+    },
+    {
+      "upstream_path": null,
       "local_path": "scripts/measure-amm-v4.py",
       "status": "added"
     },
@@ -10176,6 +10453,11 @@
       "upstream_path": "scripts/sync-locales.py",
       "local_path": "scripts/sync-locales.py",
       "status": "modified"
+    },
+    {
+      "upstream_path": null,
+      "local_path": "scripts/sync-upstream.py",
+      "status": "added"
     },
     {
       "upstream_path": "scripts/translate.py",
@@ -10303,6 +10585,11 @@
       "status": "added"
     },
     {
+      "upstream_path": "style.css",
+      "local_path": "style.css",
+      "status": "modified"
+    },
+    {
       "upstream_path": "tr/ARCHITECTURE.mdx",
       "local_path": "docs/i18n/tr/ARCHITECTURE.mdx",
       "status": "moved_or_path_only"
@@ -10395,7 +10682,7 @@
     {
       "upstream_path": "tr/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/tr/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -10500,7 +10787,7 @@
     {
       "upstream_path": "tr/index.mdx",
       "local_path": "docs/i18n/tr/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/integration-guides/aggregator.mdx",
@@ -10560,7 +10847,7 @@
     {
       "upstream_path": "tr/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/tr/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/products/amm-v4/fees.mdx",
@@ -10670,7 +10957,7 @@
     {
       "upstream_path": "tr/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/tr/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/products/farm-staking/index.mdx",
@@ -10705,7 +10992,7 @@
     {
       "upstream_path": "tr/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/tr/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/products/launchlab/creator-fees.mdx",
@@ -10715,7 +11002,7 @@
     {
       "upstream_path": "tr/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/tr/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/products/launchlab/global-config.mdx",
@@ -10810,7 +11097,7 @@
     {
       "upstream_path": "tr/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/tr/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/products/routing/fees.mdx",
@@ -10845,7 +11132,7 @@
     {
       "upstream_path": "tr/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/tr/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/products/stable/fees.mdx",
@@ -10905,7 +11192,7 @@
     {
       "upstream_path": "tr/quick-start/index.mdx",
       "local_path": "docs/i18n/tr/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/quick-start/swap-from-cli.mdx",
@@ -11048,6 +11335,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "tr/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/tr/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "tr/reference/error-codes.mdx",
       "local_path": "docs/i18n/tr/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -11060,6 +11352,26 @@
     {
       "upstream_path": "tr/reference/glossary.mdx",
       "local_path": "docs/i18n/tr/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "tr/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/tr/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "tr/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/tr/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "tr/reference/idl/index.mdx",
+      "local_path": "docs/i18n/tr/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "tr/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/tr/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -11190,7 +11502,7 @@
     {
       "upstream_path": "tr/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/tr/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -11200,7 +11512,7 @@
     {
       "upstream_path": "tr/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/tr/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "tr/solana-fundamentals/transactions-and-fees.mdx",
@@ -11355,7 +11667,7 @@
     {
       "upstream_path": "user-flows/create-cpmm-pool.mdx",
       "local_path": "docs/en/user-flows/create-cpmm-pool.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "user-flows/create-farm.mdx",
@@ -11435,7 +11747,7 @@
     {
       "upstream_path": "user-flows/swap.mdx",
       "local_path": "docs/en/user-flows/swap.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/ARCHITECTURE.mdx",
@@ -11530,7 +11842,7 @@
     {
       "upstream_path": "vi/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/vi/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -11635,7 +11947,7 @@
     {
       "upstream_path": "vi/index.mdx",
       "local_path": "docs/i18n/vi/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/integration-guides/aggregator.mdx",
@@ -11695,7 +12007,7 @@
     {
       "upstream_path": "vi/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/vi/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/products/amm-v4/fees.mdx",
@@ -11805,7 +12117,7 @@
     {
       "upstream_path": "vi/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/vi/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/products/farm-staking/index.mdx",
@@ -11840,7 +12152,7 @@
     {
       "upstream_path": "vi/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/vi/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/products/launchlab/creator-fees.mdx",
@@ -11850,7 +12162,7 @@
     {
       "upstream_path": "vi/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/vi/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/products/launchlab/global-config.mdx",
@@ -11945,7 +12257,7 @@
     {
       "upstream_path": "vi/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/vi/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/products/routing/fees.mdx",
@@ -11980,7 +12292,7 @@
     {
       "upstream_path": "vi/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/vi/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/products/stable/fees.mdx",
@@ -12040,7 +12352,7 @@
     {
       "upstream_path": "vi/quick-start/index.mdx",
       "local_path": "docs/i18n/vi/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/quick-start/swap-from-cli.mdx",
@@ -12183,6 +12495,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "vi/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/vi/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "vi/reference/error-codes.mdx",
       "local_path": "docs/i18n/vi/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -12195,6 +12512,26 @@
     {
       "upstream_path": "vi/reference/glossary.mdx",
       "local_path": "docs/i18n/vi/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "vi/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/vi/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "vi/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/vi/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "vi/reference/idl/index.mdx",
+      "local_path": "docs/i18n/vi/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "vi/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/vi/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -12325,7 +12662,7 @@
     {
       "upstream_path": "vi/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/vi/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -12335,7 +12672,7 @@
     {
       "upstream_path": "vi/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/vi/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "vi/solana-fundamentals/transactions-and-fees.mdx",
@@ -12550,7 +12887,7 @@
     {
       "upstream_path": "zh-Hant/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/zh-Hant/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -12655,7 +12992,7 @@
     {
       "upstream_path": "zh-Hant/index.mdx",
       "local_path": "docs/i18n/zh-Hant/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/integration-guides/aggregator.mdx",
@@ -12715,7 +13052,7 @@
     {
       "upstream_path": "zh-Hant/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/zh-Hant/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/products/amm-v4/fees.mdx",
@@ -12825,7 +13162,7 @@
     {
       "upstream_path": "zh-Hant/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/zh-Hant/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/products/farm-staking/index.mdx",
@@ -12860,7 +13197,7 @@
     {
       "upstream_path": "zh-Hant/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/zh-Hant/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/products/launchlab/creator-fees.mdx",
@@ -12870,7 +13207,7 @@
     {
       "upstream_path": "zh-Hant/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/zh-Hant/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/products/launchlab/global-config.mdx",
@@ -12965,7 +13302,7 @@
     {
       "upstream_path": "zh-Hant/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/zh-Hant/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/products/routing/fees.mdx",
@@ -13000,7 +13337,7 @@
     {
       "upstream_path": "zh-Hant/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/zh-Hant/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/products/stable/fees.mdx",
@@ -13060,7 +13397,7 @@
     {
       "upstream_path": "zh-Hant/quick-start/index.mdx",
       "local_path": "docs/i18n/zh-Hant/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/quick-start/swap-from-cli.mdx",
@@ -13203,6 +13540,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "zh-Hant/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/zh-Hant/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "zh-Hant/reference/error-codes.mdx",
       "local_path": "docs/i18n/zh-Hant/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -13215,6 +13557,26 @@
     {
       "upstream_path": "zh-Hant/reference/glossary.mdx",
       "local_path": "docs/i18n/zh-Hant/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh-Hant/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/zh-Hant/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh-Hant/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/zh-Hant/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh-Hant/reference/idl/index.mdx",
+      "local_path": "docs/i18n/zh-Hant/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh-Hant/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/zh-Hant/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -13345,7 +13707,7 @@
     {
       "upstream_path": "zh-Hant/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/zh-Hant/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -13355,7 +13717,7 @@
     {
       "upstream_path": "zh-Hant/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/zh-Hant/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh-Hant/solana-fundamentals/transactions-and-fees.mdx",
@@ -13570,7 +13932,7 @@
     {
       "upstream_path": "zh/api-reference/openapi/api-v3.yaml",
       "local_path": "docs/i18n/zh/api-reference/openapi/api-v3.yaml",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/api-reference/openapi/dynamic-ipfs-v1.yaml",
@@ -13675,7 +14037,7 @@
     {
       "upstream_path": "zh/index.mdx",
       "local_path": "docs/i18n/zh/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/integration-guides/aggregator.mdx",
@@ -13735,7 +14097,7 @@
     {
       "upstream_path": "zh/products/amm-v4/code-demos.mdx",
       "local_path": "docs/i18n/zh/products/amm-v4/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/products/amm-v4/fees.mdx",
@@ -13845,7 +14207,7 @@
     {
       "upstream_path": "zh/products/farm-staking/code-demos.mdx",
       "local_path": "docs/i18n/zh/products/farm-staking/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/products/farm-staking/index.mdx",
@@ -13880,7 +14242,7 @@
     {
       "upstream_path": "zh/products/launchlab/code-demos.mdx",
       "local_path": "docs/i18n/zh/products/launchlab/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/products/launchlab/creator-fees.mdx",
@@ -13890,7 +14252,7 @@
     {
       "upstream_path": "zh/products/launchlab/curve-rules.mdx",
       "local_path": "docs/i18n/zh/products/launchlab/curve-rules.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/products/launchlab/global-config.mdx",
@@ -13985,7 +14347,7 @@
     {
       "upstream_path": "zh/products/routing/code-demos.mdx",
       "local_path": "docs/i18n/zh/products/routing/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/products/routing/fees.mdx",
@@ -14020,7 +14382,7 @@
     {
       "upstream_path": "zh/products/stable/code-demos.mdx",
       "local_path": "docs/i18n/zh/products/stable/code-demos.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/products/stable/fees.mdx",
@@ -14080,7 +14442,7 @@
     {
       "upstream_path": "zh/quick-start/index.mdx",
       "local_path": "docs/i18n/zh/quick-start/index.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/quick-start/swap-from-cli.mdx",
@@ -14223,6 +14585,11 @@
       "status": "moved_or_path_only"
     },
     {
+      "upstream_path": "zh/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "local_path": "docs/i18n/zh/reference/changelog/2026-12-07-launchlab-fee-vault-migration.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
       "upstream_path": "zh/reference/error-codes.mdx",
       "local_path": "docs/i18n/zh/reference/error-codes.mdx",
       "status": "moved_or_path_only"
@@ -14235,6 +14602,26 @@
     {
       "upstream_path": "zh/reference/glossary.mdx",
       "local_path": "docs/i18n/zh/reference/glossary.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh/reference/idl/clmm.mdx",
+      "local_path": "docs/i18n/zh/reference/idl/clmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh/reference/idl/cpmm.mdx",
+      "local_path": "docs/i18n/zh/reference/idl/cpmm.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh/reference/idl/index.mdx",
+      "local_path": "docs/i18n/zh/reference/idl/index.mdx",
+      "status": "moved_or_path_only"
+    },
+    {
+      "upstream_path": "zh/reference/idl/launchlab.mdx",
+      "local_path": "docs/i18n/zh/reference/idl/launchlab.mdx",
       "status": "moved_or_path_only"
     },
     {
@@ -14365,7 +14752,7 @@
     {
       "upstream_path": "zh/solana-fundamentals/rent-and-reclaimable-rent.mdx",
       "local_path": "docs/i18n/zh/solana-fundamentals/rent-and-reclaimable-rent.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/solana-fundamentals/spl-token-and-token-2022.mdx",
@@ -14375,7 +14762,7 @@
     {
       "upstream_path": "zh/solana-fundamentals/toolchain.mdx",
       "local_path": "docs/i18n/zh/solana-fundamentals/toolchain.mdx",
-      "status": "moved_or_path_only"
+      "status": "modified"
     },
     {
       "upstream_path": "zh/solana-fundamentals/transactions-and-fees.mdx",

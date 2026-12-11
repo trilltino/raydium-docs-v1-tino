@@ -15,8 +15,8 @@ description: "Mathematical discrepancies found in the AMM v4, CPMM and CLMM docu
 | **Pull request** | [#49](https://github.com/raydium-io/raydium-docs-v1/pull/49) (draft) |
 | **Draft title** | `docs: AMM mathematics discrepancies for engineering review` |
 | **Changed files** | 4, down from a cumulative 95 |
-| **Review status** | Ready for review, not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. The maths awaits Raydium's smart-contract engineers. Updated 7 December 2026: the CLMM math page's SDK reference moved to `0.2.88-alpha`, uncommitted. On 8 December four sentences were reworded to follow the writing rules, with no change to the math. |
-| **Upstream merge** | The narrowed branch is clean against current upstream `main` (`2d040c47`). GitHub marks the remote head as conflicting; pushing the narrowed commit replaces those files. |
+| **Review status** | Ready for review, not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. The maths awaits Raydium's smart-contract engineers. Updated 7 December 2026: the CLMM math page's SDK reference moved to `0.2.88-alpha`, uncommitted. On 8 December four sentences were reworded to follow the writing rules, with no change to the math. On 11 December two more were split the same way, uncommitted. |
+| **Upstream merge** | The narrowed branch is clean against current upstream `main` (`2d040c47`). GitHub marks the remote head as conflicting. Pushing the narrowed commit replaces those files. |
 | **Recommendation** | Keep #49 as a narrow draft. It shows engineers the proposed math pages in context, while the rest of the findings stay on this page until engineering decides. |
 
 The draft changes only the four pages that are mathematical throughout:
@@ -34,7 +34,7 @@ The rendered pages above show the current upstream wording. This page sets every
 - The changes follow in page order. **Was** quotes the upstream page as it reads today. **Now** quotes the text #49 proposes. **Why** gives the reason.
 - Lines a change leaves alone are left out of both quotes, and links are shown as plain text.
 - Some changes have no catalogue entry. They were made while the pages were rewritten, and the evidence report has no test for them. Each one says so.
-- Findings that belong on fee or instruction pages come last in each product section. #49 doesn't change those pages, so their **Now** text is a proposal on this page only. It follows the wider version of #49 that preceded the narrowed draft. Those pages keep their upstream wording until engineering decides.
+- Findings that belong on fee or instruction pages come last in each product section. #49 doesn't change those pages, so their **Now** text is a proposal on this page only. It is adapted from the wider version of #49 that preceded the narrowed draft. Those pages keep their upstream wording until engineering decides.
 
 ## How the findings were checked
 
@@ -402,7 +402,7 @@ Findings [AMMV4-007](#math-ammv4-007) and [AMMV4-008](#math-ammv4-008).
 > - Swap outputs, minted LP and withdrawn amounts round down.
 > - `swap_fee` rounds up (so the pool does not undercharge).
 > - `amount_in` for `SwapBaseOut` rounds up (so the user does not underpay).
-> - The paired side of a `Deposit` rounds up (so the depositor does not underpay).
+> - The paired side of a `Deposit` rounds up, so the depositor does not underpay.
 > - A swap whose input or output rounds to zero fails with `InvalidInput`. See `reference/error-codes`.
 
 **Why.** The rules now cover deposits and withdrawals. AMM v4 reports a zero swap amount as `InvalidInput`.
@@ -1119,7 +1119,7 @@ step_net_input  = 999
 
 **Now**
 
-> - Active liquidity `L = 1_000_000`. `PoolState.liquidity` is a plain `u128`; only the sqrt prices are Q64.64.
+> - Active liquidity `L = 1_000_000`. `PoolState.liquidity` is a plain `u128`. Only the sqrt prices are Q64.64.
 
 ```
 step_net_input  = floor(1000 * (1_000_000 − 500) / 1_000_000)  = 999
@@ -1392,11 +1392,11 @@ gross_fee = ceil(Δx · swap_fee_numerator / swap_fee_denominator)   // 0.25% by
 
 | SDK function (`0.2.87-alpha`, unchanged in `0.2.88-alpha`) | Discrepancy | Program behaviour | Evidence | Engineering decision |
 |---|---|---|---|---|
-| AMM v4 `liquidity.computeAmountIn` (AMMV4-011) | Rounds both divisions down; quoted below the program in 2,000 of 2,000 random cases, by up to 2 units. | Rounds up. | `sdk_parity.cjs`, `test-sdk-parity.log` | Decide whether the docs warn about it; the fixed-fee part is in PR #45. |
-| CPMM `computeSwapAmount` (CPMM-007) | `0.2.85-alpha` rounded the two input fees separately; `0.2.87-alpha` rounds once, like the program (0 mismatches in 6,000 cases). | Rounds the combined fee once. | `cpmm-quotes-2026-11-22` | Approve the quote guidance and the switch from `CurveCalculator`. |
-| CPMM `CurveCalculator.swap*` called directly (CPMM-008) | Ignores the creator-fee side and `enableCreatorFee`; `computeSwapAmount` in `0.2.87-alpha` applies both. | Applies both. | SDK executed | Decide the code-demo and CLI quote examples. |
+| AMM v4 `liquidity.computeAmountIn` (AMMV4-011) | Rounds both divisions down. It quoted below the program in 2,000 of 2,000 random cases, by up to 2 units. | Rounds up. | `sdk_parity.cjs`, `test-sdk-parity.log` | Decide whether the docs warn about it. The fixed-fee part is in PR #45. |
+| CPMM `computeSwapAmount` (CPMM-007) | `0.2.85-alpha` rounded the two input fees separately. `0.2.87-alpha` rounds once, like the program, with 0 mismatches in 6,000 cases. | Rounds the combined fee once. | `cpmm-quotes-2026-11-22` | Approve the quote guidance and the switch from `CurveCalculator`. |
+| CPMM `CurveCalculator.swap*` called directly (CPMM-008) | Ignores the creator-fee side and `enableCreatorFee`. `computeSwapAmount` in `0.2.87-alpha` applies both. | Applies both. | SDK executed | Decide the code-demo and CLI quote examples. |
 | CPMM swap quotes (CPMM-009) | Apply no Token-2022 transfer fee. | Checks `minimum_amount_out` after the output transfer fee. | `TransferFeeConfig` cases | Decide the quote guidance on fees, code demos and slippage pages. |
-| CLMM `SwapState.splitFee` (CLMM-003) | With no liquidity in range, drops the LP share. | Adds it to protocol fees. | `test-clmm.log` | Decide whether the docs warn; swap amounts are unaffected. |
+| CLMM `SwapState.splitFee` (CLMM-003) | With no liquidity in range, drops the LP share. | Adds it to protocol fees. | `test-clmm.log` | Decide whether the docs warn. Swap amounts are unaffected. |
 | CLMM `SwapState.computeDynamicFeeRate` (CLMM-007) | Throws once `volatility_accumulator × tick_spacing` exceeds 94,906,265. | Returns the capped rate. | `test-clmm.log` | Decide whether the docs warn. |
 
 ## Performance and compute-unit observations
@@ -1419,7 +1419,7 @@ Moved out of PR #48 for the same reason:
 - The AMM v4 "0.22% / 0.21% economic equivalent" comparisons on Pool creation and [Migrate AMM v4 to CPMM](/docs/en/user-flows/migrate-amm-v4-to-cpmm). They depend on AMMV4-002.
 - The LaunchLab fee-component formulas and rounding note on [Buying a LaunchLab token](/docs/en/user-flows/buying-a-launchlab-token) and [Earn referral fees](/docs/en/user-flows/earn-referral-fees-launchlab).
 - The vesting-example rounding note on [LaunchLab vesting](/docs/en/products/launchlab/vesting).
-- Out-of-range reward accrual and withdrawal rounding wording in the liquidity user guides; they depend on CLMM-008 and CPMM-010/011.
+- Out-of-range reward accrual and withdrawal rounding wording in the liquidity user guides. They depend on CLMM-008 and CPMM-010/011.
 
 The UFLOW entries in `REPORT.md` give the evidence.
 

@@ -375,7 +375,7 @@ PDA seed: `[user_wallet.as_ref(), &[nonce_index]]`. Most clients use `nonce_inde
 
 ## `Permission` (retired)
 
-<span className="updiff">The `Permission` account was removed in the [2026-10-22 upgrade](/docs/en/reference/changelog/2026-10-22-clmm-customizable-pool-v2). It used to gate `CreatePermissionedPool`, which is now the permissionless `CreateCustomizablePoolV2`. PDAs created before the upgrade (`["permission", authority]`, 280 bytes) remain on-chain as inert data; skip them when scanning CLMM-owned accounts.</span>
+<span className="updiff">The `Permission` account was removed in the [2026-10-22 upgrade](/docs/en/reference/changelog/2026-10-22-clmm-customizable-pool-v2). It used to gate `CreatePermissionedPool`, which is now the permissionless `CreateCustomizablePoolV2`. PDAs created before the upgrade (`["permission", authority]`, 280 bytes) remain on-chain as inert data. Skip them when scanning CLMM-owned accounts.</span>
 
 ## Deriving the key accounts
 
@@ -486,7 +486,7 @@ export function derivePersonalPosition(nftMint: PublicKey) {
 }
 ```
 
-The exact seed strings should always be double-checked against the on-chain IDL and [`reference/program-addresses`](/docs/en/reference/program-addresses).
+The exact seed strings should always be double-checked against the IDL of the current release ([`reference/idl/clmm`](/docs/en/reference/idl/clmm)) and [`reference/program-addresses`](/docs/en/reference/program-addresses).
 
 ## Lifecycle quick reference
 
@@ -504,8 +504,8 @@ The exact seed strings should always be double-checked against the on-chain IDL 
 | `SettleLimitOrder` | — | — |
 | `CloseLimitOrder` | — | `limitOrderState` (rent → `owner`) |
 | `CreateDynamicFeeConfig` | `dynamicFeeConfig` | — |
-| `CreateCustomizablePool` | <span className="updiff">`poolState`, `observation`, vaults, `tickArrayBitmapExtension` — same as `CreatePool`. Snapshots `dynamicFeeConfig` if `enable_dynamic_fee = true`.</span> | — |
-| `CreateCustomizablePoolV2` | <span className="updiff">`poolState` (at a `seed_index`-derived address), `observation`, vaults, `tickArrayBitmapExtension` — like `CreateCustomizablePool`. Permissionless.</span> | — |
+| `CreateCustomizablePool` | <span className="updiff">`poolState`, `observation`, vaults and `tickArrayBitmapExtension`, as in `CreatePool`. Snapshots `dynamicFeeConfig` if `enable_dynamic_fee = true`.</span> | — |
+| `CreateCustomizablePoolV2` | <span className="updiff">`poolState` (at a `seed_index`-derived address), `observation`, vaults and `tickArrayBitmapExtension`, as in `CreateCustomizablePool`. Permissionless.</span> | — |
 | `UpdateRewardInfos` | — | — |
 | `CloseProtocolPosition` (admin) | — | Vestigial `protocolPositionState` (rent → admin) |
 

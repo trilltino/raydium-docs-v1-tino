@@ -47,6 +47,114 @@
       "destination": "/docs/en/ray/ray-token-white-paper"
     },
     {
+      "source": "/raydium",
+      "destination": "/docs/en"
+    },
+    {
+      "source": "/raydium/trading-on-serum/spl-wallets",
+      "destination": "/docs/en/getting-started/choosing-a-wallet"
+    },
+    {
+      "source": "/raydium/protocol/developers/addresses",
+      "destination": "/docs/en/reference/program-addresses"
+    },
+    {
+      "source": "/raydium/for-developers/program-addresses",
+      "destination": "/docs/en/reference/program-addresses"
+    },
+    {
+      "source": "/raydium/protocol/protocol-fees",
+      "destination": "/docs/en/ray/protocol-fees"
+    },
+    {
+      "source": "/raydium/protocol/the-ray-token/protocol-fees",
+      "destination": "/docs/en/ray/protocol-fees"
+    },
+    {
+      "source": "/raydium/protocol/the-ray-token",
+      "destination": "/docs/en/ray"
+    },
+    {
+      "source": "/raydium/protocol/the-ray-token/stake-ray",
+      "destination": "/docs/en/ray/ray-staking"
+    },
+    {
+      "source": "/raydium/protocol/ray-token/ray-staking",
+      "destination": "/docs/en/ray/ray-staking"
+    },
+    {
+      "source": "/raydium/protocol/the-ray-token/ray-buybacks",
+      "destination": "/docs/en/ray/ray-buybacks"
+    },
+    {
+      "source": "/raydium/protocol/treasury-addresses",
+      "destination": "/docs/en/ray/treasury"
+    },
+    {
+      "source": "/raydium/pool-creation/creating-a-constant-product-pool",
+      "destination": "/docs/en/user-flows/create-cpmm-pool"
+    },
+    {
+      "source": "/raydium/pool-creation/creating-a-clmm-pool-and-farm",
+      "destination": "/docs/en/user-flows/create-clmm-pool"
+    },
+    {
+      "source": "/raydium/traders/trade-api",
+      "destination": "/docs/en/sdk-api/trade-api"
+    },
+    {
+      "source": "/raydium/for-developers/trade-api",
+      "destination": "/docs/en/sdk-api/trade-api"
+    },
+    {
+      "source": "/raydium/for-traders/raydium-perps",
+      "destination": "/docs/en/user-flows/perpetuals"
+    },
+    {
+      "source": "/raydium/for-traders/raydium-perps/trading-basics",
+      "destination": "/docs/en/user-flows/perpetuals-trading-basics"
+    },
+    {
+      "source": "/raydium/getting-started/faq",
+      "destination": "/docs/en/getting-started/faq"
+    },
+    {
+      "source": "/raydium/launchlab/for-creators/creating-a-token",
+      "destination": "/docs/en/user-flows/creating-a-launchlab-token"
+    },
+    {
+      "source": "/raydium/launchlab/for-creators/how-creator-fees-work",
+      "destination": "/docs/en/user-flows/how-creator-fees-work"
+    },
+    {
+      "source": "/raydium/launchlab/for-creators/earn-referral-fees",
+      "destination": "/docs/en/user-flows/earn-referral-fees-launchlab"
+    },
+    {
+      "source": "/raydium/launchlab/launchlab/platforms",
+      "destination": "/docs/en/user-flows/launchlab-platforms"
+    },
+    {
+      "source": "/raydium/burn-and-earn",
+      "destination": "/docs/en/user-flows/burn-and-earn"
+    },
+    {
+      "source": "/raydium/for-traders/swapping",
+      "destination": "/docs/en/user-flows/swap"
+    },
+    {
+      "source": "/raydium/traders/blinks-and-referrals",
+      "destination": "/docs/en/user-flows/referrals-and-blinks"
+    },
+    {
+      "source": "/raydium/protocol/security",
+      "destination": "/docs/en/security"
+    },
+    {
+      "source": "/raydium/media-assets",
+      "destination": "/docs/en/resources/brand-kit"
+    },
+    {
       "source": "/docs/en/resources/tino-changes",
       "destination": "/docs/en/resources/devrel-edits",
       "permanent": false
@@ -1356,9 +1464,19 @@
                   "docs/en/reference/token-2022-support",
                   "docs/en/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/en/reference/idl/index",
+                      "docs/en/reference/idl/launchlab",
+                      "docs/en/reference/idl/cpmm",
+                      "docs/en/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/en/reference/changelog",
+                      "docs/en/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/en/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/en/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/en/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -1887,9 +2005,19 @@
                   "docs/i18n/zh/reference/token-2022-support",
                   "docs/i18n/zh/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/zh/reference/idl/index",
+                      "docs/i18n/zh/reference/idl/launchlab",
+                      "docs/i18n/zh/reference/idl/cpmm",
+                      "docs/i18n/zh/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/zh/reference/changelog",
+                      "docs/i18n/zh/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/zh/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/zh/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/zh/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -2381,9 +2509,19 @@
                   "docs/i18n/zh-Hant/reference/token-2022-support",
                   "docs/i18n/zh-Hant/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/zh-Hant/reference/idl/index",
+                      "docs/i18n/zh-Hant/reference/idl/launchlab",
+                      "docs/i18n/zh-Hant/reference/idl/cpmm",
+                      "docs/i18n/zh-Hant/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/zh-Hant/reference/changelog",
+                      "docs/i18n/zh-Hant/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/zh-Hant/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/zh-Hant/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/zh-Hant/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -2875,9 +3013,19 @@
                   "docs/i18n/ja/reference/token-2022-support",
                   "docs/i18n/ja/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/ja/reference/idl/index",
+                      "docs/i18n/ja/reference/idl/launchlab",
+                      "docs/i18n/ja/reference/idl/cpmm",
+                      "docs/i18n/ja/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/ja/reference/changelog",
+                      "docs/i18n/ja/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/ja/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/ja/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/ja/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -3369,9 +3517,19 @@
                   "docs/i18n/ko/reference/token-2022-support",
                   "docs/i18n/ko/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/ko/reference/idl/index",
+                      "docs/i18n/ko/reference/idl/launchlab",
+                      "docs/i18n/ko/reference/idl/cpmm",
+                      "docs/i18n/ko/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/ko/reference/changelog",
+                      "docs/i18n/ko/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/ko/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/ko/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/ko/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -3863,9 +4021,19 @@
                   "docs/i18n/ru/reference/token-2022-support",
                   "docs/i18n/ru/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/ru/reference/idl/index",
+                      "docs/i18n/ru/reference/idl/launchlab",
+                      "docs/i18n/ru/reference/idl/cpmm",
+                      "docs/i18n/ru/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/ru/reference/changelog",
+                      "docs/i18n/ru/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/ru/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/ru/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/ru/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -4357,9 +4525,19 @@
                   "docs/i18n/es/reference/token-2022-support",
                   "docs/i18n/es/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/es/reference/idl/index",
+                      "docs/i18n/es/reference/idl/launchlab",
+                      "docs/i18n/es/reference/idl/cpmm",
+                      "docs/i18n/es/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/es/reference/changelog",
+                      "docs/i18n/es/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/es/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/es/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/es/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -4851,9 +5029,19 @@
                   "docs/i18n/de/reference/token-2022-support",
                   "docs/i18n/de/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/de/reference/idl/index",
+                      "docs/i18n/de/reference/idl/launchlab",
+                      "docs/i18n/de/reference/idl/cpmm",
+                      "docs/i18n/de/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/de/reference/changelog",
+                      "docs/i18n/de/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/de/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/de/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/de/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -5345,9 +5533,19 @@
                   "docs/i18n/fr/reference/token-2022-support",
                   "docs/i18n/fr/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/fr/reference/idl/index",
+                      "docs/i18n/fr/reference/idl/launchlab",
+                      "docs/i18n/fr/reference/idl/cpmm",
+                      "docs/i18n/fr/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/fr/reference/changelog",
+                      "docs/i18n/fr/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/fr/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/fr/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/fr/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -5839,9 +6037,19 @@
                   "docs/i18n/pt/reference/token-2022-support",
                   "docs/i18n/pt/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/pt/reference/idl/index",
+                      "docs/i18n/pt/reference/idl/launchlab",
+                      "docs/i18n/pt/reference/idl/cpmm",
+                      "docs/i18n/pt/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/pt/reference/changelog",
+                      "docs/i18n/pt/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/pt/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/pt/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/pt/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -6333,9 +6541,19 @@
                   "docs/i18n/tr/reference/token-2022-support",
                   "docs/i18n/tr/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/tr/reference/idl/index",
+                      "docs/i18n/tr/reference/idl/launchlab",
+                      "docs/i18n/tr/reference/idl/cpmm",
+                      "docs/i18n/tr/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/tr/reference/changelog",
+                      "docs/i18n/tr/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/tr/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/tr/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/tr/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -6827,9 +7045,19 @@
                   "docs/i18n/vi/reference/token-2022-support",
                   "docs/i18n/vi/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/vi/reference/idl/index",
+                      "docs/i18n/vi/reference/idl/launchlab",
+                      "docs/i18n/vi/reference/idl/cpmm",
+                      "docs/i18n/vi/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/vi/reference/changelog",
+                      "docs/i18n/vi/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/vi/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/vi/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/vi/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -7321,9 +7549,19 @@
                   "docs/i18n/id/reference/token-2022-support",
                   "docs/i18n/id/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/id/reference/idl/index",
+                      "docs/i18n/id/reference/idl/launchlab",
+                      "docs/i18n/id/reference/idl/cpmm",
+                      "docs/i18n/id/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/id/reference/changelog",
+                      "docs/i18n/id/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/id/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/id/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/id/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",
@@ -7815,9 +8053,19 @@
                   "docs/i18n/ar/reference/token-2022-support",
                   "docs/i18n/ar/reference/glossary",
                   {
+                    "group": "IDL files",
+                    "pages": [
+                      "docs/i18n/ar/reference/idl/index",
+                      "docs/i18n/ar/reference/idl/launchlab",
+                      "docs/i18n/ar/reference/idl/cpmm",
+                      "docs/i18n/ar/reference/idl/clmm"
+                    ]
+                  },
+                  {
                     "group": "Changelog",
                     "pages": [
                       "docs/i18n/ar/reference/changelog",
+                      "docs/i18n/ar/reference/changelog/2026-12-07-launchlab-fee-vault-migration",
                       "docs/i18n/ar/reference/changelog/2026-10-30-cpmm-initialize-v2",
                       "docs/i18n/ar/reference/changelog/2026-10-22-clmm-customizable-pool-v2",
                       "docs/i18n/ar/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports",

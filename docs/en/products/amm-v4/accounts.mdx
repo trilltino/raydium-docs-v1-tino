@@ -30,7 +30,7 @@ description: "The full account inventory of AMM v4: the program-wide AmmConfig a
 | <span className="updiff">Legacy</span> | <span className="updiff">`market_coin_vault`, `market_pc_vault`</span> | <span className="updiff">SPL Token</span> | <span className="updiff">Market-level vaults. Ignored.</span> |
 | <span className="updiff">Legacy</span> | <span className="updiff">`market_vault_signer`</span> | <span className="updiff">OpenBook</span> | <span className="updiff">Market-level PDA. Ignored.</span> |
 
-<span className="updiff">The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs in [`raydium-idl`](https://github.com/raydium-io/raydium-idl) cover CLMM, CPMM and LaunchLab.</span>
+<span className="updiff">The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs, archived in [`reference/idl`](/docs/en/reference/idl/index), cover CLMM, CPMM and LaunchLab.</span>
 
 ## `AmmInfo`
 
@@ -151,7 +151,7 @@ pub struct AmmConfig {
   **Removed.** The OpenBook / Serum dependency has been deleted from the program (2026-07 upgrade). The accounts described in this section are no longer validated or used. They remain as reference fields on `AmmInfo` and as positional placeholders on the legacy v1 instruction layouts. Use the **V2 swap entrypoints** ([`SwapBaseInV2` / `SwapBaseOutV2`](/docs/en/products/amm-v4/instructions)) which skip these accounts entirely.
 </Note>
 
-<span className="updiff">When you call a legacy **v1** `SwapBaseIn` / `SwapBaseOut`, `Deposit`, or `Withdraw` instruction, the account **count** must still match the old layout, with the market accounts in their historical positions; the program ignores their contents. New code should use the V2 swap variants, which omit them.</span>
+<span className="updiff">When you call a legacy **v1** `SwapBaseIn` / `SwapBaseOut`, `Deposit`, or `Withdraw` instruction, the account **count** must still match the old layout, with the market accounts in their historical positions. The program ignores their contents. New code should use the V2 swap variants, which omit them.</span>
 
 <span className="updiff">Pass the keys recorded for the pool, which `raydium.liquidity.getAmmPoolKeys(poolId)` returns. The program reads these slots into unused `_`-prefixed variables, so there is nothing to decode.</span>
 

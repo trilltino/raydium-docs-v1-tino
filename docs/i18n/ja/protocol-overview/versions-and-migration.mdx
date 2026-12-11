@@ -59,7 +59,7 @@ CPMM（定積マーケットメーカー、内部名`raydium-cp-swap`）は2024�
 - <span className="updiff">**設定可能なトレードフィーティア。** CPMM は LP、プロトコル、ファンドの配分を `AmmConfig` から読み取ります。標準の 0.25% 設定では 84% / 12% / 4% のトレードフィー配分を使います。有効化され、非ゼロの料率が設定されていれば、別途オプションのクリエイターフィーがかかることがあります。一方 AMM v4 は、計算したプールの増加分からプロトコル PnL を決済します。約 88% / 12% という配分は、デフォルト設定での経済的な等価値です。</span>
 - **より低いプール作成コスト。** OpenBookマーケットは不要です。作成は1トランザクション、約0.15 SOLのレント対v4の約0.6 SOL。
 - **Token-2022。** 転送手数料ミント、転送フックミント（注意事項あり）、機密転送 — すべてCPMMでサポートされ、v4ではサポートされていません。
-- **よりクリーンなインテグレーターサーフェス。** CPMMはAnchor-CPI対応の公開クレート（`raydium-cp-swap`）、よりシンプルなアカウントリスト、安定したIDLを持っています。AMM v4はIDLを提供していますが、メンテナンスされたRust CPIクレートを持っていません。
+- **よりクリーンなインテグレーターサーフェス。** CPMMはAnchor-CPI対応の公開クレート（`raydium-cp-swap`）、よりシンプルなアカウントリスト、安定したIDLを持っています。AMM v4はAnchorプログラムではありません：IDLを公開せず、そのレイアウトはSDKに手書きで実装されており、メンテナンスされたRust CPIクレートを持ったことがありません。
 - **スワップあたりのアカウントリストが小さい。** v4の約17アカウント対約10アカウント（OpenBookマーケットアカウントを持ち運びますが、それらにヒットしない場合でも）。
 
 ### 移行が価値がある場合
@@ -94,7 +94,7 @@ CLMMアップグレード全体で変更されたもの：
 - **Anchor 1.0リビルド（2026-09-30）**：Anchor `0.32.1`から`1.0.2`に移動し、管理者`CollectExcessLamports`を追加します。ユーザー向けの命令またはアカウントレイアウトは変更されていません。[チェンジログエントリ](/docs/i18n/ja/reference/changelog/2026-09-30-clmm-anchor-1-and-excess-lamports)を参照してください。
 - **`CreateCustomizablePoolV2`（2026-10-22）**：`CreatePermissionedPool`は名前が変更され、パーミッションレスになります。`Permission`アカウントと`CreatePermissionPda` / `ClosePermissionPda`は削除されます。古い命令を呼び出すプール作成者は新しいIDLに対して再構築する必要があります。アカウントレイアウトは変更されていません。[チェンジログエントリ](/docs/i18n/ja/reference/changelog/2026-10-22-clmm-customizable-pool-v2)を参照してください。
 
-IDLは専用の[`raydium-idl`](https://github.com/raydium-io/raydium-idl/blob/master/raydium_clmm/raydium_clmm.json)リポジトリに存在します（[`sdk-api/anchor-idl`](/docs/i18n/ja/sdk-api/anchor-idl)を参照）。古いSDKを現在のプログラムに対して実行している場合、最悪のケースは新しい命令が欠落していることです。
+リリースされた各 IDL は [`reference/idl/clmm`](/docs/i18n/ja/reference/idl/clmm) にアーカイブされています（[`sdk-api/anchor-idl`](/docs/i18n/ja/sdk-api/anchor-idl) も参照）。古いSDKを現在のプログラムに対して実行している場合、最悪のケースは新しい命令が欠落していることです。
 
 ## Farm v3 → v5 → v6
 

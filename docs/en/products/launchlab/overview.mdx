@@ -35,7 +35,7 @@ creator  ──▶ │ InitializeV2 or        │  ▸ mints full supply and fix
              └────────────────────────┘
 ```
 
-<span className="updiff">Reaching the threshold and migrating are separate events. `MigrateToCpswap` requires the `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig`. Existing legacy state can use `MigrateToAmm` with its own configured wallet; newly initialized launches are CPMM-only.</span>
+<span className="updiff">Reaching the threshold and migrating are separate events. `MigrateToCpswap` requires the `migrate_to_cpswap_wallet` recorded on the selected `GlobalConfig`. Existing legacy state can use `MigrateToAmm` with its own configured wallet. Newly initialized launches are CPMM-only.</span>
 
 ## <span className="updiff">Core accounts</span>
 
@@ -56,7 +56,7 @@ creator  ──▶ │ InitializeV2 or        │  ▸ mints full supply and fix
 
 ## <span className="updiff">Funding and migration</span>
 
-<span className="updiff">A launch becomes ready to migrate when its configured funding condition is met. The last qualifying trade changes the state to `Migrate`; the CPMM pool is created at migration.</span>
+<span className="updiff">A launch becomes ready to migrate when its configured funding condition is met. The last qualifying trade changes the state to `Migrate`. The CPMM pool is created at migration.</span>
 
 <span className="updiff">The authorized migration transaction then:</span>
 
@@ -87,7 +87,7 @@ creator  ──▶ │ InitializeV2 or        │  ▸ mints full supply and fix
 - <span className="updiff">**Platform lock:** for migrations under the updated program, `platformScale + creatorScale` is locked through LP-Lock. One Fee Key goes to `platformLockNftWallet` when this share is nonzero.</span>
 - <span className="updiff">**Burn:** `burnScale` is burned permanently and has no Fee Key holder.</span>
 
-<span className="updiff">Before the 2026-08-17 upgrade, `creatorScale` could produce a separate creator Fee Key. The upgrade applies to later migrations; completed locks keep their original Fee Keys.</span>
+<span className="updiff">Before the 2026-08-17 upgrade, `creatorScale` could produce a separate creator Fee Key. The upgrade applies to later migrations. Completed locks keep their original Fee Keys.</span>
 
 <Info>
   **2026-09 program upgrade.** LaunchLab was rebuilt on Anchor 1.0.2 / Solana 3.1.10 and gained one admin instruction, [`CollectExcessLamports`](/docs/en/products/launchlab/instructions#collectexcesslamports), for reclaiming rent freed by [SIMD-0437](/docs/en/solana-fundamentals/rent-and-reclaimable-rent). Three transition mechanisms were cleared out at the same time: the deprecated `Initialize` now always fails, `MigrateToAmm` lost its arguments and every OpenBook account, and the clock-based `get_upgrade_timestamp` gate is gone. Trading, fees and vesting are unchanged. See the [2026-09-09 changelog entry](/docs/en/reference/changelog/2026-09-09-launchlab-anchor-1-and-excess-lamports).
@@ -98,7 +98,7 @@ creator  ──▶ │ InitializeV2 or        │  ▸ mints full supply and fix
 - <span className="updiff">**Base supply is fixed from creation.** Initialization mints the full supply and revokes `MintTokens` in the same instruction.</span>
 - <span className="updiff">**New launches are CPMM-only.** Existing legacy state can retain its legacy migration path.</span>
 - <span className="updiff">**Migration is authorized and one-way.** Only the configured migration wallet can run it, and a migrated launch stays in its CPMM pool.</span>
-- <span className="updiff">**Vesting starts when fundraising completes.** Read `vesting_schedule.start_time` from the pool; migration leaves it unchanged.</span>
+- <span className="updiff">**Vesting starts when fundraising completes.** Read `vesting_schedule.start_time` from the pool. Migration leaves it unchanged.</span>
 - <span className="updiff">**Fee rights are separate.** Creator vaults, CPMM creator fees, referrals, and Fee Key LP fees have different beneficiaries and claim paths.</span>
 
 ## When to use LaunchLab
@@ -134,5 +134,5 @@ Do **not** use LaunchLab for:
 
 Sources:
 
-- <span className="updiff">[Raydium SDK v2 LaunchLab module](https://github.com/raydium-io/raydium-sdk-V2) and the published LaunchLab IDL.</span>
-- <span className="updiff">LaunchLab program implementation source is not publicly available. The IDL and SDK define the public interface used here.</span>
+- [Raydium SDK v2 `LaunchLab` module](https://github.com/raydium-io/raydium-sdk-V2) (layouts and builders under `src/raydium/launchpad/`).
+- LaunchLab program source is not currently published as a standalone repo. The archived IDL in [`reference/idl/launchlab`](/docs/en/reference/idl/launchlab) is the canonical interface.

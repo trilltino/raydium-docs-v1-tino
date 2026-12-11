@@ -32,7 +32,7 @@ Just like CPMM, the protocol and fund portions sit in the vaults but are **exclu
 
 <span className="updiff">Every step of a swap charges its fee in the same token, so each swap's fees accrue on *one* side. Which side depends on the pool's `fee_on`:</span>
 
-- <span className="updiff">**`FromInput` pools** charge the input token. If a user swaps token0 for token1, `fee_growth_global_0_x64` rises and `fee_growth_global_1_x64` does not; the next swap may go the other way. Over time, a balanced pool accrues on both sides.</span>
+- <span className="updiff">**`FromInput` pools** charge the input token. If a user swaps token0 for token1, `fee_growth_global_0_x64` rises and `fee_growth_global_1_x64` does not. The next swap may go the other way. Over time, a balanced pool accrues on both sides.</span>
 - <span className="updiff">**`Token0Only` / `Token1Only` pools** always charge the configured token, taking it from the input in one direction and from the output in the other.</span>
 
 <span className="updiff">Read each pool's `fee_on` to find its fee token.</span>
@@ -208,7 +208,7 @@ for each stream i:
 
 ### Funding and ending streams
 
-<span className="updiff">A stream is created via `InitializeReward`, which deposits the total budget (`emissions_per_second × (end_time − open_time)`) into the stream's reward vault up-front. The program rejects `InitializeReward` if the funder's balance is short. For the stream's own `authority`, `SetRewardParams` can extend `end_time` or raise the emission rate within the program's minimum and maximum reward periods; shrinking either is blocked, to protect emissions already promised to LPs. The program admin and operation-account owners go through a separate, less restricted update path.</span>
+<span className="updiff">A stream is created via `InitializeReward`, which deposits the total budget (`emissions_per_second × (end_time − open_time)`) into the stream's reward vault up-front. The program rejects `InitializeReward` if the funder's balance is short. For the stream's own `authority`, `SetRewardParams` can extend `end_time` or raise the emission rate within the program's minimum and maximum reward periods. The program blocks shrinking either, which protects emissions already promised to LPs. The program admin and operation-account owners go through a separate, less restricted update path.</span>
 
 <span className="updiff">When `now > end_time`, the stream moves to `Ended`, but the program still reads its `reward_growth_global_x64`. LPs can still call `DecreaseLiquidity` to collect what they earned, long after emissions stop.</span>
 

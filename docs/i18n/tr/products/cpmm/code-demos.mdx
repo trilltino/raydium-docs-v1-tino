@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  <span className="updiff">**Her iki yaratıcı talimatı da 2026-09-19 program yükseltmesinde hesap listelerini değiştirdi.** Her biri artık `["creator_fee_share", creator, ammConfig]` adresindeki `creator_fee_share` PDA'sını alır; izinsiz sürüm ayrıca `amm_config` da alır. Her iki hesap araya eklenmek yerine **`system_program` sonrasına eklenir**, bu nedenle mevcut hesaplar konumlarını korur. `0.2.88-alpha` oluşturucuları her iki hesabı da ekler. `0.2.64-alpha` daha kısa listeyi üretir ve program bu işlemi eksik hesaplar nedeniyle reddeder. İstemcileri IDL'den üretiyorsanız IDL'yi yenileyin.</span>
+  <span className="updiff">**Her iki yaratıcı talimatı da 2026-09-19 program yükseltmesinde hesap listelerini değiştirdi.** Her biri artık `["creator_fee_share", creator, ammConfig]` adresindeki `creator_fee_share` PDA'sını alır; izinsiz sürüm ayrıca `amm_config` da alır. Her iki hesap araya eklenmek yerine **`system_program` sonrasına eklenir**, bu nedenle mevcut hesaplar konumlarını korur. `0.2.88-alpha` oluşturucuları her iki hesabı da ekler. `0.2.64-alpha` daha kısa listeyi üretir ve program bu işlemi eksik hesaplar nedeniyle reddeder. İstemcileri IDL'den üretiyorsanız IDL'yi ([`reference/idl/cpmm`](/docs/i18n/tr/reference/idl/cpmm)) yenileyin.</span>
 
   PDA'yı hiç oluşturulmamış olsa bile geçmek zorunludur — türetin ve geçin; program hesap boş olduğunda `AmmConfig.creator_fee_share_rate`'e geri döner.
 </Warning>

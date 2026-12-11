@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  <span className="updiff">**两个创建者指令都在 2026-09-19 程序升级中更改了账户列表。** 现在每个指令都接收位于 `["creator_fee_share", creator, ammConfig]` 的 `creator_fee_share` PDA，无权限版本还额外接收 `amm_config`——两者都**追加在 `system_program` 之后**而不是插入，因此原有账户的位置保持不变。`0.2.88-alpha` 的构建器会追加这两个账户。`0.2.64-alpha` 生成的是较短的列表，程序会因缺少账户而拒绝该交易。如果你从 IDL 生成客户端，请刷新 IDL。</span>
+  <span className="updiff">**两个创建者指令都在 2026-09-19 程序升级中更改了账户列表。** 现在每个指令都接收位于 `["creator_fee_share", creator, ammConfig]` 的 `creator_fee_share` PDA，无权限版本还额外接收 `amm_config`——两者都**追加在 `system_program` 之后**而不是插入，因此原有账户的位置保持不变。`0.2.88-alpha` 的构建器会追加这两个账户。`0.2.64-alpha` 生成的是较短的列表，程序会因缺少账户而拒绝该交易。如果你从 IDL 生成客户端，请刷新 IDL ([`reference/idl/cpmm`](/docs/i18n/zh/reference/idl/cpmm))。</span>
 
   即使 PDA 从未被创建过，传递它也是强制的 — 派生它并传递；当账户为空时，程序会回退到 `AmmConfig.creator_fee_share_rate`。
 </Warning>

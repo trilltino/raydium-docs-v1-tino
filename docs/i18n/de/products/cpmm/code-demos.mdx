@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  <span className="updiff">**Beide Creator-Anweisungen haben ihre Kontolisten im Programm-Upgrade vom 2026-09-19 geändert.** Jede nimmt jetzt eine `creator_fee_share`-PDA unter `["creator_fee_share", creator, ammConfig]` entgegen, die permissionless-Variante zusätzlich `amm_config`. Beide werden **nach `system_program` angehängt** statt eingefügt, sodass bestehende Konten ihre Positionen behalten. Die Builder von `0.2.88-alpha` hängen beide Konten an. `0.2.64-alpha` erzeugt die kürzere Liste, und das Programm lehnt diese Transaktion wegen fehlender Konten ab. Aktualisieren Sie die IDL, wenn Sie Clients daraus generieren.</span>
+  <span className="updiff">**Beide Creator-Anweisungen haben ihre Kontolisten im Programm-Upgrade vom 2026-09-19 geändert.** Jede nimmt jetzt eine `creator_fee_share`-PDA unter `["creator_fee_share", creator, ammConfig]` entgegen, die permissionless-Variante zusätzlich `amm_config`. Beide werden **nach `system_program` angehängt** statt eingefügt, sodass bestehende Konten ihre Positionen behalten. Die Builder von `0.2.88-alpha` hängen beide Konten an. `0.2.64-alpha` erzeugt die kürzere Liste, und das Programm lehnt diese Transaktion wegen fehlender Konten ab. Aktualisieren Sie die IDL ([`reference/idl/cpmm`](/docs/i18n/de/reference/idl/cpmm)), wenn Sie Clients daraus generieren.</span>
 
   Das Übergeben der PDA ist obligatorisch, auch wenn sie noch nie erstellt wurde — leiten Sie sie ab und übergeben Sie sie; das Programm fällt auf `AmmConfig.creator_fee_share_rate` zurück, wenn das Konto leer ist.
 </Warning>

@@ -379,7 +379,7 @@ Burn the position NFT and close `PersonalPositionState`.
 
 **Remaining accounts**
 
-- <span className="updiff">Unfrozen NFT: none required; an extra pool account is ignored.</span>
+- <span className="updiff">Unfrozen NFT: none required. The program ignores an extra pool account.</span>
 - Frozen NFT: append `personal_position.pool_id` as the first remaining account. The program loads it as `PoolState` and uses its PDA seeds to sign the thaw.
 
 **Preconditions**
@@ -449,7 +449,7 @@ is_base_input: bool
 2. **Limit-order matching** — when the price walk crosses a tick that holds open limit orders, the program first fills available limit-order liquidity at that tick (FIFO by `order_phase`), then proceeds along the LP liquidity curve. Filled amounts update `tick.unfilled_ratio_x64` and `tick.part_filled_orders_remaining` for later settlement; orders themselves remain unspent until their owner calls `SettleLimitOrder`.
 3. **Single-sided fee routing** — when `pool.fee_on = Token0Only` or `Token1Only`, the swap step still computes the same input-output trade; the fee is then routed to the configured side. For directions where the configured fee side is the output, the fee is deducted from the swap output (the user receives `out − fee`); for directions where it is the input, behavior matches `FromInput`. See `is_fee_on_input(zero_for_one)` and `is_fee_on_token0(zero_for_one)` on `PoolState`.
 
-<span className="updiff">`Swap` (V1) implements the same dynamic fee, single-sided fee routing and limit-order matching as `SwapV2`, for pools whose vaults are both classic SPL Token. Swap Token-2022 pools with `SwapV2`; the aggregator and SDK use V2 for every CLMM leg.</span>
+<span className="updiff">`Swap` (V1) implements the same dynamic fee, single-sided fee routing and limit-order matching as `SwapV2`, for pools whose vaults are both classic SPL Token. Swap Token-2022 pools with `SwapV2`. The aggregator and SDK use V2 for every CLMM leg.</span>
 
 ## `OpenLimitOrder`
 
@@ -610,7 +610,7 @@ Close a fully-consumed order account. Rent is always returned to `limit_order.ow
 
 **Preconditions**
 
-- <span className="updiff">The order has zero unfilled remainder (either `amount == total_amount` was filled and settled, or the owner decreased it to zero).</span>
+- <span className="updiff">The order has zero unfilled remainder. Either `amount == total_amount` was filled and settled, or the owner decreased it to zero.</span>
 
 **Effect**
 
@@ -643,13 +643,13 @@ max_volatility_accumulator:  u32   // ceiling; × tick_spacing must fit in a u32
 
 ## `UpdateDynamicFeeConfig` (admin)
 
-<span className="updiff">Modify an existing `DynamicFeeConfig`. Newly created pools pick up the new values; existing pools keep their snapshot.</span>
+<span className="updiff">Modify an existing `DynamicFeeConfig`. Newly created pools pick up the new values. Existing pools keep their snapshot.</span>
 
 **Arguments** — same five calibration fields as `CreateDynamicFeeConfig` (`filter_period`, `decay_period`, `reduction_factor`, `dynamic_fee_control`, `max_volatility_accumulator`); `index` is fixed at creation and not re-passed here.
 
 ## `CollectProtocolFee` / `CollectFundFee`
 
-<span className="updiff">Sweep accrued protocol/fund fees from the pool's vaults to a recipient. Each side moves `min(amount_requested, accrued)` and lowers the `PoolState.protocol_fees_*` / `fund_fees_*` counter by that amount; pass `u64::MAX` to take everything. The account list differs from CPMM's:</span>
+<span className="updiff">Sweep accrued protocol/fund fees from the pool's vaults to a recipient. Each side moves `min(amount_requested, accrued)` and lowers the `PoolState.protocol_fees_*` / `fund_fees_*` counter by that amount. Pass `u64::MAX` to take everything. The account list differs from CPMM's:</span>
 
 **Arguments** — `amount_0_requested: u64`, `amount_1_requested: u64`.
 
@@ -743,7 +743,7 @@ The wire encoding is the three fields back to back, so a hand-built instruction 
 | 2 | `funder_token_account` | W |   |
 | 3 | `amm_config` |   |   |
 | 4 | `pool_state` | W |   |
-| 5 | `operation_state` |   |   | <span className="updiff">CLMM operation-state PDA; its owners may initialize rewards.</span> |
+| 5 | `operation_state` |   |   | <span className="updiff">CLMM operation-state PDA. Its owners may initialize rewards.</span> |
 | 6 | `reward_token_mint` |   |   |
 | 7 | `reward_token_vault` | W |   | `init` here. |
 | 8 | `reward_token_program` |   |   |

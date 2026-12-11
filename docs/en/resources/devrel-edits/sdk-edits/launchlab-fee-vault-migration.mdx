@@ -7,9 +7,9 @@ description: "Corrections to the 2026-12-07 LaunchLab fee-vault migration entry 
 |---|---|
 | **Pull request** | Not opened |
 | **Draft title** | `docs(launchlab): correct the fee-vault migration notes and raise the SDK pin` |
-| **Scope** | The [2026-12-07 LaunchLab fee-vault migration](https://docs.raydium.io/reference/changelog/2026-12-07-launchlab-fee-vault-migration) changelog entry, the pages that repeat its claims, and the SDK version it requires |
-| **Changed files** | 18 proposed upstream. The SDK pin rows are applied in this checkout; the wording rows are proposals, because the entry and its sibling passages are not in this checkout yet. |
-| **Review status** | Recorded 7 December 2026. The SDK pin rows are committed in this checkout; the wording rows are proposed. The upstream pull request is not opened, awaiting approval. The draft is also on [PR drafts](/docs/en/resources/devrel-edits/pr-drafts). |
+| **Scope** | The [2026-12-07 LaunchLab fee-vault migration](/docs/en/reference/changelog/2026-12-07-launchlab-fee-vault-migration) changelog entry, the pages that repeat its claims, and the SDK version it requires |
+| **Changed files** | 18 proposed upstream. The SDK pin rows are applied in this checkout. The wording rows are proposals. Since 9 December the entry and its sibling passages are in this checkout, with upstream's wording. |
+| **Review status** | Recorded 7 December 2026. The SDK pin rows are committed in this checkout. The wording rows are proposed. The upstream pull request is not opened, awaiting approval. The draft is also on [PR drafts](/docs/en/resources/devrel-edits/pr-drafts). |
 | **Engineering-review dependency** | What a claim does between the 2026-12-21 upgrade and the admin's move of a legacy vault. Not yet raised with Raydium. |
 | **Deadline** | 2026-12-21 13:00 UTC, when the program starts rejecting legacy fee-vault addresses |
 
@@ -19,7 +19,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 
 ## Pages changed
 
-- **The entry and its summary:** [2026-12-07 changelog entry](https://docs.raydium.io/reference/changelog/2026-12-07-launchlab-fee-vault-migration), [Changelog](/docs/en/reference/changelog)
+- **The entry and its summary:** [2026-12-07 changelog entry](/docs/en/reference/changelog/2026-12-07-launchlab-fee-vault-migration), [Changelog](/docs/en/reference/changelog)
 - **LaunchLab pages that repeat it:** [LaunchLab code demos](/docs/en/products/launchlab/code-demos), [LaunchLab instructions](/docs/en/products/launchlab/instructions), [LaunchLab creator fees](/docs/en/products/launchlab/creator-fees), [Versions and migration](/docs/en/protocol-overview/versions-and-migration)
 - **Pages that carry out its instructions:** [Rust CPI](/docs/en/sdk-api/rust-cpi), [Launch a token (LaunchLab)](/docs/en/user-flows/launch-token-launchlab)
 - **SDK pin:** [LaunchLab curve rules](/docs/en/products/launchlab/curve-rules), [LP fee distribution](/docs/en/products/launchlab/tips-and-gotchas/lp-fee-distribution), [TypeScript SDK](/docs/en/sdk-api/typescript-sdk), [Toolchain](/docs/en/solana-fundamentals/toolchain), [Quick start](/docs/en/quick-start), [Documentation home](/docs/en), [Farm / Staking code demos](/docs/en/products/farm-staking/code-demos), [Routing code demos](/docs/en/products/routing/code-demos), [Stable AMM code demos](/docs/en/products/stable/code-demos), [Rent and reclaimable rent](/docs/en/solana-fundamentals/rent-and-reclaimable-rent)
@@ -42,7 +42,7 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 
 ### Rollout, step 2
 
-- **Was:** "What you do: Nothing, if you upgraded in step 1."
+- **Was:** The step 2 row's **What you do** cell: "Nothing, if you upgraded in step 1."
 - **Now:** "Nothing for trades, if you upgraded in step 1. A claim that finds a funded legacy vault fails until the admin has moved it, so claim before this step."
 - **Why:** See [Claim helpers after step 2](#claim-helpers-after-step-2).
 - **Status:** Pending the engineering answer.
@@ -162,14 +162,14 @@ The live site and upstream `main` carry identical wording for every **Was** quot
 - **Was:** The SDK reference, toolchain table, quick start, homepage and the LaunchLab, Farm, routing, Stable AMM and rent demos pin `@raydium-io/raydium-sdk-v2@0.2.64-alpha`.
 - **Now:** They pin `0.2.88-alpha`. The SDK reference, the toolchain table and the LaunchLab banner add that it is the minimum version for LaunchLab from 2026-12-21. Each banner gives the 2026-12-07 type-check date separately from its earlier behaviour-verification date. The demo repository installs `0.2.87-alpha`, so the SDK reference tells you to raise it before you run the demo's LaunchLab scripts.
 - **Why:** The entry sets `0.2.88-alpha` as the LaunchLab floor, and the project rule keeps every code demo on one pin. `0.2.88-alpha` changes only the LaunchLab module.
-- **Status:** Applied in this checkout. The version string is updated in English and all 13 locales. The new minimum-version sentences are in English only and still need translating. On the Toolchain page only the SDK row and the SDK line of the starter `package.json` belong to this record.
+- **Status:** Applied in this checkout. The version string is updated in English and all 13 locales. The new minimum-version sentences are in English only and still need translating. On the Toolchain page only the SDK row and the SDK line of the starter `package.json` belong to this record. On 11 December two applied lines were corrected in this checkout. The TypeScript SDK banner now says the pin moved from `0.2.64-alpha`, the version that page pinned before, not `0.2.87-alpha`. The Toolchain rows for `@solana/web3.js` and `@anchor-lang/core` now give the date their versions resolved, 2026-12-07, in place of "currently".
 
 ## Effect on open pull requests
 
 Applied on 7 December 2026 in each pull request's local worktree, uncommitted:
 
 - **#41, #45, #46 and #47:** the SDK lines each one owns now name `0.2.88-alpha`, so this record and those pull requests don't edit the same lines. Lines that record a past check keep `0.2.87-alpha`: the 2026-10-30 changelog entry and the 26 November check dates.
-- **#48:** no content change from this record. It changes LaunchLab instructions, Rust CPI and the launch guide on different lines. Its four conflicts with upstream's LaunchLab release have recorded resolutions that keep the fee-vault sections; see [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates#merging-current-upstream).
+- **#48:** no content change from this record. It changes LaunchLab instructions, Rust CPI and the launch guide on different lines. Its five conflicts with upstream's LaunchLab release have recorded resolutions that keep the fee-vault sections. See [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates#merging-current-upstream).
 - **#49:** the CLMM math page's SDK reference moved to `0.2.88-alpha`.
 - Each still needs its own approval before it is committed and pushed.
 
@@ -179,10 +179,11 @@ Applied on 7 December 2026 in each pull request's local worktree, uncommitted:
 - **Verified:** The trade remaining-account order in the SDK's instruction builder matches the entry's "What did not change" list.
 - **Verified:** The complete TypeScript examples on LaunchLab code demos and Farm / Staking code demos type-check against the published `0.2.88-alpha` package. Two complete examples on other pinned pages fail for reasons that predate this record, so it leaves them out. The routing demo omits `blockTimestamp`, which `getAllRouteComputeAmountOut` already required in `0.2.64-alpha`. The pool lookup on Stable AMM code demos reads `version` from the API's pool union, which CLMM pools don't have. The other pinned pages carry snippets that leave out keys or values by design. The SDK, `@solana/web3.js` and `@solana/spl-token` installed and ran together.
 - **Verified on-chain, 2026-12-07:** The program was redeployed at 12:54:51 UTC. The deployed binary contains both new seed prefixes and `MigrateFeeVault`. The on-chain IDL account still held the previous IDL at 16:26 UTC. Both archived IDL links return the files.
+- **Rechecked on 11 December 2026:** The program has not been redeployed since 7 December. The on-chain IDL account still holds the 28-instruction IDL with 4 events, no `migrate_fee_vault` and `pda` hints on both claim vaults. The live entry still carries every **Was** quoted from it on this page.
 - **Unverified:** Claim behaviour after step 2, which is not live yet. The failure is inferred from the SDK code and the entry's step-2 rule.
 - **Source unavailable:** LaunchLab's program source is closed. The pool-level platform-fee and vesting claims are judged from their IDL account lists.
 - **Not run:** No mainnet transaction was sent. The Rust CPI example was not compiled.
-- **Checks:** `mint validate` passes. `mint broken-links` flags nearly every link on every page, so it is failing as a tool; the links on this page were checked against the files instead.
+- **Checks:** `mint validate` passes. `mint broken-links` flags nearly every link on every page, so it is failing as a tool. The links on this page were checked against the files instead.
 
 ## Draft PR description
 

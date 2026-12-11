@@ -80,7 +80,7 @@ spl-token display <ACCOUNT_OR_MINT>                     # inspect
 
 ### Anchor CLI
 
-Needed for fetching Raydium IDLs, building clients, and verifying programs.
+Needed for building clients from Raydium IDLs, inspecting on-chain IDLs, and verifying programs. The released IDL files themselves are in the [IDL archive](/docs/en/reference/idl/index).
 
 Install:
 
@@ -98,7 +98,7 @@ anchor --version   # → anchor-cli 1.0.2
 Common ops:
 
 ```bash
-anchor idl fetch <PROGRAM_ID> -o program.idl.json       # fetch the on-chain IDL
+anchor idl fetch <PROGRAM_ID> -o program.idl.json       # fetch the on-chain IDL (may lag; see reference/idl)
 anchor idl init -f idl.json <PROGRAM_ID>                # upload an IDL
 anchor build                                             # build a program from source
 ```
@@ -119,13 +119,13 @@ npm install \
   decimal.js
 ```
 
-<span className="updiff">These versions work together. On 2026-12-07 the SDK, `@solana/web3.js` and `@solana/spl-token` rows were installed, type-checked and run together. The `@anchor-lang/core` row was last checked in September 2026:</span>
+<span className="updiff">These versions work together. On 2026-12-07 the SDK, `@solana/web3.js` and `@solana/spl-token` rows were installed, type-checked and run together. The `@anchor-lang/core` row was last checked in September 2026, against `1.2.0`:</span>
 
 | Package | Version | Note |
 |---------|---------|------|
-| `@solana/web3.js` | <span className="updiff">`^1.95` (currently resolves to `1.99.0`)</span> | The 1.x API. `2.x` / `3.x` are a different, incompatible API surface; the Raydium SDK targets 1.x. |
+| `@solana/web3.js` | <span className="updiff">`^1.95` (resolved to `1.99.0` on 2026-12-07)</span> | The 1.x API. `2.x` / `3.x` are a different, incompatible API surface; the Raydium SDK targets 1.x. |
 | `@solana/spl-token` | `^0.4.15` | 0.4.15 is what exposes `createUnwrapLamportsInstruction` — see [reclaimable rent](/docs/en/solana-fundamentals/rent-and-reclaimable-rent). |
-| `@anchor-lang/core` | <span className="updiff">`^1.0` (currently resolves to `1.2.2`)</span> | The Anchor 1.x TypeScript client. Raydium's own repos pin exactly `1.0.2`; for client-side use any 1.x works, but pin `1.0.2` if you want to match their test suites. |
+| `@anchor-lang/core` | <span className="updiff">`^1.0` (resolved to `1.2.2` on 2026-12-07)</span> | The Anchor 1.x TypeScript client. Raydium's own repos pin exactly `1.0.2`; for client-side use any 1.x works, but pin `1.0.2` if you want to match their test suites. |
 | `@raydium-io/raydium-sdk-v2` | <span className="updiff">`0.2.88-alpha`</span> | <span className="updiff">The pin every code demo in these docs uses, and the minimum version for LaunchLab from 2026-12-21.</span> |
 
 <Note>
@@ -223,7 +223,7 @@ async def main():
     provider = Provider(conn, wallet)
 
     # Load IDL and program
-    with open("cpmm.idl.json") as f:
+    with open("raydium_cp_swap.json") as f:  # from reference/idl/cpmm
         idl = json.load(f)
     program = Program(idl, CPMM_PROGRAM_ID, provider)
 

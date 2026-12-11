@@ -97,7 +97,7 @@ open_time:     u64   // Unix timestamp; swaps rejected before this
 - `pool_state.lp_supply = sqrt(init_amount_0 * init_amount_1)` — the **full** square root. The creator is minted `lp_supply − 100`; the 100 locked base units are counted in `lp_supply` but never minted.
 - So `lp_mint.supply == pool_state.lp_supply − 100` for the life of the pool. All LP-share math (deposit, withdraw) divides by `lp_supply`, so use that field and do not substitute the mint's on-chain supply. Reverts with `InitLpAmountTooLess` if `sqrt(...) < 100`.
 - `observation_state` is initialized; `observation_index = 0` and `pool_id = pool_state.key()`.
-- <span className="updiff">If `create_pool_fee` is non-zero, that many lamports are transferred from the creator to the receiver and synced as native SOL (it is a wSOL token account).</span>
+- <span className="updiff">If `create_pool_fee` is non-zero, that many lamports are transferred from the creator to the receiver, a wSOL token account, and synced as native SOL.</span>
 - The pool's status bitmask is `0` (deposit / withdraw / swap all enabled).
 - <span className="updiff">`enable_creator_fee = false` and `creator_fee_on = BothToken`. To enable the creator fee, use [`InitializeV2`](#initializev2).</span>
 - `open_time` is bumped to `block_timestamp + 1` if the caller passed a value `<= block_timestamp`. Swaps are rejected before `open_time`; deposits and withdrawals work immediately.
@@ -324,7 +324,7 @@ minimum_token_1_amount:   u64
 
 <span className="updiff">The first 13 accounts are in the same order as `Deposit`, and `lp_mint` is writable because the LP tokens are burned. `Withdraw` also takes a 14th account, `memo_program` (constrained `address = memo::ID`). A 13-account `Withdraw` fails with Anchor's `AccountNotEnoughKeys` (`3005`).</span>
 
-<span className="updiff">One constraint differs from `Deposit`: only `owner_lp_token` must belong to `owner`. `token_0_account` and `token_1_account` only have to hold the right mints, so the withdrawn tokens can go to any token account.</span>
+<span className="updiff">One constraint differs from `Deposit`. Only `owner_lp_token` must belong to `owner`. `token_0_account` and `token_1_account` only have to hold the right mints, so the withdrawn tokens can go to any token account.</span>
 
 **Math**
 
@@ -385,7 +385,7 @@ minimum_amount_out:   u64
 - `open_time <= now`.
 - `pool_status` allows swap.
 - <span className="updiff">`amount_in` minus the input mint's transfer fee is above zero.</span>
-- <span className="updiff">Both user token accounts are unfrozen; the token program rejects a transfer from or to a frozen account.</span>
+- <span className="updiff">Both user token accounts are unfrozen. The token program rejects a transfer from or to a frozen account.</span>
 
 **Common errors**
 
@@ -594,7 +594,7 @@ creator_fee_rate:  u64
 | 2 | `amm_config` | W |   | `init`ed here. |
 | 3 | `system_program` |   |   |
 
-<span className="updiff">**Preconditions** (each is an `assert!`, so a violation aborts the program rather than returning a named error)</span>
+<span className="updiff">**Preconditions.** Each is an `assert!`, so a violation aborts the program instead of returning a named error.</span>
 
 - No existing `AmmConfig` with the same `index`.
 - <span className="updiff">`trade_fee_rate + creator_fee_rate < FEE_RATE_DENOMINATOR_VALUE`.</span>
@@ -626,7 +626,7 @@ creator_fee_rate:  u64
 - `param = 0` → `trade_fee_rate` (asserts `trade_fee_rate + creator_fee_rate < 1_000_000`)
 - `param = 1` → `protocol_fee_rate` (asserts `≤ 1_000_000` and `+ fund_fee_rate ≤ 1_000_000`)
 - `param = 2` → `fund_fee_rate` (asserts `≤ 1_000_000` and `+ protocol_fee_rate ≤ 1_000_000`)
-- <span className="updiff">`param = 3` sets `protocol_owner`. Append the new key as `remaining_accounts[0]` (read-only is fine); `value` is unused. It must not be the default pubkey, and omitting the account panics on an `unwrap()`.</span>
+- <span className="updiff">`param = 3` sets `protocol_owner`. Append the new key as `remaining_accounts[0]`. It can be read-only, and `value` is unused. It must not be the default pubkey, and omitting the account panics on an `unwrap()`.</span>
 - `param = 4` → `fund_owner`. Same mechanism as `3`.
 - `param = 5` → `create_pool_fee`
 - `param = 6` → `disable_create_pool` (any non-zero `value` disables)

@@ -7,9 +7,9 @@ description: "PR #48 updates the liquidity-provider and LaunchLab user flows: po
 |---|---|
 | **Pull request** | [#48](https://github.com/raydium-io/raydium-docs-v1/pull/48) |
 | **Draft title** | `docs: update liquidity-provider and LaunchLab user flows` |
-| **Changed files** | 27 (26 on the remote head `3b06c04f`; the LaunchLab glossary entry moved here from PR #46) |
-| **Review status** | Ready for review, not pushed. LaunchLab pages describe only the live constant-product curve. Checked on 7 December 2026 against the LaunchLab fee-vault release, which needed no content change. |
-| **Upstream merge** | Four conflicts, on LaunchLab pages. See [Merging current upstream](#merging-current-upstream). |
+| **Changed files** | 27. The remote head `3b06c04f` has 26. The LaunchLab glossary entry moved here from PR #46. |
+| **Review status** | Ready for review, not pushed. LaunchLab pages describe only the live constant-product curve. Checked on 7 December 2026 against the LaunchLab fee-vault release, which needed no content change. On 11 December 16 sentences were split or reworded to follow the writing rules, uncommitted. |
+| **Upstream merge** | Five conflicts, on four LaunchLab pages. See [Merging current upstream](#merging-current-upstream). |
 | **Engineering-review dependencies** | The fee-APR example, AMM v4 economic-equivalent figures, LaunchLab fee formulas and the vesting rounding note, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#user-flow-mathematics) |
 | **Pending product updates** | LaunchLab launches use the constant-product curve. Other curve types are documented only once Raydium releases them. |
 
@@ -41,11 +41,11 @@ description: "PR #48 updates the liquidity-provider and LaunchLab user flows: po
 
 ### Pool selection and migration
 
-- **Now:** CPMM fee tiers are read from `AmmConfig`; AMM v4 runs without OpenBook and can still be created; migration is two non-atomic steps; the tax note is kept.
+- **Now:** CPMM fee tiers are read from `AmmConfig`. AMM v4 runs without OpenBook and can still be created. Migration is two non-atomic steps. The tax note is kept.
 
 ## Moved to engineering review
 
-- The rewritten fee-APR example on Pool creation; the upstream example is kept.
+- The rewritten fee-APR example on Pool creation. The upstream example is kept.
 - The AMM v4 "0.22% / 0.21% economic equivalent" comparisons on Pool creation and Migrate.
 - The LaunchLab fee-component formulas and rounding notes on Buying and Earn referral fees, and the vesting-example rounding note.
 - Out-of-range reward accrual and withdrawal-rounding wording in the liquidity guides.
@@ -61,11 +61,11 @@ description: "PR #48 updates the liquidity-provider and LaunchLab user flows: po
 
 ## Merging current upstream
 
-Upstream commit `2d040c47` (4 December, the LaunchLab fee-vault release) changed four pages this PR also changes. The rest of that release merges cleanly into this PR, including the fee-vault sections, the current vault seeds on the claim instructions, the `MigrateFeeVault` section and the End of the curve section. The merged pages agree with it. The four conflicts resolve as follows:
+Upstream commit `2d040c47` (4 December, the LaunchLab fee-vault release) changed four pages this PR also changes. The rest of that release merges cleanly into this PR, including the fee-vault sections, the current vault seeds on the claim instructions, the `MigrateFeeVault` section and the End of the curve section. The merged pages agree with it. The five conflicts resolve as follows:
 
 - **LaunchLab instructions, state table:** keep this PR's state names (`Fund`, `Migrate`, `Trade`) and its "Buy that completes fundraising" row. Add upstream's two new rows. "Token-2022 base dust finalized (after a buy)" moves the pool to `Migrate`, sets `vesting_schedule.start_time` and emits `DustFinalizedEvent`. "`MigrateFeeVault` (temporary)" moves a legacy fee vault to its current address.
 - **LaunchLab vesting:** keep upstream's new paragraph on the 100-year `MAX_VESTING_PERIOD` bound, followed by this PR's `start_time` sentence.
-- **LaunchLab overview, sources:** keep this PR's wording that the implementation source is not publicly available. Name upstream's new IDL archive, `reference/idl/launchlab`, with the SDK as the public interface.
+- **LaunchLab overview, sources:** take upstream's two lines. They already say that the program source is not published and name the IDL archive, `reference/idl/launchlab`, as the interface, which is what this PR's lines said. Where upstream fixed the same thing as this PR, upstream's wording is kept.
 - **LaunchLab platforms, field names:** keep upstream's pointer to the IDL archive for exact field names, then this PR's pointer to Platform config for layout, PDAs, rate caps and decoding.
 - **LaunchLab platforms, sources:** list upstream's IDL archive and this PR's SDK layout link. Keep this PR's removal of the `api-v3.raydium.io/launchlab/platforms` line.
 

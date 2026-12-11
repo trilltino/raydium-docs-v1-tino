@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  <span className="updiff">**Kedua instruksi kreator mengubah daftar akunnya dalam peningkatan program 2026-09-19.** Masing-masing kini menerima PDA `creator_fee_share` di `["creator_fee_share", creator, ammConfig]`, dan versi tanpa izin juga menerima `amm_config`. Kedua akun **ditambahkan setelah `system_program`**, bukan disisipkan, sehingga akun yang sudah ada tetap pada posisinya. Builder `0.2.88-alpha` menambahkan kedua akun tersebut. `0.2.64-alpha` menghasilkan daftar yang lebih pendek, dan program menolak transaksi itu karena akun yang hilang. Perbarui IDL jika Anda membuat klien darinya.</span>
+  <span className="updiff">**Kedua instruksi kreator mengubah daftar akunnya dalam peningkatan program 2026-09-19.** Masing-masing kini menerima PDA `creator_fee_share` di `["creator_fee_share", creator, ammConfig]`, dan versi tanpa izin juga menerima `amm_config`. Kedua akun **ditambahkan setelah `system_program`**, bukan disisipkan, sehingga akun yang sudah ada tetap pada posisinya. Builder `0.2.88-alpha` menambahkan kedua akun tersebut. `0.2.64-alpha` menghasilkan daftar yang lebih pendek, dan program menolak transaksi itu karena akun yang hilang. Perbarui IDL ([`reference/idl/cpmm`](/docs/i18n/id/reference/idl/cpmm)) jika Anda membuat klien darinya.</span>
 
   Melewatkan PDA adalah wajib bahkan ketika belum pernah dibuat — turunkan dan lewatkan; program kembali ke `AmmConfig.creator_fee_share_rate` ketika akun kosong.
 </Warning>

@@ -589,7 +589,7 @@ Remaining-account order for `SwapV2`:
 
 - **Off-spacing tick endpoints** → `TickAndSpacingNotMatch`. Always snap via `TickUtil.getPriceAndTick` (singular `TickUtil`).
 - **Not enough tick arrays supplied in `SwapV2`** → `NotEnoughTickArrayAccount`. Take the list from `swapInternal(...).accounts`.
-- <span className="updiff">**Position endpoints outside the inline bitmap.** Pass the bitmap-extension PDA as writable. A full-range position needs it only when its endpoint arrays fall outside inline coverage; at tick spacing 15 or greater, the full range fits inline. The SDK adds it for you.</span>
+- <span className="updiff">**Position endpoints outside the inline bitmap.** Pass the bitmap-extension PDA as writable. A full-range position needs it only when its endpoint arrays fall outside inline coverage. At tick spacing 15 or greater, the full range fits inline. The SDK adds it for you.</span>
 - <span className="updiff">**Mistaking `sqrt_price_x64` for `price`.** `sqrt_price_x64` is `sqrt(price) × 2^64`. Let the SDK compute it from a human-readable price.</span>
 - **Collecting rewards too eagerly** → each collect is a zero-liquidity `DecreaseLiquidity` and costs one transaction. Batch via `harvestAllRewards` across many positions, and remember its `execute` needs `{ sequentially: true }`.
 - **Closing NFT accounts yourself** → `ClosePosition` burns the NFT and closes its ATA. It also closes a Token-2022 NFT mint; a classic SPL Token mint remains at supply zero because that program cannot close mints. Do not close supported accounts separately or the instruction will revert.

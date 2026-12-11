@@ -36,7 +36,7 @@ The 2026-08 release adds a **conditional position-freeze path for selected KYC-r
 
 - **Not set-it-and-forget-it.** A range set while SOL is \$160 will earn nothing if SOL moves to \$80, unless you actively adjust. CLMM rewards active LPs; passive LPs should stay with CPMM.
 - <span className="updiff">**Opening cost.** A position pays rent for its NFT mint and `PersonalPositionState`, and for any missing tick array that holds one of its two endpoints. That is at most two tick arrays, whatever the range's width.</span>
-- <span className="updiff">**Not a CLOB.** All liquidity sits on the tick map; the on-chain limit orders fill at single ticks.</span>
+- <span className="updiff">**Not a CLOB.** All liquidity sits on the tick map. The on-chain limit orders fill at single ticks.</span>
 - **Not a superset of CPMM.** A CLMM position spanning `[tick_min, tick_max]` at maximum range behaves *similarly* to CPMM, but with different gas costs, a different fee accounting model, and no fungible LP token. If you want a simple fungible-LP pool, use CPMM.
 
 ## How CLMM differs from CPMM and AMM v4
@@ -64,7 +64,7 @@ Think of a CLMM pool as three overlaid data structures:
 Every user action decomposes into state transitions on these three structures:
 
 - **Open position:** pick tick range, deposit tokens, mint NFT, insert liquidity into the tick map within the range, initialize any previously empty tick-arrays.
-- <span className="updiff">**Increase / decrease liquidity:** adjust the amount stored in the NFT's associated position account and in the tick map. Both book the fees and rewards earned since the last touch; only a decrease pays them out.</span>
+- <span className="updiff">**Increase / decrease liquidity:** adjust the amount stored in the NFT's associated position account and in the tick map. Both book the fees and rewards earned since the last touch. Only a decrease pays them out.</span>
 - **Swap:** walk from the current `sqrt_price_x64` in the direction of trade, consuming active liquidity until the input is exhausted or the next initialized tick is reached; cross the tick and pick up or drop liquidity on the new side.
 - **Collect fees / rewards:** compute `fee_growth_inside_now − fee_growth_inside_last` × `position_liquidity` for each side and each reward stream; transfer out.
 

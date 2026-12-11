@@ -32,7 +32,7 @@ description: "Every callable AMM v4 instruction: its arguments, account list, an
 
 ## `Initialize2`
 
-<span className="updiff">Create a new AMM v4 pool. The `market` account only seeds the pool's PDAs, so any account works. The SDK's `createMarketAndPoolV4` still creates an OpenBook market first; the program uses only its key.</span>
+<span className="updiff">Create a new AMM v4 pool. The `market` account only seeds the pool's PDAs, so any account works. The SDK's `createMarketAndPoolV4` still creates an OpenBook market first. The program uses only its key.</span>
 
 **Arguments**
 
@@ -246,7 +246,7 @@ minimum_amount_out:   u64
 
 - User loses `amount_in` of source token, gains `amount_out ≥ minimum_amount_out` of dest token.
 - <span className="updiff">The swap fee stays in the vaults, raising the invariant `k`. Protocol PnL is booked from that growth on the next `Deposit`, `Withdraw` or `WithdrawPnl` (`Processor::calc_take_pnl`).</span>
-- <span className="updiff">The `state_data.swap_*_in_amount` / `swap_*_out_amount` analytics counters hold their last values; use the swap logs for volume analytics.</span>
+- <span className="updiff">The `state_data.swap_*_in_amount` / `swap_*_out_amount` analytics counters hold their last values. Use the swap logs for volume analytics.</span>
 
 <span className="updiff">**Errors**</span>
 

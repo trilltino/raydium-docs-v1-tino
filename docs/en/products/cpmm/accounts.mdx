@@ -14,7 +14,7 @@ description: "Every PDA and shared account a CPMM pool touches: PoolState, AmmCo
 | Account | Seed(s) | Owner | Purpose |
 |---------|---------|-------|---------|
 | `authority` | `"vault_and_lp_mint_auth_seed"` | CPMM | The signer for every vault move and every LP mint/burn. Shared across **all** CPMM pools. |
-| `poolState` | `"pool"`, `ammConfig`, `token0Mint`, `token1Mint` **or** any signer-provided random keypair | CPMM | <span className="updiff">The pool's state struct: mint pair, vault addresses, LP supply, accrued fees, observation pointer. All three creation instructions accept either the canonical PDA derived from the four seeds **or** an unused keypair that signs the transaction; see the note below.</span> |
+| `poolState` | `"pool"`, `ammConfig`, `token0Mint`, `token1Mint` **or** any signer-provided random keypair | CPMM | <span className="updiff">The pool's state struct: mint pair, vault addresses, LP supply, accrued fees, observation pointer. All three creation instructions accept either the canonical PDA derived from the four seeds **or** an unused keypair that signs the transaction. See the note below.</span> |
 | `lpMint` | `"pool_lp_mint"`, `poolState` | SPL Token | <span className="updiff">The pool's LP token, always an SPL Token mint with 9 decimals. Mint authority = the CPMM authority PDA. The pool's LP total is [`lp_supply`](#poolstate), tracked separately.</span> |
 | `vault0` | `"pool_vault"`, `poolState`, `token0Mint` | SPL Token / Token-2022 | Holds the pool's balance of token0. Owned by the authority PDA. |
 | `vault1` | `"pool_vault"`, `poolState`, `token1Mint` | SPL Token / Token-2022 | Holds the pool's balance of token1. Owned by the authority PDA. |
@@ -323,7 +323,7 @@ More math in [`products/clmm/accounts`](/docs/en/products/clmm/accounts).
 | <span className="updiff">`SwapBaseInput` / `SwapBaseOutput`</span> | <span className="updiff">—</span> | — |
 | `CollectProtocolFee` | — | — |
 | `CollectFundFee` | — | — |
-| `CollectCreatorFee` / `CollectCreatorFeePermissionless` | <span className="updiff">The creator's ATAs for both mints, if missing. The creator pays on `CollectCreatorFee`; the payer pays on the permissionless path.</span> | — |
+| `CollectCreatorFee` / `CollectCreatorFeePermissionless` | <span className="updiff">The creator's ATAs for both mints, if missing. The creator pays on `CollectCreatorFee`, and the payer pays on the permissionless path.</span> | — |
 | <span className="updiff">`CreatePermissionPda`</span> | <span className="updiff">`Permission`</span> | <span className="updiff">—</span> |
 | <span className="updiff">`ClosePermissionPda`</span> | <span className="updiff">—</span> | <span className="updiff">`Permission`</span> |
 | <span className="updiff">`CreateSupportMintAssociated`</span> | <span className="updiff">`SupportMintAssociated`</span> | <span className="updiff">—</span> |

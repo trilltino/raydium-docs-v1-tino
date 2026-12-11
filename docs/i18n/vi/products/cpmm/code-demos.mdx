@@ -273,7 +273,7 @@ await raydium.cpmm.collectMultiCreatorFees({ poolInfoList, txVersion: TxVersion.
 ```
 
 <Warning>
-  <span className="updiff">**Cả hai lệnh của người tạo pool đã thay đổi danh sách tài khoản trong bản nâng cấp chương trình ngày 2026-09-19.** Mỗi lệnh giờ nhận một PDA `creator_fee_share` tại `["creator_fee_share", creator, ammConfig]`, và phiên bản không cần quyền còn nhận thêm `amm_config`. Cả hai tài khoản đều được **nối sau `system_program`** thay vì chèn vào giữa, nên các tài khoản sẵn có giữ nguyên vị trí. Các builder của `0.2.88-alpha` nối thêm cả hai tài khoản. `0.2.64-alpha` tạo ra danh sách ngắn hơn và chương trình từ chối giao dịch đó vì thiếu tài khoản. Hãy làm mới IDL nếu bạn sinh client từ nó.</span>
+  <span className="updiff">**Cả hai lệnh của người tạo pool đã thay đổi danh sách tài khoản trong bản nâng cấp chương trình ngày 2026-09-19.** Mỗi lệnh giờ nhận một PDA `creator_fee_share` tại `["creator_fee_share", creator, ammConfig]`, và phiên bản không cần quyền còn nhận thêm `amm_config`. Cả hai tài khoản đều được **nối sau `system_program`** thay vì chèn vào giữa, nên các tài khoản sẵn có giữ nguyên vị trí. Các builder của `0.2.88-alpha` nối thêm cả hai tài khoản. `0.2.64-alpha` tạo ra danh sách ngắn hơn và chương trình từ chối giao dịch đó vì thiếu tài khoản. Hãy làm mới IDL ([`reference/idl/cpmm`](/docs/i18n/vi/reference/idl/cpmm)) nếu bạn sinh client từ nó.</span>
 
   Truyền PDA là bắt buộc ngay cả khi nó chưa bao giờ được tạo — hãy dẫn xuất nó và truyền nó; chương trình sẽ quay lại `AmmConfig.creator_fee_share_rate` khi tài khoản trống.
 </Warning>

@@ -255,7 +255,7 @@ await execute({ sendAndConfirm: true });
 
 Source: [`src/cpmm/collectCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectCreatorFee.ts), [`src/cpmm/collectAllCreatorFee.ts`](https://github.com/raydium-io/raydium-sdk-V2-demo/blob/master/src/cpmm/collectAllCreatorFee.ts)
 
-<span className="updiff">Protocol and fund collection remain authority-gated. Creator fees have two paths: the creator-signed `CollectCreatorFee`, and the additive `CollectCreatorFeePermissionless`, which any payer can invoke but which can transfer only to the creator's canonical ATAs. `0.2.88-alpha` ships module-level builders for both creator paths. Creator-signed collection requires the SDK owner to be the pool's recorded creator; permissionless collection does not:</span>
+<span className="updiff">Protocol and fund collection remain authority-gated. Creator fees have two paths: the creator-signed `CollectCreatorFee`, and the additive `CollectCreatorFeePermissionless`, which any payer can invoke but which can transfer only to the creator's canonical ATAs. `0.2.88-alpha` ships module-level builders for both creator paths. Creator-signed collection requires the SDK owner to be the pool's recorded creator. Permissionless collection does not:</span>
 
 ```ts highlight={1-2,7,9-12,15}
 // creator-signed: the SDK owner must be the pool's creator
@@ -275,7 +275,7 @@ const { execute: collectAll } = await raydium.cpmm.collectMultiCreatorFees({
 await collectAll({ sequentially: true });
 ```
 
-<span className="updiff">`raydium.cpmm.collectCreatorFeesPermissionless` accepts an optional `poolCreator`. If you omit it, the builder fetches the pool and decodes `PoolState.poolCreator`. The optional `feePayer` defaults to the SDK owner and pays transaction costs and any missing creator ATAs; neither payer needs to be the creator:</span>
+<span className="updiff">`raydium.cpmm.collectCreatorFeesPermissionless` accepts an optional `poolCreator`. If you omit it, the builder fetches the pool and decodes `PoolState.poolCreator`. The optional `feePayer` defaults to the SDK owner and pays transaction costs and any missing creator ATAs. Neither payer needs to be the creator:</span>
 
 ```ts highlight={1-9}
 const { execute: collectPermissionless } =
@@ -335,7 +335,8 @@ await sendAndConfirmTransaction(connection, new Transaction().add(ix), [owner]);
   permissionless one takes `amm_config` as well — both **appended after `system_program`** rather
   than inserted, so the accounts that were already there keep their positions. The `0.2.88-alpha`
   builders append both accounts. `0.2.64-alpha` emits the shorter list, and the program rejects that
-  transaction for missing accounts. Refresh the IDL if you generate clients from it.</span>
+  transaction for missing accounts. Refresh the IDL from [`reference/idl/cpmm`](/docs/en/reference/idl/cpmm)
+  if you generate clients from it.</span>
 
   <span className="updiff">Always derive and pass the PDA. When the account is empty, the program uses
   `AmmConfig.creator_fee_share_rate`.</span>
