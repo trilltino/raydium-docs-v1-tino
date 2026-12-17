@@ -5,19 +5,50 @@ description: "The title and description for each pull request, ready to paste in
 
 Each draft below is one pull request's title and description. The first line is the title to set on GitHub, and the rest is the description. Each draft follows the pull-request format in the contribution standards.
 
-Nothing on this page is on GitHub yet. A draft replaces its pull request's current title and description when that pull request is pushed, after approval. Each draft is copied from the record that explains its changes. Review status is on [DevRel edits](/docs/en/resources/devrel-edits), and the open and closed pull requests are on [Pull requests](/docs/en/resources/devrel-edits/pull-requests).
+Only the fee-vault draft is on GitHub, as the description of [#55](https://github.com/raydium-io/raydium-docs-v1/pull/55). Every other draft replaces its pull request's current title and description when that pull request is pushed, after approval. Each draft is copied from the record that explains its changes, except #35 and the corrections to #53, which are explained on Pull requests. Review status is on [DevRel edits](/docs/en/resources/devrel-edits), and the open and closed pull requests are on [Pull requests](/docs/en/resources/devrel-edits/pull-requests).
 
-The #45, #46 and #48 drafts say their branch includes the current main branch. #46's branch merged Raydium's 4 December update on 9 December, so its description can be pasted now. Paste the #45 and #48 descriptions only after their pushes merge that update.
+The fee-vault draft opened as [#55](https://github.com/raydium-io/raydium-docs-v1/pull/55) on 17 December, and it needs to merge before 2026-12-21 13:00 UTC. Every other draft now matches its local branch, and none of those branches conflicts with [#53](https://github.com/raydium-io/raydium-docs-v1/pull/53). Paste a description only when its branch is pushed. The #46 and #48 drafts say the branch includes the current main branch: #46 has it already, and the merge for #48 is staged locally. The last draft corrects lines that #53 rewrites, so open it after #53 merges. The order is on [Pull requests](/docs/en/resources/devrel-edits/pull-requests#order).
 
 | Pull request | Draft title | Record |
 |---|---|---|
+| [#35](https://github.com/raydium-io/raydium-docs-v1/pull/35) | `docs: replace the architecture diagram` | [Pull requests](/docs/en/resources/devrel-edits/pull-requests) |
 | [#41](https://github.com/raydium-io/raydium-docs-v1/pull/41) | `docs(cpmm): document InitializeV2 pool creation` | [CPMM InitializeV2 pool creation](/docs/en/resources/devrel-edits/sdk-edits/create-pool) |
 | [#45](https://github.com/raydium-io/raydium-docs-v1/pull/45) | `docs(amm-v4): update current program and instruction guidance` | [AMM v4 docs updates](/docs/en/resources/devrel-edits/amm-v4-docs-updates) |
 | [#46](https://github.com/raydium-io/raydium-docs-v1/pull/46) | `docs(cpmm): update accounts, instructions and integration guidance` | [CPMM docs updates](/docs/en/resources/devrel-edits/cpmm-docs-updates) |
 | [#47](https://github.com/raydium-io/raydium-docs-v1/pull/47) | `docs(clmm): update accounts, instructions and SDK guidance` | [CLMM docs updates](/docs/en/resources/devrel-edits/clmm-docs-updates) |
-| [#48](https://github.com/raydium-io/raydium-docs-v1/pull/48) | `docs: update liquidity-provider and LaunchLab user flows` | [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates) |
+| [#48](https://github.com/raydium-io/raydium-docs-v1/pull/48) | `docs(launchlab): update LaunchLab pages and user guides` | [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates) |
+| Not opened | `docs: update liquidity, migration and farm guides` | [User-flow docs updates](/docs/en/resources/devrel-edits/user-flow-docs-updates) |
 | [#49](https://github.com/raydium-io/raydium-docs-v1/pull/49) | `docs: AMM mathematics discrepancies for engineering review` | [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections) |
-| Not opened | `docs(launchlab): correct the fee-vault migration notes and raise the SDK pin` | [LaunchLab fee-vault migration](/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration) |
+| [#55](https://github.com/raydium-io/raydium-docs-v1/pull/55) | `docs(launchlab): correct the fee-vault migration notes and raise the SDK pin` | [LaunchLab fee-vault migration](/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration) |
+| Not opened | `docs: correct AMM v4, CLMM and CPMM details` | [Corrections to #53](/docs/en/resources/devrel-edits/pull-requests#corrections-to-53) |
+
+## Architecture diagram (#35)
+
+[Pull request #35](https://github.com/raydium-io/raydium-docs-v1/pull/35) · [Pull requests](/docs/en/resources/devrel-edits/pull-requests)
+
+```markdown
+docs: replace the architecture diagram
+
+## Problem addressed
+
+The diagram on the Architecture page is hard to read. It is a dense flowchart with many crossing arrows and small labels, so a reader cannot follow one path from start to finish. It also shows AMM v4 wired to OpenBook v2, which Raydium never used, and it leaves out the router's calls into LaunchLab.
+
+## Changes made
+
+- **Architecture.** A redrawn diagram replaces the flowchart. It shows how a transaction is built, signed and submitted, and the three ways it reaches Raydium's programs. Side panels show LaunchLab's bonding curve and migration to CPMM, farms, and LP-Lock with its Fee Key NFT. The page links to a vector PDF for download.
+- **Architecture, router text.** Two sentences now say that AMM Routing also calls LaunchLab for bonding-curve trades.
+
+## Result
+
+Readers can follow one transaction from the client to the program, and see how Raydium's programs relate to each other.
+
+## Verification
+
+- Mainnet transactions on 2026-12-17 show AMM Routing calling LaunchLab directly, with `BuyExactIn`.
+- The new diagram is an image, so its labels need a new export to change or translate. The image has alt text.
+
+These changes should be made across all languages.
+```
 
 ## CPMM InitializeV2 pool creation (#41)
 
@@ -37,7 +68,6 @@ The CPMM pool-creation pages told SDK users to encode `InitializeV2` from the ID
 - **Deploy a CPMM pool.** The script stays. An optional two-line change adds a creator fee and links to the instruction reference.
 - **The 2026-10-30 InitializeV2 changelog entry.** The entry gains a dated note on SDK support. Its summary and migration notes point SDK users to `createPool`.
 - **TypeScript SDK.** The page notes the optional `creatorFeeOn` parameter on `raydium.cpmm.createPool`.
-- **Create a CPMM pool.** A short "Creator fee" section links to the SDK example.
 
 ## Result
 
@@ -63,7 +93,7 @@ docs(amm-v4): update current program and instruction guidance
 
 ## Problem addressed
 
-The AMM v4 chapter described parts of the retired OpenBook hybrid as current. Its account lists, arguments, signers, errors and status values didn't match the program. Integrators who build, parse or sign AMM v4 instructions need the current layouts.
+The account lists, arguments, signers, errors and status values in the AMM v4 chapter don't match the program. Integrators who build, parse or sign AMM v4 instructions need the current layouts.
 
 ## Changes made
 
@@ -71,17 +101,16 @@ The AMM v4 chapter described parts of the retired OpenBook hybrid as current. It
 - **AMM v4 instructions.** The page gives accounts, arguments, signers, checks and errors for `Initialize2`, `Deposit`, `Withdraw`, the v1 and V2 swaps, `WithdrawPnl`, `SetParams`, `CreateConfigAccount`, `UpdateConfigAccount` and `WithdrawExcessLamports`.
 - **AMM v4 code demos.** The page shows the current SDK builders, the keyed `poolKeys` object, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders. Its version banner names the current SDK release.
 - **AMM v4 fees.** The page covers per-pool fees and `SetParams`, `WithdrawPnl` signers and destinations, and the SDK's fixed-fee quote.
-- **AMM v4 overview, AMM v4, Raydium Documentation, Swap, and SPL Token and Token-2022.** These pages describe AMM v4 as the current constant-product pool for classic SPL tokens. Swaps reach it through the v1 and V2 swap entrypoints.
+- **AMM v4 overview and AMM v4.** These pages explain how swaps reach the pool through the v1 and V2 swap entrypoints, how to create a pool with the SDK, and which instructions exist.
 
 ## Result
 
-Integrators can build, parse and sign current AMM v4 instructions from the docs, and readers see the program as it runs today.
+Integrators can build, parse and sign current AMM v4 instructions from the docs.
 
 ## Verification
 
 - The changes match the public AMM v4 program source, the published SDK package and the SDK demo repository. The TypeScript examples on AMM v4 code demos type-check against the release they name. The compute-budget snippet is the exception, because it leaves out the swap parameters by design.
 - The swap, deposit, withdrawal, fee-split and PnL-settlement math, LP value, the worked examples, the SDK `computeAmountIn` rounding note and the compute figures keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
-- The branch includes the current main branch.
 - The examples have not run on a cluster.
 
 These changes should be made across all languages.
@@ -114,7 +143,7 @@ Integrators get the accounts, signers, arguments and fee settings they need to b
 
 ## Verification
 
-- The changes match the public CPMM program source and the published SDK package. The mainnet `AmmConfig` values come from a read on 21 November 2026. The TypeScript examples on CPMM code demos, CPMM fees and Swap from CLI type-check against the release the pages name.
+- The changes match the public CPMM program source and the published SDK package. The mainnet `AmmConfig` values come from a read on 21 November 2026. The TypeScript examples on CPMM code demos, CPMM fees and Swap from CLI type-check against the release the pages name. Swap from CLI needs strict null checks off, because `configInfo` is optional in the SDK's types.
 - The combined-rounding example, the `curve_x` pricing sentence, deposit rounding, exact-output transfer-fee ordering, LP supply, the observation update rule, the SDK quote examples and the compute figures keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - A separate pull request documents pool creation with `creatorFeeOn`.
 - The branch includes the current main branch.
@@ -132,15 +161,15 @@ docs(clmm): update accounts, instructions and SDK guidance
 
 ## Problem addressed
 
-The CLMM pages named fee- and reward-collection instructions the program doesn't have, and said swaps and liquidity increases create tick arrays. They also gave an outdated fee-tier table and used SDK parameters the current SDK doesn't take.
+The CLMM pages named fee- and reward-collection instructions the program doesn't have, and said swaps and liquidity increases create tick arrays. They also used SDK parameters the current SDK doesn't take.
 
 ## Changes made
 
 - **CLMM accounts, and Ticks and positions.** These pages cover `PoolState.owner` as the pool creator, the bitmap extension every pool creates, when tick arrays are created and who pays, position-NFT authority, limit-order fields and the account lifecycle.
-- **CLMM instructions.** The page covers `open_time`, remaining-account rules, fee and reward collection through `DecreaseLiquidity`, the limit-order instructions, reward signers, dynamic-fee config bounds, and requested-amount protocol and fund collection.
-- **CLMM fees and rewards.** The page covers tier selection, single-sided fee tokens, dynamic-fee parameter bounds, and reward and collection signers.
+- **CLMM instructions.** The page covers `open_time`, remaining-account rules, fee and reward collection through `DecreaseLiquidity`, the limit-order instructions, reward signers, and requested-amount protocol and fund collection.
+- **CLMM fees and rewards.** The page covers which token each fee mode charges, and the reward and collection signers.
 - **CLMM code demos and TypeScript SDK.** These pages use the current SDK builders, including `increasePositionFromLiquidity`, `createCustomizablePool` with `collectFeeOnMint` and `dynamicFeeConfig`, and `createCustomizablePoolV2` with its seed-index behaviour. The CLMM code demos banner names the current SDK release.
-- **The API v3 specification and the Raydium API v3 page.** The dynamic-fee config endpoint names the SDK's `dynamicFeeConfig` parameter in place of `enableDynamicFee`.
+- **Raydium API v3, and the translated API v3 specifications.** The dynamic-fee config endpoint names the SDK's `dynamicFeeConfig` parameter in place of `enableDynamicFee`.
 - **CLMM overview, Concentrated-liquidity math, Farm / Staking overview and Error codes.** These pages get the same collection and tick-array corrections where they repeat them.
 
 ## Result
@@ -156,33 +185,61 @@ Integrators get account lists, instruction behaviour and SDK calls that match th
 These changes should be made across all languages.
 ```
 
-## User-flow docs updates (#48)
+## LaunchLab pages and user guides (#48)
 
 [Pull request #48](https://github.com/raydium-io/raydium-docs-v1/pull/48) · [Record](/docs/en/resources/devrel-edits/user-flow-docs-updates)
 
 ```markdown
-docs: update liquidity-provider and LaunchLab user flows
+docs(launchlab): update LaunchLab pages and user guides
 
 ## Problem addressed
 
-The liquidity-provider and LaunchLab guides mixed current behaviour with retired models. They described AMM v4 order-book operations, separate CLMM and farm claim instructions, an automatic LaunchLab graduation step, a creator Fee Key from every migration, and an outdated referral rate.
+The LaunchLab pages and guides mix current behaviour with retired models. They describe an automatic graduation step, a creator Fee Key from every migration, and an outdated referral rate.
 
 ## Changes made
 
 - **LaunchLab product pages.** These are LaunchLab, LaunchLab overview, LaunchLab accounts, LaunchLab instructions, LaunchLab platforms and LaunchLab vesting. They describe the constant-product bonding curve. Curve trading closes at the funding threshold, and the authorized migration wallet creates the CPMM pool. New launches migrate to CPMM, and the vesting clock starts when fundraising completes. The pages cover platform fee, Fee Key and creator-of-record settings, and use the program's pool status names.
 - **LaunchLab user guides.** These are LaunchLab overview, Buying a LaunchLab token, Creating a LaunchLab token, How creator fees work, Earn referral fees (LaunchLab), LaunchLab platforms, Launch a token (LaunchLab), Referrals & Blinks and User Flows. They cover JustSendIt and Advanced modes with current UI limits, launch status, fee components, the 1% UI referral rate, Fee Key ownership after the 2026-08-17 upgrade, and vesting records.
-- **Liquidity guides.** These are Add or remove liquidity, Claim rewards, Burn & Earn (permanent liquidity lock), Pool Creation and Migrate AMM v4 to CPMM. They cover harvest and collection from the UI, partial CPMM locks, current AMM v4 behaviour and pool selection.
-- **Farm and shared pages.** These are Farm / Staking instructions, Farm / Staking overview, CPI from a custom program, Rust CPI, Raydium Documentation, Glossary and What is Raydium. They cover farm claims with a zero-amount `Withdraw` on every version, the Farm v6 claim accounts, and the LaunchLab migration model.
+- **Shared pages.** These are CPI from a custom program, Rust CPI, Glossary and What is Raydium. They use the same migration model.
 
 ## Result
 
-Users get guides that match what Raydium does today, and integrators find the matching mechanics on the product pages.
+Creators, buyers and platforms get guides that match what LaunchLab does today, and integrators find the matching mechanics on the product pages.
 
 ## Verification
 
-- LaunchLab, LP-Lock and Farm implementation source is not public. The changes follow the published IDL and SDK, the official LP-Lock CPI interface, configuration reads, the production UI, and sampled mainnet farm-claim and vesting transactions.
+- LaunchLab and LP-Lock implementation source is not public. The changes follow the published IDL and SDK, the official LP-Lock CPI interface, configuration reads, the production UI, and sampled mainnet vesting transactions.
 - The branch includes the current main branch. The LaunchLab pages keep the 2026-12-07 fee-vault migration, `MigrateFeeVault`, Token-2022 dust and vesting-bound content.
-- The fee-APR example, the AMM v4 fee-equivalence comparisons, the LaunchLab fee formulas and rounding notes, and out-of-range reward accrual keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
+- The LaunchLab fee formulas and rounding notes keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
+- The pages describe released functionality.
+
+These changes should be made across all languages.
+```
+
+## Liquidity, migration and farm guides (not opened)
+
+Not opened yet. It takes six files out of #48 · [Record](/docs/en/resources/devrel-edits/user-flow-docs-updates)
+
+```markdown
+docs: update liquidity, migration and farm guides
+
+## Problem addressed
+
+The farm pages tell integrators to claim with a `Harvest` instruction or a zero-amount deposit, while the SDK sends a zero-amount `Withdraw`. The Burn & Earn guide says partial locks don't exist, but CPMM supports them.
+
+## Changes made
+
+- **Liquidity guides.** These are Add or remove liquidity, Claim rewards, Burn & Earn (permanent liquidity lock) and Migrate AMM v4 to CPMM. They cover harvest and collection from the UI, partial CPMM locks, and migration as two separate steps.
+- **Farm / Staking instructions and Farm / Staking overview.** They cover farm claims with a zero-amount `Withdraw` on every version, and the Farm v6 claim accounts. The Farm card on Raydium Documentation lists the instructions that exist.
+
+## Result
+
+Liquidity providers get guides that match what Raydium does today, and integrators find the matching claim mechanics on the farm pages.
+
+## Verification
+
+- LP-Lock and Farm implementation source is not public. The changes follow the published SDK, the official LP-Lock CPI interface, the production UI, and sampled mainnet farm-claim transactions.
+- Out-of-range reward accrual and the AMM v4 fee-equivalence comparison keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - The pages describe released functionality.
 
 These changes should be made across all languages.
@@ -206,7 +263,7 @@ This draft carries only the four math pages. It proposes these corrections for e
 - **Constant-product AMM.** The page covers CPMM combined-fee rounding and the creator-fee side, and AMM v4's deferred PnL settlement.
 - **AMM v4 math.** The page covers swap, exact-output, deposit and withdrawal formulas with their rounding, the settlement step and its effect on `k`, and a corrected worked example.
 - **CPMM math.** The page covers the exact-input output formula, the invariant on fee-excluded vaults, rounding, exact-output transfer-fee ordering and the observation update rule.
-- **CLMM math.** The page covers step fees by branch and fee side, limit-order matching and hold-back, dynamic-fee rounding and reference update, and reward accrual out of range. It also notes where the current SDK's dynamic-fee helper can throw.
+- **CLMM math.** The page covers step fees by branch and fee side, limit-order matching and hold-back, and reward accrual out of range. It also notes where the current SDK's dynamic-fee helper can throw.
 
 The Mathematical engineering review page in DevRel edits lists the related findings on fee, instruction and code-demo pages, the SDK arithmetic discrepancies and the compute measurements, with their evidence.
 
@@ -223,43 +280,76 @@ Engineers can review each proposed formula against the program in one place, sep
 These changes should be made across all languages.
 ```
 
-## LaunchLab fee-vault migration (not opened)
+## LaunchLab fee-vault migration (#55)
 
-Not opened yet · [Record](/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration)
+[Pull request #55](https://github.com/raydium-io/raydium-docs-v1/pull/55) · [Record](/docs/en/resources/devrel-edits/sdk-edits/launchlab-fee-vault-migration)
 
 ```markdown
 docs(launchlab): correct the fee-vault migration notes and raise the SDK pin
 
 ## Problem addressed
 
-The 2026-12-07 LaunchLab fee-vault migration entry is right about the new vault seeds, the rollout dates and the minimum SDK version. Some of its sentences, and the pages that repeat them, promise more than the program and the SDK deliver:
+The 2026-12-07 LaunchLab fee-vault migration entry is right about the new vault seeds, the rollout dates and the minimum SDK version. Some of its sentences, and the pages that repeat them, need correcting before the second upgrade on 2026-12-21:
 
 - The entry says the migration interrupts nobody. Trades and fee-vault claims built with older SDK versions fail from the second upgrade.
 - It says fees are never lost. The same page says a Token-2022 transfer fee comes out of each moved balance.
-- It says the claim helpers sweep both vaults during the transition. The SDK keeps adding a funded legacy vault to the claim after the second upgrade, when the program rejects that address. The whole claim transaction then fails until the admin moves the vault.
+- It doesn't say that a trade can create a second vault during the first step, or that the trader pays for it.
 - It still describes the first upgrade, which shipped on 2026-12-07, as upcoming.
 - The LaunchLab code demos and the shared SDK pages pin an SDK version that the entry says stops working.
 - The Rust CPI buy example has no way to pass the fee vaults a trade needs. The creator-fee claim on Launch a token (LaunchLab) builds a transaction and never sends it.
 
 ## Changes made
 
-- **The 2026-12-07 LaunchLab changelog entry.** The entry drops "without interrupting anyone" and "never lost". It limits the upgrade warning to trades and fee-vault claims, and names the claims that keep working. It dates the two-vault sweep to the first step and describes the claim wait after the second. It tells indexers to track a legacy vault until it is closed, marks the first upgrade as shipped, and notes that the on-chain IDL account still holds the previous IDL.
+- **The 2026-12-07 LaunchLab changelog entry.** The entry drops "without interrupting anyone" and "never lost". It limits the upgrade warning to trades and fee-vault claims, and names the claims that keep working. It explains who pays when a trade creates a vault, and how much compute that adds. It tells indexers to track a legacy vault until it is closed, marks the first upgrade as shipped, and notes that the on-chain IDL account still holds the previous IDL.
 - **Changelog, LaunchLab instructions, LaunchLab creator fees, and Versions and migration.** These pages get the same corrections where they repeat the entry. Versions and migration adds that an upgrade can change how you call an existing launch.
 - **LaunchLab code demos.** The version banner names the SDK release the migration requires and says it is the minimum from 2026-12-21. The fee-vault note gets the same corrections as the entry.
 - **Rust CPI.** The LaunchLab buy example forwards its remaining accounts and lists their order and the current vault seeds.
 - **Launch a token (LaunchLab).** The creator-fee claim example sends the transaction.
-- **Other pages that pin the SDK.** These are LaunchLab curve rules, LP fee distribution, TypeScript SDK, Toolchain, Quick start, Raydium Documentation, Farm / Staking code demos, Routing code demos, Stable AMM code demos, and Rent and reclaimable rent. Their SDK pin moves to the same release, so every code example names one version. TypeScript SDK and Toolchain add that it is the minimum for LaunchLab from 2026-12-21. TypeScript SDK also tells you to raise the SDK demo repository's version before you run its LaunchLab scripts.
+- **Other pages that pin the SDK.** These are LaunchLab curve rules, LP fee distribution, TypeScript SDK, Toolchain, Quick start, Raydium Documentation, Farm / Staking code demos, Routing code demos, Stable AMM code demos, and Rent and reclaimable rent. Their SDK pin moves to the same release, and so does the pin in the contributor instructions. The AMM v4, CPMM and CLMM code demos keep their own pin for now, because their open pull requests update it.
 
 ## Result
 
-Creators, platforms and integrators can see which calls stop working on 2026-12-21, what happens to a claim while the admin moves legacy balances, and which SDK version to install.
+Creators, platforms and integrators can see which calls stop working on 2026-12-21, what a trade can cost during the first step, and which SDK version to install.
 
 ## Verification
 
 - The claim helpers and the trade account order come from the published SDK package. The TypeScript examples on LaunchLab code demos and Farm / Staking code demos type-check against the new release. One example on Routing code demos and one on Stable AMM code demos already failed to compile before this change, and stay outside it.
-- The deployed program contains the new vault seeds and the migration instruction. Its on-chain IDL account still held the previous IDL on 2026-12-07.
-- LaunchLab's program source is not public. Claim behaviour after the second upgrade is an inference from the SDK and the rollout, and is not live yet. The claim-wait wording will follow Raydium's answer on whether the SDK skips legacy vaults after that upgrade.
-- The Rust CPI example is not compiled yet, and no transaction has gone on chain.
+- The deployed program contains the new vault seeds and the migration instruction. Its on-chain IDL account still held the previous IDL on 2026-12-17. The compute figures come from mainnet trades on 2026-12-14.
+- The Rust CPI example compiles on Anchor 1.2.2. On Anchor 1.0.2, which the page pins, `declare_program!` fails on an unrelated instruction, `initialize_with_token_2022`, with or without this change. The example compiles there once that instruction is removed from the IDL file.
+- LaunchLab's program source is not public. This change leaves the entry's wording on claims between the second upgrade and the admin's move of a legacy vault as it is. The SDK adds a funded legacy vault to a claim on any date, so please confirm what a claim does in that window.
+- No transaction has gone on chain.
+
+These changes should be made across all languages.
+```
+
+## Corrections to #53 (not opened)
+
+Open after #53 merges · [Explanation](/docs/en/resources/devrel-edits/pull-requests#corrections-to-53)
+
+```markdown
+docs: correct AMM v4, CLMM and CPMM details
+
+## Problem addressed
+
+A few lines on six pages don't match the programs or the SDK. They affect rent estimates, AMM v4 fee quotes, and which accounts integrators treat as live.
+
+## Changes made
+
+- **AMM v4 accounts.** The page says that `TargetOrders` still holds the protocol-fee baseline. It uses the program's `market` names for the legacy accounts, and names the SDK's `getAssociatedPoolKeys` helper.
+- **CLMM overview.** A position pays rent for at most two new tick arrays, whatever its range. The comparison table says that 0.25% is AMM v4's default fee, and that the admin can change it per pool.
+- **CPMM overview.** The page says that an authorized migration moves a completed LaunchLab launch into a CPMM pool.
+- **Burn & Earn (permanent liquidity lock).** The program table says that CPMM accepts a full or partial lock, and that CLMM locks a whole position NFT.
+- **Pool Creation.** The comparison table gains a row on farm staking. LP tokens can be staked in a compatible farm, and position NFTs cannot.
+- **API v3 specification.** The dynamic-fee config endpoint names both SDK methods that accept `dynamicFeeConfig`.
+
+## Result
+
+Integrators can estimate rent, quote AMM v4 fees and choose accounts from these pages without checking the source first.
+
+## Verification
+
+- The changes match the public AMM v4 and CLMM program source and the SDK source. LP-Lock and Farm implementation source is not public, so those lines follow the official LP-Lock CPI interface and the product pages.
+- Merge this after the pull request "Clarify pool selection and current CLMM fee options", because it edits the same lines.
 
 These changes should be made across all languages.
 ```

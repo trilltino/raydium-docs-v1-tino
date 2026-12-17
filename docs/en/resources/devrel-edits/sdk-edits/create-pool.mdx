@@ -8,13 +8,14 @@ description: "PR #41: how the SDK's createPool builds InitializeV2 when creatorF
 |---|---|
 | **Pull request** | [#41](https://github.com/raydium-io/raydium-docs-v1/pull/41) (draft) |
 | **Draft title** | `docs(cpmm): document InitializeV2 pool creation` |
-| **Changed files** | 6 (originally 35) |
-| **Review status** | Ready for review, not pushed. Local, on top of remote head `22ba9d68`. Updated 7 December 2026: SDK references moved to `0.2.88-alpha`, uncommitted. On 11 December one sentence on Create a CPMM pool was split to follow the writing rules, also uncommitted. |
+| **Changed files** | 5 in the local branch. The PR originally had 35. |
+| **Review status** | Ready to push, awaiting approval. Local, on top of remote head `22ba9d68`. On 17 December the section that #53 also adds was removed. Nothing since 30 November is committed. |
 | **Upstream merge** | Clean against current upstream `main` (`2d040c47`) |
+| **Overlap with #53** | None left. The local branch merges cleanly with [#53](https://github.com/raydium-io/raydium-docs-v1/pull/53), in either order. #53 adds "Creator fees through the SDK" to the [CPMM UI guide](/docs/en/user-flows/create-cpmm-pool), so this PR no longer changes that page. |
 | **Wording** | The pages describe adding `creatorFeeOn` to charge a creator fee instead of omitting it, without nudging users toward creator fees, and name the fee tier (`AmmConfig`) as the source of the rate. |
 | **Engineering-review dependencies** | None |
 
-**In short.** To charge a creator fee with `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, add `creatorFeeOn` to `raydium.cpmm.createPool`; the SDK then builds `InitializeV2`. The pool-creation pages, the SDK reference and the CPMM UI guide now say so, and SDK users are pointed to `createPool` instead of the IDL.
+**In short.** To charge a creator fee with `@raydium-io/raydium-sdk-v2@0.2.88-alpha`, add `creatorFeeOn` to `raydium.cpmm.createPool`; the SDK then builds `InitializeV2`. The pool-creation pages and the SDK reference now say so, and SDK users are pointed to `createPool` instead of the IDL.
 
 ## Pages changed
 
@@ -23,7 +24,7 @@ description: "PR #41: how the SDK's createPool builds InitializeV2 when creatorF
 - [Deploy a CPMM pool](/docs/en/quick-start/deploy-cpmm-pool)
 - [2026-10-30 CPMM InitializeV2 changelog](/docs/en/reference/changelog/2026-10-30-cpmm-initialize-v2)
 - [The module facades on TypeScript SDK](/docs/en/sdk-api/typescript-sdk#the-module-facades)
-- [Creator fee on Create a CPMM pool (UI guide)](/docs/en/user-flows/create-cpmm-pool#creator-fee)
+- Left to #53: [Creator fee on Create a CPMM pool (UI guide)](/docs/en/user-flows/create-cpmm-pool#creator-fee)
 
 ## Before and after
 
@@ -57,11 +58,9 @@ description: "PR #41: how the SDK's createPool builds InitializeV2 when creatorF
 - **Now:** One sentence after the facade list says to add the optional `creatorFeeOn` to `createPool` to charge a creator fee, and that the SDK then builds `InitializeV2`. It links to the code demo.
 - **Why:** The SDK reference is where integrators look for builder parameters.
 
-### Create a CPMM pool (UI guide)
+### Create a CPMM pool (UI guide), left to #53
 
-- **Was:** The guide didn't mention the creator fee.
-- **Now:** A short "Creator fee" section says a pool can charge a creator fee at the rate set on the fee tier (`AmmConfig`), that the fee is fixed at creation, and that SDK users enable it with `creatorFeeOn`.
-- **Why:** Pool creators learn about the option before the choice becomes permanent.
+#53 adds a fuller section to this guide, with the SDK call, the rate source and the limits. This checkout shows this PR's earlier, shorter section until #53 merges.
 
 ## Reverted from the original PR
 
@@ -90,7 +89,6 @@ The CPMM pool-creation pages told SDK users to encode `InitializeV2` from the ID
 - **Deploy a CPMM pool.** The script stays. An optional two-line change adds a creator fee and links to the instruction reference.
 - **The 2026-10-30 InitializeV2 changelog entry.** The entry gains a dated note on SDK support. Its summary and migration notes point SDK users to `createPool`.
 - **TypeScript SDK.** The page notes the optional `creatorFeeOn` parameter on `raydium.cpmm.createPool`.
-- **Create a CPMM pool.** A short "Creator fee" section links to the SDK example.
 
 ## Result
 

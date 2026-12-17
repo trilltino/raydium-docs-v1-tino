@@ -14,9 +14,10 @@ description: "Mathematical discrepancies found in the AMM v4, CPMM and CLMM docu
 |---|---|
 | **Pull request** | [#49](https://github.com/raydium-io/raydium-docs-v1/pull/49) (draft) |
 | **Draft title** | `docs: AMM mathematics discrepancies for engineering review` |
-| **Changed files** | 4, down from a cumulative 95 |
+| **Changed files** | 4 in the local branch. The remote head `c9257fd8` has a cumulative 95. |
 | **Review status** | Ready for review, not pushed. The narrowed branch is local; pushing it adds one commit on top of the current head, with no force-push. The maths awaits Raydium's smart-contract engineers. Updated 7 December 2026: the CLMM math page's SDK reference moved to `0.2.88-alpha`, uncommitted. On 8 December four sentences were reworded to follow the writing rules, with no change to the math. On 11 December two more were split the same way, uncommitted. |
 | **Upstream merge** | The narrowed branch is clean against current upstream `main` (`2d040c47`). GitHub marks the remote head as conflicting. Pushing the narrowed commit replaces those files. |
+| **Overlap with #53** | None left. The local branch merges cleanly with [#53](https://github.com/raydium-io/raydium-docs-v1/pull/53), in either order. See [Overlap with #53](#overlap-with-53). |
 | **Recommendation** | Keep #49 as a narrow draft. It shows engineers the proposed math pages in context, while the rest of the findings stay on this page until engineering decides. |
 
 The draft changes only the four pages that are mathematical throughout:
@@ -28,10 +29,19 @@ The draft changes only the four pages that are mathematical throughout:
 
 The rendered pages above show the current upstream wording. This page sets every change in #49 beside the text it replaces.
 
+## Overlap with #53
+
+[#53](https://github.com/raydium-io/raydium-docs-v1/pull/53) is an open upstream pull request that also edits AMM v4 math, CLMM math and Constant-product AMM. On 17 December the parts of #49 that changed the same lines were removed, so #53 supplies that text:
+
+- [What a swap trades against](#what-a-swap-trades-against), the [AMM v4 order book](#amm-v4-order-book), one of [the `Fees` struct comments](#the-fees-struct-comments) and the AMM v4 page description.
+- [The cap](#the-cap), [decay of the reference](#decay-of-the-reference) and [why the fee is parabolic](#why-the-fee-is-parabolic) under CLMM dynamic fee.
+
+Those entries stay on this page for engineering, and their replacement text is marked **Now, in #53**. #53 agrees with each finding except one. Its historical order-book section keeps the `1.0001^k` price steps, where the removed code used Fibonacci numbers. The CPMM math page is unaffected.
+
 ## How to read this page
 
 - Each product section opens with a table of its findings. The table gives the evidence, how far each finding was checked and the decision engineering needs to make.
-- The changes follow in page order. **Was** quotes the upstream page as it reads today. **Now** quotes the text #49 proposes. **Why** gives the reason.
+- The changes follow in page order. **Was** quotes the upstream page as it reads today. **Now** quotes the text #49 proposes. **Now, in #53** quotes the text of that pull request, which #49 no longer changes. **Why** gives the reason.
 - Lines a change leaves alone are left out of both quotes, and links are shown as plain text.
 - Some changes have no catalogue entry. They were made while the pages were rewritten, and the evidence report has no test for them. Each one says so.
 - Findings that belong on fee or instruction pages come last in each product section. #49 doesn't change those pages, so their **Now** text is a proposal on this page only. It is adapted from the wider version of #49 that preceded the narrowed draft. Those pages keep their upstream wording until engineering decides.
@@ -60,7 +70,7 @@ On 7 December 2026 the published `0.2.88-alpha` source was compared with `0.2.87
 | <span id="math-ammv4-006" />AMMV4-006 | [Settlement step](#amm-v4-settlement-step), [fees page](#proposed-for-amm-v4-fees) | Source | `processor.rs` lines 1495 to 1536 | Confirm. The settlement part was run, and the transfer part was read only. |
 | <span id="math-ammv4-007" />AMMV4-007 | [Deposit and withdraw](#amm-v4-deposit-and-withdraw), [precision rules](#amm-v4-precision-rules) | Tested | `InvariantToken` and `InvariantPool` cases | Approve the formulas. |
 | <span id="math-ammv4-008" />AMMV4-008 | [Invariant](#amm-v4-invariant), [swap math](#amm-v4-swap-math), [precision rules](#amm-v4-precision-rules) | Tested | 2,000-case rounding test | Confirm. |
-| <span id="math-ammv4-009" />AMMV4-009 | [Order book](#amm-v4-order-book) | Tested | `Calculator::fibonacci(7)` | Decide whether to keep the historical section. |
+| <span id="math-ammv4-009" />AMMV4-009 | [Order book](#amm-v4-order-book) | Tested | `Calculator::fibonacci(7)` | #53 keeps the section as history. Decide whether to correct its price steps. |
 | <span id="math-ammv4-010" />AMMV4-010 | [Fees page](#proposed-for-amm-v4-fees) | Partial | API read 2026-11-28 | Confirm the tier comparison. The index mapping comes from the API. |
 
 AMMV4-011 is an SDK finding, listed under [SDK arithmetic discrepancies](#sdk-arithmetic-discrepancies).
@@ -110,18 +120,16 @@ Finding [AMMV4-001](#math-ammv4-001).
 **Was**
 
 ```
-  trade_fee_denominator:    10_000,    // 25/10_000 = 0.25% — used for OpenBook limit-order pricing
   pnl_denominator:          100,       // 12/100   = 12%   — protocol's share OF the swap fee
 ```
 
 **Now**
 
 ```
-  trade_fee_denominator:    10_000,    // 25/10_000 = 0.25% — legacy (set the OpenBook grid's prices)
   pnl_denominator:          100,       // 12/100 = 12% of growth calculated by calc_take_pnl
 ```
 
-**Why.** The 12% applies to reserve growth at settlement, not to each swap's fee. `trade_fee` no longer prices anything.
+**Why.** The 12% applies to reserve growth at settlement, not to each swap's fee. The comment on `trade_fee_denominator` is left to #53, which marks the field as unused.
 
 #### Protocol and LP shares
 
@@ -165,9 +173,9 @@ No catalogue entry.
 
 > The simplest case: user swaps against the pool's vaults without interacting with OpenBook. The pool's internal reserves (including on-book allocations) are the denominator.
 
-**Now**
+**Now, in #53**
 
-> A swap trades against the pool's reserves, which are each vault balance minus its `need_take_pnl_*`.
+> Current swaps use the pool's vault balances without interacting with OpenBook. Vault balances less accrued PnL are the reserves used in the quote.
 
 **Why.** The page already says the reserves are vault-only. This sentence still counted tokens on OpenBook.
 
@@ -256,11 +264,11 @@ size_level(k)  = amount_wave × f(depth, k)        # tapered by depth
 > - A pool with significant **on-book** liquidity has that liquidity contributing to `k`, not sitting idle.
 > - A stale OpenBook market (event queue full, cranks blocked) prevents grid updates; the AMM can then quote prices that diverge from the visible order book until the next crank.
 
-**Now**
+**Now, in #53**
 
-> AMM v4 swaps against its own vaults. `MonitorStep` returns `InvalidInstruction`. `TargetOrders` holds the settlement baseline (`calc_pnl_x`, `calc_pnl_y`).
+> This grid is historical only; the program no longer builds or maintains it.
 
-**Why.** The removed grid stepped its prices by Fibonacci numbers, not by `1.0001^k`. The report rates the history as unnecessary, so three sentences on today's behavior replace it. Engineering can keep the historical section instead.
+**Why.** #53 keeps the section, moves it into the past tense and adds the sentence above. #49 no longer replaces it. The price formula is still wrong as history: the removed grid stepped its prices by Fibonacci numbers, not by `1.0001^k`.
 
 ### AMM v4 settlement step
 
@@ -429,7 +437,6 @@ No catalogue entry. These change no formula.
 
 | Where | Was | Now |
 |---|---|---|
-| Page description | "Constant-product invariant with AMM v4's fee convention, reserve-to-orderbook price conversion, target-order grid construction, and the PnL settlement step." | "Constant-product invariant with AMM v4's fee convention, swap, deposit and withdraw formulas, protocol-fee settlement, and current OpenBook behavior." |
 | `Fees::initialize` link | Points at the `master` branch. | Points at commit `9c54069`, which the findings were checked against. |
 | Where to go next | "`products/amm-v4/fees` — full fee mechanics, `TakePnl` details." | "`products/amm-v4/fees` covers the fee mechanics and `WithdrawPnl`." |
 
@@ -1216,13 +1223,15 @@ Finding [CLMM-007](#math-clmm-007).
 
 > The result is clamped at $100{,}000 / 10^6 = 10\%$.
 
-**Now**
+**Now, in #53**
 
-> The surcharge is rounded up, and both it and the total are clamped at $100{,}000 / 10^6 = 10\%$.
+> Rates use a denominator of $10^6$, so the total-rate cap is 10%. The dynamic component rounds **up** before it is added to the base fee. The configured `max_volatility_accumulator` is a separate ceiling on the accumulator, not a fee percentage.
+
+**Added by #49, under Numerical robustness**
 
 > **Warning.** SDK `0.2.88-alpha`'s `SwapState.computeDynamicFeeRate` squares a JavaScript number before constructing a `BN`. It can throw when `volatility_accumulator × tick_spacing > 94_906_265`, where the program returns the capped rate. Use arbitrary-precision integers for off-chain calculations beyond that boundary.
 
-**Why.** The surcharge rounds up and has its own cap. The warning is the SDK part of CLMM-007, listed under [SDK arithmetic](#sdk-arithmetic-discrepancies).
+**Why.** The surcharge rounds up. The warning is the SDK part of CLMM-007, listed under [SDK arithmetic](#sdk-arithmetic-discrepancies).
 
 #### Decay of the reference
 
@@ -1242,21 +1251,21 @@ $$
 \end{cases}
 $$
 
-**Now**
+**Now, in #53**
 
-> The reference is updated once per swap, before the first step; the accumulator is updated as the swap moves through tick-spacing groups.
+> The swap updates the reference once at the start, then updates the accumulator while processing liquidity groups.
 >
-> **Decay.** The reference floor decays based on the time since `last_update_timestamp`:
+> **Reference update.** Let $\Delta t$ be time since `last_update_timestamp`, the last reference update. It is not necessarily time since the last swap:
 
 $$
 \text{vol\_ref} = \begin{cases}
-\text{vol\_ref}_{\text{prev}} & \text{if } \Delta t < \text{filter\_period} \\
-\left\lfloor \dfrac{\text{vol\_acc}_{\text{prev}} \cdot \text{reduction\_factor}}{10{,}000} \right\rfloor & \text{if } \text{filter\_period} \le \Delta t < \text{decay\_period} \\
-0 & \text{if } \Delta t \ge \text{decay\_period}
+0 & \text{if } \Delta t \ge \text{decay\_period} \\
+\left\lfloor\text{vol\_acc}_{\text{prev}} \cdot \dfrac{\text{reduction\_factor}}{10{,}000}\right\rfloor & \text{if } \text{filter\_period} \le \Delta t < \text{decay\_period} \\
+\text{vol\_ref}_{\text{prev}} & \text{if } \Delta t < \text{filter\_period}
 \end{cases}
 $$
 
-> In the last two cases the program also resets $t_{\text{ref}}$ to the current tick-spacing index and sets `last_update_timestamp` to now; in the first, nothing changes.
+> At or above `filter_period`, also set the reference index to the swap's starting tick-spacing index and advance `last_update_timestamp`. Below that threshold, keep both unchanged.
 
 **Why.** Decay rounds down, and the reference updates once per swap. The edges of the two windows also move. At exactly `filter_period` the reference now decays, and at exactly `decay_period` it resets to zero.
 
@@ -1270,13 +1279,13 @@ No catalogue entry.
 >
 > The `filter_period` window prevents tiny sub-second oscillations (e.g., MEV bots sandwiching) from inflating the accumulator. The `decay_period` window prevents a single past spike from charging fees indefinitely after the market has calmed.
 
-**Now**
+**Now, in #53**
 
-> Squaring the accumulator makes the fee rise with the *square* of how far the price has moved from its reference point: a 2× tick excursion charges 4× the surcharge. `dynamic_fee_control` calibrates the absolute level.
+> Before integer rounding and caps, doubling the accumulator multiplies the dynamic surcharge by four, with tick spacing and `dynamic_fee_control` held fixed. The control parameter scales the surcharge linearly.
 >
-> `filter_period` holds the reference through short oscillations, such as sandwich attacks. `decay_period` returns the fee to base after a quiet window.
+> The filter window holds the reference; it does not disable accumulator changes or prevent MEV. Decay/reset is evaluated on the next swap, not continuously in the background. New displacement within that swap can raise the surcharge again.
 
-**Why.** #49 drops the empirical claim about variance scaling, which the evidence report does not test. It also says what each window does to the reference.
+**Why.** #53 drops the empirical claim about variance scaling, which the evidence report does not test. It also says what each window does to the reference.
 
 ### CLMM numerical robustness
 
@@ -1448,7 +1457,7 @@ This draft carries only the four math pages. It proposes these corrections for e
 - **Constant-product AMM.** The page covers CPMM combined-fee rounding and the creator-fee side, and AMM v4's deferred PnL settlement.
 - **AMM v4 math.** The page covers swap, exact-output, deposit and withdrawal formulas with their rounding, the settlement step and its effect on `k`, and a corrected worked example.
 - **CPMM math.** The page covers the exact-input output formula, the invariant on fee-excluded vaults, rounding, exact-output transfer-fee ordering and the observation update rule.
-- **CLMM math.** The page covers step fees by branch and fee side, limit-order matching and hold-back, dynamic-fee rounding and reference update, and reward accrual out of range. It also notes where the current SDK's dynamic-fee helper can throw.
+- **CLMM math.** The page covers step fees by branch and fee side, limit-order matching and hold-back, and reward accrual out of range. It also notes where the current SDK's dynamic-fee helper can throw.
 
 The Mathematical engineering review page in DevRel edits lists the related findings on fee, instruction and code-demo pages, the SDK arithmetic discrepancies and the compute measurements, with their evidence.
 

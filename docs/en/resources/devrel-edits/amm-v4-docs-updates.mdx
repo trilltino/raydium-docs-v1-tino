@@ -7,9 +7,10 @@ description: "PR #45 brings the AMM v4 chapter in line with the current constant
 |---|---|
 | **Pull request** | [#45](https://github.com/raydium-io/raydium-docs-v1/pull/45) |
 | **Draft title** | `docs(amm-v4): update current program and instruction guidance` |
-| **Changed files** | 9 (11 on the remote head `9213dce4`) |
-| **Review status** | Ready for review, not pushed. The maths is with Raydium's smart-contract engineers. Updated 7 December 2026: SDK references moved to `0.2.88-alpha`, uncommitted. On 11 December five sentences were split to follow the writing rules, also uncommitted. |
-| **Upstream merge** | One conflict, on AMM v4 accounts. See [Merging current upstream](#merging-current-upstream). |
+| **Changed files** | 6 in the local branch. The remote head `9213dce4` has 11. |
+| **Review status** | Ready to push, awaiting approval. On 17 December the edits that #53 also makes were removed. The maths is with Raydium's smart-contract engineers. Nothing since 30 November is committed. |
+| **Upstream merge** | Clean against current upstream `main` (`2d040c47`) |
+| **Overlap with #53** | None left. The local branch merges cleanly with [#53](https://github.com/raydium-io/raydium-docs-v1/pull/53), in either order. See [Overlap with #53](#overlap-with-53). |
 | **Engineering-review dependencies** | AMMV4-001 to AMMV4-011 and the compute figures, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#amm-v4-mathematics) |
 
 **In short.** AMM v4 is Raydium's original constant-product pool. In July 2026 Raydium removed its OpenBook link, and in September 2026 rebuilt it for Solana 3.0. This PR describes the program as it runs now: its accounts and their roles, every callable instruction with its accounts, arguments, signers and errors, and what the SDK sends. The swap, deposit, withdrawal and PnL-settlement math stays at its upstream wording until engineering decides.
@@ -21,7 +22,7 @@ description: "PR #45 brings the AMM v4 chapter in line with the current constant
 - [AMM v4 code demos](/docs/en/products/amm-v4/code-demos)
 - [AMM v4 fees](/docs/en/products/amm-v4/fees)
 - [AMM v4 overview](/docs/en/products/amm-v4/overview) and [chapter index](/docs/en/products/amm-v4)
-- [Documentation home](/docs/en), [Swap](/docs/en/user-flows/swap), [SPL Token and Token-2022](/docs/en/solana-fundamentals/spl-token-and-token-2022)
+- Left to #53, which makes the same correction: [Documentation home](/docs/en), [Swap](/docs/en/user-flows/swap) and [SPL Token and Token-2022](/docs/en/solana-fundamentals/spl-token-and-token-2022)
 
 ## Before and after
 
@@ -51,7 +52,7 @@ description: "PR #45 brings the AMM v4 chapter in line with the current constant
 
 ### Current-state wording
 
-The overview, index cards, documentation home, Swap guide and Token-2022 table describe AMM v4 as a constant-product pool reached through both v1 and V2 swap entrypoints. The SDK still creates pools with `Initialize2`.
+The overview describes AMM v4 as a constant-product pool reached through both v1 and V2 swap entrypoints. The SDK still creates pools with `Initialize2`. The documentation home, Swap guide and Token-2022 table are left to #53.
 
 ## Moved to engineering review
 
@@ -62,15 +63,19 @@ Restored to the upstream wording in this PR and listed on the [engineering-revie
 - The SDK `computeAmountIn` rounding pitfall (AMMV4-011).
 - Mainnet compute medians and the compute rows on the overview and code demos.
 
+## Overlap with #53
+
+#53 is an open upstream pull request that removes the OpenBook wording from the same chapter. Where both changed the same lines, this PR now leaves them to #53.
+
+- **Left to #53:** page descriptions, the market-seed sentences, the `market`, `market_program` and `open_orders` comments, the historical market-decoding example, and the "execute without OpenBook" list on the overview.
+- **Kept here:** the program-wide `AmmConfig`, the `amm_authority` PDA, the `TargetOrders` section, vault derivation, `status` values, every instruction layout, the code demos and the fees page. Two sentences moved to lines #53 leaves alone: `getAmmPoolKeys` for the v1 layouts, and the OpenBook market that `createMarketAndPoolV4` still creates.
+- **Corrected on top of #53:** `TargetOrders` still holds the protocol-fee baseline, the program names its market accounts `market_*`, and the SDK helper is `getAssociatedPoolKeys`. These lines are in the [corrections to #53](/docs/en/resources/devrel-edits/pull-requests#corrections-to-53).
+
+The pages in this checkout keep the fuller wording until #53 merges.
+
 ## Merging current upstream
 
-Upstream commit `2d040c47` (4 December) changed the note under the legacy-accounts table on AMM v4 accounts. This PR rewrites the same note.
-
-- **Upstream:** "Note: "serum" is kept as the prefix in AMM v4's account layout and field names for backward compatibility. These accounts are no longer functional after the OpenBook removal." The only change from the base is "IDL" to "account layout".
-- **This PR:** "The program names these accounts with a `market` prefix: `AmmInfo.market` and `AmmInfo.market_program` in `state.rs`, and `market_bids` through `market_vault_signer` in `instruction.rs`. Raydium's published IDLs in [`raydium-idl`](https://github.com/raydium-io/raydium-idl) cover CLMM, CPMM and LaunchLab."
-- **Resolution:** keep this PR's first sentence. The program names the accounts `market_*`, and the table above it already marks each one as ignored. Point the second sentence at the IDL archive that upstream added, because IDLs are now linked only there: "Raydium's published IDLs, archived in [`reference/idl`](/docs/en/reference/idl/index), cover CLMM, CPMM and LaunchLab."
-
-The rest of upstream's changes merge cleanly. The resolution is applied when the PR is committed and merged with upstream `main`, after approval.
+Upstream commit `2d040c47` (4 December) changed one word in the note under the legacy-accounts table on AMM v4 accounts. This PR used to rewrite that note. It now leaves the note alone, so nothing needs resolving.
 
 ## Verification
 
@@ -86,7 +91,7 @@ docs(amm-v4): update current program and instruction guidance
 
 ## Problem addressed
 
-The AMM v4 chapter described parts of the retired OpenBook hybrid as current. Its account lists, arguments, signers, errors and status values didn't match the program. Integrators who build, parse or sign AMM v4 instructions need the current layouts.
+The account lists, arguments, signers, errors and status values in the AMM v4 chapter don't match the program. Integrators who build, parse or sign AMM v4 instructions need the current layouts.
 
 ## Changes made
 
@@ -94,17 +99,16 @@ The AMM v4 chapter described parts of the retired OpenBook hybrid as current. It
 - **AMM v4 instructions.** The page gives accounts, arguments, signers, checks and errors for `Initialize2`, `Deposit`, `Withdraw`, the v1 and V2 swaps, `WithdrawPnl`, `SetParams`, `CreateConfigAccount`, `UpdateConfigAccount` and `WithdrawExcessLamports`.
 - **AMM v4 code demos.** The page shows the current SDK builders, the keyed `poolKeys` object, compute-budget defaults, withdrawal minimums, a V2 Rust CPI example and the crate's plain-Rust builders. Its version banner names the current SDK release.
 - **AMM v4 fees.** The page covers per-pool fees and `SetParams`, `WithdrawPnl` signers and destinations, and the SDK's fixed-fee quote.
-- **AMM v4 overview, AMM v4, Raydium Documentation, Swap, and SPL Token and Token-2022.** These pages describe AMM v4 as the current constant-product pool for classic SPL tokens. Swaps reach it through the v1 and V2 swap entrypoints.
+- **AMM v4 overview and AMM v4.** These pages explain how swaps reach the pool through the v1 and V2 swap entrypoints, how to create a pool with the SDK, and which instructions exist.
 
 ## Result
 
-Integrators can build, parse and sign current AMM v4 instructions from the docs, and readers see the program as it runs today.
+Integrators can build, parse and sign current AMM v4 instructions from the docs.
 
 ## Verification
 
 - The changes match the public AMM v4 program source, the published SDK package and the SDK demo repository. The TypeScript examples on AMM v4 code demos type-check against the release they name. The compute-budget snippet is the exception, because it leaves out the swap parameters by design.
 - The swap, deposit, withdrawal, fee-split and PnL-settlement math, LP value, the worked examples, the SDK `computeAmountIn` rounding note and the compute figures keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
-- The branch includes the current main branch.
 - The examples have not run on a cluster.
 
 These changes should be made across all languages.

@@ -7,9 +7,10 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 |---|---|
 | **Pull request** | [#46](https://github.com/raydium-io/raydium-docs-v1/pull/46) |
 | **Draft title** | `docs(cpmm): update accounts, instructions and integration guidance` |
-| **Changed files** | 12, on the remote head `72caca5e` |
-| **Review status** | Ready for review. Pushed on 9 December 2026 as `72caca5e`, with its SDK references at `0.2.88-alpha`. The GitHub title and description are still the 30 November ones. On 11 December 14 sentences on CPMM accounts, instructions, fees and code demos were reworded to follow the writing rules. That change is uncommitted in the worktree, so the pushed branch does not have it yet. |
+| **Changed files** | 12, on the remote head `72caca5e` and in the local branch |
+| **Review status** | Ready to push, awaiting approval. The remote head is the 9 December push, with its SDK references at `0.2.88-alpha`. The GitHub title and description are still the 30 November ones. The 11 December rewording and the 17 December removal of the overlap with #53 are local and uncommitted. |
 | **Upstream merge** | Merged on 9 December. The one conflict, on CPMM code demos, was resolved as described in [Merging current upstream](#merging-current-upstream). GitHub shows the pull request as mergeable. |
+| **Overlap with #53** | None left in the local branch, in either merge order. The pushed head still conflicts on CPMM fees and CPMM overview until the local change is pushed. See [Overlap with #53](#overlap-with-53). |
 | **Engineering-review dependencies** | CPMM-001 (example), 004, 005, 007 to 012, 015 and the compute figures, on [Mathematical engineering review](/docs/en/resources/devrel-edits/math-and-fee-corrections#cpmm-mathematics) |
 
 **In short.** CPMM's docs were right about the design but wrong in details integrators act on: who may sign collection, what collection takes and moves, which Token-2022 mints pass, what each creator-fee mode charges, and live tier settings. This PR corrects those details and the SDK collection examples. Pool creation is in PR #41, and quote math is in engineering review.
@@ -48,7 +49,7 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 
 ### Fee categories and Burn & Earn
 
-- **Now:** Protocol fees list the CPMM creator fee as its own fee category. The FAQ says the Fee Key collects the locked position's LP fees. The fees page describes Burn & Earn by what it does.
+- **Now:** Protocol fees list the CPMM creator fee as its own fee category. The FAQ says the Fee Key collects the locked position's LP fees. The Burn & Earn paragraph on the fees page is left to #53.
 
 ### SDK usage
 
@@ -67,6 +68,16 @@ description: "PR #46: CPMM accounts, instructions, supported-mint registry, fee 
 - The `InitializeV2` section edits on instructions, also PR #41's page.
 - Creator-fee exclusion sentences on Protocol fees, Fee comparison, FAQ, overview and fees, and the duplicate FAQ entry.
 - The glossary (its LaunchLab entry moved to PR #48), and the Stable AMM pages.
+
+## Overlap with #53
+
+[#53](https://github.com/raydium-io/raydium-docs-v1/pull/53) is an open upstream pull request that rewrites pool selection and creator-fee guidance. Where both changed the same lines, this PR now leaves them to #53.
+
+- **Left to #53:** the Burn & Earn paragraph on CPMM fees, and the "what CPMM is not" list and the OpenBook row on CPMM overview.
+- **Kept here:** everything else in the 12 files. The FAQ, the chapter index and Program addresses change in both, on different lines.
+- **Corrected on top of #53:** a completed LaunchLab launch moves to a CPMM pool through an authorized migration. This line is in the [corrections to #53](/docs/en/resources/devrel-edits/pull-requests#corrections-to-53).
+
+The pages in this checkout keep the fuller wording until #53 merges.
 
 ## Merging current upstream
 
@@ -109,7 +120,7 @@ Integrators get the accounts, signers, arguments and fee settings they need to b
 
 ## Verification
 
-- The changes match the public CPMM program source and the published SDK package. The mainnet `AmmConfig` values come from a read on 21 November 2026. The TypeScript examples on CPMM code demos, CPMM fees and Swap from CLI type-check against the release the pages name.
+- The changes match the public CPMM program source and the published SDK package. The mainnet `AmmConfig` values come from a read on 21 November 2026. The TypeScript examples on CPMM code demos, CPMM fees and Swap from CLI type-check against the release the pages name. Swap from CLI needs strict null checks off, because `configInfo` is optional in the SDK's types.
 - The combined-rounding example, the `curve_x` pricing sentence, deposit rounding, exact-output transfer-fee ordering, LP supply, the observation update rule, the SDK quote examples and the compute figures keep their current wording. Raydium's smart-contract engineers review the math separately, in the pull request "docs: AMM mathematics discrepancies for engineering review".
 - A separate pull request documents pool creation with `creatorFeeOn`.
 - The branch includes the current main branch.

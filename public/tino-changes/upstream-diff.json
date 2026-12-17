@@ -1,7 +1,7 @@
 {
   "upstream_repository": "raydium-io/raydium-docs-v1",
   "upstream_commit": "2d040c47b2a5c8117c030102798c9ed9660b7f22",
-  "local_base_commit": "1166da6c85c169ad829b3fd2a6b0b4a61a71e104",
+  "local_base_commit": "56f178f1d6c7831d4e7d71cd5bd846fc50f880cf",
   "includes_tracked_working_tree": true,
   "normalization": "docs/en/ becomes the upstream root; docs/i18n/<locale>/ becomes <locale>/. These prefixes are also removed from text. LF line endings and a final newline are used.",
   "excluded": [
